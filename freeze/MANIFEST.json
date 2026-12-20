@@ -13,32 +13,140 @@
       "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
     },
     ".gitignore": {
-      "bytes": 27,
-      "sha256": "d8d21d0bdf0ef3e8abd517ba5885293bce60b59642a30b7f83ea0ed46926fc93"
+      "bytes": 94,
+      "sha256": "64efb2d8feef6fcfd631fb05e976bbb3fb312aa7dde7e3083936ee5c0944150a"
+    },
+    "01_manuscript/certificate-table-en.tex": {
+      "bytes": 1375,
+      "sha256": "a5139228a3e523cf85224a67dcc184a454313dec24a1d7e8095d5a5ce78b9e76"
+    },
+    "01_manuscript/certificate-table-es.tex": {
+      "bytes": 1442,
+      "sha256": "a187014eba11fa023d06248252e4d1e3e57e126f70306c748a5d13b9d430183d"
+    },
+    "01_manuscript/figures/exchange-es.pdf": {
+      "bytes": 42189,
+      "sha256": "23077e593ac84f0addb2bd94820c812ea0e8bb07dc30051e6b27e648bb4731f4"
+    },
+    "01_manuscript/figures/exchange-es.png": {
+      "bytes": 34424,
+      "sha256": "09164b3420fe22dd63bbd171373b8186df108b9fc129d1931381fe3f2794dc55"
+    },
+    "01_manuscript/figures/exchange.pdf": {
+      "bytes": 42236,
+      "sha256": "0b8a6a5716745d593cbc6d6eceabd270fc95fd71de5f7dcdb4b75ea8ff9de495"
+    },
+    "01_manuscript/figures/exchange.png": {
+      "bytes": 33458,
+      "sha256": "04ad51c01ef840190af3125a11dc60224fc5882738e303f78cf90a5cffba09cc"
+    },
+    "01_manuscript/preamble.tex": {
+      "bytes": 1285,
+      "sha256": "83ff9785b93fb6a83cafefe7f8e91be2f3bcf33d5ef54ffb82e8cae01e529241"
+    },
+    "01_manuscript/tuza-en.md": {
+      "bytes": 39609,
+      "sha256": "7a4340aa6455df172d6cb94d0daa20dbfdf172c4c1c7cc3cc00603725f093de4"
+    },
+    "01_manuscript/tuza-en.pdf": {
+      "bytes": 163126,
+      "sha256": "ae28ce76424de44531d2efde8fd6b2012566dd740f09c19be0ca6f0d24e5eb72"
+    },
+    "01_manuscript/tuza-en.tex": {
+      "bytes": 41008,
+      "sha256": "bf898f9362e405002aeda4802c7b1b9f441f558decc8d165a7976219e9f680b7"
+    },
+    "01_manuscript/tuza-es.md": {
+      "bytes": 41767,
+      "sha256": "009d9a7b66bf6ba2fb67171ee247a19f3e9e482eb7b9f26b97d2b82db4115cc8"
+    },
+    "01_manuscript/tuza-es.pdf": {
+      "bytes": 164095,
+      "sha256": "6fec902a91a70e99cc7fbfc8baac549d513d465bac6a7b55f6aeda090386d9ff"
+    },
+    "01_manuscript/tuza-es.tex": {
+      "bytes": 43047,
+      "sha256": "ad941b339d05bcb950bafb866f65c8b24d14ac68027ea15f383e9f3cbc0b5288"
+    },
+    "05_formalization/companion-en.md": {
+      "bytes": 4754,
+      "sha256": "42e173152ee5e88cf2141522e3db021e0ee01ce62d5fc61f9578083aca13a3ce"
+    },
+    "05_formalization/companion-en.pdf": {
+      "bytes": 29848,
+      "sha256": "28251065a57de098d306fe4b7d7cb4f091e332d0b31c7b5d279bee8e7b8dcd9f"
+    },
+    "05_formalization/companion-en.tex": {
+      "bytes": 5029,
+      "sha256": "1ceca00f2948059b3380e39380d5326de8f4bebae81dd5b2a74da9feacf726c7"
+    },
+    "05_formalization/companion-es.md": {
+      "bytes": 5178,
+      "sha256": "6ffe0b4eed3e6830bc28b2b1d716d030ae305531eda1b9481fc256842bb02f90"
+    },
+    "05_formalization/companion-es.pdf": {
+      "bytes": 30503,
+      "sha256": "5bed73c746c87c0fc2b0ef1a2a03f54788f7ec5f54fbf04aeec400a02ff48b88"
+    },
+    "05_formalization/companion-es.tex": {
+      "bytes": 5443,
+      "sha256": "74d7368954c737896180503902f6e597b5be92de86d4b172cc4aa01b5429b4f3"
+    },
+    "05_formalization/preamble.tex": {
+      "bytes": 1285,
+      "sha256": "83ff9785b93fb6a83cafefe7f8e91be2f3bcf33d5ef54ffb82e8cae01e529241"
+    },
+    "06_proof_ledger/ledger-en.md": {
+      "bytes": 3728,
+      "sha256": "c57198f8b1bb35ad333d6bcafc0bcd531da450e3d444649c4f4bb13f59d13e88"
+    },
+    "06_proof_ledger/ledger-en.pdf": {
+      "bytes": 29976,
+      "sha256": "27b6726c363c622bd1e178c556dbd79b0cbfb19b22057337d649ee75da9f74be"
+    },
+    "06_proof_ledger/ledger-en.tex": {
+      "bytes": 3851,
+      "sha256": "f7705768db9de4fd3f76029157e85a91895a3681864045c5ecff7f0020f12545"
+    },
+    "06_proof_ledger/ledger-es.md": {
+      "bytes": 4130,
+      "sha256": "c5510b0b75256891eda1dce477c35686624db2ae50d2aa3acae169b92c0c435c"
+    },
+    "06_proof_ledger/ledger-es.pdf": {
+      "bytes": 29704,
+      "sha256": "381fc1f52d0197f286dd80c08b3bbe647d8d44a01d7a619f4e95860e730ab81b"
+    },
+    "06_proof_ledger/ledger-es.tex": {
+      "bytes": 4281,
+      "sha256": "d0b204bf2eb736bb8a044ebc41179b8b28ba7ffb5365ddea8c5b45a69f057977"
+    },
+    "06_proof_ledger/preamble.tex": {
+      "bytes": 1285,
+      "sha256": "83ff9785b93fb6a83cafefe7f8e91be2f3bcf33d5ef54ffb82e8cae01e529241"
     },
     "AUDITORIA.md": {
-      "bytes": 3700,
-      "sha256": "58e98ad0bd7b1074b578d8d9de78c2f2d5d4729b7ca43a38d70e24fd453f8ebe"
+      "bytes": 4195,
+      "sha256": "d26cdfa1bf6861274193d9c0e3ebb5ea289c5c44aeb23ed564c34cb580b02bfa"
     },
     "CITATION.cff": {
       "bytes": 374,
       "sha256": "2f08524c6781f100a625ed9b8877a89329c4351e62e8daa990235c96150513d0"
     },
     "PROOF-LEDGER.md": {
-      "bytes": 2163,
-      "sha256": "d69e279e9688a9fdadbcf4c7e34c2a132d9763331bcb188c45d6cf7a1b068f16"
+      "bytes": 2282,
+      "sha256": "e44bbed0d3ee8e0e52abe1c0755c35b3d0df7f1f8ea22f04e26ac59248688052"
     },
     "README.md": {
-      "bytes": 4428,
-      "sha256": "7aaddbc7635486f97ac64c5c5a76462af28646810e5fc5eecb7028017cbc3786"
+      "bytes": 5390,
+      "sha256": "6348664f389c8a59bc472326f1950a7d96a9d21fd848688f3e40d67899a5cd00"
     },
     "certificate-table-en.tex": {
-      "bytes": 1401,
-      "sha256": "a01436bed3571acc2da73c87dc134375f08daca8467030e6832091a86c93555e"
+      "bytes": 1375,
+      "sha256": "a5139228a3e523cf85224a67dcc184a454313dec24a1d7e8095d5a5ce78b9e76"
     },
     "certificate-table-es.tex": {
-      "bytes": 1466,
-      "sha256": "345f95013e1862b30842cfdc31a36ca1a672a471118a239e7d6be15f2c1fc5f6"
+      "bytes": 1442,
+      "sha256": "a187014eba11fa023d06248252e4d1e3e57e126f70306c748a5d13b9d430183d"
     },
     "companion-en.pdf": {
       "bytes": 29848,
@@ -81,8 +189,8 @@
       "sha256": "15e13d297f010535e422d32b201e44ce8f3e189b49c7331bfaef1e218ad5cddd"
     },
     "freeze/checks.txt": {
-      "bytes": 557,
-      "sha256": "29fd99279752778de0d5a020b3c502490e38b4557b622a7ff738d05a24b6c741"
+      "bytes": 887,
+      "sha256": "1acd71e8e11ffad14d948fff5b3b3fe77739a6a17104c0e063d3c08687522d5a"
     },
     "freeze/companion-en-build.log": {
       "bytes": 26362,
@@ -91,6 +199,14 @@
     "freeze/companion-es-build.log": {
       "bytes": 26624,
       "sha256": "733629fa4f2ee5b93d0f5474263fe8faf3bddb0ba2639816b7b388bc0d52800d"
+    },
+    "freeze/ledger-en-build.log": {
+      "bytes": 25804,
+      "sha256": "9886dd215b90da88814a3ad3aeac6a4761949dcaf8eaf03fd143c79512993249"
+    },
+    "freeze/ledger-es-build.log": {
+      "bytes": 26066,
+      "sha256": "9ef19d419793c69e17e0b0f5855f1c1a294b5c75c0007bee456eccf84a39c99c"
     },
     "freeze/public-sources.txt": {
       "bytes": 1107,
@@ -110,11 +226,11 @@
     },
     "freeze/tuza-en-build.log": {
       "bytes": 26357,
-      "sha256": "5e10590ab127859f75cf54e12e89be6edbc7d673989cf9c5a899c427f3dec587"
+      "sha256": "0f0fd2691913108bf73167a7857af0ced1d44324190415cd77c323f58d59633b"
     },
     "freeze/tuza-es-build.log": {
       "bytes": 26625,
-      "sha256": "a6f09f46b09701e5911d82f2a15671b36e89e42683f29673096e1a4e968c4aee"
+      "sha256": "7e543cd2e96b6d3a7bfb557609fbd3f01470c08d59eddb5645fe4b70b79cd1be"
     },
     "preamble.tex": {
       "bytes": 1285,
@@ -164,25 +280,29 @@
       "bytes": 321970,
       "sha256": "1b9a44491f8f1aae8eb5e199389ff192696cb0a0a86b5f65b9c7913aa82a2a49"
     },
+    "render_markdown.py": {
+      "bytes": 5863,
+      "sha256": "06c44b1fab4a0f9ecebaf1f24053a3921dbb5041b98a0a9e04130ec38a692afa"
+    },
     "tuza-en.pdf": {
-      "bytes": 163168,
-      "sha256": "e3faab153c8f6dc4922a7dcd22c7065858313390b0e4586d670fe12218675375"
+      "bytes": 163126,
+      "sha256": "ae28ce76424de44531d2efde8fd6b2012566dd740f09c19be0ca6f0d24e5eb72"
     },
     "tuza-en.tex": {
-      "bytes": 40983,
-      "sha256": "7936a75aa558420de9968d09fb156ad46202ded5e3a90f7f107b629af6f0b04e"
+      "bytes": 41008,
+      "sha256": "bf898f9362e405002aeda4802c7b1b9f441f558decc8d165a7976219e9f680b7"
     },
     "tuza-es.pdf": {
-      "bytes": 164114,
-      "sha256": "c7d63577c1b25b3322c52a2618f37c410ad700a360daa39b4c762e6249133ced"
+      "bytes": 164095,
+      "sha256": "6fec902a91a70e99cc7fbfc8baac549d513d465bac6a7b55f6aeda090386d9ff"
     },
     "tuza-es.tex": {
-      "bytes": 43015,
-      "sha256": "b550a46a48e1fac8fe1b29202aa95c1391d82f13f12028771d49f0c57c28ae7c"
+      "bytes": 43047,
+      "sha256": "ad941b339d05bcb950bafb866f65c8b24d14ac68027ea15f383e9f3cbc0b5288"
     },
     "verify.py": {
-      "bytes": 5116,
-      "sha256": "5e9eaefd06622797678c9b2cbac6868b5c9f5dbf2c54f830e03a1f4b8a336525"
+      "bytes": 7580,
+      "sha256": "975d4b8bbeca840e6676cdd2197b3f9d52bc1583d24459489bd83d40e7bac7db"
     }
   }
 }

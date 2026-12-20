@@ -1,3 +1,6 @@
-/*.aux
+*.aux
 /*.log
+/06_proof_ledger/*.log
+/01_manuscript/*.log
+/05_formalization/*.log
 __pycache__/

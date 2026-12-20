@@ -1,5 +1,7 @@
 # Proof ledger · Secuencia de demostración y certificados
 
+[English proof ledger](06_proof_ledger/ledger-en.md) · [Registro completo en español](06_proof_ledger/ledger-es.md)
+
 | Paso | Obligación y cierre |
 | --- | --- |
 | 1. Levantar el corte | Fijar un empaquetamiento exterior máximo, retirar sus \(h\) bases y aplicar Kőnig en cada vecindario cruzado. El tamaño del emparejamiento residual es a lo sumo el número de triángulos retirados en ese exterior, por la posibilidad de reemplazarlos. |

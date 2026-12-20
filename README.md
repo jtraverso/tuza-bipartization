@@ -9,10 +9,11 @@ Let $J$ be a simple graph of order $n\ge 1\,153$ with $e$ edges and a maximum pa
 
 Para un grafo simple de orden $n\ge1\,153$, con $e=e(J)$ y $r=\nu_3(J)$, la condición $2e\ge\binom n2+2r+1$ implica que se puede hacer bipartito eliminando a lo sumo $2r$ aristas. El manuscrito incluye la demostración asintótica y deduce la desigualdad de Tuza para grafos split con una clique especificada de al menos 1.153 vértices.
 
-| Entregable | Inglés | Español |
+| Document / Documento | English | Español |
 | --- | --- | --- |
-| Manuscrito | [PDF](tuza-en.pdf) · [TeX](tuza-en.tex) | [PDF](tuza-es.pdf) · [TeX](tuza-es.tex) |
-| Complemento de formalización y reproducción | [PDF](companion-en.pdf) · [TeX](companion-en.tex) | [PDF](companion-es.pdf) · [TeX](companion-es.tex) |
+| Manuscript / Manuscrito | [PDF](01_manuscript/tuza-en.pdf) · [Markdown](01_manuscript/tuza-en.md) · [LaTeX](01_manuscript/tuza-en.tex) | [PDF](01_manuscript/tuza-es.pdf) · [Markdown](01_manuscript/tuza-es.md) · [LaTeX](01_manuscript/tuza-es.tex) |
+| Formalization companion / Complemento de formalización | [PDF](05_formalization/companion-en.pdf) · [Markdown](05_formalization/companion-en.md) · [LaTeX](05_formalization/companion-en.tex) | [PDF](05_formalization/companion-es.pdf) · [Markdown](05_formalization/companion-es.md) · [LaTeX](05_formalization/companion-es.tex) |
+| Proof ledger / Registro de la demostración | [PDF](06_proof_ledger/ledger-en.pdf) · [Markdown](06_proof_ledger/ledger-en.md) · [LaTeX](06_proof_ledger/ledger-en.tex) | [PDF](06_proof_ledger/ledger-es.pdf) · [Markdown](06_proof_ledger/ledger-es.md) · [LaTeX](06_proof_ledger/ledger-es.tex) |
 
 - [Auditoría interna](AUDITORIA.md)
 - [Secuencia de demostración y certificados](PROOF-LEDGER.md)
@@ -40,12 +41,16 @@ La Sección 2 explica el uso posterior del Lema 4 en la prueba de Hicks para gra
 
 ## Compilación
 
-Desde esta carpeta, ejecutar Tectonic sobre cada archivo principal.
+En cada carpeta numerada, ejecutar Tectonic sobre los dos documentos correspondientes. Las copias del manuscrito y del complemento en la raíz conservan los enlaces originales.
 
     tectonic tuza-en.tex
     tectonic tuza-es.tex
     tectonic companion-en.tex
     tectonic companion-es.tex
+    tectonic ledger-en.tex
+    tectonic ledger-es.tex
+
+Desde la raíz, `python -B render_markdown.py` coteja los seis Markdown con las fuentes LaTeX. Para regenerarlos, usar `python -B render_markdown.py --write`.
 
 ## Verificación
 

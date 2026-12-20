@@ -6,3 +6,10 @@ PASS companion-en PDF, DOI, embedded fonts, build log and pagination
 PASS es Table 2 intervals, restrictions, vertex counts and rounded minima
 PASS tuza-es PDF, DOI, embedded fonts, build log and pagination
 PASS companion-es PDF, DOI, embedded fonts, build log and pagination
+PASS tuza-en PDF, LaTeX, Markdown, README
+PASS tuza-es PDF, LaTeX, Markdown, README
+PASS companion-en PDF, LaTeX, Markdown, README
+PASS companion-es PDF, LaTeX, Markdown, README
+PASS ledger-en PDF, LaTeX, Markdown, README
+PASS ledger-es PDF, LaTeX, Markdown, README
+PASS 18 deliverables, local links, page 11 and Markdown sources

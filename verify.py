@@ -98,3 +98,45 @@ for lang in ['en','es']:
                 assert 'Hicks' in d[1].get_text()
                 assert '0.08175' in d[10].get_text() and '1357225' in d[10].get_text()
         print('PASS',name,'PDF, DOI, embedded fonts, build log and pagination')
+
+from render_markdown import DOCS, render
+
+readme = read(root/'README.md')
+for stem, folder in DOCS.items():
+    for lang in ('en','es'):
+        name = f'{stem}-{lang}'
+        path = root/folder/name
+        for ext in ['.tex','.md','.pdf']:
+            f = path.with_suffix(ext)
+            assert f.stat().st_size > 1000 and '('+f.relative_to(root).as_posix()+')' in readme, f
+            if stem != 'ledger' and ext != '.md':
+                assert f.read_bytes() == (root/f.name).read_bytes()
+        md = read(path.with_suffix('.md'))
+        assert md == render(path.with_suffix('.tex'))
+        assert '–verify-only' not in md and md.count('$') % 2 == 0
+        if stem == 'tuza':
+            assert re.findall(r'\\tag\{(\d+)\}',md) == [str(i) for i in range(1,15)]
+            assert md.count('$$') == 48 and md.count('| --- |') >= 3
+            assert len(re.findall(r'^\[\d+\] ',md,re.M)) == 10
+            assert len(re.findall(r'^## \d+\.',md,re.M)) == 9
+            assert '1{,}153' not in md and '1{,}166' not in md
+            with pymupdf.open(path.with_suffix('.pdf')) as pdf:
+                assert 'TEOREMA-1153.md' in pdf[10].get_text()
+            for other in [root/f'certificate-table-{lang}.tex', *root.glob('figures/*.pdf')]:
+                assert other.read_bytes() == (root/folder/other.relative_to(root)).read_bytes()
+        if stem == 'ledger':
+            assert len(re.findall(r'^## \d+\.',md,re.M)) == 7
+            log = read(freeze/(name+'-build.log'))
+            assert not re.search('Overfull|Underfull|undefined references|Undefined control sequence|Missing character',log)
+            with pymupdf.open(path.with_suffix('.pdf')) as pdf:
+                assert len(pdf)==2 and '10.5281/zenodo.25457087' in pdf[0].get_text()
+                assert all(pdf.extract_font(f[0])[3] for pg in pdf for f in pg.get_fonts())
+                assert '??' not in ''.join(pg.get_text() for pg in pdf)
+        assert (root/folder/'preamble.tex').read_bytes() == (root/'preamble.tex').read_bytes()
+        print('PASS',name,'PDF, LaTeX, Markdown, README')
+for f in [*root.glob('*.md'), *root.glob('0*/*.md'),archive/'INPUTS.md']:
+    for url in re.findall(r'\]\(([^)]+)\)',read(f)):
+        if not url.startswith(('https://','mailto:','#')):
+            target=(f.parent/url).resolve()
+            assert target.is_relative_to(root) and target.is_file(),(f,url)
+print('PASS 18 deliverables, local links, page 11 and Markdown sources')

@@ -4,7 +4,9 @@
 
 | Control | Resultado | Evidencia |
 | --- | --- | --- |
-| Maquetación | PASS | Dos manuscritos de 12 páginas y dos complementos de 2. Las cuatro portadas llevan Preprint 1.0 y el DOI 10.5281/zenodo.25457087. Fuentes incrustadas, sin caracteres ausentes, referencias internas pendientes ni cajas desbordadas. |
+| Maquetación | PASS | Dos manuscritos de 12 páginas y dos complementos y dos registros de la demostración de 2 páginas cada uno. Las seis portadas llevan Preprint 1.0 y el DOI 10.5281/zenodo.25457087. Fuentes incrustadas, sin caracteres ausentes, referencias internas pendientes ni cajas desbordadas. |
+| Entregables | PASS | Las carpetas 01, 05 y 06 contienen 18 entregables enlazados en el README. Se cotejan los seis Markdown con las fuentes LaTeX, las copias de la raíz con sus originales y los enlaces locales. |
+| Página 11 | PASS | La Tabla 2 utiliza espacio fino en ambos idiomas. El nombre TEOREMA-1153.md se conserva entero en la Sección 9. |
 | Estructura | PASS | Enunciados 1, 1a, 2 y 3 en portada. Numeración hasta la Proposición 9, ecuaciones (1)–(14), dos figuras, dos tablas numeradas y diez referencias. La transición de la Sección 6 identifica dónde se prueba el Teorema 2. |
 | Fuentes históricas | PASS | [Cinco consultas públicas](freeze/public-sources.txt) sin credenciales a las revisiones de [7]–[9]. El comparador identifica los cuatro enunciados citados en ambos complementos. |
 | Insumos distribuidos | PASS | Ocho archivos cotejados contra el [manifiesto histórico](proof-archive/SHA256SUMS.txt). |
@@ -12,7 +14,7 @@
 | Techo | PASS | [Nuevo cálculo](freeze/replay-ceiling.txt) de 5.493 comprobaciones y 156 exclusiones. Los [14 resultados](freeze/ceiling.json) coinciden con los [valores archivados](freeze/ceiling-archived.csv). El máximo es $112987/1165^2$. |
 | Signos | PASS | [Certo 0.40.0](freeze/replay-certo.txt) verificó los catorce certificados sobre los 140 márgenes archivados, todos superiores a $1/20000000$. |
 | Tabla 2 | PASS | El [verificador de la edición](verify.py) compara los catorce intervalos, restricciones, números de vértices y redondeos con las fracciones exactas en ambos idiomas. |
-| Composición | PASS | Registros de [inglés](freeze/tuza-en-build.log), [español](freeze/tuza-es-build.log) y complementos [EN](freeze/companion-en-build.log) y [ES](freeze/companion-es-build.log). Tectonic emitió un aviso de configuración local de Fontconfig. Se comprobó la incrustación en los cuatro PDF. |
+| Composición | PASS | Registros de [inglés](freeze/tuza-en-build.log), [español](freeze/tuza-es-build.log), registros de la prueba [EN](freeze/ledger-en-build.log) y [ES](freeze/ledger-es-build.log) y complementos [EN](freeze/companion-en-build.log) y [ES](freeze/companion-es-build.log). Tectonic emitió un aviso de configuración local de Fontconfig. Se comprobó la incrustación en los seis PDF. |
 
 ## Repetir las verificaciones
 
