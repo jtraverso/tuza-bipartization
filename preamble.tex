@@ -1,0 +1,32 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\usepackage[american,spanish,es-tabla]{babel}
+\usepackage{microtype,parskip}
+\usepackage{graphicx,float,caption}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref,bookmark}
+\usepackage{etoolbox,needspace}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{3em}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{4\baselineskip}}{}{}
+\captionsetup{font=small,labelfont=bf}
+\urlstyle{same}
+
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small \RunningTitle}
+\fancyhead[R]{\small \EditionLabel}
+\fancyfoot[C]{\thepage}
+\definecolor{linkink}{RGB}{31,76,102}
+\hypersetup{colorlinks=true,urlcolor=linkink,linkcolor=linkink,citecolor=linkink,pdfauthor={Juan Pablo Traverso Gianini}}
+\newcommand{\panel}[2]{\fbox{\parbox[c][3.1em][c]{.24\linewidth}{\centering\small\textbf{#1}\\#2}}}

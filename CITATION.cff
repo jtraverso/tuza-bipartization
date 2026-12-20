@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using its DOI."
+type: article
+title: "Triangle packing and an explicit bipartization bound"
+authors:
+  - family-names: "Traverso Gianini"
+    given-names: "Juan Pablo"
+    orcid: "https://orcid.org/0009-0003-6068-4096"
+version: "1.0"
+doi: "10.5281/zenodo.25457087"
+url: "https://github.com/jtraverso/tuza-bipartization"

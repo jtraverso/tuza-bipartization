@@ -1,0 +1,8 @@
+PASS 8 archive hashes, 14 certificates, 140 vertices, exact lower bound
+PASS archived and recomputed ceilings, coverage totals and replay logs
+PASS en Table 2 intervals, restrictions, vertex counts and rounded minima
+PASS tuza-en PDF, DOI, embedded fonts, build log and pagination
+PASS companion-en PDF, DOI, embedded fonts, build log and pagination
+PASS es Table 2 intervals, restrictions, vertex counts and rounded minima
+PASS tuza-es PDF, DOI, embedded fonts, build log and pagination
+PASS companion-es PDF, DOI, embedded fonts, build log and pagination

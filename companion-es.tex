@@ -1,0 +1,48 @@
+\input{preamble.tex}
+\newcommand{\RunningTitle}{Formalización y materiales de la prueba}
+\newcommand{\EditionLabel}{Preprint 1.0}
+\hypersetup{pdftitle={Formalización y materiales de la prueba},pdflang={es-CL}}
+\title{Formalización y materiales de la prueba}
+\author{Juan Pablo Traverso Gianini}
+\date{Preprint 1.0 \enspace·\enspace 20 de diciembre de 2026\\[2pt]\small\href{https://doi.org/10.5281/zenodo.25457087}{DOI 10.5281/zenodo.25457087}}
+\begin{document}
+\selectlanguage{spanish}
+\raggedbottom
+\maketitle
+
+\section{Revisión formal fijada}
+El \href{https://delphi.science/r/palomar/PALOMAR-2026-12-04-000062}{registro de Palomar} identifica la \href{https://github.com/jtraverso/tuza-norin-sun-palomar/tree/5750fc5303e03bace6719508802949acb113e406/tuza}{revisión de las fuentes Lean}. El archivo \path{comparator.json} compara cuatro declaraciones.
+
+\begin{quote}\small
+\path{TuzaSplitMilestone.eventual_split}\\
+\path{TuzaSplitMilestone.eventual_residual_cut}\\
+\path{TuzaSplitMilestone.split_at_reference_cutoff}\\
+\path{TuzaSplitMilestone.split_at_tower58}
+\end{quote}
+
+Los axiomas permitidos que constan en el registro son \path{propext}, \path{Quot.sound} y \path{Classical.choice}. La comparación abarca el corte y la desigualdad split asintóticos, así como el umbral de referencia. La revisión contiene \path{Challenge.lean}, \path{Solution.lean} y el manifiesto de dependencias. Esta edición cita la comparación existente. La verificación completa en Lean de la cota explícita \(1\,153\) sigue abierta.
+
+\section{Cadena de dependencias del teorema explícito}
+\begin{enumerate}
+\item Las secciones 2--5 del manuscrito contienen la prueba asintótica escrita. El argumento de empaquetamiento pequeño intercambia triángulos usando vecinos comunes. Para densidades de empaquetamiento mayores, los precios fraccionarios y Norin--Sun dan el corte, y Haxell--Rödl proporciona la aproximación uniforme para órdenes grandes.
+\item El \href{https://github.com/jtraverso/tuza-norin-sun-palomar/tree/ff6cb41ea764a0e308badfa88495d7c4a1aa6f5c/ongoing-investigation/tuza-1153}{archivo cuantitativo fijado} identifica la prueba histórica y el certificado heredado para órdenes al menos \(1\,167\), con los empalmes en \(1\,177\) y \(1\,187\). La prueba heredada de densidad baja cubre \(y\le33/1000\) en la ventana final. Véanse \path{CHECKPOINT-1167.md}, \path{CHECKPOINT-1177.md} y \path{resultado1153/TEOREMA-1153.md} en el paquete compacto.
+\item El argumento de orden máximo restringe el número de aristas al añadir un vértice con vecindario independiente. Las restricciones estructurales se justifican en el borrador explícito histórico y en las notas posteriores de la prueba. El programa \path{descenso1153/verificar_techo.py} comprueba las implementaciones de \path{descenso1153/structural_source.py}. El registro del techo da \(5\,493\) comprobaciones, \(156\) exclusiones y el máximo \(112987/1165^2\). El dominio y las cotas aritméticas usadas en el cotejo de cobertura están en \path{resultado1153/fuentes-minimas/dominio_exacto.py}.
+\item Dos verificadores exactos compararon originalmente los \(274\,668\) tipos de nueve posiciones en cada uno de los \(140\) vértices. El verificador de registros volvió a comprobar la cobertura y los resúmenes de integridad para \(945\,796\) pares admisibles. La repetición con Certo verificó la positividad de los mínimos racionales archivados. Los registros de esta comprobación acompañan la edición 1.0.
+\item El corolario split aplica el teorema de corte al residuo que deja un empaquetamiento exterior máximo. El orden de la clique es el parámetro de orden del teorema residual.
+\end{enumerate}
+
+\section{Reproducción e insumos históricos}
+El \href{https://github.com/jtraverso/tuza-bipartization/tree/901e96b81f1dca8e01fb3d8293cb64459b0a3377/proof-archive}{archivo de la edición 1.0} incluye el archivo compacto de la prueba, los certificados de Certo, los dos suplementos públicos y las salidas actuales. Para comprobar los registros archivados, extraiga el paquete compacto y ejecute \path{python -I -B resultado1153/verificar_registros.py}. Para comprobar los certificados de signo extraiga el ZIP de Certo y ejecute \path{python -B certo/replay.py --verify-only} con Certo disponible en el sistema.
+
+La reproducción desde cero también requiere el archivo histórico del orden \(1\,420\).
+
+\begin{quote}\small
+\path{Tuza_split_1420_reproduccion.zip}\\
+\path{a9de5e4f13e05138d66413bf037cfeeb8b4714c20e5a018eaa1c27cd7e3fe04f}
+\end{quote}
+
+El archivo está identificado por su SHA-256 esperado. La edición 1.0 no incluye este archivo histórico. Contiene materiales heredados que permiten regenerar los catálogos, las columnas y las tablas usadas por ambos verificadores. Los dos suplementos públicos corresponden a las etapas de \(1\,240\) y \(1\,400\), y el paquete compacto documenta la reconstrucción en \path{REPRODUCCION.md}. Comprobar los registros archivados y regenerar todo desde los insumos son operaciones distintas. La auditoría documenta la comprobación de los registros.
+
+\section{Metadatos de publicación}
+El \href{https://github.com/jtraverso/tuza-bipartization/tree/v1.0/freeze}{manifiesto de la edición 1.0} identifica los archivos y sus sumas SHA-256. El \href{https://delphi.science/r/palomar/PALOMAR-2026-12-04-000062}{registro de Palomar} identifica la comparación de los enunciados formales.
+\end{document}

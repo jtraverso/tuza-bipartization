@@ -1,0 +1,5 @@
+PASS HTTP 200 0a27a06ef479771edf0fd0589b9ce06e0a2990d141685d4476d9b8781a1fb98c https://raw.githubusercontent.com/jtraverso/tuza-norin-sun-palomar/5750fc5303e03bace6719508802949acb113e406/manuscript/tuza-split-draft.md
+PASS HTTP 200 0eb55b662eb40ec4dde576ed16652490b95d40fc9bb051f76969284b569fe31b https://raw.githubusercontent.com/jtraverso/tuza-norin-sun-palomar/5750fc5303e03bace6719508802949acb113e406/tuza/comparator.json
+PASS HTTP 200 8da098de649219736dc08adc3c5cd48bd60ed97d4d07ebf2018b020a7728bf84 https://raw.githubusercontent.com/jtraverso/tuza-norin-sun-palomar/ff6cb41ea764a0e308badfa88495d7c4a1aa6f5c/manuscript/explicit-bound/README.md
+PASS HTTP 200 e692844a4c892cf960a49e8e1b5279a636854cfb5475773c8ca6390dcc0cf6d8 https://raw.githubusercontent.com/jtraverso/tuza-norin-sun-palomar/ff6cb41ea764a0e308badfa88495d7c4a1aa6f5c/ongoing-investigation/tuza-1153/README.md
+PASS HTTP 200 8c5138947cf952c27a2d55bff038d766580f0018ec7ae5c787f50378a6a80de7 https://raw.githubusercontent.com/jtraverso/tuza-norin-sun-palomar/ff6cb41ea764a0e308badfa88495d7c4a1aa6f5c/ongoing-investigation/tuza-1153/INPUTS.md

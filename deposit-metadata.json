@@ -1,0 +1,35 @@
+{
+  "status": "Preprint 1.0",
+  "title": "Triangle packing and an explicit bipartization bound",
+  "alternate_title": "Empaquetamiento de triángulos y una cota explícita de bipartización",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Traverso Gianini, Juan Pablo",
+      "affiliation": "Independent researcher, Santiago, Chile",
+      "orcid": "0009-0003-6068-4096"
+    }
+  ],
+  "languages": [
+    "en",
+    "es"
+  ],
+  "keywords": [
+    "triangle packing",
+    "bipartization",
+    "split graphs",
+    "Tuza's conjecture"
+  ],
+  "msc_2020": [
+    "05C70",
+    "05C35",
+    "05C15"
+  ],
+  "doi": "10.5281/zenodo.25457087",
+  "palomar_record": "https://delphi.science/r/palomar/PALOMAR-2026-12-04-000062",
+  "publication_date": "2026-12-20",
+  "version": "1.0",
+  "repository": "https://github.com/jtraverso/tuza-bipartization",
+  "revision": "v1.0",
+  "proof_archive": "https://github.com/jtraverso/tuza-bipartization/tree/901e96b81f1dca8e01fb3d8293cb64459b0a3377/proof-archive"
+}
