@@ -12,9 +12,9 @@
 | [Preprint 1.0](https://github.com/jtraverso/tuza-bipartization/tree/v1.0) | $n\ge1\,153$ | [Manuscript](01_manuscript/tuza-en.pdf) · [Manuscrito](01_manuscript/tuza-es.pdf) · [DOI](https://doi.org/10.5281/zenodo.25457087) |
 | [Ongoing research / Investigación en curso](ongoing-research/README.md) | **$n\ge96$** | [Proof / Demostración](ongoing-research/DESCENSO96.md) · [Exact checks / Verificación](ongoing-research/verification.txt) · [Certo](ongoing-research/certo96.cert.json) |
 
-**21 December 2026.** For arbitrary simple graphs, the same density condition now suffices from order 96. The split-graph application follows by Lemma 4. The new result is supported by written proofs and exact computations. The DOI refers to the original edition. At [order 95](ongoing-research/COINCIDENCIAS95.md) only $e-r=2\,233,2\,234$ remain open. At [order 16](ongoing-research/OCHO16.md) the cases $r=8,9$ are covered.
+**21 December 2026.** For arbitrary simple graphs, the same density condition now suffices from order 96. The split-graph application follows by Lemma 4. The new result is supported by written proofs and exact computations. The DOI refers to the original edition. At [order 95](ongoing-research/COINCIDENCIAS95.md) only $e-r=2\,233,2\,234$ remain open. At [order 16](ongoing-research/OCHO16.md) the cases [$r\le7$](ongoing-research/CINCO16.md), $r=8,9$, and $r=10$ with at least 74 edges are covered.
 
-**21 de diciembre de 2026.** La investigación posterior reduce de 1 153 a 96 el orden suficiente para la desigualdad de bipartización en grafos simples. La aplicación a grafos split es un corolario. El [avance en 95](ongoing-research/COINCIDENCIAS95.md) y la [comprobación parcial en 16](ongoing-research/OCHO16.md) se documentan por separado. La formalización en Palomar abarca el resultado asintótico.
+**21 de diciembre de 2026.** La investigación posterior reduce de 1 153 a 96 el orden suficiente para la desigualdad de bipartización en grafos simples. La aplicación a grafos split es un corolario. El [avance en 95](ongoing-research/COINCIDENCIAS95.md) y las pruebas para [hasta siete triángulos](ongoing-research/CINCO16.md) y [los casos de ocho a diez en orden 16](ongoing-research/OCHO16.md) se documentan por separado. La formalización en Palomar abarca el resultado asintótico.
 
 ## Preprint 1.0
 
