@@ -1,10 +1,10 @@
-# Ongoing research · Bipartization from order 95
+# Ongoing research · Bipartization from order 94
 
 **Juan Pablo Traverso Gianini**
 
 For a finite simple graph $J$ on $n$ vertices let $e$ count edges, $r$ be the maximum number of edge-disjoint triangles, and $b$ the minimum number of edges whose deletion makes $J$ bipartite. The current sufficient bound is
 $$
-n\ge95,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r.
+n\ge94,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r.
 $$
 
 The [published preprint](https://doi.org/10.5281/zenodo.25457087) proves this implication from order 1,153. The subsequent research uses results of [Hicks, version 1](https://hexagonmath.org/pdf/2612.03200v1), written proofs, and exact computation. Lemma 4 of the preprint gives a split-graph corollary. The [Palomar entry](https://delphi.science/r/palomar/PALOMAR-2026-12-04-000062) covers the earlier asymptotic theorem. The explicit bounds have no complete Lean proof.
@@ -23,16 +23,17 @@ Adding isolated vertices preserves $e,r,b$. Work at the largest order still sati
 | 104, 102, 100 | [Terminal evaluation](DESCENSO104.md) · [coupled signs](DESCENSO100.md) |
 | 99, 97 | [Movement](MOVIMIENTO.md) · [integer bounds](DESCENSO99.md) · [adjustments](AJUSTES.md) · [independent classes](DESCENSO97.md) |
 | 96 | [Joint histories](RIGIDEZ96.md) · [proof](DESCENSO96.md) · [45 margins](cierre96.py) · [Certo](certo96.cert.json) |
-| **95** | [Initial reduction](FRONTERA95.md) · [separate root signs](ROOTS.md) · [five certificates](root-cuts.json) · [audit](audit_roots.py) · [Certo](certo_roots.cert.json) |
+| 95 | [Initial reduction](FRONTERA95.md) · [separate root signs](ROOTS.md) · [five certificates](root-cuts.json) · [audit](audit_roots.py) · [Certo](certo_roots.cert.json) |
+| **94** | [Price transfer](TRANSFER94.md) · [sampling around a fixed piece](SAMPLING94.md) · [eleven certificates](dual94.json) · [audit](audit94.py) · [Certo](certo94.cert.json) |
 
-The last step checks all 1,681 initial histories. The [integer filter](ENTERO95.md), [repeated-label count](COINCIDENCIAS95.md), and [individual tangents](TANGENCIA95.md) record earlier progress and are optional. The notes link to their original revisions for the historical calculations. Cite a commit to identify a fixed version.
+The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter both arguments. At 94 the last step checks 8,388 histories. The order-95 proof checks all 1,681 initial histories. The [integer filter](ENTERO95.md), [repeated-label count](COINCIDENCIAS95.md), and [individual tangents](TANGENCIA95.md) record earlier progress and are optional. The notes link to their original revisions for the historical calculations. Cite a commit to identify a fixed version.
 
 ## The remaining interval
 
-- **94.** [Transferring prices](TRANSFER94.md) covers $e-r\ge2190$. The [remaining list](left94.json) contains 8,388 histories for 369 pairs, with $2186\le e-r\le2189$.
+- **93.** [The order-93 calculation](SAMPLING94.md#continuing-at-order-93) proves the implication for $e-r\ge2143$. Only 2140, 2141, and 2142 remain.
 - **Through 15.** [Up to 13](EXTREMO13.md), [14](EXTREMO14.md), and [15](EXTREMO15.md) use graph catalogs and exhaustive extensions.
-- **16.** [Small orders](VENTANA20.md), [four triangles](CUATRO.md), [five to seven](CINCO16.md), [eight and nine](OCHO16.md), and [ten](TEN16.md) cover $r\le10$. For $r=11$ only 9-regular graphs remain. The [count](profiles16.py) leaves 140 pairs, or 139 assuming [H15](SEIS16.md).
-- **16–94** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. Neither the 95 threshold nor the capacity-ten lemma requires H15.
+- **16.** [Small orders](VENTANA20.md), [four triangles](CUATRO.md), [five to seven](CINCO16.md), [eight and nine](OCHO16.md), and [ten](TEN16.md) cover $r\le10$. [The regular extension](REGULAR16.md) settles eleven and the degree and neighborhood arguments cover twelve with at least 74 edges. The [updated count](degrees16.py) leaves 127 pairs, starting at $(12,73)$.
+- **16–93** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. Neither the 94 threshold nor the capacity-ten lemma requires H15.
 
 ## Reproduction
 
@@ -44,14 +45,18 @@ python -B -O paso95.py
 python -B -O audit_roots.py
 python -B -O transfer94.py
 python -B refine94.py
+python -B -O audit94.py
+python -B -O window93.py
 python -B cuatro.py
 python -B perfiles_reserva16.py
 python -B profiles16.py
+python -B degrees16.py
 ~~~
 
 To reproduce the optional filters, run `entero95.py`, `coincidencias95.py`, `auditar_coincidencias95.py`, `tangencia95.py`, and `auditar_tangencia95.py` with Python. The H15 extension reconstruction uses `python -B replay16.py`. See the [joint](fast57-record.txt), [capacity-eight](cap8-record.txt), and [capacity-ten](diez-record.txt) search records.
 
 ~~~console
+certo verify certo94.cert.json --spec certo94.py --expect sign --complete
 certo verify certo_roots.cert.json --spec certo_roots.py --expect sign --complete
 certo verify certo96.cert.json --spec certo96.py --complete
 certo verify certo16.cert.json --spec certo16.py --complete
