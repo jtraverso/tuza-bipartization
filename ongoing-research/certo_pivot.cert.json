@@ -1,0 +1,49 @@
+{
+  "schema": 5,
+  "kind": "polynomial_nonneg",
+  "solver_free": true,
+  "note_key": "cert.note.polynomial_nonneg",
+  "note_args": {},
+  "note": "A polynomial >= 0 on a box, cut by a region: Bernstein coefficients on every leaf of a subdivision, with constant multipliers of the region's conditions -- or the point where it is negative.",
+  "provenance": {
+    "certo_version": "0.40.0",
+    "created": "2026-12-21T21:14:14+00:00",
+    "spec_path": "certo_pivot.py",
+    "spec_sha256": "a865b8358ea8263da65008e68c9a77d5c33a8c8420c92ed6a186989b7b87621d"
+  },
+  "payload": {
+    "parameters": [
+      "d",
+      "h",
+      "k"
+    ],
+    "poly": {
+      "0 2 1": "3/2",
+      "0 1 2": "3/2"
+    },
+    "box": {
+      "d": [
+        "0",
+        "16"
+      ],
+      "h": [
+        "0",
+        "16"
+      ],
+      "k": [
+        "0",
+        "16"
+      ]
+    },
+    "region": {},
+    "title": "Endpoint interpolation for the pivot matching bound",
+    "holds": true,
+    "tree": {
+      "deg": [
+        3,
+        3,
+        3
+      ]
+    }
+  }
+}

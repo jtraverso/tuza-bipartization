@@ -35,7 +35,7 @@ The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter
 ## The remaining interval
 
 - **Through 15.** [Up to 13](EXTREMO13.md), [14](EXTREMO14.md), and [15](EXTREMO15.md) use graph catalogs and exhaustive extensions.
-- **16.** [Small orders](VENTANA20.md), [four triangles](CUATRO.md), [five to seven](CINCO16.md), [eight and nine](OCHO16.md), and [ten](TEN16.md) cover $r\le10$. [The regular extension](REGULAR16.md) settles eleven and the degree and neighborhood arguments cover twelve with at least 74 edges. [The 62-edge extension](LAYER62.md) settles the last case at twelve. The [new count](degrees62.py) leaves 126 pairs, starting at $(13,74)$.
+- **16.** [Small orders](VENTANA20.md), [four triangles](CUATRO.md), [five to seven](CINCO16.md), [eight and nine](OCHO16.md), and [ten](TEN16.md) cover $r\le10$. [The regular extension](REGULAR16.md) settles eleven and the degree and neighborhood arguments cover twelve with at least 74 edges. [The 62-edge extension](LAYER62.md) settles the last case at twelve. [Reserving a neighborhood matching](RESERVES16.md) reduces the [remaining 126 pairs](degrees62.py) to 152 cut bounds at order 13. The [exhaustive computation](reserve13-record.txt) proves these bounds, completing order 16.
 - **17–87** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. Neither the 88 threshold nor the capacity-ten lemma requires H15.
 
 ## Reproduction
@@ -61,6 +61,7 @@ python -B perfiles_reserva16.py
 python -B profiles16.py
 python -B degrees16.py
 python -B degrees62.py
+python -B -O reserve16.py
 ~~~
 
 To reproduce the optional filters, run `entero95.py`, `coincidencias95.py`, `auditar_coincidencias95.py`, `tangencia95.py`, and `auditar_tangencia95.py` with Python. The H15 extension reconstruction uses `python -B replay16.py`. See the [joint](fast57-record.txt), [capacity-eight](cap8-record.txt), and [capacity-ten](diez-record.txt) search records.
@@ -68,6 +69,7 @@ To reproduce the optional filters, run `entero95.py`, `coincidencias95.py`, `aud
 ~~~console
 certo verify certo_lower.cert.json --spec certo_lower.py --expect sign --complete
 certo verify certo_window.cert.json --spec certo_window.py --expect sign --complete
+certo verify certo_pivot.cert.json --spec certo_pivot.py --expect sign --complete
 certo verify certo62.cert.json --spec certo62.py --expect sign --complete
 certo verify certo93.cert.json --spec certo93.py --expect sign --complete
 certo verify certo94.cert.json --spec certo94.py --expect sign --complete
