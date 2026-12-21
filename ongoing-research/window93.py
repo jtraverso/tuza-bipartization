@@ -6,7 +6,7 @@ from math import ceil, floor
 from collections import Counter
 import sys
 n=int(sys.argv[1]) if __name__=='__main__' and len(sys.argv)==2 else 93
-require(n in (90,91,92,93))
+require(n in (88,89,90,91,92,93))
 N=n*n
 mu=Q(43,100)
 R=Q(85395,100000)-Q(932,1000)/(mu*n)
