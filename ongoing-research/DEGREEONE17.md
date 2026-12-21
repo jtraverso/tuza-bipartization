@@ -55,3 +55,23 @@ In either case, if every cut obtained by placing $v$ has cost at least $2r+1$, t
 Among the two disjoint bases in $A$ choose one that meets label 0. This is possible since at most three vertices of $A$ lie outside label 0. It has a witness in labeled $B$. If its other vertex is $2$ or $3$, take the pentagon witness of label 1 or 4 respectively. If its other vertex has label 0 or is $x\in A$, take a witness in the exterior part opposite it. In the latter case it has at least five such choices. Fix such a witness $z$. Choose one of the two disjoint bases in $B$ avoiding $z$. Both vertices of this base see every exterior vertex of label 0 on side $A$, even if one of them is $x\in B$. At least one of its vertices is labeled.
 
 In all cases the $B$ base has at least four witnesses of label 0 in the exterior on side $A$, and the chosen vertex of label 0 on the $A$ base gives a bridge to at least one labeled vertex of the $B$ base. Choose a witness for the $B$ base off the $A$ base. The exchange contradicts maximality and proves the result.
+
+## Forcing a small leave degree by alternating paths
+
+The leave vertex required above can also be found without knowing a maximum packing. This uses a bound valid at any order. Let $d=d_J(v)$ and let $\Delta$ be the maximum degree of the complement of $J[N_J(v)]$. Among maximum packings, minimize the leave degree $t$ at $v$. Then, if $t\ge2$,
+$$
+ t(d-2\Delta-1)\le 2r-d.
+ \tag{1}
+$$
+
+To prove this, fix the triangles of the chosen packing that avoid $v$. On $N_J(v)$ let $L$ have the edges of $J$ that these fixed triangles do not use. The triangles through $v$ give a maximum matching of $L$, of size $(d-t)/2$. Let $S$ be its unmatched set. The set $S$ is independent in $J$, since any edge of $J[S]$ either augments the matching directly or permits replacing one triangle outside $v$ by one through $v$. The latter would preserve the size of the packing and lower $t$.
+
+Fix distinct $u,w\in S$. Each neighbor $y$ of $u$ in $L$ is matched, say to $y'$. Exchange $yy'$ for $uy$ to expose $y'$ alongside $w$ without changing $t$. By the same argument $w$ is nonadjacent in $J$ both to $y'$ and to $u$. The partners $y'$ are distinct as $y$ varies. Hence $d_L(u)\le\Delta-1$. Since $d_{J[N_J(v)]}(u)\ge d-1-\Delta$, each member of $S$ is incident with at least $d-2\Delta$ edges used by triangles outside $v$.
+
+No triangle can meet two members of $S$, so each triangle outside $v$ covers at most two of those incidences. Summing yields
+$$
+ t(d-2\Delta)\le 2\left(r-\frac{d-t}{2}\right),
+$$
+which is (1). In particular, if $d>2\Delta+1$ and $3d>2r+4\Delta+2$, a maximum packing can be chosen with leave degree at most one at $v$. For $r=6$ this settles order seventeen whenever there is a vertex of degree at least eight whose neighborhood omits at most two neighbors per vertex. The criterion on the neighborhood does not require a simplicial vertex or odd degree.
+
+One can replace $2\Delta$ by the largest sum of complement degrees on a nonedge of $J[N_J(v)]$. Indeed for $u,w\in S$ the bound on $d_L(u)$ uses only the complement degree at $w$, while the lower bound on $d_{J[N_J(v)]}(u)$ uses only the one at $u$. These two vertices are nonadjacent in $J$.
