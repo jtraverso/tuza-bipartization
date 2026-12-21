@@ -41,6 +41,8 @@ The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter
 - **Bipartite leaves at 17.** The [cut extension](BIPARTITE-LEAVE.md) applies at arbitrary order. The [55-edge bound](LEAVE55.md) settles every density case with $r\le7$ whose maximum packing can be chosen to have a bipartite leave. The proof uses cut counting and packing exchanges.
 - **17–85** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. Neither the 86 threshold nor the capacity-ten lemma requires H15.
 
+[Integer witness bounds](INTEGER-MOVEMENT.md) keep whole counts of single, double, and triple pieces and preserve the monotonicity used at 86. The formula was compared with direct minimization in 990 parameter profiles.
+
 ## Reproduction
 
 Run in this directory with Python 3.11 or later. The first command uses a temporary copy and includes deliberate rejection tests. The [historical log](verification.txt) records the earlier arithmetic checks. The last two counts were rerun with English output. The separate graph searches require the catalogs and compilers described in the individual notes.
