@@ -1,0 +1,77 @@
+"""Integer checks for low density. No graph enumeration."""
+from math import isqrt
+from math import prod
+
+def require(test):
+    if not test:
+        raise ArithmeticError("failed pruning inequality")
+
+def larger(m,e):
+    # Largest possible side of a bipartite m-vertex graph with >= e edges.
+    a=(m+isqrt(m*m-4*e))//2
+    require(a*(m-a)>=e and (a+1)*(m-a-1)<e)
+    return a
+
+def check(n,r):
+    limits=[]
+    start=n*(n-1)//4+1-2*r
+    checks=0
+    for k in range(n+1):
+        m=n-k
+        lower=start-sum(limits)
+        if 4*lower>m*m:
+            return k-1,checks
+        require(lower>0 and m>0)
+        d=(larger(m,lower)+5)//2
+        v,L=m,lower
+        while 0<4*L<=v*v:
+            d=max(d,m-v+1+max(v//5,larger(v,L)//2))
+            L-=2*v//5
+            v-=1
+        require(2*d-larger(m,lower)>=4)
+        if k:
+            B=m*m//4-lower
+            a=larger(m,lower)
+            pairs=k*(k-1)//2
+            require(min(limits)>0)
+            den=prod(limits)
+            num=sum(4*(den//t) for t in limits)
+            for M in range(B+1):
+                g=B-M
+                # 2 sum(s_i) <= G + M sum(4/D_i)
+                z=isqrt(M)
+                cap=min(k*z,(g+pairs+M*num//den)//2)
+                if cap+2*pairs<=r:continue
+                # if W>0, choose bad pairs, each gives at most two, E0 pairs cost one at most
+                if k==1 and 8*r<n-5:continue
+                require(k>=2)
+                for E0 in range(pairs+1):
+                    G=g+E0
+                    cap=min(k*z,(G+M*num//den)//2)
+                    if cap+2*pairs-E0<=r:continue
+                    K=pairs
+                    for u in range(2,k+1):
+                        if sum(sorted(limits)[:u])-G-min(u*z,cap)>a+3*u*(u-1)//2:
+                            h=u-1
+                            K=pairs-sum((k+j)//h*((k+j)//h-1)//2 for j in range(h))
+                            break
+                    require(cap+min(2*K,K+pairs-E0)<=r)
+        for v in range(m,0,-1):
+            if 4*lower>v*v:
+                break
+            require(lower>0)
+            a=larger(v,lower)
+            require(5*(d-m+v)>v and 2*(d-m+v)>a)
+            checks+=1
+            lower-=2*v//5
+        else:
+            raise ArithmeticError("second pruning could empty the core")
+        limits.append(d-1)
+    raise ArithmeticError("first pruning could empty the core")
+
+
+if __name__=="__main__":
+    for lo,hi,rate in [(80,96,6200),(96,112,6500)]:
+        counts=[check(n,r) for n in range(lo,hi) for r in range(rate*n*n//10**6+1)]
+        print('PASS',lo,hi-1,rate,len(counts),'pairs (n,r), k <=',max(k for k,c in counts),
+              'states',sum(c for k,c in counts))

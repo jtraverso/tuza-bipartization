@@ -5,6 +5,19 @@
 
 [ORCID 0009-0003-6068-4096](https://orcid.org/0009-0003-6068-4096) · [DOI 10.5281/zenodo.25457087](https://doi.org/10.5281/zenodo.25457087) · [v1.0](https://github.com/jtraverso/tuza-bipartization/tree/v1.0)
 
+## Results / Resultados
+
+| Version / Versión | Sufficient order / Orden suficiente | Evidence / Evidencia |
+|---|---:|---|
+| [Preprint 1.0](https://github.com/jtraverso/tuza-bipartization/tree/v1.0) | $n\ge1\,153$ | [Manuscript](01_manuscript/tuza-en.pdf) · [Manuscrito](01_manuscript/tuza-es.pdf) · [DOI](https://doi.org/10.5281/zenodo.25457087) |
+| [Ongoing research / Investigación en curso](ongoing-research/README.md) | **$n\ge96$** | [Proof / Demostración](ongoing-research/DESCENSO96.md) · [Exact checks / Verificación](ongoing-research/verification.txt) · [Certo](ongoing-research/certo96.cert.json) |
+
+**21 December 2026.** For arbitrary simple graphs, the same density condition now suffices from order 96. The split-graph application follows by Lemma 4. The new result is supported by written proofs and exact computations. The DOI refers to the original edition.
+
+**21 de diciembre de 2026.** La investigación posterior reduce de 1 153 a 96 el orden suficiente para la desigualdad de bipartización en grafos simples. La aplicación a grafos split es un corolario. El [avance en 95](ongoing-research/FRONTERA95.md) y la [comprobación parcial en 16](ongoing-research/SEIS16.md) se documentan por separado. La formalización en Palomar abarca el resultado asintótico.
+
+## Preprint 1.0
+
 Let $J$ be a simple graph of order $n\ge 1\,153$ with $e$ edges and a maximum packing of $r$ edge-disjoint triangles. If $2e\ge\binom n2+2r+1$, deleting at most $2r$ edges makes $J$ bipartite. This yields Tuza's inequality for split graphs with a specified clique of order at least $1\,153$.
 
 Para un grafo simple de orden $n\ge1\,153$, con $e=e(J)$ y $r=\nu_3(J)$, la condición $2e\ge\binom n2+2r+1$ implica que se puede hacer bipartito eliminando a lo sumo $2r$ aristas. El manuscrito incluye la demostración asintótica y deduce la desigualdad de Tuza para grafos split con una clique especificada de al menos 1.153 vértices.
@@ -54,6 +67,6 @@ Desde la raíz, `python -B render_markdown.py` coteja los seis Markdown con las 
 
 ## Verificación
 
-Con Python 3.10 o posterior y PyMuPDF, ejecutar `python -B verify.py` para cotejar el contenido de la edición. Para verificar la integridad de la copia, ejecutar `sha256sum -c freeze/SHA256SUMS.txt` desde la raíz del repositorio. La [auditoría](AUDITORIA.md) detalla las ejecuciones independientes sobre los dos ZIP y sus límites.
+Con Python 3.10 o posterior y PyMuPDF, ejecutar `python -B verify.py` para cotejar el contenido de la edición. El manifiesto original incluye el README de la edición. Para verificar esa copia, usar la [etiqueta v1.0](https://github.com/jtraverso/tuza-bipartization/tree/v1.0) y ejecutar `sha256sum -c freeze/SHA256SUMS.txt` desde la raíz del repositorio. La [auditoría](AUDITORIA.md) detalla las ejecuciones independientes sobre los dos ZIP y sus límites.
 
 Preprint 1.0 includes the recorded rational margins, Certo certificates, and the 1,240 and 1,400 supplements. Rebuilding all inherited tables from raw inputs also requires `Tuza_split_1420_reproduccion.zip`, which is not distributed with this edition. See [historical inputs and checksums](proof-archive/INPUTS.md).
