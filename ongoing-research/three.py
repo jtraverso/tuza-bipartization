@@ -72,7 +72,17 @@ def three(rec,n,q):
                     part+=d*(d-1)*H[x][y]+d*H[x][x]
                 total-=mult*part
             lines[slope]=min(lines.get(slope,total),total)
-        return lambda B:min(t-B*s for s,t in lines.items())/(120*scale)
+        # The active slopes of min(t - B*s) increase as B increases.
+        # A line overtaken before it can become active may be dropped.
+        hull=[]
+        for s,t in sorted(lines.items()):
+            while len(hull)>=2:
+                a,x=hull[-2]
+                b,y=hull[-1]
+                if (y-x)*(s-b)<(t-y)*(b-a):break
+                hull.pop()
+            hull.append((s,t))
+        return lambda B:min(t-B*s for s,t in hull)/(120*scale)
     low,*data=check([c,v,base,aux],n,q,n,lift=lift)
     return (lru_cache(None)(low),*data)
 

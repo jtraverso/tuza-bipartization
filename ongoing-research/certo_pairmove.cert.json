@@ -1,0 +1,33 @@
+{
+  "schema": 5,
+  "kind": "polynomial_nonneg",
+  "solver_free": true,
+  "note_key": "cert.note.polynomial_nonneg",
+  "note_args": {},
+  "note": "A polynomial >= 0 on a box, cut by a region: Bernstein coefficients on every leaf of a subdivision, with constant multipliers of the region's conditions -- or the point where it is negative.",
+  "provenance": {
+    "certo_version": "0.40.0",
+    "created": "2026-12-21T23:04:18+00:00",
+    "spec_path": "certo_pairmove.py",
+    "spec_sha256": "9c83870ab029a1713fb5eaa55806dc801f247c007a1e1afacba39de51e750d79"
+  },
+  "payload": {
+    "parameters": [
+      "x"
+    ],
+    "poly": {
+      "0": "8763/20000",
+      "1": "-1671/500"
+    },
+    "box": {
+      "x": [
+        "10/387",
+        "5/172"
+      ]
+    },
+    "region": {},
+    "title": "Paired movement, P minus three R from order 80 through 90",
+    "holds": true,
+    "tree": null
+  }
+}

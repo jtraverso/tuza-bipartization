@@ -1,10 +1,10 @@
-# Ongoing research · Bipartization from order 88
+# Ongoing research · Bipartization from order 86
 
 **Juan Pablo Traverso Gianini**
 
 For a finite simple graph $J$ on $n$ vertices let $e$ count edges, $r$ be the maximum number of edge-disjoint triangles, and $b$ the minimum number of edges whose deletion makes $J$ bipartite. The current sufficient bound is
 $$
-n\ge88,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r.
+n\ge86,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r.
 $$
 
 The [published preprint](https://doi.org/10.5281/zenodo.25457087) proves this implication from order 1,153. The subsequent research uses results of [Hicks, version 1](https://hexagonmath.org/pdf/2612.03200v1), written proofs, and exact computation. Lemma 4 of the preprint gives a split-graph corollary. The [Palomar entry](https://delphi.science/r/palomar/PALOMAR-2026-12-04-000062) covers the earlier asymptotic theorem. The explicit bounds have no complete Lean proof.
@@ -28,16 +28,17 @@ Adding isolated vertices preserves $e,r,b$. Work at the largest order still sati
 | 93 | [Three distinct roots](THREE-ROOTS.md) · [sixteen certificates](dual93.json) · [exact verification](finish93.py) · [Certo](certo93.cert.json) |
 | 92, 91 | [Five-vertex averages](WINDOW91.md) · [domain audit](audit_five.py) · [order 92](dual92.json) · [order 91](dual91.json) · [exact checks](check_window.py) · [Certo](certo_window.cert.json) |
 | 90 | [Five-site proof](WINDOW90.md) · [103 certificates](dual90.json) · [exact checks](check_window.py) · [Certo](certo_lower.cert.json) |
-| 89, **88** | [Proof and counts](WINDOW88.md) · [121 certificates at 89](dual89.json) · [115 at 88](dual88.json) · [exact checks](check_window.py) |
+| 89, 88 | [Proof and counts](WINDOW88.md) · [121 certificates at 89](dual89.json) · [115 at 88](dual88.json) · [exact checks](check_window.py) |
+| 87, **86** | [Monotone reduction](WINDOW86.md) · [paired moves](PAIRING.md) · [151 records at 87](dual87.json) · [399 at 86](dual86.json) · [projection](envelope.py) · [Certo](certo_pairmove.cert.json) |
 
-The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter both arguments. The final comparisons exclude 1,384,167 histories at 90, 2,202,514 at 89, and 3,670,618 at 88. At 92 and 91, the same five-vertex test rules out 176,764 and 637,350 histories, respectively. At 93, cuts and conditional squares on five vertices exclude 39,511 histories across the last three edge levels. At 94 the last step checks 8,388 histories. The order-95 proof checks all 1,681 initial histories. The [integer filter](ENTERO95.md), [repeated-label count](COINCIDENCIAS95.md), and [individual tangents](TANGENCIA95.md) record earlier progress and are optional. The notes link to their original revisions for the historical calculations. Cite a commit to identify a fixed version.
+The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter both arguments. At 87 and 86 the projection keeps only the largest feasible final opening count for each intermediate count. It excludes all 4,028 and 4,398 parameter pairs left by polarization, respectively. The earlier comparisons exclude 1,384,167 histories at 90, 2,202,514 at 89, and 3,670,618 at 88. At 92 and 91, the same five-vertex test rules out 176,764 and 637,350 histories, respectively. At 93, cuts and conditional squares on five vertices exclude 39,511 histories across the last three edge levels. At 94 the last step checks 8,388 histories. The order-95 proof checks all 1,681 initial histories. The [integer filter](ENTERO95.md), [repeated-label count](COINCIDENCIAS95.md), and [individual tangents](TANGENCIA95.md) record earlier progress and are optional. The notes link to their original revisions for the historical calculations. Cite a commit to identify a fixed version.
 
 ## The remaining interval
 
 - **Through 15.** [Up to 13](EXTREMO13.md), [14](EXTREMO14.md), and [15](EXTREMO15.md) use graph catalogs and exhaustive extensions.
 - **16.** [Small orders](VENTANA20.md), [four triangles](CUATRO.md), [five to seven](CINCO16.md), [eight and nine](OCHO16.md), and [ten](TEN16.md) cover $r\le10$. [The regular extension](REGULAR16.md) settles eleven and the degree and neighborhood arguments cover twelve with at least 74 edges. [The 62-edge extension](LAYER62.md) settles the last case at twelve. [Reserving a neighborhood matching](RESERVES16.md) reduces the [remaining 126 pairs](degrees62.py) to 152 cut bounds at order 13. The [exhaustive computation](reserve13-record.txt) proves these bounds, completing order 16.
 - **17.** The [dense-leave argument](FIVE17.md) settles five packed triangles and all $r\ge5$ with $e-3r\ge59$. The [block induction](BLOCK17.md) handles several intermediate ranges for minimum degree at least nine by reserving matchings at two pivots. The latter proof reuses established bounds at 15. Neither argument enumerates graphs at 17.
-- **17–87** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. Neither the 88 threshold nor the capacity-ten lemma requires H15.
+- **17–85** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. Neither the 86 threshold nor the capacity-ten lemma requires H15.
 
 ## Reproduction
 
@@ -57,6 +58,8 @@ python -B -O window93.py 91
 python -B -O window93.py 90
 python -B -O window93.py 89
 python -B -O window93.py 88
+python -B -O window93.py 87
+python -B -O window93.py 86
 python -B cuatro.py
 python -B perfiles_reserva16.py
 python -B profiles16.py
@@ -68,6 +71,7 @@ python -B -O reserve16.py
 To reproduce the optional filters, run `entero95.py`, `coincidencias95.py`, `auditar_coincidencias95.py`, `tangencia95.py`, and `auditar_tangencia95.py` with Python. The H15 extension reconstruction uses `python -B replay16.py`. See the [joint](fast57-record.txt), [capacity-eight](cap8-record.txt), and [capacity-ten](diez-record.txt) search records.
 
 ~~~console
+certo verify certo_pairmove.cert.json --spec certo_pairmove.py --expect sign --complete
 certo verify certo_lower.cert.json --spec certo_lower.py --expect sign --complete
 certo verify certo_window.cert.json --spec certo_window.py --expect sign --complete
 certo verify certo_pivot.cert.json --spec certo_pivot.py --expect sign --complete

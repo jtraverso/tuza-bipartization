@@ -62,3 +62,26 @@ Choose the common neighbor $z$ **after** finding this matching. If it covers $y$
 **Fourteen.** Here $K\le58$. If a pivot has degree nine, use it as $x$ and take $j=3$ by the construction for twelve. Otherwise both have degree ten and the eight-vertex test also allows $j=3$. Now $s'=10$ and $E\ge62$ since $D\le19$ at 83 and $D\le20$ thereafter. Restoration gives at most $16+3+9=28$.
 
 This proves the proposition. The order-15 bounds used here have computational proofs. The argument at order 17 is combinatorial. Neither the degree hypothesis nor the restrictions on $e,r$ have been removed.
+
+## More than two reserved bases at the first pivot
+
+The choice of $z$ also works at higher capacities. We first give a general criterion for the size of a reserve prior to the choice of $z$.
+
+Suppose an available set of size $d$ induces a graph with no isolated vertices and maximum matching of size $a$, where $d>3a$. There is a set of $d-a$ vertices spanning at most
+$$
+ \binom a2+a-1
+$$
+edges. Indeed the $d-2a>a$ unmatched vertices are independent. Take one endpoint from each matched pair, preferring an endpoint with no unmatched neighbors. If this is not possible for a pair, its endpoints have the same unique unmatched neighbor by augmentation. At most $a-1$ pairs are of this kind, since all unmatched vertices must have a neighbor. The selected endpoints add at most $\binom a2$ edges among themselves, proving the bound. Thus the preceding cut test can force a larger initial matching. If the pivot's partner is covered by that matching, reserve its edge first. If it is uncovered, any common neighbor can destroy at most one matching edge. Either way the other pivot now faces at most the number of deletions prescribed by the block induction.
+
+**Further ranges at order 17.** With minimum degree at least ten the conclusion holds also at
+$$
+ r=15,\quad 85\le e\le93,\qquad
+ r=16,\quad 86\le e\le92 .
+$$
+There is a degree-ten vertex $x$, since $2e<187$. It has a neighbor $y$ of degree at most eleven, since otherwise the excess of the degree sum over 170 is at least twenty. At $e=85,86$ take two adjacent degree-ten vertices, possible since at least fifteen vertices have degree ten. Thus $D\le21$, improved to 20 when $e=85$ or $86$.
+
+For fifteen packed triangles, $K\le62$, so every seven vertices span at least four edges and every eight at least nine. After reserving $xyz$, both available sets have at least eight vertices. The local test gives two disjoint bases at each pivot, with the second choice avoiding the first. Thus $j=4$, $s'=10$, $E=e-D-3\ge62$. The cost is at most $16+4+9=29$.
+
+For sixteen packed triangles, $K\le59$, so every seven vertices span at least six edges. The ten neighbors of $x$ induce a graph of minimum degree at least three. A maximum matching of size at most three would give at least seven vertices spanning at most five edges by the criterion above. Choose $z$ to retain three disjoint bases for $x$. Any eight vertices of the second available set still contain two disjoint edges after deleting these three bases. Otherwise a star leaves a seven-set that originally spanned at most three edges, or a triangle accounts for at most six original edges among eight vertices. Both contradict the cut test. We obtain $j=5$, $s'=10$, $E=e-D-4\ge62$, with cost at most $16+5+9=30$.
+
+The same argument gives a conditional extension at $r=17$, $88\le e\le92$, with minimum degree ten, whenever a degree-ten vertex has a neighbor of degree eleven. Choose these as $x,y$. Every seven vertices span at least seven edges since $K\le57$. After the three reservations at $x$, the nine available vertices for $y$ still span a matching of size three. Otherwise choose the unmatched vertices and one endpoint of each pair as above. Even allowing **every** pair one extra incidence gives at least seven vertices with at most $\binom22+2=3$ surviving edges, hence at most six original edges. Thus $j=6$, $s'=10$, $E=e-26\ge62$, and the cost is at most $16+6+9=31$.

@@ -6,7 +6,7 @@ from math import ceil, floor
 from collections import Counter
 import sys
 n=int(sys.argv[1]) if __name__=='__main__' and len(sys.argv)==2 else 93
-require(n in (88,89,90,91,92,93))
+require(n in (86,87,88,89,90,91,92,93))
 N=n*n
 mu=Q(43,100)
 R=Q(85395,100000)-Q(932,1000)/(mu*n)
@@ -113,6 +113,20 @@ for m in range(lo,hi+1):
                 state.append((r,m,*caps))
             elif m>=2143:
                 histories.extend(possible(r,m,caps))
+if n<=87:
+    from envelope import project
+    # Keep the earlier caps. Strengthen the movement inequality only now.
+    R=Q(85395,100000)-Q(886,1000)/(mu*n)
+    A=2/(3-6/(mu*n)-R)
+    C=1-A*R
+    sig=2*A+C
+    require(A>0 and C>=0 and A*(2-3/(mu*n))+C>=2 and 0<sig<5)
+    records=read('dual%d.json'%n)
+    require(len(state)=={87:4028,86:4398}[n])
+    left=list(project(n,initial,sig,bank,state,records))
+    print(n,len(state),len(records),'remaining',len(left),flush=True)
+    require(not left)
+    sys.exit(0)
 if n<93:
     from fast import joint
     from check_window import finish
