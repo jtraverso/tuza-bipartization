@@ -31,9 +31,9 @@ Cada fila registra un paso de la investigación. Los problemas pendientes mencio
 
 ## Órdenes abiertos y resultados parciales
 
-- **95.** [Dominio y prueba](FRONTERA95.md). Basta $e-r\ge2236$. De 32 760 pares examinados quedan 182, todos en tres niveles. La [cota entera](ENTERO95.md) reduce la [lista inicial](pendientes95.json) de 1 681 a 1 608 historias. Su realizabilidad sigue abierta.
+- **95.** [Dominio y prueba](FRONTERA95.md). Tras la [cota entera](ENTERO95.md), el [recuento de etiquetas repetidas](COINCIDENCIAS95.md) prueba que basta $e-r\ge2235$. Quedan [678 historias y 135 pares](resto95.json) en dos niveles. Su realizabilidad sigue abierta.
 - **Hasta 15.** [Hasta 13](EXTREMO13.md) · [14](EXTREMO14.md) · [15](EXTREMO15.md). Las notas indican cómo obtener los catálogos externos y repetir las comprobaciones. Estas ejecuciones históricas se documentan aparte de la reproducción del descenso.
-- **16–20.** [Primer filtro](VENTANA20.md) · [caso de cuatro triángulos para todo orden desde 16](CUATRO.md) · [certificado escalar](certo16.cert.json). En 16, el [argumento para cinco, seis y siete](SEIS16.md) depende de la exhaustividad y del techo de aristas del catálogo histórico H15. Se incluye el catálogo de partida. Bajo H15 quedan 166 pares en 16. La transferencia a 17–20 se detalla por banda.
+- **16–20.** [Primer filtro](VENTANA20.md) · [caso de cuatro triángulos para todo orden desde 16](CUATRO.md) · [certificado escalar](certo16.cert.json). En 16, el [argumento para cinco, seis y siete](SEIS16.md) depende de la exhaustividad y del techo de aristas del catálogo histórico H15. Se incluye el catálogo de partida. La [reserva de triángulos](OCHO16.md) cubre $r=8,9$ y $r=10$ con $e\ge74$ sin H15. El [recuento](perfiles_reserva16.py) deja 166 pares antes de H15 y 151 después. La transferencia a 17–20 se detalla por banda.
 - Siguen abiertos los órdenes **16 a 95** en general. La cota de 96 es suficiente. Su demostración es independiente de H15.
 
 ## Reproducción
@@ -44,9 +44,14 @@ Ejecutar desde este directorio. Python 3.11 o posterior basta para los controles
 python -B replay.py
 python -B -O paso95.py
 python -B entero95.py
+python -B coincidencias95.py
+python -B auditar_coincidencias95.py
 python -B cuatro.py
 python -B perfiles16.py
+python -B perfiles_reserva16.py
 ~~~
+
+Para repetir el cálculo de coste doce desde los 12 005 168 grafos de orden diez, seguir [las instrucciones del lema](OCHO16.md#verificación-del-lema). El [registro completo](cap8-record.txt) identifica los recuentos por nivel.
 
 Para reconstruir las extensiones del catálogo H15 se necesitan GCC, G++ y unos 2 GB de espacio temporal. El programa vuelve a generar los testigos, verifica su dominio y calcula nuevos cortes.
 
@@ -60,6 +65,7 @@ Dos de los controles adicionales de Certo 0.40.0 utilizan [la especificación pa
 certo verify certo96.cert.json --spec certo96.py --complete
 certo verify certo16.cert.json --spec certo16.py --complete
 certo verify certo95.cert.json --spec certo95.py --complete
+certo verify certo_parejas95.cert.json --spec certo_parejas95.py --complete
 ~~~
 
 El [control para 95](certo95.py) verifica una desigualdad polinómica en todo el intervalo de tangentes. Las especificaciones de 96 y 16–20 colocan las holguras, descontada una reserva, en los coeficientes de Bernstein de un polinomio. Certo verifica la no negatividad de ese polinomio. Para comprobar cada desigualdad por separado se comparan directamente las fracciones en [cierre96.py](cierre96.py) y los enteros en [cuatro.py](cuatro.py). La no negatividad de un polinomio por sí sola no implica la de todos sus coeficientes. La cobertura de los dominios y los argumentos combinatorios requieren los pasos indicados en cada nota. Los archivos Lean adjuntos tratan lemas auxiliares.

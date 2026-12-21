@@ -1,0 +1,37 @@
+{
+  "schema": 5,
+  "kind": "polynomial_nonneg",
+  "solver_free": true,
+  "note_key": "cert.note.polynomial_nonneg",
+  "note_args": {},
+  "note": "A polynomial >= 0 on a box, cut by a region: Bernstein coefficients on every leaf of a subdivision, with constant multipliers of the region's conditions -- or the point where it is negative.",
+  "provenance": {
+    "certo_version": "0.40.0",
+    "created": "2026-12-21T16:31:51+00:00",
+    "spec_path": "certo_parejas95.py",
+    "spec_sha256": "d534910fad8909dcf2a39197d15d87deff0675e9d742b47320fa738d16cc01e0"
+  },
+  "payload": {
+    "parameters": [
+      "mu"
+    ],
+    "poly": {
+      "5": "37299604616129423121943918503/16000000000000000000000000000000",
+      "4": "-1984355104099093126308628225221/3800000000000000000000000000000000",
+      "3": "37757371160272691447761970976447/2256250000000000000000000000000000000",
+      "2": "5273015845653258776582106917555571/2679296875000000000000000000000000000000",
+      "1": "-658266555966635192824267376281953897/6363330078125000000000000000000000000000000",
+      "0": "-4525256841519798289966591179777558421/37782272338867187500000000000000000000000000000"
+    },
+    "box": {
+      "mu": [
+        "2/5",
+        "23/50"
+      ]
+    },
+    "region": {},
+    "title": "Order 95, five comparisons for the coupled movements",
+    "holds": true,
+    "tree": null
+  }
+}
