@@ -14,7 +14,7 @@
 
 **21 December 2026.** For arbitrary simple graphs, the same density condition now suffices from order 96. The split-graph application follows by Lemma 4. The new result is supported by written proofs and exact computations. The DOI refers to the original edition.
 
-**21 de diciembre de 2026.** La investigación posterior reduce de 1 153 a 96 el orden suficiente para la desigualdad de bipartización en grafos simples. La aplicación a grafos split es un corolario. El [avance en 95](ongoing-research/FRONTERA95.md) y la [comprobación parcial en 16](ongoing-research/SEIS16.md) se documentan por separado. La formalización en Palomar abarca el resultado asintótico.
+**21 de diciembre de 2026.** La investigación posterior reduce de 1 153 a 96 el orden suficiente para la desigualdad de bipartización en grafos simples. La aplicación a grafos split es un corolario. El [avance en 95](ongoing-research/ENTERO95.md) y la [comprobación parcial en 16](ongoing-research/SEIS16.md) se documentan por separado. La formalización en Palomar abarca el resultado asintótico.
 
 ## Preprint 1.0
 
