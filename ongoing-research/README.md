@@ -1,10 +1,10 @@
-# Ongoing research · Bipartization from order 93
+# Ongoing research · Bipartization from order 91
 
 **Juan Pablo Traverso Gianini**
 
 For a finite simple graph $J$ on $n$ vertices let $e$ count edges, $r$ be the maximum number of edge-disjoint triangles, and $b$ the minimum number of edges whose deletion makes $J$ bipartite. The current sufficient bound is
 $$
-n\ge93,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r.
+n\ge91,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r.
 $$
 
 The [published preprint](https://doi.org/10.5281/zenodo.25457087) proves this implication from order 1,153. The subsequent research uses results of [Hicks, version 1](https://hexagonmath.org/pdf/2612.03200v1), written proofs, and exact computation. Lemma 4 of the preprint gives a split-graph corollary. The [Palomar entry](https://delphi.science/r/palomar/PALOMAR-2026-12-04-000062) covers the earlier asymptotic theorem. The explicit bounds have no complete Lean proof.
@@ -25,15 +25,16 @@ Adding isolated vertices preserves $e,r,b$. Work at the largest order still sati
 | 96 | [Joint histories](RIGIDEZ96.md) · [proof](DESCENSO96.md) · [45 margins](cierre96.py) · [Certo](certo96.cert.json) |
 | 95 | [Initial reduction](FRONTERA95.md) · [separate root signs](ROOTS.md) · [five certificates](root-cuts.json) · [audit](audit_roots.py) · [Certo](certo_roots.cert.json) |
 | 94 | [Price transfer](TRANSFER94.md) · [sampling around a fixed piece](SAMPLING94.md) · [eleven certificates](dual94.json) · [audit](audit94.py) · [Certo](certo94.cert.json) |
-| **93** | [Three distinct roots](THREE-ROOTS.md) · [sixteen certificates](dual93.json) · [exact verification](finish93.py) · [Certo](certo93.cert.json) |
+| 93 | [Three distinct roots](THREE-ROOTS.md) · [sixteen certificates](dual93.json) · [exact verification](finish93.py) · [Certo](certo93.cert.json) |
+| 92, **91** | [Five-vertex averages](WINDOW91.md) · [domain audit](audit_five.py) · [order 92](dual92.json) · [order 91](dual91.json) · [exact checks](check_window.py) · [Certo](certo_window.cert.json) |
 
-The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter both arguments. At 93, cuts and conditional squares on five vertices exclude 39,511 histories across the last three edge levels. At 94 the last step checks 8,388 histories. The order-95 proof checks all 1,681 initial histories. The [integer filter](ENTERO95.md), [repeated-label count](COINCIDENCIAS95.md), and [individual tangents](TANGENCIA95.md) record earlier progress and are optional. The notes link to their original revisions for the historical calculations. Cite a commit to identify a fixed version.
+The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter both arguments. At 92 and 91, the same five-vertex test rules out 176,764 and 637,350 histories, respectively. At 93, cuts and conditional squares on five vertices exclude 39,511 histories across the last three edge levels. At 94 the last step checks 8,388 histories. The order-95 proof checks all 1,681 initial histories. The [integer filter](ENTERO95.md), [repeated-label count](COINCIDENCIAS95.md), and [individual tangents](TANGENCIA95.md) record earlier progress and are optional. The notes link to their original revisions for the historical calculations. Cite a commit to identify a fixed version.
 
 ## The remaining interval
 
 - **Through 15.** [Up to 13](EXTREMO13.md), [14](EXTREMO14.md), and [15](EXTREMO15.md) use graph catalogs and exhaustive extensions.
-- **16.** [Small orders](VENTANA20.md), [four triangles](CUATRO.md), [five to seven](CINCO16.md), [eight and nine](OCHO16.md), and [ten](TEN16.md) cover $r\le10$. [The regular extension](REGULAR16.md) settles eleven and the degree and neighborhood arguments cover twelve with at least 74 edges. The [updated count](degrees16.py) leaves 127 pairs, starting at $(12,73)$.
-- **16–92** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. Neither the 93 threshold nor the capacity-ten lemma requires H15.
+- **16.** [Small orders](VENTANA20.md), [four triangles](CUATRO.md), [five to seven](CINCO16.md), [eight and nine](OCHO16.md), and [ten](TEN16.md) cover $r\le10$. [The regular extension](REGULAR16.md) settles eleven and the degree and neighborhood arguments cover twelve with at least 74 edges. [The 62-edge extension](LAYER62.md) settles the last case at twelve. The [new count](degrees62.py) leaves 126 pairs, starting at $(13,74)$.
+- **16–90** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. Neither the 91 threshold nor the capacity-ten lemma requires H15.
 
 ## Reproduction
 
@@ -47,15 +48,21 @@ python -B -O transfer94.py
 python -B refine94.py
 python -B -O audit94.py
 python -B -O finish93.py
+python -B audit_five.py
+python -B -O window93.py 92
+python -B -O window93.py 91
 python -B cuatro.py
 python -B perfiles_reserva16.py
 python -B profiles16.py
 python -B degrees16.py
+python -B degrees62.py
 ~~~
 
 To reproduce the optional filters, run `entero95.py`, `coincidencias95.py`, `auditar_coincidencias95.py`, `tangencia95.py`, and `auditar_tangencia95.py` with Python. The H15 extension reconstruction uses `python -B replay16.py`. See the [joint](fast57-record.txt), [capacity-eight](cap8-record.txt), and [capacity-ten](diez-record.txt) search records.
 
 ~~~console
+certo verify certo_window.cert.json --spec certo_window.py --expect sign --complete
+certo verify certo62.cert.json --spec certo62.py --expect sign --complete
 certo verify certo93.cert.json --spec certo93.py --expect sign --complete
 certo verify certo94.cert.json --spec certo94.py --expect sign --complete
 certo verify certo_roots.cert.json --spec certo_roots.py --expect sign --complete

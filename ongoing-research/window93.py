@@ -1,10 +1,12 @@
-"""Polarize at order 93 using prices from orders 94 and 95."""
+"""Polarize at fixed order using prices from orders 94 and 95."""
 from hybrid import check as orig,read,margin,demand as require
 from poda80 import check as prune
 from fractions import Fraction as Q
 from math import ceil, floor
 from collections import Counter
-n=93
+import sys
+n=int(sys.argv[1]) if __name__=='__main__' and len(sys.argv)==2 else 93
+require(n in (91,92,93))
 N=n*n
 mu=Q(43,100)
 R=Q(85395,100000)-Q(932,1000)/(mu*n)
@@ -98,6 +100,7 @@ def possible(r,m,cap):
                 if any(margin(z,n,r,m,y,k,L)>0 for j,y,k,L in [(1,v,u,W),(2,t,v,W+5*(u-v)),(0,u,u,0)] for z in bank[j]):continue
                 yield r,m,t,v,u
 histories=[]
+state=[]
 total=0
 left=Counter()
 for m in range(lo,hi+1):
@@ -106,8 +109,15 @@ for m in range(lo,hi+1):
         caps=solve(r,m,bank)
         if caps[-1]>=0:
             left[m]+=1
-            if m>=2143:
+            if n<93:
+                state.append((r,m,*caps))
+            elif m>=2143:
                 histories.extend(possible(r,m,caps))
+if n<93:
+    from fast import joint
+    from check_window import finish
+    finish(n,joint(n,initial,sig,bank,state),len(state))
+    sys.exit(0)
 require(total==30194)
 require(left==dict(zip(range(2140,2149),[239,205,181,153,134,125,108,55,3])))
 print('PASS',total,sum(left.values()),sorted(left.items()))

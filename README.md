@@ -9,11 +9,11 @@ For a simple graph $J$ on $n$ vertices, let $e$ be its number of edges and $r$ t
 | Version | Sufficient order | Evidence |
 |---|---:|---|
 | [Preprint 1.0](https://github.com/jtraverso/tuza-bipartization/tree/v1.0) | $n\ge1\,153$ | [Manuscript](01_manuscript/tuza-en.pdf) · [DOI](https://doi.org/10.5281/zenodo.25457087) |
-| [Ongoing research](ongoing-research/README.md) | **$n\ge93$** | [Proof](ongoing-research/THREE-ROOTS.md) · [Exact checks](ongoing-research/finish93.py) · [Certo](ongoing-research/certo93.cert.json) |
+| [Ongoing research](ongoing-research/README.md) | **$n\ge91$** | [Proof](ongoing-research/WINDOW91.md) · [Exact checks](ongoing-research/check_window.py) · [Certo](ongoing-research/certo_window.cert.json) |
 
 Theorem 2 concerns arbitrary simple graphs. Lemma 4 lifts a cut of the residual graph to a triangle cover of a split graph, giving Corollary 3. Section 2 discusses Hicks's subsequent use of this reduction for split graphs of all orders. The [Palomar record](https://delphi.science/r/palomar/PALOMAR-2026-12-04-000062) covers the asymptotic result and the tower bound of height 58. The explicit bounds rely on written arguments and exact checks. A full Lean proof remains open.
 
-The new proof uses cuts conditioned on three distinct vertices. The [research notes](ongoing-research/README.md) also cover [order 16](ongoing-research/REGULAR16.md) through $r=11$, as well as $r=12$ with at least 74 edges. Orders 16 through 92 remain open in general. See [the comparison with Hicks](ongoing-research/HICKS.md) for the scope of the transfer. The DOI and the version tag identify the original preprint.
+The [three-root argument](ongoing-research/THREE-ROOTS.md) and its [five-vertex extension](ongoing-research/WINDOW91.md) lower the sufficient order from 94 to 91. The [research notes](ongoing-research/README.md) cover orders through 15 and [order 16 through twelve packed triangles](ongoing-research/LAYER62.md). Orders 16 through 90 remain open in general. See [the comparison with Hicks](ongoing-research/HICKS.md) for the scope of the transfer. The DOI and the version tag identify the original preprint.
 
 ## Preprint 1.0
 
