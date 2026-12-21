@@ -39,9 +39,12 @@ The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter
 - **16.** [Small orders](VENTANA20.md), [four triangles](CUATRO.md), [five to seven](CINCO16.md), [eight and nine](OCHO16.md), and [ten](TEN16.md) cover $r\le10$. [The regular extension](REGULAR16.md) settles eleven and the degree and neighborhood arguments cover twelve with at least 74 edges. [The 62-edge extension](LAYER62.md) settles the last case at twelve. [Reserving a neighborhood matching](RESERVES16.md) reduces the [remaining 126 pairs](degrees62.py) to 152 cut bounds at order 13. The [exhaustive computation](reserve13-record.txt) proves these bounds, completing order 16.
 - **17.** The [dense-leave argument](FIVE17.md) settles five packed triangles and all $r\ge5$ with $e-3r\ge59$. The [block induction](BLOCK17.md) handles several intermediate ranges for minimum degree at least nine by reserving matchings at two pivots. The latter proof reuses established bounds at 15. Neither argument enumerates graphs at 17.
 - **Bipartite leaves at 17.** The [cut extension](BIPARTITE-LEAVE.md) applies at arbitrary order. The [55-edge bound](LEAVE55.md) settles every density case with $r\le7$ whose maximum packing can be chosen to have a bipartite leave. The proof uses cut counting and packing exchanges.
+- **Low-degree leave vertices at 17.** For six packed triangles, [a pentagon argument and a two-triangle exchange](DEGREEONE17.md) prove the claim whenever some maximum packing leaves a vertex of degree at most one. The proof also gives a criterion in terms of the original neighborhood of that vertex.
 - **17–85** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. Neither the 86 threshold nor the capacity-ten lemma requires H15.
 
 [Integer witness bounds](INTEGER-MOVEMENT.md) keep whole counts of single, double, and triple pieces and preserve the monotonicity used at 86. The formula was compared with direct minimization in 990 parameter profiles.
+
+[Bounds on the number of color classes](PALETTE.md) improve the cut inputs at orders 80 through 90. At 84 and 85 the uniform bound is 65 colors, hence 66 classes after padding for the pairing.
 
 ## Reproduction
 
