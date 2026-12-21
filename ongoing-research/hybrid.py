@@ -49,7 +49,7 @@ def audit(cert,n,q):
             demand(sum(val*gap[items[i]] for i,val in row.items())>=0)
     return None,None,None,[sum(t[2] for t in aux if t[0]==i and t[1]) for i in range(2)],v[-3:]
 
-def check(cert,n,q,reference=95):
+def check(cert,n,q,reference=95,*,lift=None):
     # Keep the piece tests at their reference order. For a
     # different order the caller must pay the transfer error.
     demand(5<=n<=reference<=95)
@@ -81,7 +81,8 @@ def check(cert,n,q,reference=95):
             if b:cap-=2*(cut(0,new,4*b)-cut(0,0,4*b))
         if a:cap+=2*(cut(a,9,10)-cut(a,9,3*a)-cut(a,a,10)+cut(a,a,3*a))
         return out-146*sq-100*cap
-    from diagonal import injective; low=injective({a:F(sum(map(local,words)),M*len(words)) for a,words in groups.items()},n)
+    from diagonal import injective
+    low=(lift or injective)({a:F(sum(map(local,words)),M*len(words)) for a,words in groups.items()},n)
     return low,c,[sum(w for a,w in col) for col in by[:3]],z,fees
 
 def margin(row,n,r,m,y,t,W):
