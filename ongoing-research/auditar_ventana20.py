@@ -1,4 +1,4 @@
-"""Controles independientes de las cuentas y contraste con grafos etiquetados pequeños."""
+"""Independent arithmetic tests and comparisons on small labeled graphs."""
 from functools import lru_cache
 from itertools import combinations
 from math import comb
@@ -6,7 +6,7 @@ from ventana20 import cap, cost, T, average
 
 def check(ok):
     if not ok:
-        raise ValueError("fallo de auditoría")
+        raise ValueError("audit failure")
 
 def tiny(n):
     edges=list(combinations(range(n),2))
@@ -50,5 +50,5 @@ def audit(n):
     return len(live)
 
 if __name__=="__main__":
-    print("Grafos de 1 a 6:",sum(map(tiny,range(1,7))))
-    print("Perfiles pendientes:",sum(map(audit,range(16,21))))
+    print("Graphs of orders 1 through 6:",sum(map(tiny,range(1,7))))
+    print("Remaining profiles:",sum(map(audit,range(16,21))))

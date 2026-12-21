@@ -1,169 +1,106 @@
-# De 1153 a 200 en la desigualdad de bipartización
+# A four-site certificate for the bipartization bound
 
-**Nota de investigación · 20 de diciembre de 2026.** Prueba matemática con dos verificadores racionales. Empleamos resultados externos del manuscrito de Hicks. Quedan pendientes la revisión matemática independiente y la formalización en Lean.
-
-## Enunciado
-
-En un grafo simple $J$ sean $e$ su número de aristas, $r=\nu_3(J)$ el tamaño máximo de un empaquetamiento de triángulos disjuntos en aristas y $b=b(J)$ el mínimo número de aristas internas de una bipartición.
-
-**Teorema.** Para todo grafo simple de orden $n\ge200$ se cumple
-
+For every simple graph of order $n\ge200$, put $e=e(J)$, $r=\nu_3(J)$ and $b=e-\operatorname{MaxCut}(J)$. We prove
 $$
 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le 2r .
 \tag{1}
 $$
+The split application follows from Lemma 4 of the [preprint](https://doi.org/10.5281/zenodo.25457087). We use [Hicks, Lemma 4.2](https://hexagonmath.org/pdf/2612.03200v1#page=11) and [inequalities (57), (58), and (60)](https://hexagonmath.org/pdf/2612.03200v1#page=49) for general graphs.
 
-El resultado que se refina es el Teorema 2 de [Traverso, preprint 1.0](https://doi.org/10.5281/zenodo.25457087). El grafo es arbitrario. El caso split con clique de al menos 200 se deduce por el levantamiento de cortes del Lema 4 de aquel artículo. Hicks trata el caso split para todo orden. La prueba de (1) utiliza únicamente la primera parte del [lema 4.2 de Hicks](https://hexagonmath.org/pdf/2612.03200v1#page=11) y las [estimaciones (57), (58) y (60) para grafos generales](https://hexagonmath.org/pdf/2612.03200v1#page=49), en las formas citadas a continuación.
+## 1. The density window
 
-**Idea.** Al abrir un triángulo del empaquetamiento se conserva una arista como reserva y se dejan disponibles las otras dos. La clave es conservar la información de qué aristas siguen formando triángulos y cuáles forman caminos de dos aristas. Para cada par de vértices de prueba se asignan precios a las otras aristas. Probamos una cota para la suma de precios al promediar sobre los dos sitios de prueba. Usamos los tres vértices de cada pieza como raíces para obtenerla. Una vez eliminado ese tercer vértice por las desigualdades de precios, la comprobación global solo requiere cuatro posiciones muestreadas. Para densidades pequeñas basta un argumento de estabilidad de Mantel.
-
-## 1. Reducción al intervalo de densidad
-
-Si hay un fallo, agreguemos tantos vértices aislados como sea posible conservando la hipótesis estricta. Esta operación preserva $e,r,b$, y termina porque el lado derecho de la hipótesis crece. Escribimos $n$ para el orden alcanzado, $d=e/n^2$, $x=r/n^2$. Ahora
-
+Extend a counterexample by isolated vertices until the hypothesis would fail at the next order. The three parameters are unchanged. Now $2(e-r)$ lies between $\binom n2$ and $\binom{n+1}2$. With $d=e/n^2$ and $x=r/n^2$ this gives
 $$
 d=\tfrac14+x+\epsilon,\qquad |\epsilon|\le\tfrac1{4n}.
 \tag{2}
 $$
+A uniform balanced cut crosses each edge with probability at least $(1+1/n)/2$. Thus $4x<(1-1/n)d$, giving $x<1/12$.
 
-En efecto, $2(e-r)$ queda entre $\binom n2$ y $\binom{n+1}2$. Un corte equilibrado uniforme cruza cada arista con probabilidad al menos $(1+1/n)/2$. Como $b>2r$, se sigue que $4x<(1-1/n)d$ y, al sustituir (2), que $x<1/12$. No se necesita ningún umbral anterior para iniciar el argumento.
+## 2. Opening triangles
 
-## 2. Aperturas y solicitudes
+Fix a maximum packing. Its leave $S_0$ is triangle-free. A witness for an edge is a common neighbor of its endpoints in the current leave. Use thresholds $q_i=2q_{i+1}$ ending at $q_L=4$. At stage $i$, simultaneously open every intact triangle with a side having at least $q_i$ witnesses in $S_{i-1}$. Reserve that side and add its other two edges (the arms) to form $S_i$. Write $y_i n^2$ for the cumulative number of openings, with $y_0=0$.
 
-Fijemos un empaquetamiento máximo $\mathcal P$. El grafo $S_0$ de las aristas sin usar es libre de triángulos. Llamamos testigo de $ab$ en $S$ a un vecino común de $a,b$ en $S$.
+Any set of at most $q_i$ edges of $S_i$ can be freed simultaneously in a maximum packing preserving the intact triangles. Indeed, if requests touch $k$ newly opened triangles, Lemma 4.2 allows us to replace each using its reserved side and two old edges, avoiding collisions and requested old edges. There are at most $q_i-k+2k\le2q_i$ old edges to free by induction. At stage zero they are already free. This leaves all other new triangles untouched.
 
-Sea $q_1,\ldots,q_L$ una sucesión con $q_L=4$ y $q_i=2q_{i+1}$. En la etapa $i$ abrimos simultáneamente los triángulos intactos con una arista que tenga al menos $q_i$ testigos en $S_{i-1}$. Reservamos esa arista y añadimos las otras dos, llamadas brazos, a $S_{i-1}$ para formar $S_i$. Escribimos $y_i n^2$ para el número acumulado de aperturas y $y_0=0$.
+Three requests would free any triangle in $S_i$, contradicting maximality. Four would replace an intact triangle by two if distinct sides had distinct witnesses. Thus either only one side has witnesses or all three have just one common witness. The reserved side is unique and the new arms had no old witnesses.
 
-Cualesquiera $q_i$ aristas de $S_i$, o menos, pueden quedar libres a la vez en un empaquetamiento de tamaño $r$ que conserva todos los triángulos intactos. En el nivel inicial cualquier solicitud está libre. Para el paso inductivo usamos el lema 4.2 de Hicks. Si el grafo antiguo es libre de triángulos y los triángulos que se abren son disjuntos en aristas y exteriores a él, con al menos $q_i$ testigos en su arista reservada, el lema permite sustituir cada triángulo tocado por las solicitudes usando la reserva y dos aristas antiguas, sin colisiones ni uso de aristas solicitadas. Si se tocan $k$ triángulos, hay a lo sumo $q_i-k$ solicitudes antiguas. Se deben liberar en el nivel anterior a lo sumo $q_i-k+2k\le2q_i$ aristas. La hipótesis inductiva lo permite. Las reservas nuevas y los triángulos nuevos no tocados son disjuntos de todos los recursos usados para liberar esas aristas antiguas.
-
-En particular $S_i$ sigue libre de triángulos, pues tres solicitudes permitirían añadir uno más. En un triángulo intacto, dos aristas distintas con testigos distintos permitirían reemplazarlo por dos triángulos, liberando cuatro aristas. Los testigos son exteriores a ese triángulo. Por tanto, o bien solo una arista puede tener testigos, o las tres tienen exactamente un mismo testigo. En particular la arista reservada es única y los brazos nuevos tienen cero testigos en el grafo antiguo.
-
-**Cota inicial para la última etapa.** Las dos propiedades anteriores son exactamente las hipótesis de (57) de Hicks para el grafo original y los $r$ triángulos elegidos, con dos aristas devueltas por cada apertura. Para $w=89/100$ y $n\ge20$ da
-
+Hicks (57) with $w=89/100$ yields
 $$
 d-2x>\frac{\operatorname{MaxCut}(J)}{n^2}
 \ge w(2d-4x+2y_L)-w^2/4-8(x-y_L)/(5n).
 \tag{3}
 $$
-
-Hay una segunda estimación útil a densidades bajas. Para aplicar (60) de Hicks, retengamos $S_L$ y añadamos en cada triángulo intacto dos aristas sin testigos si las hay. En la alternativa del testigo común único añadimos las tres. Sea $D$ el grafo así obtenido. Los triángulos con dos aristas de $S_L$ y una arista añadida se agrupan de tres en tres alrededor del testigo común. Cada arista añadida cierra a lo sumo uno de estos triángulos. Si hay $Z$ grupos, el recuento (58) es
-
+For (60), start with $S_L$ and add two witness-free sides per intact triangle when possible, and all three sides in the single common witness case. Let $Z$ count the latter groups. Each added side closes at most one triangle with two free edges. By (58),
 $$
 e(D)+e(S_L)-Z=(2d-4x+2y_L)n^2.
 $$
-
-En (60) tomamos $w=1$, $\kappa=1/4$, con cero grupos de dos hojas. Como $D\subseteq J$,
-
+With $w=1$, $\kappa=1/4$, and no two-leaf groups this yields
 $$
 d-2x>\operatorname{MaxCut}(D)/n^2
 \ge 2d-4x+2y_L-\tfrac14-\tfrac1{4n^2}.
 $$
+Consequently $y_L<x/2+1/(8n)+1/(8n^2)$.
 
-Por (2) se sigue $y_L<x/2+1/(8n)+1/(8n^2)$.
+## 3. Low packing density
 
-## 3. Baja densidad
-
-Supongamos $n\ge200$ y $x\le 3/1000$. El déficit de Mantel satisface
-
+For $x\le0.003$ the Mantel deficit satisfies
 $$
 0\le\delta=n^2/4-e(S_0)\le n/4+2r\le0.00725n^2 .
 $$
+Delete vertices of degree below $0.33n$. After $j$ deletions Mantel gives $\delta\ge0.17jn-j^2/4$, ruling out $j=\lceil0.047n\rceil$. Denote the remaining graph by $H$ and the number deleted by $k$. Temporarily continue removing vertices of degree at most $0.4n$ to obtain $H'$. The total $a<0.098n$ by the same comparison with $0.1an-a^2/4$.
 
-Eliminemos sucesivamente vértices de grado menor que $0.33n$ con el umbral fijo. Si se eliminan $j$ vértices, Mantel aplicado al resto implica $\delta\ge0.17jn-j^2/4$. Al llegar a $\lceil0.047n\rceil$, la razón $j/n$ estaría en $[0.047,0.052]$, donde $0.17(j/n)-(j/n)^2/4>0.00725$. En consecuencia, el número eliminado es $k<0.047n$. Llamemos $H$ al núcleo.
-
-**Bipartición del núcleo.** Sigamos eliminando temporalmente vértices de grado a lo sumo $0.4n$ hasta llegar a $H'$. Contando ambas podas, el total $a$ es menor que $0.098n$. De lo contrario, en $a_0=\lceil0.098n\rceil$ tendríamos $a_0/n\in[0.098,0.103]$ y $\delta\ge0.1a_0 n-a_0^2/4>0.00725n^2$.
-
-El grafo $H'$ es bipartito. En caso contrario, un ciclo impar más corto tiene longitud $g\ge5$ y carece de cuerdas. Ningún vértice exterior ve tres o más vértices del ciclo. En efecto, las distancias entre vecinos sucesivos alrededor del ciclo son al menos dos, suman $g$ y una de ellas es impar, a lo sumo $g-4$. Cerrando ese segmento por el vértice exterior obtendríamos un ciclo impar más corto. Luego la suma de grados sobre el ciclo es a lo sumo dos veces el orden de $H'$, lo que contradice el grado mínimo mayor que $0.4n$.
-
-La mejora decisiva para restaurar $H$ es conservar el déficit que ya se gastó en la poda. Sea $\theta=a/n$. Tenemos
-
+A shortest odd cycle has length $g\ge5$ and no chords. An outside vertex has at most two neighbors on it, since among three or more successive gaps one would be odd and at most $g-4$. Thus its degree sum is at most twice the order. This contradicts the minimum degree of $H'$, so $H'$ is bipartite. Put $\theta=a/n$ and $z^2=0.00725-0.1\theta+\theta^2/4$ with $z\ge0$. Since
 $$
 0\le (n-a)^2/4-e(H')\le\delta-0.1an+a^2/4.
 $$
-
-Por tanto, la parte mayor de $H'$ mide a lo sumo $(0.5-\theta/2+z)n$ con $z=\sqrt{0.00725-0.1\theta+\theta^2/4}$. Cada vértice de $H-H'$ ve al menos $(0.33-\theta)n$ vértices de $H'$. Si viera ambos lados, las vecindades de dos de esos vecinos de lados opuestos excluirían más de $0.8n$ vértices de $H'$ por ausencia de triángulos. Quedarían menos de $(0.2-\theta)n$, imposible. Asignémoslo al lado opuesto a sus vecinos. Dos vértices restaurados en un mismo lado comparten un vecino, pues
-
+the larger side has at most $(0.5-\theta/2+z)n$ vertices. Each temporarily deleted vertex sees at least $(0.33-\theta)n$ vertices in $H'$. Contacts on both sides would exclude the disjoint neighborhoods of two such contacts, more than $0.8n$ vertices. Place it opposite its neighbors. Two vertices restored to the same side have a common neighbor because
 $$
 2(0.33-\theta)>0.5-\theta/2+z .
 $$
+Indeed the difference of the relevant squares is $2(\theta-0.095)^2+0.0003$. They cannot be adjacent. This proves that $H$ is bipartite. Its larger side has size at most $(0.5+\sqrt{0.00725})n$, so same-side pairs have more than $0.07n>4$ common neighbors and $H$ is connected.
 
-En efecto, $0.16-1.5\theta>0$ y $(0.16-1.5\theta)^2-z^2=2(\theta-0.095)^2+0.0003$. Así, esos dos vértices tampoco son adyacentes. Esto prueba que $H$ es bipartito, con partes $A,B$.
-
-El déficit propio de $H$ es a lo sumo $\delta-0.17kn+k^2/4\le\delta$. La parte mayor mide a lo sumo $(0.5+\sqrt{0.00725})n$. Dos vértices de un mismo lado tienen más de $0.07n>4$ vecinos comunes, pues ambos tienen grado al menos $0.33n$. En particular $H$ es conexo.
-
-**Carga de los vértices eliminados.** Hagamos una única apertura con umbral cuatro y llamemos $S'$ al grafo ampliado. Sigue libre de triángulos, así que no añade aristas internas al núcleo. Todo triángulo intacto contiene a lo sumo un vértice de cada parte del núcleo, por el número de testigos. Si tiene a lo sumo un vértice eliminado, paga exactamente una arista interna. Un triángulo abierto paga su reserva a lo sumo una vez y sus brazos ya se cuentan en $S'$.
-
-Sea $M=|A||B|-e(H)$. Un vértice eliminado con $s,t$ vecinos en $A,B$ dentro de $S'$ cumple $st\le M$ por ausencia de triángulos. Coloquémoslo del lado más barato. El coste hacia el núcleo es a lo sumo $\sqrt M$. Entre los $k$ vértices eliminados hay a lo sumo $\binom k2$ pares. Cada triángulo intacto con dos o más eliminados usa al menos uno distinto de esos pares, ausente de $S'$, y paga a lo sumo dos unidades adicionales sobre la unidad ya presupuestada. Así
-
+Open once at threshold four to obtain $S'$. It adds no internal edge of $H$. Each intact triangle has at most one vertex on each core side, so it costs one internal edge unless at least two vertices were removed. Each opened triangle costs at most its reserved edge in addition to the edges of $S'$. With $M$ missing cross pairs of the core, a removed vertex seeing $s,t$ vertices on its two sides has $st\le M$. Put it on the cheaper side. Exceptional triangles use distinct pairs of deleted vertices outside $S'$ and cost at most two extra units each. Hence
 $$
 b\le r+k\sqrt M+k(k-1),\qquad
 M+0.17kn-k^2/4\le\delta\le n/4+2r .
 \tag{4}
 $$
-
-Para $k=0$ esto basta. Para $k\ge2$ usamos $2k\sqrt M\le k^2+M$. Basta $(0.17k-0.25)n\ge 3.25k^2-2k$. La diferencia es cóncava en $k$, positiva en $2$ y en $0.047n$ para $n\ge200$.
-
-Para $k=1$, si $S'$ es bipartito su bipartición coincide en el núcleo conexo con la anterior salvo permutación y el coste total es a lo sumo $r$. Si no, quitando un ciclo impar mínimo de longitud $g$ y usando el argumento de los dos vecinos y Mantel, obtenemos
-
+For $k=0$ we are done. For $k\ge2$ use $2k\sqrt M\le k^2+M$. It suffices that $(0.17k-0.25)n\ge3.25k^2-2k$, by concavity and the endpoints $2,0.047n$. For $k=1$ a bipartite $S'$ extends the core cut. Otherwise the shortest odd cycle argument and Mantel give
 $$
 e(S')\le (n-g)^2/4+2(n-g)+g\le n^2/4-n/2+5/4 .
 $$
+by convexity in $5\le g\le n$. Hence $r\ge n/8-5/8>\sqrt M$.
 
-La segunda desigualdad sigue por convexidad en $5\le g\le n$. En consecuencia $r\ge n/8-5/8>\sqrt{0.00725}\,n\ge\sqrt M$. Esto concluye (4) también en este caso.
+## 4. Prices on triangles and paths
 
-## 4. La información que se conserva en cada etapa
-
-Supongamos ahora $3/1000\le x\le1/12$. En la etapa $i$ escribimos $S=S_{i-1}$, $y=y_{i-1}$, $t=y_i$ y $q=q_i$. Sea $K$ el grafo obtenido de $J$ al quitar todas las aristas reservadas hasta la etapa $i$ inclusive. Coloreamos cada par con 0 si falta en $K$ (incluida la diagonal), 1 si pertenece a $K-S$ y 2 si pertenece a $S$.
-
-Las probabilidades de adyacencia en $K,S$ de dos vértices independientes uniformes son, respectivamente,
-
+At stage $i$ put $S=S_{i-1}$, $y=y_{i-1}$, $t=y_i$, $q=q_i$. Delete all reserved sides through this stage to get $K$. Color pairs 0 if absent (including the diagonal), 1 on $K-S$, and 2 on $S$. Two independent uniform vertices are adjacent in $K,S$ with respective probabilities
 $$
 p=2(d-t),\qquad m=2(d-3x+2y).
 $$
-
-La ganancia de un corte es la diferencia entre sus aristas cruzadas e internas dividida por $n^2$. En $K$ cada ganancia es a lo sumo $B=d-4x+t$ por la hipótesis de fallo y el coste de borrar $tn^2$ reservas.
-
-Escribamos $T=n^{-3}\sum_{ab\in E(K)}|N_S(a)\cap N_S(b)|$, contando aristas no orientadas. Las aristas de $S$ y los brazos recién abiertos no aportan testigos. Un triángulo que se abre en $j>i$ tenía a lo sumo $q_{j-1}-1$ testigos en total en $S_{j-2}$ por su supervivencia y la alternativa del §2. Lo mismo vale en el subgrafo $S$. Los que sobreviven hasta el final tenían a lo sumo tres en $S_{L-1}$. Sumando y agrupando,
-
+The excess of crossing over internal edges of $K$, divided by $n^2$, is at most $B=d-4x+t$ since $b>2r$. Let $T$ count witness incidences on unordered edges of $K$, divided by $n^3$. Free edges and new arms contribute zero. A triangle opened later in round $j$ survived round $j-1$, so had at most $q_{j-1}-1$ earlier incidences. The final survivors had at most three. Thus
 $$
 nT\le\sum_{j=i+1}^L (q_{j-1}-1)(y_j-y_{j-1})+3(x-y_L)
 =3x+\sum_{j=i+1}^L(q_{j-1}-q_j)y_j-(q-1)t .
 \tag{5}
 $$
 
-### 4.1. Precios sobre los triángulos y los caminos
+For independent test sites $v,w$ of mutual color $s$, label each vertex by $i(a)=3c(a,v)+c(a,w)$. Label 8 is impossible for $s=2$. Give each color-1 edge the symmetric price $P_s(i(a),i(b))$. Such edges partition into intact triangles and newly opened two-edge paths. For a triangle, the two sets of free contacts of the sites must agree if both have size at least two, by the exchange above. For a path neither site sees both ends of an arm by free edges.
 
-Fijemos dos sitios ordenados $v,w$, posiblemente iguales, de color mutuo $s$. Cada sitio $a$ recibe la etiqueta $i(a)=3c(a,v)+c(a,w)$, donde $c$ es el color. Si $s=2$, la etiqueta 8 es imposible porque $S$ es libre de triángulos. A una arista de color 1 le damos el precio simétrico $P_s(i(a),i(b))$ del certificado, que puede ser negativo.
-
-Las aristas de color 1 se particionan en los triángulos intactos después de esta etapa y los $(t-y)n^2$ caminos de dos brazos recién abiertos. Para cada tipo de pieza verificamos una desigualdad local. El tipo $k=0$ corresponde a un triángulo intacto, y $k=1$ a un camino recién abierto, con el vértice central en la segunda posición.
-
-* En un triángulo, sean $A_v,A_w$ los subconjuntos de sus tres vértices adyacentes en $S$ a $v,w$, respectivamente. Si ambos tienen al menos dos elementos, deben ser iguales. En efecto, con sitios distintos y conjuntos diferentes podríamos escoger dos aristas distintas con testigos distintos. Con sitios iguales la igualdad es automática.
-* En un camino, ninguno de los dos sitios puede ver en $S$ los dos extremos de un mismo brazo, por el §2.
-
-Para un orden $r_1,r_2,r_3$ de la pieza, la etiqueta de un sitio $u$ es ahora
-
+Order the three vertices of a piece, keeping the center of a path second. Define
 $$
 j_3(u)=c(r_1,u)+3c(r_2,u)+9c(r_3,u).
 $$
-
-Los términos auxiliares se construyen con vectores $f$ de 27 entradas. Hay dos posibilidades,
-
+For each vector $f$ of length 27 use either of
 $$
 f_{j_3(v)}f_{j_3(w)},\qquad
 \tfrac12{\bf1}_{s>0} f_{j_3(v)}f_{j_3(w)} .
 $$
-
-En la primera, la esperanza con $v,w$ independientes uniformes es el cuadrado de una media. Para la segunda exigimos $|f_j|\le1$. Dado el orden de la pieza asignamos a cada vértice $u$ un signo independiente de media $f_{j_3(u)}$. El negativo de la esperanza del segundo término es la ganancia esperada del corte en $K$, a lo sumo $B$. La diagonal nunca contribuye. Estas cotas valen con la pieza fija, aun cuando los sitios de prueba puedan coincidir con sus vértices.
-
-Sea $L_k$ una combinación con multiplicadores no negativos de esos términos, promediada sobre seis órdenes del triángulo o las dos orientaciones del camino. Sea $C_k$ la suma de sus multiplicadores del segundo tipo. Por tanto $\mathbb E L_k\ge -BC_k$. El certificado da $\lambda_s\ge0$ y exige para toda terna de etiquetas $i(r_j)$ permitida por las reglas anteriores
-
+The first has nonnegative mean by independence. For the second, entries lie in $[-1,1]$. Assign independent signs with those means, conditional on the ordered piece. The negative expected term is a cut gain, at most $B$. Let $L_k$ combine these terms with nonnegative multipliers, averaged over six triangle orders ($k=0$) or two path orders ($k=1$). Let $C_k$ sum the cut multipliers. For every allowed labeling the verifier requires, with $\lambda_s\ge0$,
 $$
 \sum_{ab\text{ de la pieza}}P_s(i(a),i(b))
 +{\bf1}_{k=1}\lambda_s\ \ge\ L_k .
 $$
-
-La suma contiene tres aristas o dos, respectivamente. La verificación enumera incluso ternas que tal vez no puedan realizarse. Promediemos en $v,w$ y sumemos sobre las $(x-t)n^2$ piezas de tipo cero y las $(t-y)n^2$ de tipo uno. Cada arista de color 1 pertenece a una pieza, y el muestreo ordenado de $a,b$ cuenta sus dos orientaciones. Con $(\pi_0,\pi_1,\pi_2)=(1-p,p-m,m)$ resulta
-
+Summing over $(x-t)n^2$ triangles and $(t-y)n^2$ paths and counting both orientations gives, with $\pi=(1-p,p-m,m)$,
 $$
 \begin{aligned}
 -\mathbb E[{\bf1}_{c(a,b)=1}P_{c(v,w)}(i(a),i(b))]
@@ -173,107 +110,43 @@ $$
 \tag{6}
 $$
 
-Aquí $a,b,v,w$ son independientes uniformes. No se requiere independencia entre piezas. Es importante aplicar la cota de corte antes de condicionar en el color $s$.
-
-### 4.2. Cortes y cuadrados condicionales
-
-En esta parte usamos como raíces los dos primeros sitios $a,b$ y etiquetamos los dos restantes por $j(z)=3c(a,z)+c(b,z)$. Para un vector $v$ de nueve entradas en $[-1,1]$, asignemos a cada vértice un signo independiente de media $v_{j(z)}$ condicionalmente a las raíces. El corte resultante tiene ganancia esperada a lo sumo $B$. Como la diagonal tiene color cero, la independencia de signos solo se usa para vértices distintos. Para cada color $s$ obtenemos
-
+For two ordered roots $a,b$ put $j(z)=3c(a,z)+c(b,z)$. Conditional on these roots, use the same cut and square arguments to obtain
 $$
 \mathbb E[-\tfrac12{\bf1}_{c(a,b)=s}{\bf1}_{c(z,z')>0}v_{j(z)}v_{j(z')}]\le B\pi_s,
 \quad(\pi_0,\pi_1,\pi_2)=(1-p,p-m,m).
 \tag{7}
 $$
-
-Para cualquier vector real $v$ tenemos también
-
 $$
 \mathbb E[-{\bf1}_{c(a,b)=s}v_{j(z)}v_{j(z')}]\le0 .
 \tag{8}
 $$
 
-En efecto, condicionalmente a las raíces aparece el negativo del cuadrado de la media. Todas las muestras son con reemplazo.
+## 5. Checking the certificate
 
-## 5. Verificación de la combinación lineal
-
-Sea $(a,b,z,z')$ la muestra y usemos la notación $P_{ij}={\bf1}_{c(i,j)>0}$, $M_{ij}={\bf1}_{c(i,j)=2}$, distinta de los precios con subíndice de color. Los seis observables
-
+Sample four independent positions with replacement. The pair indicators $P,M$ for membership in $K,S$ give local coordinates
 $$
 (1,P_{ab},M_{ab},P_{ab}P_{zz'},P_{ab}M_{zz'},M_{ab}M_{zz'})
 $$
+with means $(1,p,m,p^2,pm,m^2)$. The seventh coordinate is half the indicator of two free edges meeting at a vertex with the third pair present. Its mean is $T$. The multiplier on it is nonnegative. Add the left sides of (6)–(8) with the prescribed multipliers. The minimum $g_*$ of the permutation averages over the 56 admissible four-position types bounds the expectation from below, even with coinciding labels.
 
-tienen medias $(1,p,m,p^2,pm,m^2)$ por independencia. El séptimo es $M_{ab}M_{az}P_{bz}/2$, de media $T$ porque cada testigo aporta dos órdenes de sus extremos.
-
-Una etapa en el archivo contiene una cota candidata $Y$, siete coeficientes $\alpha$, los precios seguidos por las tres penalizaciones $\lambda_s$, los vectores de dos raíces y los términos auxiliares de tres raíces con sus multiplicadores. Formamos una función $G$ de la muestra sumando los siete observables con esos coeficientes, el integrando de (6) y los de (7) y (8) con multiplicadores no negativos. El séptimo coeficiente es no negativo. El mínimo $g_*$ de la media de $G$ sobre las 24 permutaciones de cada tipo es una cota inferior para $\mathbb E G$ por intercambiabilidad. Entre las $3^6$ palabras de colores quedan 636 sin triángulo de color 2, en 56 órbitas. Con etiquetas repetidas de la muestra se sigue obteniendo una de esas palabras.
-
-Fijemos $N=200$ y un intervalo $[l,h]$ del certificado. Para la última apertura $q=4$, de (2), (3), la segunda estimación del §2 y $t\le x$ podemos partir de
-
+For $n\ge N$ and $x$ in a band ending at $h$, initialize the backward pass by
 $$
 U_{57}=\frac{w^2/4-(2w-1)(1/4-h-1/(4N))+8h/(5N)}{2w}.
 $$
-
 $$
 U=\min\{h,U_{57},h/2+1/(8N)+1/(8N^2)\},\qquad H=3h.
 $$
-
-Se ha descartado un término no negativo $8y_L/(5n)$ del lado de los costes. En cada paso inverso sabemos $0\le y\le t\le U$. La expresión $H$ acota los términos positivos de (5), de modo que $T\le (H-(q-1)t)/N$. El numerador es no negativo para los parámetros reales del grafo por (5), aunque el dominio ampliado del verificador incluya puntos imposibles.
-
-Así $\mathbb EG\le R$, donde, con $W_s$ la suma de los multiplicadores de corte de color $s$,
-
+At a stage, $T\le(H-(q-1)t)/N$. With $D_*$ the bound in (6) and $W_s$ the sums of cut multipliers, the expectation is at most
 $$
 R=\alpha\cdot(1,p,m,p^2,pm,m^2,(H-(q-1)t)/N)
 +D_*+ B\sum_{s=0}^2 W_s\pi_s .
 \tag{9}
 $$
-
-El verificador establece $g_*>R+y-Y$ en toda la caja de $x,\epsilon$ por el triángulo $0\le y\le t\le U$. Por tanto $y<Y$. Para comprobarlo, el polinomio $F=R+y-Y$ tiene grado a lo sumo dos y el dominio es la envolvente convexa de doce vértices. Para cada par $u,v$ de vértices, admitiendo repetición, se comprueba que
-
+To certify $y<Y$ put $F=R+y-Y$. This quadratic on the density rectangle times $0\le y\le t\le U$ is bounded by its polarized values over all pairs of the twelve vertices, including repeated vertices. Indeed barycentric weights give products of weights for the polarization. Check
 $$
 2F((u+v)/2)-(F(u)+F(v))/2 < g_* .
 \tag{10}
 $$
+Update $H$ to $H+qU$ before replacing $U$ by $Y$. This is (5) read backwards. The final $Y=0$ contradicts $y_0=0$. The overlapping bands reach $0.083334>1/12$. Run [the audit](auditoria.py) or [the full replay](replay.py).
 
-En efecto, al evaluar $F$ en una combinación convexa con pesos $\rho_u$, se obtiene la media de las expresiones de (10) con pesos $\rho_u\rho_v$. La igualdad se verifica por linealidad en constantes, coordenadas y productos de dos coordenadas.
-
-Actualizamos primero $H\gets H+qU$ con el valor anterior de $U$ y después $U\gets Y$. Es la contribución de $y_i$ en la etapa anterior porque $q_{i-1}-q_i=q_i$. La última fila de cada intervalo tiene $Y=0$ y exigiría $y_0<0$, contradicción. Se cubre hasta $0.083334>1/12$, con solapamiento en todos los extremos. Junto con el §3 se obtiene (1).
-
-## 6. Reproducción y auditoría de la cota anterior
-
-Desde esta carpeta basta Python 3.9 o posterior con la biblioteca estándar.
-
-~~~console
-python -O verificar200.py
-python -O replay200.py
-python -O auditoria.py
-~~~
-
-El último comando vuelve a ejecutar las cuatro parejas de verificaciones, incluida la de 200. La opción de optimización desactiva los assert de Python. Las comprobaciones necesarias siguen activas. Para reproducir únicamente el resultado de esta nota se necesitan [base200.json](base200.json), [verificar200.py](verificar200.py) y [replay200.py](replay200.py).
-
-| Orden mínimo | Inicio de la parte por certificados | Bandas | Etapas | Menor margen exacto |
-|---:|---:|---:|---:|---:|
-| 300 | 0.002 | 17 | 69 | $1113584141288163/222500000000000000000$ |
-| 256 | 0.002 | 17 | 57 | $996883073131595853/1622220800000000000000000$ |
-| 240 | 0.002125 | 21 | 74 | $34215426216674131/57031200000000000000000$ |
-| 200 | 0.003 | 36 | 128 | $154884277691059/256000000000000000000$ |
-
-El margen de una etapa es $g_*-\max(10)$. El primer verificador suma sobre permutaciones y evalúa la forma polar directamente. El segundo agrupa las 636 palabras etiquetadas por representante mínimo, reconstruye los testigos de cada terna mediante las aristas que cierran y usa la interpolación de (10). En 200, las 128 etapas incluyen en conjunto 2 402 términos auxiliares de cuadrado y 796 de corte. La búsqueda por programación lineal en busqueda200.py utiliza SciPy y NumPy. Los verificadores operan sobre los enteros del certificado sin necesidad de regenerar una solución del optimizador.
-
-**Qué se comprobó para 300.** La [demostración anterior](DESCENSO300.md) usa una penalización común, sin auxiliares de tres raíces y solo con la cota (3). Revisamos la reducción por aislados, las solicitudes simultáneas, el factor dos de la orientación en (6), el signo de las cotas de corte, la suma telescópica de (5) y el paso de los puntos medios al dominio continuo. En baja densidad el déficit es menor que $0.005n^2$ y los dos topes de poda son $0.036n$ y $0.06n$. Para el segundo, $0.06(0.1-0.064/4)=0.00504>0.005$. Los dos programas aceptaron los datos de 300 y rechazaron por separado cinco alteraciones deliberadas sobre copias temporales. Se suprimió una banda, se hizo negativo el coeficiente de testigos, se hizo negativa la penalización, se invalidó un precio de triángulo y se impuso prematuramente la cota cero. Cada prueba modifica una sola cosa.
-
-Para 256 y 240 se distinguen las tres penalizaciones, se aceptan medias de signos en $[-1,1]$ y se usa también la cota de (60). Los datos omiten el quinto campo de auxiliares, equivalente a tomar $C_0=C_1=0$ y $L_0=L_1=0$. El §3 de esta nota abarca los dos intervalos bajos. El argumento de 200 es autónomo respecto de los certificados anteriores.
-
-**Formato de 200.** Cada banda es una lista [inferior, superior, etapas]. Los extremos y las cotas $Y$ están en millonésimas. Las etapas van en orden inverso al de apertura, empezando en $q=4$ y duplicando $q$. Sus cinco campos son
-
-1. $Y$.
-2. Siete coeficientes en el orden del §5.
-3. Precios ordenados por las claves $(s,i,j)$ lexicográficamente mínimas bajo intercambio de extremos y permutación simultánea de los dos dígitos ternarios de ambas etiquetas. Si $s=2$ se excluye la etiqueta 8. Al final van $\lambda_0,\lambda_1,\lambda_2$.
-4. Términos [clase, nueve entradas, multiplicador]. Las clases 0 a 2 representan (7), con entradas divididas por $10^3$. Las clases 3 a 5 representan (8), de color clase menos tres, con entradas divididas por $10^4$.
-5. Auxiliares [tipo de pieza, indicador de corte, multiplicador, 27 entradas]. Las entradas se dividen por $10^3$. El indicador cero designa un cuadrado.
-
-Los siete coeficientes, los precios, las penalizaciones y todos los multiplicadores se dividen por $10^{10}$.
-
-**Alcance de Lean.** [Audit200.lean](Audit200.lean) prueba con linarith y nlinarith las desigualdades escalares de la poda, la restauración, el pago de los eliminados, la densidad, la cota inicial adicional y varias identidades de las combinaciones. En Lean 4.35.0 las doce consultas de axiomas dieron únicamente propext, Classical.choice y Quot.sound. [AuditCuts.lean](AuditCuts.lean) conserva la versión anterior. Quedan fuera de esta comprobación en Lean los lemas combinatorios, la enumeración, la interpretación de los certificados y el teorema final. La auditoría es interna. Las afirmaciones de Hicks se usan como resultados citados y se revisó la compatibilidad de sus hipótesis.
-
-## 7. Frontera de la búsqueda
-
-Con orden mínimo 180, catorce iteraciones de separación y sin reutilizar cortes de la banda anterior, la rutina sweep no logró llevar $Y$ a cero en $[0.068,0.0685]$, $[0.070,0.0705]$ y $[0.0735,0.074]$. Las últimas cotas candidatas fueron 323, 728 y 629 millonésimas, respectivamente. Son diagnósticos numéricos. No establecen una barrera teórica para el método ni un contraejemplo. También habría que adaptar la prueba de baja densidad al reducir $N$.
+[Original research note and computation record](https://github.com/jtraverso/tuza-bipartization/blob/5e622fd8f8833d179fcc12dd3163e7c7cc8def83/ongoing-research/DESCENSO.md)

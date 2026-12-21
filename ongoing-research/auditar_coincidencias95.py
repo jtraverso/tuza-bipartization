@@ -1,4 +1,4 @@
-"""Recuento independiente por etiquetas repetidas y optimización en B."""
+"""Independent repeated-label count with optimization over B."""
 from auditar_colores import audit, read, prod, key, keys, F, demand
 from itertools import permutations, combinations
 from math import ceil, lcm

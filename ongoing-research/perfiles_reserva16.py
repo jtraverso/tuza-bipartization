@@ -1,4 +1,4 @@
-"""Recuento con y sin el insumo histórico de capacidad seis."""
+"""Counts with and without the historical capacity-six input."""
 from perfiles16 import T,cap,cost,covered
 
 def transfer(r,e,d,j):

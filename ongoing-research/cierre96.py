@@ -1,4 +1,4 @@
-"""Eliminación de la caja de proyecciones (r,v,u), por dos fórmulas."""
+"""Exclude the projected box (r,v,u) with two formulas."""
 from colores import Q, stage, floor, price, read, require
 from auditar_colores import audit
 from itertools import product

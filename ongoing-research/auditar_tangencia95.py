@@ -1,4 +1,4 @@
-"""Contraste por intervalos de S con A y B fijados."""
+"""Check intervals of S for fixed A and B."""
 from auditar_coincidencias95 import audit,extra,limits,read,demand,F,n
 from math import lcm,ceil
 

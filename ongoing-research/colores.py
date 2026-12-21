@@ -1,4 +1,4 @@
-"""Verificación entera del acoplamiento por clases independientes."""
+"""Integer verification of the independent-class coupling."""
 import itertools as it
 from fractions import Fraction as Q
 from math import floor

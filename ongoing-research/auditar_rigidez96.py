@@ -1,4 +1,4 @@
-"""Recorrido directo de los topes, con la segunda implementación de los precios."""
+"""Direct cap enumeration with the second price implementation."""
 from auditar_colores import audit, read, demand, F
 from math import ceil, floor
 from functools import lru_cache

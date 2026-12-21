@@ -1,4 +1,4 @@
-"""Segundo cálculo. Solo comparte las listas de entrada y la convención de precios."""
+"""Second evaluation sharing the input lists and price convention."""
 from replay200 import groups, key, keys, labels, demand
 from itertools import product, permutations, combinations_with_replacement
 from fractions import Fraction as F

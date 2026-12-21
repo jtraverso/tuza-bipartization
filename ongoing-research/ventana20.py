@@ -1,4 +1,4 @@
-"""Poda por perfiles, sin generación de grafos. Python 3.10+."""
+"""Profile pruning without graph generation. Python 3.10+."""
 from functools import lru_cache
 from itertools import combinations
 from math import comb
@@ -48,7 +48,7 @@ def cap(n,r):
 
 @lru_cache(None)
 def paired(n,e,r):
-    # k parejas no adyacentes, resto clique. Basta un subconjunto por tamaño.
+    # The k nonedges leave a clique. One subset per size suffices.
     best=e
     for k in range(min(n//2,comb(n,2)-e)+1):
         l=n-2*k

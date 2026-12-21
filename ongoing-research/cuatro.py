@@ -1,10 +1,10 @@
-"""Comprobaciones escalares para el teorema de la parte libre."""
+"""Scalar checks for the dense-leave theorem."""
 from ventana20 import T, cap, cost
 
 def gaps(n):
     p=n-5
     M=(n-1)**2//4
-    # La rama de dos pentágonos se trata en la demostración.
+    # The written proof handles the two-pentagon case.
     yield M-3-(7+2*(n-7)+(n-7)**2//4)
     yield p*p//4-4-(p-1)**2//4-1+int(n==16)
     yield p*p//4-4-3*(p-3)

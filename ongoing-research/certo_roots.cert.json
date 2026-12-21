@@ -1,0 +1,33 @@
+{
+  "schema": 5,
+  "kind": "polynomial_nonneg",
+  "solver_free": true,
+  "note_key": "cert.note.polynomial_nonneg",
+  "note_args": {},
+  "note": "A polynomial >= 0 on a box, cut by a region: Bernstein coefficients on every leaf of a subdivision, with constant multipliers of the region's conditions -- or the point where it is negative.",
+  "provenance": {
+    "certo_version": "0.40.0",
+    "created": "2026-12-21T17:18:52+00:00",
+    "spec_path": "certo_roots.py",
+    "spec_sha256": "536c9f36b6013ee02810c27fe43827504fe8c546ef16d627282aa03f8161c5af"
+  },
+  "payload": {
+    "parameters": [
+      "x"
+    ],
+    "poly": {
+      "1": "80136653662655079/4512500000000000000",
+      "0": "80136653662655079/4512500000000000000"
+    },
+    "box": {
+      "x": [
+        "0",
+        "1"
+      ]
+    },
+    "region": {},
+    "title": "Smallest selected order-95 gap minus one fifth",
+    "holds": true,
+    "tree": null
+  }
+}

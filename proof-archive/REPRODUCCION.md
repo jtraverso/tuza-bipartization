@@ -1,50 +1,21 @@
-# Reproducción del descenso escrito 1167 → 1153
+# Reproducing the descent from 1,167 to 1,153
 
-El punto de partida es el resultado universal **1167**, commit
-`586c9b97f254673b85db7de24123afa74988a5d6` de `jtraverso/tuza`.
-La ventana nueva es **1153–1166**. Las catorce cartas pasaron ambos lectores
-racionales y `verificar_cierre.py` comprobó la cobertura completa: 140
-vértices, 38.453.520 comparaciones por lector y 945.796 pares residuales.
-El certificado completo es `resultado1153/CERTIFICADO-1153.json`.
-La formalización integral Lean permanece **OPEN**.
+The starting point was revision `586c9b97f254673b85db7de24123afa74988a5d6` of `jtraverso/tuza`. Two exact verifiers accepted the 14 certificates for orders 1,153–1,166. Each checked 38,453,520 combinations. The coverage check in `verificar_cierre.py` covered 140 vertices and 945,796 residual pairs. The resulting record is `resultado1153/CERTIFICADO-1153.json`.
 
-## Insumos y disposición
+## Inputs
 
-El paquete compacto conserva las rutas del árbol 1167. Las matrices grandes,
-las cartas físicas y los catálogos binarios se regeneran. Son necesarias las
-tres entradas históricas siguientes:
+Use a fresh extraction of the compact archive. Place all three [historical inputs](INPUTS.md) in `inputs/`. The compact tree for 1,167 is already included. Its original archive had SHA-256 `5dbbc9da4fbae5b0fb7149a09483e6c11fa2f2fb3cb3acc87ed7289619128038`. The directories `bootstrap/`, `pipeline/`, `descenso1167/`, `resultado1167/`, and `descenso1153/` share a root.
 
-| Archivo | SHA-256 |
-|---|---|
-| `Tuza_split_1420_reproduccion.zip` | `a9de5e4f13e05138d66413bf037cfeeb8b4714c20e5a018eaa1c27cd7e3fe04f` |
-| `Tuza_split_1240_suplemento.zip` | `a280c8b1f175ff3148939e1dd5158694ebcdbebc4b4ff3fd3133fc930b678630` |
-| `Tuza_split_1400_suplemento.zip` | `1b9a44491f8f1aae8eb5e199389ff192696cb0a0a86b5f65b9c7913aa82a2a49` |
-
-El árbol compacto 1167 procede del ZIP con SHA-256
-`5dbbc9da4fbae5b0fb7149a09483e6c11fa2f2fb3cb3acc87ed7289619128038`.
-Su contenido se incluye en el paquete integrado; ese ZIP no es un cuarto
-insumo. Todas las rutas son relativas a una raíz común con `bootstrap/`,
-`pipeline/`, `descenso1167/`, `resultado1167/` y `descenso1153/`.
-
-Se requieren Python 3.11 o posterior, NumPy y un compilador C++17. Las
-aserciones deben estar activadas. SciPy/HiGHS se usa sólo para buscar pesos;
-no interviene en la aceptación racional de candidatos ya archivados.
-
-## Preparación
-
-Desde una raíz nueva, colocar los tres ZIP en `inputs/` y ejecutar:
+Use Python 3.11 or later with assertions enabled, NumPy, and a C++17 compiler. SciPy and HiGHS were used to search for coefficients. Acceptance uses exact fractions, including domain checks and scaling factors.
 
 ```bash
 python3 -B bootstrap/reproducir_completo.py \
   --etapas fuentes autonomo columnas duplicados momentos semillas perfiles perfiles_medias mapas
 ```
 
-La preparación reconstruye catálogos, ambos lectores, columnas, mapas de
-colisión, momentos y perfiles medios/altos. No repite las búsquedas previas.
-Las cartas altas nuevas se apoyan en las aceptadas en 1167; sus semillas
-intermedias se regeneran en orden antes de instalar los precios nuevos.
+This rebuilds the catalogs, both verifiers, columns, collision maps, moments, and profiles. It regenerates the intermediate high-density seeds in order, starting with those for 1,167.
 
-## Coordinadores
+## Coordinating the checks
 
 ```bash
 python3 -B descenso1153/reproducir.py --plan
@@ -52,119 +23,41 @@ python3 -B descenso1153/reproducir.py --comprobar
 python3 -B descenso1153/reproducir.py
 ```
 
-`--comprobar` y la ejecución completa requieren los catorce candidatos
-aceptados. Fallan si faltan cartas. `--plan` muestra la secuencia sin escribir
-productos físicos. No declara que esa secuencia haya sido ejecutada de nuevo
-desde una raíz vacía.
+The plan lists operations without writing tables. The check and full run require all fourteen candidates. Use `--etapas` to select stages in dependency order. The coordinator restores the source before patching each verifier. Logs go to `reproduccion-logs/`.
 
-| Etapa | Operación |
+| Stage | Operation |
 |---|---|
-| `base` | Autentica las dependencias heredadas y los candidatos disponibles. |
-| `techo` | Repite 5.493 comprobaciones racionales; excluye 156 pares. |
-| `tablas` | Reconstruye los donantes y mezclas exigidos por las cartas aceptadas. |
-| `semillas` | Regenera las bases altas de 1167 y después las de 1153. |
-| `precios` | Repite las ejecuciones dirigidas y verifica las curvas basales. |
-| `curvas` | Reconstruye 13 tablas basales y los refuerzos seleccionados. |
-| `cartas` | Ejecuta 28 lectores físicos, con los topes/créditos de sus recibos. |
-| `cotejo` | Comprueba prefijo, bandas superiores y cobertura universal. |
+| base | Check inherited files and candidates. |
+| techo | Repeat 5,493 rational checks and exclude 156 pairs. |
+| tablas | Rebuild donor data and mixtures. |
+| semillas | Regenerate seeds for 1,167 and then 1,153. |
+| precios | Repeat the targeted runs and verify baseline curves. |
+| curvas | Rebuild 13 baseline tables and the selected refinements. |
+| cartas | Run 28 checks with the recorded caps and credits. |
+| cotejo | Verify the prefix, upper bands, and combined coverage. |
 
-El coordinador permite seleccionar etapas mediante `--etapas`, respetando
-sus dependencias. Restaura fuentes limpias de los lectores antes de aplicar
-los parches de cada carta. Los registros quedan en `reproduccion-logs/`.
+The 4,096 grid uses comparators 1153, 1162, 1169, 1170, 1176, 1179, 1183, 1537, 1546, and 1548. The 32,768 grid uses 1182 and 1183. The baseline comprises 9,348 rational inequalities. `auditoria/reproducir_refuerzos.py` regenerates extra moments, eight anchors, upper tables, and the cap and credit for 02b with comparator 1183. The attempted use of 1184 in 04 was rejected.
 
-## Curvas, topes y selección de versiones
+## Upper bands
 
-La malla 4096 utiliza los comparadores 1153, 1162, 1169, 1170, 1176, 1179,
-1183, 1537, 1546 y 1548. La malla 32768 utiliza 1182 y 1183. Los doce casos
-basales conservan 9.348 desigualdades racionales y trece tablas físicas.
-
-`auditoria/reproducir_refuerzos.py` reproduce, sin búsqueda, los momentos
-adicionales, las ocho anclas, sus tablas altas y el nuevo tope/crédito de
-02b con comparador 1183. La opción `--with-anclas10` incluye las dos anclas
-adicionales si sus recibos ya están disponibles. Los recibos de cada carta
-determinan la versión consumida; el crédito completo sustituye al anterior
-del mismo perfil, sin aplicar de nuevo el descuento uniforme.
+The historical five-certificate run leaves 04 open. Its inputs are listed in `altas/ARCHIVOS-ACEPTACION-PARCIAL.json`.
 
 ```bash
 python3 -B descenso1153/auditoria/reproducir_refuerzos.py --plan
 python3 -B descenso1153/auditoria/reproducir_refuerzos.py --with-anclas10
 ```
 
-Los generadores por bloques y por ciclos deben coincidir en las 274.668
-entradas de cada tabla. En 02b, el cambio de tope exige el certificado de
-los seis vértices y la mezcla física exacta. El intento de usar 1184 en 04
-se archiva como descartado y no forma parte de la reproducción aceptada.
-
-## Alcance de los verificadores
-
-`verificar_parcial.py` conserva el checkpoint histórico de trece cartas.
-`verificar_cierre.py` produjo el certificado universal al comprobar las
-catorce cartas positivas y la cobertura de todos los pares.
-La comprobación ligera de registros no sustituye la reconstrucción de las
-tablas ni los lectores físicos.
-
-Las variantes nuevas de estrellas se mantienen aisladas en
-`estrellas_positivas/` y `estrellas_ahlswede_katona/`. El lector exige el
-instalador y su certificado explícitos. La variante AK exige además
-`--star-upper`, comprueba los dos recuentos del máximo de grados al cuadrado
-y todos los pares enteros de su recibo. El teorema extremal de 1978 es una
-dependencia matemática publicada; las enumeraciones no lo vuelven a probar.
-02b utiliza tres estrellas positivas AK y una escala física común de
-4506271/4395771. Sus dos lectores exactos aceptan seis vértices. Las demás
-familias de búsqueda sólo se incorporan si sus coeficientes son activos en
-un candidato que ha pasado ambas lecturas.
-
-El lector independiente de 02b requiere `altas/factorizar_ocho.py`. Este
-parche extrae el máximo divisor común de los pesos de las filas de ocho
-posiciones antes del producto int64, conserva la guarda de desbordamiento
-para los pesos reducidos y recupera el factor con enteros arbitrarios.
-`altas/controles_ocho/` conserva las fuentes antes/después, el insumo íntegro
-y 819 igualdades exactas a escala uno, más 819 tras multiplicar por 4395771.
-La salida completa coincide con la del lector primario sin ese parche.
-
-El coordinador alto conserva la reproducción del checkpoint de cinco cartas:
+Run the full six-certificate verification as follows.
 
 ```bash
 python3 -B descenso1153/altas/reproducir_altas.py --parcial --plan
 python3 -B descenso1153/altas/reproducir_altas.py --parcial --ejecutar
 ```
 
-`altas/ARCHIVOS-ACEPTACION-PARCIAL.json` fija los archivos pequeños necesarios
-para esa aceptación, incluidos los registros exactos y los controles del
-parche. La modalidad parcial conserva el estado histórico con 04 abierta.
-La aceptación completa se reproduce con:
+`altas/ARCHIVOS-ACEPTACION.json` authenticates 85 files. `altas/REPRODUCCION-COMPLETA.plan` lists the twelve exact runs. The coordinator passed its dependency check. A plan or a record check alone does not establish a fresh reconstruction from raw data.
 
-```bash
-python3 -B descenso1153/altas/reproducir_altas.py --plan
-python3 -B descenso1153/altas/reproducir_altas.py --ejecutar
-```
+The star inequalities are in `estrellas_positivas/` and `estrellas_ahlswede_katona/`. Each requires its installer and certificate. The latter also requires `--star-upper` and checks both formulas for the maximum sum of squared degrees and every recorded integer pair. The 1978 extremal theorem is an external input. Certificate 02b uses three positive star terms and the scale $4506271/4395771$. Both verifiers accepted six vertices. The independent verifier factors out the gcd before forming the 64-bit product and restores it in arbitrary precision. `altas/controles_ocho/` contains both sources, the input, and 819 equalities at each of the scales 1 and 4395771. The patch is `altas/factorizar_ocho.py`.
 
-`altas/ARCHIVOS-ACEPTACION.json` autentica los 85 archivos de la aceptación
-completa de las seis cartas altas. `altas/REPRODUCCION-COMPLETA.plan`
-conserva los doce comandos de lectura exacta. El comprobador de dependencias
-del coordinador general también pasó; no se declara una nueva ejecución
-integral desde una raíz vacía.
+For 04, see `intercambio30/` and `mezcla_orden/`. At each order the same rational mixture applies to every type. The donor was `j1225i30d-ordp05`, with scales $104586089/100000000$ and $257740433/250000000$ for cut5 on the common grid 500000000. The 19 vertices had minimum margin approximately $5.0270718319719875\cdot10^{-8}$. The two unused families in `estrellas23_acopladas/` were removed after 549,336 exact comparisons.
 
-Los refuerzos usados en 04 se reproducen desde `intercambio30/` y
-`mezcla_orden/`. La receta racional de esta última carpeta se conserva antes
-de tabular: cada orden usa la misma mezcla en todos los tipos. La carta
-final utiliza el donante `j1225i30d-ordp05`, la escala física
-104586089/100000000 y la escala cut5 257740433/250000000. La malla entera
-común es 500000000. Ambos lectores aceptaron sus 19 vértices con mínimo
-exacto positivo, aproximadamente 5,0270718319719875e-8.
-
-La variante de momentos acoplados se encuentra en `estrellas23_acopladas/`.
-Las familias `cinco_estrella3` y `cinco_estrella23` tuvieron coeficientes cero
-en la solución final; se retiraron del candidato canónico tras comprobar
-549.336 igualdades exactas. Se conservan como herramientas de investigación.
-
-La búsqueda flotante propone coeficientes. Un estado del optimizador, una
-mejora media de crédito o un error numérico de HiGHS no certifican una banda.
-Los candidatos finales se redondean a enteros y se releen con fracciones
-exactas. Las proporciones físicas, las huellas y los dominios son parte de
-la aceptación.
-
-El antecesor residual fuerte desde 1167, el prefijo histórico desde 896 y
-la existencia publicada de los diseños siguen siendo dependencias. La
-formalización integral **Lean permanece OPEN**. No hay publicación ni
-freeze formal de este trabajo.
+The proof retains the earlier residual bound from 1,167, the historical prefix from 896, and the published design existence results. Full Lean verification remains open. See the [original replay record](https://github.com/jtraverso/tuza-bipartization/blob/5e622fd8f8833d179fcc12dd3163e7c7cc8def83/proof-archive/REPRODUCCION.md).
