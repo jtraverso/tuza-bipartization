@@ -64,23 +64,23 @@ If there is one $B$ base and there are at least two $A$ bases, take an $A$ base 
 
 The leave vertex required above can also be found without knowing a maximum packing. This uses a bound valid at any order. Let $d=d_J(v)$ and let $\Delta$ be the maximum degree of the complement of $J[N_J(v)]$. Among maximum packings, minimize the leave degree $t$ at $v$. Then, if $t\ge2$,
 $$
- t(d-2\Delta-1)\le 2r-d.
+ t(d-2\Delta+t-3)\le 2r-d.
  \tag{1}
 $$
 
 To prove this, fix the triangles of the chosen packing that avoid $v$. On $N_J(v)$ let $L$ have the edges of $J$ that these fixed triangles do not use. The triangles through $v$ give a maximum matching of $L$, of size $(d-t)/2$. Let $S$ be its unmatched set. The set $S$ is independent in $J$, since any edge of $J[S]$ either augments the matching directly or permits replacing one triangle outside $v$ by one through $v$. The latter would preserve the size of the packing and lower $t$.
 
-Fix distinct $u,w\in S$. Each neighbor $y$ of $u$ in $L$ is matched, say to $y'$. Exchange $yy'$ for $uy$ to expose $y'$ alongside $w$ without changing $t$. By the same argument $w$ is nonadjacent in $J$ both to $y'$ and to $u$. The partners $y'$ are distinct as $y$ varies. Hence $d_L(u)\le\Delta-1$. Since $d_{J[N_J(v)]}(u)\ge d-1-\Delta$, each member of $S$ is incident with at least $d-2\Delta$ edges used by triangles outside $v$.
+Fix distinct $u,w\in S$. Each neighbor $y$ of $u$ in $L$ is matched, say to $y'$. Exchange $yy'$ for $uy$ to expose $y'$ alongside $w$ without changing $t$. By the same argument $w$ is nonadjacent in $J$ to the newly exposed partner. The partners are distinct as $y$ varies and lie outside $S$. In addition $w$ has the $t-1$ nonneighbors in $S-\{w\}$. Hence $d_L(u)\le\Delta-t+1$. Since $d_{J[N_J(v)]}(u)\ge d-1-\Delta$, each member of $S$ is incident with at least $d-2\Delta+t-2$ edges used by triangles outside $v$.
 
 No triangle can meet two members of $S$, so each triangle outside $v$ covers at most two of those incidences. Summing yields
 $$
- t(d-2\Delta)\le 2\left(r-\frac{d-t}{2}\right),
+ t(d-2\Delta+t-2)\le 2\left(r-\frac{d-t}{2}\right),
 $$
 which is (1). In particular, if $d>2\Delta+1$ and $3d>2r+4\Delta+2$, a maximum packing can be chosen with leave degree at most one at $v$. For $r=6$ this settles order seventeen whenever there is a vertex of degree at least eight whose neighborhood omits at most two neighbors per vertex. The criterion on the neighborhood does not require a simplicial vertex or odd degree.
 
 One can replace $2\Delta$ by the largest sum of complement degrees on a nonedge of $J[N_J(v)]$. Indeed for $u,w\in S$ the bound on $d_L(u)$ uses only the complement degree at $w$, while the lower bound on $d_{J[N_J(v)]}(u)$ uses only the one at $u$. These two vertices are nonadjacent in $J$.
 
-The same inequality forces $t\le2$ when $d>2\Delta+1$ and $4d>2r+6\Delta+3$. Thus for six packed triangles at order seventeen with at least 76 edges, it also suffices to find a vertex of degree at least nine whose neighborhood omits at most three neighbors per vertex.
+The same inequality forces $t\le2$ when $d>2\Delta$ and $4d>2r+6\Delta$. Thus for six packed triangles at order seventeen with at least 76 edges, it also suffices to find a vertex of degree at least eight whose neighborhood omits at most three neighbors per vertex.
 
 ## One more edge of deficit when all pentagon contacts are present
 
