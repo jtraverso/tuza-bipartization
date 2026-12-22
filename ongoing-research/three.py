@@ -34,11 +34,15 @@ def patterns():
 def three(rec,n,q):
     c,v,flags,aux=rec
     active=[]
+    balanced=[]
     cuts={}
     squares={}
     cost={}
     base=[]
     for flag in flags:
+        if flag[0]==9:
+            balanced.append(flag)
+            continue
         if flag[0]==8:
             active.append(flag)
             continue
@@ -60,6 +64,11 @@ def three(rec,n,q):
     else:
         den=1
         extra=[(0,0)]*len(patterns())
+    if balanced:
+        from balanced_pairs import balanced_values
+        other,other_den=balanced_values(balanced,n)
+        extra=[(a*other_den+b*den,c+d) for (a,c),(b,d) in zip(extra,other)]
+        den*=other_den
 
     def lift(values,n):
         from diagonal import kernel

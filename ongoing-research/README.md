@@ -116,3 +116,5 @@ certo verify certo_parejas95.cert.json --spec certo_parejas95.py --complete
 Certo checks scalar polynomial claims. For the earlier Bernstein polynomials, nonnegativity alone does not certify the signs of all coefficients. The arithmetic verifiers check the separate inequalities and the domain coverage. The included Lean files address auxiliary lemmas.
 
 [Checksums](SHA256SUMS.txt) · [Preprint and release materials](../README.md) · [Original release](https://github.com/jtraverso/tuza-bipartization/tree/v1.0)
+
+[Balanced random counts](BALANCED-CUT.md) give a further five-vertex cut comparison with two exact examples at order 78.
