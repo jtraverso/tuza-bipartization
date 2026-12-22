@@ -7,6 +7,7 @@ The [adaptive pruning argument](PODA80.md) reduces the low-packing range to a bi
 | 17 through 19 | $r\le 2$ |
 | 20 through 83 | $r\le\lfloor 0.0085n^2\rfloor$ |
 | 31 through 83 | $r\le\lfloor 0.01n^2\rfloor$ |
+| 56 through 80 | $r\le\lfloor 0.0106n^2\rfloor$ |
 
 These are portions of the intermediate range. The universal cutoff requires a proof in the higher packing ranges as well.
 
@@ -162,6 +163,33 @@ $$
 This can be combined with (2). It applies to the earlier
 one-budget estimate and to each split of the budgets between the
 two groups.
+
+## Excluding a degree assignment using the old free edges
+
+In a group placed opposite a core side of size $c$, a deleted
+vertex whose old across degree exceeds $c/2$ cannot be adjacent
+in the original free graph to another such vertex in the group.
+Their across neighborhoods intersect and would give a triangle.
+To make a vertex's old across degree at most $\lfloor c/2\rfloor$
+requires at least $\max(0,D_i-\lfloor c/2\rfloor)$ units of
+degree loss including its placed edges. The same statement holds
+for the adjusted allowances and their smaller budget. Sorting
+these costs bounds how many vertices can have low across degree.
+The remaining vertices in the group form an independent set
+in the original free graph on the deleted block.
+
+If a triangle-free graph on $k$ vertices has an independent set
+of size $h\ge k/2$, it has at most $h(k-h)$ edges. To see this,
+let $x_i$ count the nonneighbors in the independent set of a
+vertex on the complement. An edge $ij$ of the complement
+requires $x_i+x_j\ge h$. Summing over those edges bounds their
+number by $\sum_i x_i$, since every complement degree is at
+most $k-h-1\le h$. The cross edges number $h(k-h)-\sum_i x_i$.
+
+In a split of the degree budget, if either group forces an
+independent set of size $h>k/2$ and $E_0>h(k-h)$, that split
+is impossible. This test lets the checker use a large value of
+$E_0$ as a restriction on the deleted neighborhoods.
 
 The final comparison is $C+W\le r$. All other pruning and restoration conditions are the same as before. The checker invokes the new estimates on a state left open by the earlier estimates. It enumerates only degree allowances and budgets. Run from this directory with standard-library Python.
 

@@ -134,6 +134,17 @@ def core_triangle_pairs(limits, across, loss, core_degree):
     return comb(count,2)
 
 
+def minimum_independent(limits, across, loss):
+    """Count vertices forced to have more than half of the opposite core."""
+    low=0
+    for allowance in limits:
+        loss-=max(0,allowance-across//2)
+        if loss<0:
+            break
+        low+=1
+    return len(limits)-low
+
+
 def split_cost(limits, large, small, missing, budget, old_edges, packing, pair_cap, cap, core_degree):
     """Return true if each assignment and split can pay for the extension."""
     k=len(limits)
@@ -167,8 +178,13 @@ def split_cost(limits, large, small, missing, budget, old_edges, packing, pair_c
                 continue
             heavy=core_triangle_pairs(one,large,used+min(cap,C1),core_degree)
             heavy+=core_triangle_pairs(two,small,rem+min(cap,C2),core_degree)
-            if C+pairs+min(pairs,heavy)>packing:
-                return False
+            if C+pairs+min(pairs,heavy)<=packing:
+                continue
+            independent=max(minimum_independent(one,large,used+min(cap,C1)),
+                            minimum_independent(two,small,rem+min(cap,C2)))
+            if 2*independent>k and old_edges>independent*(k-independent):
+                continue
+            return False
     return True
 
 
@@ -187,3 +203,11 @@ if __name__ == "__main__":
                 check(order, packing, blocks=True)
                 profiles += 1
         print(first, 83, numerator, profiles, "PASS", flush=True)
+
+
+    extra_profiles=0
+    for order in range(56,81):
+        for packing in range(order**2//100+1,10600*order**2//1000000+1):
+            check(order,packing,blocks=True)
+            extra_profiles+=1
+    print(56,80,10600,extra_profiles,"additional profiles PASS",flush=True)
