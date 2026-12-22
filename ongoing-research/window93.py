@@ -6,7 +6,7 @@ from math import ceil, floor
 from collections import Counter
 import sys
 n=int(sys.argv[1]) if __name__=='__main__' and len(sys.argv)==2 else 93
-require(n in (80,81,82,83,84,85,86,87,88,89,90,91,92,93))
+require(n in (79,80,81,82,83,84,85,86,87,88,89,90,91,92,93))
 N=n*n
 mu=Q(43,100)
 R=Q(85395,100000)-Q(932,1000)/(mu*n)
@@ -127,7 +127,7 @@ if n<=87:
             records=json.load(stream)
     else:
         records=read('dual%d.json'%n)
-    require(len(state)=={87:4028,86:4398,85:4594,84:4929,83:5429,82:5732,81:5886,80:6157}[n])
+    require(len(state)=={87:4028,86:4398,85:4594,84:4929,83:5429,82:5732,81:5886,80:6157,79:6568}[n])
     from integer_movement import witness_factory
     integer_bound=witness_factory(n) if n<=85 else None
     left=list(project(n,initial,sig,bank,state,records,integer_bound))

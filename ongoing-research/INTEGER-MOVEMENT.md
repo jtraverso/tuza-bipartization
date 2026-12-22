@@ -1,6 +1,6 @@
 # Integer witness bounds for the opening argument
 
-The [paired movement bound](PAIRING.md) can be applied at any of several tangents. Fix $n$ between 80 and 90, put $N=n^2$, and write $m=e-r$. Let $u$ be the number of opened packed triangles after the last round and $k=r-u$ the number retained. The three witness classes have integer counts $A,B,S$, with $A+B+S\le k$. The witness total is $W=3A+2B+S$. For each $\mu\in[0.4,0.46]$ we have
+The [paired movement bound](PAIRING.md) can be applied at any of several tangents. Fix $n$ between 77 and 90, put $N=n^2$, and write $m=e-r$. Let $u$ be the number of opened packed triangles after the last round and $k=r-u$ the number retained. The three witness classes have integer counts $A,B,S$, with $A+B+S\le k$. The witness total is $W=3A+2B+S$. For each $\mu\in[0.4,0.46]$ we have
 $$
  PA+QB+RS\le F-2u,\qquad
  F=\frac{m-r-1}{4\mu}+\frac{\mu N}{4}-m+2r,
@@ -24,6 +24,6 @@ For every tangent, $W_\mu(u+1)\ge W_\mu(u)-4$ when $u<r$. If $W_\mu(u)\le4$ this
 $$
  P\ge2,\qquad 2Q\ge2,\qquad Q+R\ge2,\qquad 3R\ge2 .
 $$
-All coefficient inequalities used in this note follow at once from $0<1/(\mu n)\le1/32$. The operation decreases the witness budget by at least two and the number of places by at least one, as required. Taking the minimum over tangents preserves the inequality. In particular $W(u)+5u$ remains nondecreasing, which is the hypothesis of the [monotone reduction](WINDOW86.md).
+All coefficient inequalities used in this note follow at once from $0<1/(\mu n)\le1/30$. The operation decreases the witness budget by at least two and the number of places by at least one, as required. Taking the minimum over tangents preserves the inequality. In particular $W(u)+5u$ remains nondecreasing, which is the hypothesis of the [monotone reduction](WINDOW86.md).
 
 The bound is independent of the choice of local certificates. Its proof gives a stronger inequality available for further descent.
