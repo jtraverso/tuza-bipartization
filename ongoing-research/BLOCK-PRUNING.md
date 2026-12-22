@@ -4,15 +4,56 @@ The [adaptive pruning argument](PODA80.md) reduces the low-packing range to a bi
 
 | Orders checked | Sufficient range of packing numbers |
 |---|---:|
-| 20 through 83 | $r\le\lfloor 0.004n^2\rfloor$ |
-| 23 through 83 | $r\le\lfloor 0.005n^2\rfloor$ |
-| 28 through 83 | $r\le\lfloor 0.0055n^2\rfloor$ |
-| 31 through 83 | $r\le\lfloor 0.0065n^2\rfloor$ |
-| 36 through 83 | $r\le\lfloor 0.007n^2\rfloor$ |
-| 44 through 83 | $r\le\lfloor 0.0075n^2\rfloor$ |
-| 48 through 83 | $r\le\lfloor 0.008n^2\rfloor$ |
+| 20 through 83 | $r\le\lfloor 0.0085n^2\rfloor$ |
+| 36 through 83 | $r\le\lfloor 0.009n^2\rfloor$ |
+| 60 through 83 | $r\le\lfloor 0.0095n^2\rfloor$ |
+| 75 through 83 | $r\le\lfloor 0.01n^2\rfloor$ |
 
 These are portions of the intermediate range. The universal cutoff requires a proof in the higher packing ranges as well.
+
+## Restoring the bipartite core
+
+Let $H$ have $m$ vertices and minimum degree at least $d_*$. In the
+temporary second pruning, remove vertices of degree at most two
+fifths of the current order. Let the resulting graph $H'$ have order
+$v$ and at least $L$ edges. It is bipartite by the shortest odd cycle
+argument in [the pruning proof](DESCENSO128.md). Its larger side has
+size at most $a(v,L)$, and it misses at most $M'=\lfloor v^2/4\rfloor-L$
+cross edges. Every removed vertex has at least $d_*-(m-v)$ neighbors
+in $H'$.
+
+Suppose such a vertex has neighbors on both sides of $H'$. Choosing one
+on each side rules out their disjoint neighborhoods in $H'$, since
+the original free graph is triangle-free. Both chosen neighbors have
+degree greater than $2v/5$ in $H'$, so the removed vertex has fewer
+than $v/5$ neighbors there. There is also a bound from the missing
+cross pairs. If the removed vertex has $s,t\ge1$ neighbors on the
+two sides, then $st\le M'$ and $s+t\le st+1$. Thus one can place every
+removed vertex opposite its neighbors in $H'$ as soon as
+$$
+ d_*-(m-v)\ge \min\{\lfloor v/5\rfloor+1,M'+2\}.
+$$
+
+To rule out an edge between two restored vertices on the same side,
+use their adjacency. Their neighborhoods among the removed vertices
+are disjoint, so together they have at least $2d_*-(m-v)$
+neighbors in $H'$, counted with multiplicity. Their neighborhoods in
+$H'$ are disjoint as well, by triangle-freeness. This contradicts
+$2d_*-(m-v)>a(v,L)$, since both neighborhoods are in the same side.
+This joint inequality is weaker than requiring each restored vertex
+to see more than half of the opposite side. The restored core is
+connected, since $H'$ is connected and each restored vertex sees it.
+
+We open packed triangles with three common neighbors on a side.
+[Hicks's one-round opening lemma](https://hexagonmath.org/pdf/2612.03200v1#page=11)
+then keeps the enlarged free graph triangle-free. In $H$, two vertices
+on the same side have at least $2d_*-a$ common neighbors, where $a$
+bounds the larger side. They also have at least $c-M$ common neighbors
+when their opposite side has size $c$ and the core misses $M$ cross
+edges. For each feasible size of the larger side we use the better
+bound and require at least three. Consequently an intact packed side
+has at most two common neighbors in the original free graph.
+The estimates below use this value.
 
 ## The integer cost of one placement
 
@@ -26,13 +67,13 @@ Thus, for a given budget on $\sum_i g_i$, a finite dynamic program bounds $\sum_
 
 ## Deficits imposed by bad pairs
 
-Let $P$ consist of the internal free edges among the deleted vertices and one deleted pair from every monochromatic intact triangle. These pairs are distinct. Let $C$ bound the total placement cost, $a$ bound either side of the core, and $G$ bound $\sum g_i$. For an edge $ij$ of $P$, the two deleted vertices were placed on the same side. In the **original** free graph they have at most three common neighbors in the opposite core part. A free edge has no such common neighbor even in the enlarged free graph. A pair from an intact triangle has at most three in the original free graph, since four would have opened the triangle. Each vertex has at least $D_i-g_i-s_i$ original free neighbors across the cut. Inclusion and exclusion therefore gives
+Let $P$ consist of the internal free edges among the deleted vertices and one deleted pair from every monochromatic intact triangle. These pairs are distinct. Let $C$ bound the total placement cost, $a$ bound either side of the core, and $G$ bound $\sum g_i$. For an edge $ij$ of $P$, the two deleted vertices were placed on the same side. In the **original** free graph they have at most two common neighbors in the opposite core part. A free edge has no such common neighbor even in the enlarged free graph. A pair from an intact triangle has at most two in the original free graph, since three would have opened the triangle. Each vertex has at least $D_i-g_i-s_i$ original free neighbors across the cut. Inclusion and exclusion therefore gives
 $$
- (g_i+s_i)+(g_j+s_j)\ge D_i+D_j-a-3 .
+ (g_i+s_i)+(g_j+s_j)\ge D_i+D_j-a-2 .
  \tag{1}
 $$
 
-Take a subset of $q$ deleted vertices whose allowances are all at least $d$. When $2d-a-3>0$, equation (1) gives a fractional vertex cover on its induced subgraph of $P$, of weight at most $(G+\min(C,q\lfloor\sqrt M\rfloor))/(2d-a-3)$. It can be rounded to weights $0,1/2,1$ with no increase in total weight. In fact first clamp the fractional weights to $[0,1]$, choose $\theta$ uniformly in $(0,1/2)$, assign zero below $\theta$, one above $1-\theta$, and one half between them. Every edge remains covered and the expected weight of each vertex equals its fractional weight. With $u$ vertices of weight one and $v$ of weight one half, the eligible pairs number at most $u(q-u)+\binom u2+\binom v2$. The checker uses each suffix of the sorted list of allowances in this argument.
+Take a subset of $q$ deleted vertices whose allowances are all at least $d$. When $2d-a-2>0$, equation (1) gives a fractional vertex cover on its induced subgraph of $P$, of weight at most $(G+\min(C,q\lfloor\sqrt M\rfloor))/(2d-a-2)$. It can be rounded to weights $0,1/2,1$ with no increase in total weight. In fact first clamp the fractional weights to $[0,1]$, choose $\theta$ uniformly in $(0,1/2)$, assign zero below $\theta$, one above $1-\theta$, and one half between them. Every edge remains covered and the expected weight of each vertex equals its fractional weight. With $u$ vertices of weight one and $v$ of weight one half, the eligible pairs number at most $u(q-u)+\binom u2+\binom v2$. The checker uses each suffix of the sorted list of allowances in this argument.
 
 Now count $E_0$ original free edges with both endpoints in the deleted set. Orient them from the vertex deleted first to the vertex deleted later. If $h_i$ is the outdegree of $i$ in this orientation, then $\sum h_i=E_0$, $h_i\le\min(E_0,k-i)$ when positions start at one, and $h_i\le g_i$. The last inequality holds because the recorded allowance at deletion also included those later neighbors. The actual unused degree budget is
 $$
@@ -49,7 +90,7 @@ $$
 $$
 Indeed only the pairs charged to monochromatic triangles can contribute two units. The other pairs contribute at most one.
 
-When the loss budget is small, the checker sharpens $K$ by enumerating sorted lists of integer lower bounds on the across degrees. Suppose the allowances are $b_i$ and their possible losses sum to at most $g$. After decreasing the bounds further if needed, the list sums to $\sum b_i-g$. Sorting it gives a list componentwise bounded by the sorted allowances, since such a pairing existed before sorting. All eligible pairs have the sum of their bounds at most $a+3$. For this threshold graph, any side with $l$ vertices meets at least the sum of its $l$ smallest degrees minus $l(l-1)$ crossing edges. Use this in (2) when it improves the bound. Skipping this enumeration when the composition count is large preserves the preceding upper bound.
+When the loss budget is small, the checker sharpens $K$ by enumerating sorted lists of integer lower bounds on the across degrees. Suppose the allowances are $b_i$ and their possible losses sum to at most $g$. After decreasing the bounds further if needed, the list sums to $\sum b_i-g$. Sorting it gives a list componentwise bounded by the sorted allowances, since such a pairing existed before sorting. All eligible pairs have the sum of their bounds at most $a+2$. For this threshold graph, any side with $l$ vertices meets at least the sum of its $l$ smallest degrees minus $l(l-1)$ crossing edges. Use this in (2) when it improves the bound. Skipping this enumeration when the composition count is large preserves the preceding upper bound.
 
 ## Keeping the two sides of the core separate
 
@@ -78,13 +119,13 @@ assignments of the deleted vertices and splits of an integer budget.
 Write $d_*$ for the minimum degree guaranteed in the pruned core.
 If an intact monochromatic triangle has two deleted vertices and one
 core vertex $z$, let $c$ be the size of the opposite core side.
-Each of its deleted vertices has at most three common original free
+Each of its deleted vertices has at most two common original free
 neighbors with $z$, and $z$ has at least $d_*$ such neighbors
 on the opposite side. Hence each deleted vertex of the triangle
-has at most $c+3-d_*$ original free neighbors across the cut.
+has at most $c+2-d_*$ original free neighbors across the cut.
 In the notation of (1), this requires
 $$
- g_i+s_i\ge \max(0,D_i-c-3+d_*) .
+ g_i+s_i\ge \max(0,D_i-c-2+d_*) .
 $$
 For each of the two groups in the side-budget test, sort these
 individual costs and pay for as many vertices as the group's loss
@@ -111,3 +152,34 @@ The final comparison is $C+W\le r$. All other pruning and restoration conditions
 ~~~console
 python -B block_pruning.py
 ~~~
+
+## Applying the same bound after earlier openings
+
+The running packing budget in the checker can count the triangles
+remaining intact rather than all packed triangles. Fix a maximum
+packing of size $r$ and use the [threshold-twelve and threshold-six
+openings](DESCENSO128.md). If they opened $v$ triangles, the free graph
+just before the threshold-three opening has
+$$
+ e(J)-3r+2v=(e(J)-r)-2(r-v)
+$$
+edges. It is triangle-free. It also permits six simultaneous free-edge
+requests retaining the other packed triangles, which suffices for the
+threshold-three opening on any pruned core. The same argument applies
+if this preliminary free graph is obtained by a single threshold-six
+opening from the original leave.
+
+Put $q=r-v$. Use $q$ as the argument of the pruning checker. Its starting
+edge lower bound follows from $e(J)-r>\binom n2/2$. The core and the
+extension calculations concern this new free graph and the still-intact
+triangles. In the cut count every previously opened triangle contributes
+at most one unit for its reserved base. All its arms have already been
+included in the free graph. Thus the baseline remains $r$ and the
+checker bounds the extra cost by $q$. In each verified range above,
+$$
+ q=r-v\quad\Longrightarrow\quad b(J)\le r+q=2r-v .
+$$
+Here the range tests $q$ at the actual order. They may therefore apply
+to a larger original packing if enough early pieces open. To turn
+this into an all-orders bound would require a lower estimate on $v$
+for the still-uncovered profiles.

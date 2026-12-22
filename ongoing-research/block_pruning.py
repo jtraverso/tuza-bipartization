@@ -30,7 +30,7 @@ def bad_pair_bound(limits,large_side,budget,placement,per_vertex):
     best=all_pairs
     for index,threshold in enumerate(D):
         count=k-index
-        need=2*threshold-large_side-3
+        need=2*threshold-large_side-2
         if need<=0 or count<2:
             continue
         # Half units in the rounded cover. Each selected 1 costs two units.
@@ -70,7 +70,7 @@ def refine_caps(caps,loss,large_side,K,old_edges):
         if i==k:
             if rest:
                 return
-            degrees=sorted(sum(s+t<=large_side+3 for j,t in enumerate(root) if j!=i)
+            degrees=sorted(sum(s+t<=large_side+2 for j,t in enumerate(root) if j!=i)
                            for i,s in enumerate(root))
             edges=sum(degrees)//2
             best=max(best,weighted_bound(k,all_pairs,min(K,edges),old_edges,
@@ -127,7 +127,7 @@ def core_triangle_pairs(limits, across, loss, core_degree):
     """Count pairs that can join a core vertex in a monochromatic triangle."""
     count=0
     for allowance in sorted(limits):
-        loss-=max(0,allowance-across-3+core_degree)
+        loss-=max(0,allowance-across-2+core_degree)
         if loss<0:
             break
         count+=1
@@ -175,7 +175,7 @@ def split_cost(limits, large, small, missing, budget, old_edges, packing, pair_c
 if __name__ == "__main__":
     from poda80 import check
 
-    for first, numerator in ((20, 4000), (23, 5000), (28, 5500), (31, 6500), (36, 7000), (44, 7500), (48, 8000)):
+    for first, numerator in ((20, 8500), (36, 9000), (60, 9500), (75, 10000)):
         profiles = 0
         for order in range(first, 84):
             for packing in range(numerator * order ** 2 // 10 ** 6 + 1):

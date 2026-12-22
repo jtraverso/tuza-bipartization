@@ -18,19 +18,35 @@ def check(n,r,*,blocks=False):
     limits=[]
     start=n*(n-1)//4+1-2*r
     checks=0
+    reports=3 if blocks else 4
     for k in range(n+1):
         m=n-k
         lower=start-sum(limits)
         if 4*lower>m*m:
             return k-1,checks
         require(lower>0 and m>0)
-        d=(larger(m,lower)+5)//2
+        large=larger(m,lower)
+        if blocks:
+            # A pair misses at most the total number of absent cross edges.
+            d=max([1]+[(a+4)//2 for a in range((m+1)//2,large+1)
+                       if m-a-(a*(m-a)-lower)<reports])
+        else:
+            d=(large+5)//2
         v,L=m,lower
         while 0<4*L<=v*v:
-            d=max(d,m-v+1+max(v//5,larger(v,L)//2))
+            a=larger(v,L)
+            if blocks:
+                missing=v*v//4-L
+                d=max(d,m-v+min(v//5+1,missing+2),(a+m-v)//2+1)
+            else:
+                d=max(d,m-v+1+max(v//5,a//2))
             L-=2*v//5
             v-=1
-        require(2*d-larger(m,lower)>=4)
+        if blocks:
+            require(all(max(2*d-a,m-a-(a*(m-a)-lower))>=reports
+                        for a in range((m+1)//2,large+1)))
+        else:
+            require(2*d-large>=reports)
         if k:
             B=m*m//4-lower
             a=larger(m,lower)
@@ -59,7 +75,7 @@ def check(n,r,*,blocks=False):
                         if cap+2*pairs-E0<=r:continue
                         K=pairs
                         for u in range(2,k+1):
-                            if sum(sorted(limits)[:u])-G-min(u*z,cap)>a+3*u*(u-1)//2:
+                            if sum(sorted(limits)[:u])-G-min(u*z,cap)>a+(reports-1)*u*(u-1)//2:
                                 h=u-1
                                 K=pairs-sum((k+j)//h*((k+j)//h-1)//2 for j in range(h))
                                 break
@@ -79,7 +95,10 @@ def check(n,r,*,blocks=False):
                 break
             require(lower>0)
             a=larger(v,lower)
-            require(5*(d-m+v)>v and 2*(d-m+v)>a)
+            if blocks:
+                require(d-m+v>=min(v//5+1,v*v//4-lower+2) and 2*d-m+v>a)
+            else:
+                require(5*(d-m+v)>v and 2*(d-m+v)>a)
             checks+=1
             lower-=2*v//5
         else:
