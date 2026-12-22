@@ -1,10 +1,10 @@
-# Ongoing research · Bipartization from order 79
+# Ongoing research · Bipartization from order 78
 
 **Juan Pablo Traverso Gianini**
 
 For a finite simple graph $J$ on $n$ vertices let $e$ count edges, $r$ be the maximum number of edge-disjoint triangles, and $b$ the minimum number of edges whose deletion makes $J$ bipartite. The current sufficient bound is
 $$
-n\ge79,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r.
+n\ge78,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r.
 $$
 
 The [published preprint](https://doi.org/10.5281/zenodo.25457087) proves this implication from order 1,153. The subsequent research uses results of [Hicks, version 1](https://hexagonmath.org/pdf/2612.03200v1), written proofs, and exact computation. Lemma 4 of the preprint gives a split-graph corollary. The [Palomar entry](https://delphi.science/r/palomar/PALOMAR-2026-12-04-000062) covers the earlier asymptotic theorem. The explicit bounds have no complete Lean proof.
@@ -36,7 +36,8 @@ Adding isolated vertices preserves $e,r,b$. Work at the largest order still sati
 | 82 | [Proof](WINDOW82.md) · [469 exact records](dual82.json.gz) |
 | 81 | [Proof](WINDOW81.md) · [631 exact records](dual81.json.gz) |
 | 80 | [Proof](WINDOW80.md) · [819 exact records](dual80.json.gz) |
-| **79** | [Proof](WINDOW79.md) · [1036 exact records](dual79.json.gz) |
+| 79 | [Proof](WINDOW79.md) · [1036 exact records](dual79.json.gz) |
+| **78** | [Proof](WINDOW78.md) · [Exact replay](check_window78.py) |
 
 The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter both arguments. At 87 and 86 the projection keeps only the largest feasible final opening count for each intermediate count. It excludes all 4,028 and 4,398 parameter pairs left by polarization, respectively. The earlier comparisons exclude 1,384,167 histories at 90, 2,202,514 at 89, and 3,670,618 at 88. At 92 and 91, the same five-vertex test rules out 176,764 and 637,350 histories, respectively. At 93, cuts and conditional squares on five vertices exclude 39,511 histories across the last three edge levels. At 94 the last step checks 8,388 histories. The order-95 proof checks all 1,681 initial histories. The [integer filter](ENTERO95.md), [repeated-label count](COINCIDENCIAS95.md), and [individual tangents](TANGENCIA95.md) record earlier progress and are optional. The notes link to their original revisions for the historical calculations. Cite a commit to identify a fixed version.
 
@@ -49,7 +50,7 @@ The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter
 - **Low-degree leave vertices at 17.** For six packed triangles, [a pentagon argument and a two-triangle exchange](DEGREEONE17.md) prove the claim whenever some maximum packing leaves a vertex of degree at most one. The proof also gives a criterion in terms of the original neighborhood of that vertex.
 - **Dense bipartite cores.** A [two-vertex cut extension](DEGREETWO17.md) gives a criterion at every order from 17. At 17 it includes the case of six packed triangles and a degree-two leave vertex whose removal makes the leave bipartite.
 - **Blocks in the low-packing range.** [Integer budgets and cut extensions](BLOCK-PRUNING.md) cover $r\le\lfloor 0.0085n^2\rfloor$ from 20 through 83 and $r\le\lfloor 0.01n^2\rfloor$ from 31 through 83. The original free neighborhoods extend this to $r\le\lfloor 0.0106n^2\rfloor$ from 56 through 83.
-- **17–78** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. Neither the 79 threshold nor the capacity-ten lemma requires H15.
+- **17–77** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. Neither the 78 threshold nor the capacity-ten lemma requires H15.
 
 [Integer witness bounds](INTEGER-MOVEMENT.md) keep whole counts of single, double, and triple pieces and preserve the monotonicity used at 86. The formula was compared with direct minimization in 990 parameter profiles.
 
@@ -88,6 +89,7 @@ python -B -O window93.py 82
 python -B -O window93.py 81
 python -B -O window93.py 80
 python -B -O window93.py 79
+python -B -O check_window78.py
 python -B cuatro.py
 python -B perfiles_reserva16.py
 python -B profiles16.py
@@ -118,3 +120,5 @@ Certo checks scalar polynomial claims. For the earlier Bernstein polynomials, no
 [Checksums](SHA256SUMS.txt) · [Preprint and release materials](../README.md) · [Original release](https://github.com/jtraverso/tuza-bipartization/tree/v1.0)
 
 [Balanced random counts](BALANCED-CUT.md) give a further five-vertex cut comparison with two exact examples at order 78.
+
+[Critical-component color bounds](GALLAI-PALETTE.md) reduce the uniform palettes to 56 classes at orders 77 and 78.

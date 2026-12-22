@@ -1,0 +1,42 @@
+{
+  "schema": 5,
+  "kind": "polynomial_nonneg",
+  "solver_free": true,
+  "note_key": "cert.note.polynomial_nonneg",
+  "note_args": {},
+  "note": "A polynomial >= 0 on a box, cut by a region: Bernstein coefficients on every leaf of a subdivision, with constant multipliers of the region's conditions -- or the point where it is negative.",
+  "provenance": {
+    "certo_version": "0.40.0",
+    "created": "2026-12-22T16:30:18+00:00",
+    "spec_path": "certo_gallai_defects.py",
+    "spec_sha256": "3cc50baf2b7f0fd65bba3cd398a4eda6517cab5d336aa025ba8acd69eb82ac17"
+  },
+  "payload": {
+    "parameters": [
+      "a",
+      "b"
+    ],
+    "poly": {
+      "1 1": "4"
+    },
+    "box": {
+      "a": [
+        "0",
+        "80"
+      ],
+      "b": [
+        "0",
+        "80"
+      ]
+    },
+    "region": {},
+    "title": "Superadditivity of the complement-edge allowance",
+    "holds": true,
+    "tree": {
+      "deg": [
+        2,
+        2
+      ]
+    }
+  }
+}

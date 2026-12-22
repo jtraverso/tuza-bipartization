@@ -3,7 +3,7 @@ from math import ceil,floor
 from three import three
 from hybrid import demand
 
-def project(n,initial,sig,bank,state,records,witness_factory=None):
+def project(n,initial,sig,bank,state,records,witness_factory=None,*,evaluated=False):
     N=n*n
     demand(0<sig<5)
     groups=[[] for _ in bank]
@@ -18,7 +18,7 @@ def project(n,initial,sig,bank,state,records,witness_factory=None):
         return threshold
     for j,rec in records:
         demand(0<=j<=3)
-        price,c,w,z,f=three(rec,n,(0,3,6,12)[j])
+        price,c,w,z,f=rec if evaluated else three(rec,n,(0,3,6,12)[j])
         groups[j].append((variable(price),c,w,z,f))
     for j,rows in enumerate(bank):
         for low,c,w,z,f in rows:groups[j].append((fixed(low),c,w,z,f))
