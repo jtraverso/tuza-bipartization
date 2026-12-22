@@ -50,3 +50,60 @@ $$
  \tag{3}
 $$
 This retains the local difference between the degrees before and after the last opening. The improvement is potentially of order $n^2$ in the unnormalized cut. A uniform positive bound on the sum in (3) for the remaining numerical ranges still needs a proof. The existing certified threshold does not depend on it.
+
+## Coupling a matching of witness blocks
+
+At a fixed pivot $j$, split the outgoing movers into their base pairs and
+take the incoming movers as singleton blocks. Join a base pair to the
+block of its sole witness if that witness is also a mover. The pair sends
+at most one such request. For any matching of these requests one can
+recover an additional
+$$
+ 4pb\,M_{21} + 2(1-2p)^2 M_{22}
+ \tag{4}
+$$
+crossing edges in expectation relative to the paired cut. Here $M_{21}$
+counts matched requests to singleton blocks and $M_{22}$ counts matched
+requests to pair blocks. If both directions are present between two pair
+blocks, use either direction. The base pairing from the earlier
+construction is retained.
+
+Let $i,k$ be the source pair and $w$ its witness. Both $iw$ and $kw$ are
+free edges. All movable vertices start on the same side, so joint moves
+on an edge cost twice their joint probability in the cut count with
+the individual probabilities held fixed. In the singleton case, move
+$w$ with probability $b$. Conditional on $w$ staying, choose each of
+$i,k$ alone with probability $p/(1-b)$, which is feasible since
+$2p\le 1-b$. This keeps their marginal probabilities equal to $p$.
+The joint probabilities on the two free edges drop from $pb$ to zero.
+The remaining blocks can be sampled independently as before.
+
+For a witness pair $w,z$, choose $w$ alone with probability $p$, $z$
+alone with probability $p$, and neither with probability $1-2p$. If
+$w$ moves, leave both $i,k$ fixed. If $z$ moves, move one uniformly
+chosen vertex of $i,k$ with probability $(4p-1)/p$. If neither target
+moves, move one uniformly chosen vertex of $i,k$. The conditional
+probabilities are admissible at $p=0.303$, and each source vertex moves
+with probability $[(4p-1)+(1-2p)]/2=p$. The expectation gains $4p^2$
+on $iw,kw$. Each of the other two possible edges from the source
+pair to $z$ has joint probability $(4p-1)/2$ in place of $p^2$.
+Their aggregate cost increases by at most $2(4p-1-2p^2)$. The net
+gain is at least $2(1-2p)^2$. On both base edges, the endpoints
+still never move together.
+
+Since the requests form a matching of blocks, choose these joint laws
+independently for its different members. Every cross-block joint
+probability outside the chosen requests then has its previous value.
+Thus (4) is an improvement on the actual paired cut before applying
+any degree estimates. It can replace (3) when (4), averaged over the
+pivots, is larger. The two corrections can use the same free edges,
+so their individual lower bounds should be combined by a maximum.
+
+For a simple sufficient count, if $T$ distinct target blocks receive a
+request, keep one incoming request for each. The retained directed
+graph has indegree and outdegree at most one. Its components are paths
+and cycles, and each has an undirected matching of at least one third
+of its number of directed edges, including a cycle of length two.
+This gives a matching of size at least $T/3$. A lower bound on $T$
+in the remaining density ranges would turn (4) into a numerical
+improvement. The present cutoff uses the paired cut alone.
