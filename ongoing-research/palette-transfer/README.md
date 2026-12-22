@@ -279,3 +279,15 @@ python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-lates
 python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-final-two1427.json.gz
 python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-latest-1426.json.gz
 ~~~
+
+## Further exclusions at \(m=1426\)
+
+The additional archive verifies eight more excluded profiles and
+70 of their opening histories using fifteen cut records. Together
+with the preceding archive this covers all 133 original histories
+of eighteen profiles at \(m=1426\). Forty-seven profiles at that
+value remain. The independent check returned **PASS 8 70 15 0**.
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-extra1426.json.gz
+~~~
