@@ -1,6 +1,10 @@
-# Order seventeen with six triangles and a low-degree leave vertex
+# A low-degree vertex of a dense leave with an odd cycle
 
-Let $J$ have order seventeen and $e-r\ge69$, where $r=\nu_3(J)\ge6$. Suppose some maximum packing has a leave $H$ with a vertex $v$ of degree at most one and $e(H-v)\ge56$. Then $b(J)\le2r$. In particular, at $r=6$ every leave with a vertex of degree at most one satisfies the required edge count, including nonbipartite leaves. The proof uses no enumeration of graphs.
+Let $J$ have order $n\ge17$ and $r=\nu_3(J)\ge6$. Suppose some maximum packing has a leave $H$ with a vertex $v$ of degree at most one such that $H-v$ is nonbipartite and
+$$
+ e(H-v)\ge L:=\left\lfloor(n-2)^2/4\right\rfloor .
+$$
+Then $b(J)\le2r$. When $e-r>\binom n2/2$, the [bipartite-core theorem](DEGREETWO17.md) covers the case in which $H-v$ is bipartite. In particular, at order seventeen and $r=6$, the density hypothesis ensures that any vertex of leave degree at most one satisfies the required edge count. The proof uses no enumeration of graphs.
 
 There is a way to find such a packing from the neighborhood in $J$. For any maximum packing, the unused neighbors of $v$ form an independent set in its leave. The bases in any matching of $J[N_H(v)]$ therefore belong to distinct packed triangles, none containing $v$. Replace those triangles by triangles through $v$ using the matched bases and their two free spokes. This keeps the size of the packing and lowers the leave degree of $v$ by twice the matching size. In particular the leave degree at $v$ in a maximum packing chosen to minimize it is at most $\alpha(J[N_J(v)])$, and it has the same parity as $d_J(v)$. Thus, for $r=6$, each of the following suffices:
 
@@ -14,17 +18,15 @@ Suppose two triangles of a maximum packing are $vab,vcd$. Let $H$ be the leave. 
 
 In the applications, the two bases lie on opposite sides of a core cut. The witness for either base is selected from the other side, avoiding the two ends of the other base. The witnesses are therefore distinct automatically.
 
-## The core on sixteen vertices
+## The near-extremal core
 
-Leaves with at least 59 edges are covered by the [dense-leave theorem](FIVE17.md). Fix the maximum packing and vertex from the hypothesis. A bipartite leave is covered by the [bipartite-leave argument](LEAVE55.md).
-
-Let $v$ have degree at most one in $H$ and let $D=H-v$. Adding a vertex with at most one neighbor to a bipartite graph preserves bipartiteness, so $D$ is nonbipartite.
-
-Then $D$ has at least 56 edges. It is triangle-free. A shortest odd cycle of length $j$ in $D$ is chordless and each outside vertex sees at most two cycle vertices. The bound
+Fix the packing and vertex from the hypothesis and write $D=H-v$. A shortest odd cycle of length $j$ in $D$ is chordless and each outside vertex sees at most two of its vertices. Thus
 $$
- e(D)\le j+2(16-j)+\left\lfloor(16-j)^2/4\right\rfloor
+ e(D)\le j+2(n-1-j)+\left\lfloor(n-1-j)^2/4\right\rfloor .
 $$
-excludes lengths at least seven, and gives $e(D)\le57$ at $j=5$. Fix a pentagon $C$ and number its vertices cyclically by $0,\ldots,4$. The eleven exterior vertices induce a triangle-free graph with at least 29 edges. It is bipartite since the same odd-cycle bound at order eleven gives at most 26 edges in the nonbipartite case. Its part sizes are five and six. There is at most one loss in the sum of its number of edges and its contacts with $C$, relative to $30+22$.
+The bound decreases with $j$. At $j=5$ it is $L+1$. At $j=7$ it drops by $n-5$, so lengths at least seven are impossible. Fix a pentagon $C$ and number its vertices cyclically by $0,\ldots,4$. Put $p=n-6$, the number of exterior vertices. Their graph has at least $\lfloor p^2/4\rfloor-1$ edges. It is bipartite because the same odd-cycle bound at order $p\ge11$ gives at most $\lfloor(p-1)^2/4\rfloor+1<\lfloor p^2/4\rfloor-1$ edges in the nonbipartite case.
+
+Both exterior parts have size at least five. The sum of their imbalance from the balanced product, the missing cross pairs, and the missing contacts from the maximum $2p$ is at most one. In particular their cross graph is complete if one contact is missing.
 
 Label each exterior vertex with two contacts by $i$ when it sees $i-1,i+1$ on the pentagon. The pentagon vertices have their own labels. Two labeled vertices can be adjacent only if their labels are consecutive. A pair of equal labels has two witnesses on $C$. A pair of distinct nonconsecutive labels has a witness there. Consequently a packed triangle of labeled vertices must use a missing pair of consecutive labels. Indeed otherwise it would have a witness on each side, and all three would have to be the same unique witness by maximality of the packing. Three distinct labels cannot all see one fixed vertex of $C$, and any repeated label supplies two witnesses.
 
@@ -44,7 +46,7 @@ In the second cut, put the vertex of label 4 opposite each part in turn, and pla
 
 ## There is one unlabeled vertex
 
-Now $D$ has 56 edges, the exterior is complete bipartite, and exactly one exterior vertex $x$ sees only one vertex $w$ of the pentagon. The two sets of labels of the remaining vertices in the exterior parts are complete to one another in the pentagon. At least one part has only one label, since a pentagon contains no four-cycle. Call this label 0 and put $A$ on the side with labels $0,2,3$ and $B$ on the side with labels $1,4$. Put $x$ with its exterior part. The only internal leave edge on labeled vertices is $23$. Every packed triangle avoiding $v,x$ is impossible by the labeling rule.
+Now $D$ has $L$ edges, the exterior is complete bipartite, and exactly one exterior vertex $x$ sees only one vertex $w$ of the pentagon. The two sets of labels of the remaining vertices in the exterior parts are complete to one another in the pentagon. At least one part has only one label, since a pentagon contains no four-cycle. Call this label 0 and put $A$ on the side with labels $0,2,3$ and $B$ on the side with labels $1,4$. Put $x$ with its exterior part. The only internal leave edge on labeled vertices is $23$. Every packed triangle avoiding $v,x$ is impossible by the labeling rule.
 
 If $x\in B$, then $w$ has one of labels $0,2,3$, since it cannot have a common neighbor with $x$ in the exterior on label 0. The leave cost of the cut on $D$ is one. A packed triangle through $x$ with its other vertices in $B$ would have two different witnessed sides using label 0, which contains the exterior vertices of the first part. So no packed triangle avoiding $v$ is monochromatic.
 
