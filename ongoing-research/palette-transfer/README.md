@@ -245,3 +245,17 @@ ongoing-research directory run the following command.
 ~~~console
 python -B -O palette-transfer/check_ambient76.py .
 ~~~
+
+## Reusing cut vectors across the remaining profiles
+
+Refitting verified cut vectors at neighboring profiles gives compact
+certificates for 24 of the original 33 profiles at $m=1427$
+and 5 of the original 65 profiles at $m=1426$. The two archives
+exclude 48 and 33 opening histories using 14 and
+4 records, respectively. The checker permits a record only
+when its color allowance covers that opening stage.
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-1427.json.gz
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-1426.json.gz
+~~~

@@ -40,7 +40,7 @@ second argument to the verifier.
 The [additional order-75 archive](further75/) starts from the 25
 remaining profiles with \(m\in\{1396,1397\}\). It excludes all five
 profiles at \(m=1397\) and six at \(m=1396\), leaving 14 profiles at
-\(m=1396\). Thus the order-75 implication holds whenever \(m\ge1397\).
+\(m=1396\). Within the canonical order-75 window this proves the implication for \(1397\le m\le1425\).
 The other slices in the table were outside this further check.
 
 Use the same verifier, with the public ongoing-research directory as
