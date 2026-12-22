@@ -53,6 +53,8 @@ The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter
 
 [Sparse interference among moves](SPARSE-MOVE.md) gives a cut improvement that retains the original free degrees. Its quantitative effect on the high-packing window is under investigation.
 
+[Additional arm exchanges](ARM-INTERFERENCE.md) bound the interference from the last opening and the two-witness pieces, and classify the remaining shared-reporter contributions.
+
 ## Reproduction
 
 Run in this directory with Python 3.11 or later. The first command uses a temporary copy and includes deliberate rejection tests. The [historical log](verification.txt) records the earlier arithmetic checks. The last two counts were rerun with English output. The separate graph searches require the catalogs and compilers described in the individual notes.
