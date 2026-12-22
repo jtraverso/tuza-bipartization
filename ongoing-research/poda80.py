@@ -14,7 +14,7 @@ def larger(m,e):
 
 def check(n,r,*,blocks=False):
     if blocks:
-        from block_pruning import placement_cap, certificate_extra, split_cost
+        from block_pruning import placement_cap, certificate_extra, split_cost, core_triangle_pairs
     limits=[]
     start=n*(n-1)//4+1-2*r
     checks=0
@@ -65,11 +65,13 @@ def check(n,r,*,blocks=False):
                                 break
                         extra=min(2*K,K+pairs-E0)
                         if blocks and cap+extra>r:
+                            extra=min(extra,K+min(K,core_triangle_pairs(limits,a,G+cap,d)))
+                        if blocks and cap+extra>r:
                             extra=min(extra,certificate_extra(limits,a,G,cap,z,g,E0,K,r))
                         if blocks and cap+extra>r:
                             adjusted=[D-min(E0,k-i-1) for i,D in enumerate(limits)]
-                            require(split_cost(limits,a,m-a,M,G,E0,r,K,cap) or
-                                    split_cost(adjusted,a,m-a,M,g,E0,r,K,cap))
+                            require(split_cost(limits,a,m-a,M,G,E0,r,K,cap,d) or
+                                    split_cost(adjusted,a,m-a,M,g,E0,r,K,cap,d))
                         else:
                             require(cap+extra<=r)
         for v in range(m,0,-1):

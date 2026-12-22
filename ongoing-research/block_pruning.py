@@ -123,7 +123,18 @@ def placement_on_side(limits, missing, across):
         table=next_table
     return table
 
-def split_cost(limits, large, small, missing, budget, old_edges, packing, pair_cap, cap):
+def core_triangle_pairs(limits, across, loss, core_degree):
+    """Count pairs that can join a core vertex in a monochromatic triangle."""
+    count=0
+    for allowance in sorted(limits):
+        loss-=max(0,allowance-across-3+core_degree)
+        if loss<0:
+            break
+        count+=1
+    return comb(count,2)
+
+
+def split_cost(limits, large, small, missing, budget, old_edges, packing, pair_cap, cap, core_degree):
     """Return true if each assignment and split can pay for the extension."""
     k=len(limits)
     sizes=(large,small)
@@ -151,7 +162,12 @@ def split_cost(limits, large, small, missing, budget, old_edges, packing, pair_c
                 continue
             K1=bad_pair_bound(one,large,used,min(cap,C1),z)
             K2=bad_pair_bound(two,small,rem,min(cap,C2),z)
-            if C+2*min(K,K1+K2)-counted>packing:
+            pairs=min(K,K1+K2)
+            if C+2*pairs-counted<=packing:
+                continue
+            heavy=core_triangle_pairs(one,large,used+min(cap,C1),core_degree)
+            heavy+=core_triangle_pairs(two,small,rem+min(cap,C2),core_degree)
+            if C+pairs+min(pairs,heavy)>packing:
                 return False
     return True
 
@@ -159,7 +175,7 @@ def split_cost(limits, large, small, missing, budget, old_edges, packing, pair_c
 if __name__ == "__main__":
     from poda80 import check
 
-    for first, numerator in ((20, 4000), (23, 5000), (31, 6500), (39, 7000), (64, 7200)):
+    for first, numerator in ((20, 4000), (23, 5000), (28, 5500), (31, 6500), (36, 7000), (44, 7500), (48, 8000)):
         profiles = 0
         for order in range(first, 84):
             for packing in range(numerator * order ** 2 // 10 ** 6 + 1):

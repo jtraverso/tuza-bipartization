@@ -4,11 +4,13 @@ The [adaptive pruning argument](PODA80.md) reduces the low-packing range to a bi
 
 | Orders checked | Sufficient range of packing numbers |
 |---|---:|
-| 20 through 83 | $r\le\lfloor 0.004n^2floor$ |
-| 23 through 83 | $r\le\lfloor 0.005n^2floor$ |
-| 31 through 83 | $r\le\lfloor 0.0065n^2floor$ |
-| 39 through 83 | $r\le\lfloor 0.007n^2floor$ |
-| 64 through 83 | $r\le\lfloor 0.0072n^2floor$ |
+| 20 through 83 | $r\le\lfloor 0.004n^2\rfloor$ |
+| 23 through 83 | $r\le\lfloor 0.005n^2\rfloor$ |
+| 28 through 83 | $r\le\lfloor 0.0055n^2\rfloor$ |
+| 31 through 83 | $r\le\lfloor 0.0065n^2\rfloor$ |
+| 36 through 83 | $r\le\lfloor 0.007n^2\rfloor$ |
+| 44 through 83 | $r\le\lfloor 0.0075n^2\rfloor$ |
+| 48 through 83 | $r\le\lfloor 0.008n^2\rfloor$ |
 
 These are portions of the intermediate range. The universal cutoff requires a proof in the higher packing ranges as well.
 
@@ -70,6 +72,39 @@ the pair bounds is another upper bound on $K$ in (2). The checker can
 do this with either the original or the adjusted allowances because
 each set has its own valid deficit budget. This only examines binary
 assignments of the deleted vertices and splits of an integer budget.
+
+## Retaining the core vertex of a monochromatic triangle
+
+Write $d_*$ for the minimum degree guaranteed in the pruned core.
+If an intact monochromatic triangle has two deleted vertices and one
+core vertex $z$, let $c$ be the size of the opposite core side.
+Each of its deleted vertices has at most three common original free
+neighbors with $z$, and $z$ has at least $d_*$ such neighbors
+on the opposite side. Hence each deleted vertex of the triangle
+has at most $c+3-d_*$ original free neighbors across the cut.
+In the notation of (1), this requires
+$$
+ g_i+s_i\ge \max(0,D_i-c-3+d_*) .
+$$
+For each of the two groups in the side-budget test, sort these
+individual costs and pay for as many vertices as the group's loss
+budget allows. If at most $h$ vertices can pay, at most $\binom h2$
+pairs from that group can belong to such triangles.
+
+Now let the graph of charged pairs include all three sides of
+each entirely deleted monochromatic triangle. Every such side
+still satisfies (1), and the charged pairs across all the pieces
+are still distinct. An entirely deleted triangle contributes two
+units across three charged pairs. Other pairs contribute one unit
+each, with an extra unit only for a triangle with a core vertex.
+If $K$ bounds the total number of eligible pairs and $H$ bounds
+the eligible pairs that can meet a core vertex in this way, then
+$$
+ W\le K+\min(K,H).
+$$
+This can be combined with (2). It applies to the earlier
+one-budget estimate and to each split of the budgets between the
+two groups.
 
 The final comparison is $C+W\le r$. All other pruning and restoration conditions are the same as before. The checker invokes the new estimates on a state left open by the earlier estimates. It enumerates only degree allowances and budgets. Run from this directory with standard-library Python.
 

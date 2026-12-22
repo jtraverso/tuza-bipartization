@@ -45,7 +45,7 @@ The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter
 - **Bipartite leaves at 17.** The [cut extension](BIPARTITE-LEAVE.md) applies at arbitrary order. The [55-edge bound](LEAVE55.md) settles every density case with $r\le7$ whose maximum packing can be chosen to have a bipartite leave. The proof uses cut counting and packing exchanges.
 - **Low-degree leave vertices at 17.** For six packed triangles, [a pentagon argument and a two-triangle exchange](DEGREEONE17.md) prove the claim whenever some maximum packing leaves a vertex of degree at most one. The proof also gives a criterion in terms of the original neighborhood of that vertex.
 - **Dense bipartite cores.** A [two-vertex cut extension](DEGREETWO17.md) gives a criterion at every order from 17. At 17 it includes the case of six packed triangles and a degree-two leave vertex whose removal makes the leave bipartite.
-- **Blocks in the low-packing range.** [Integer budgets and cut extensions](BLOCK-PRUNING.md) cover $r\le\lfloor 0.005n^2\rfloor$ from 23 through 83 and $r\le\lfloor 0.007n^2\rfloor$ from 39 through 83.
+- **Blocks in the low-packing range.** [Integer budgets and cut extensions](BLOCK-PRUNING.md) cover $r\le\lfloor 0.005n^2\rfloor$ from 23 through 83 and $r\le\lfloor 0.008n^2\rfloor$ from 48 through 83.
 - **17–81** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. Neither the 82 threshold nor the capacity-ten lemma requires H15.
 
 [Integer witness bounds](INTEGER-MOVEMENT.md) keep whole counts of single, double, and triple pieces and preserve the monotonicity used at 86. The formula was compared with direct minimization in 990 parameter profiles.
