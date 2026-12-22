@@ -1,0 +1,26 @@
+checked baseline records 100
+checked baseline records 200
+checked baseline records 300
+checked baseline records 400
+checked baseline records 500
+checked baseline records 600
+checked baseline records 700
+checked baseline records 800
+checked baseline records 900
+checked baseline records 1000
+checked baseline records 1100
+baseline pass 1 3817
+baseline pass 2 1426
+baseline pass 3 964
+baseline pass 4 552
+baseline pass 5 329
+baseline 181 1663
+checked refinement records 100
+checked refinement records 200
+checked refinement records 300
+checked refinement records 400
+checked refinement records 500
+checked refinement records 600
+checked refinement records 700
+refinement 0 0
+PASS at order 77

@@ -1,0 +1,8 @@
+inherited 101 704
+checked seed 0 52
+checked seed 1 52
+checked seed 2 52
+checked seed 3 52
+adaptive 41 156
+augmented 0 0
+PASS

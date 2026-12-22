@@ -139,6 +139,8 @@ The relative verifier also replays the reductions from the older
 python -B -O order77/check_refinement77.py .
 ~~~
 
+The [complete independent replay](independent-replay.txt) returned PASS, from the full 6,771-profile domain through an empty final frontier. The [relative replay](independent-refinement.txt) also returned PASS.
+
 The archive uses exact integer and rational arithmetic. The cut
 constructions, critical-graph and design theorems, and the opening
 argument are mathematical inputs.
