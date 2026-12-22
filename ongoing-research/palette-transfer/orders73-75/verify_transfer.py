@@ -10,9 +10,10 @@ import sys
 
 import numpy as np
 
-DATA = Path(__file__).resolve().parent
+SCRIPT_DIRECTORY = Path(__file__).resolve().parent
 n = int(sys.argv[1])
-ROOT = Path(sys.argv[2]).resolve() if len(sys.argv)>2 else DATA.parent.parent
+ROOT = Path(sys.argv[2]).resolve() if len(sys.argv)>2 else SCRIPT_DIRECTORY.parent.parent
+DATA = Path(sys.argv[3]).resolve() if len(sys.argv)>3 else SCRIPT_DIRECTORY
 sys.path[:0] = [str(ROOT/'palette-transfer'), str(ROOT/'order77'), str(ROOT)]
 from check_seed_windows import QS, at_palette, interpolate, module
 from gallai_sharp import classes as envelope_classes

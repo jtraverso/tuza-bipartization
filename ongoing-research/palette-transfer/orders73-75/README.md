@@ -34,3 +34,14 @@ python -B -O palette-transfer/orders73-75/verify_transfer.py 75
 
 When using a detached archive, pass the path to that directory as the
 second argument to the verifier.
+
+## Further order-75 reduction
+
+The [additional order-75 archive](further75/) starts from the 25
+remaining profiles with \(m\in\{1396,1397\}\). It excludes all five
+profiles at \(m=1397\) and six at \(m=1396\), leaving 14 profiles at
+\(m=1396\). Thus the order-75 implication holds whenever \(m\ge1397\).
+The other slices in the table were outside this further check.
+
+Use the same verifier, with the public ongoing-research directory as
+the second argument and the further75 directory as the third.

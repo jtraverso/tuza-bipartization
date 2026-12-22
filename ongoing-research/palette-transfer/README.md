@@ -223,3 +223,25 @@ python -B -O palette-transfer/check_late_histories76.py . palette-transfer/order
 The exact replay returned `PASS 172 1268 120 98 497`.
 
 The [transfer at orders 73 through 75](orders73-75/README.md) gives the surviving profiles and the repriced cut comparisons.
+
+## Color bounds from the ambient graph
+
+Let \(K\) be the comparison graph after deleting \(k\) reserved sides
+from the original graph \(J\). It has \(m+r-k\) edges, and \(J\) has
+\(m+r\) edges and packing number \(r\). In the critical-graph argument
+the lower edge threshold for a critical subgraph is tested in \(K\).
+If the obstruction is a clique of order \(c\), that same clique is
+present in \(J\). The packing lower bound with clique reserves may
+therefore use \(m+r\) edges and compare the result with \(r\).
+One can also retain the lower bound in \(K\), whose packing number
+is at most \(r\). The maximum of these two lower bounds is valid.
+
+Two records with these color bounds exclude the three remaining
+histories of the profiles \((r,m)=(360,1427)\) and \((381,1427)\).
+This leaves 31 profiles in the slice \(m=1427\).
+The independent checker returned **PASS 2 3 2 0**. From the public
+ongoing-research directory run the following command.
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py .
+~~~
