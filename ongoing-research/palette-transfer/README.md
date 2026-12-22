@@ -259,3 +259,23 @@ when its color allowance covers that opening stage.
 python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-1427.json.gz
 python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-1426.json.gz
 ~~~
+
+## The full slice \(m=1427\) is covered
+
+The two compact archives close all 33 profiles at \(m=1427\).
+The first contains 31 profiles, 61 histories, and 20 cut records.
+The second closes the four histories of the last two profiles,
+\(r=388\) and \(r=406\), using two cut records. Both checks returned
+PASS in the independent verifier.
+
+Thus the order-76 implication holds for \(m\ge1427\). The only
+remaining density in the order-76 window is \(m=1426\). The
+companion certificate for that density closes ten of its 65
+profiles. The [next-slice saturation lemma](saturation-next-slice.md)
+applies to every remaining counterexample in this density slice.
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-latest-1427.json.gz
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-final-two1427.json.gz
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-latest-1426.json.gz
+~~~
