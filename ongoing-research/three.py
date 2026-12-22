@@ -33,11 +33,15 @@ def patterns():
 
 def three(rec,n,q):
     c,v,flags,aux=rec
+    active=[]
     cuts={}
     squares={}
     cost={}
     base=[]
     for flag in flags:
+        if flag[0]==8:
+            active.append(flag)
+            continue
         if flag[0]<6:
             base.append(flag)
             continue
@@ -50,27 +54,34 @@ def three(rec,n,q):
         for i,x in enumerate(a):
             for j,y in enumerate(a):
                 tab[i][j]+=w*(100*prod(x,y) if k==6 else 146*x*y)
+    if active:
+        from active_pairs import active_values
+        extra,den=active_values(active,n)
+    else:
+        den=1
+        extra=[(0,0)]*len(patterns())
+
     def lift(values,n):
         from diagonal import kernel
         d=n-3
-        scale=146*10**8*n*n
+        scale=146*10**8*n*n*den
         four={a:sum(values[w]*z for w,z in row.items())*scale/(24*n**4)
               for a,row in kernel(n).items()}
         lines={}
-        for labels,roots in patterns():
-            total=sum(four[i] for i in labels)
-            slope=0
+        for (labels,roots),(gain,rate) in zip(patterns(),extra):
+            total=sum(four[i] for i in labels)-73*100*gain
+            slope=rate*146*10**8*den
             for mult,r,x,y,h,j,l,a,b,c,f in roots:
                 part=0
                 if r in cuts:
                     K=cuts[r]
                     part+=d*(d-1)*f*K[x][y]+2*d*(h*K[x][27]+j*K[x][28]+l*K[x][29])
                     part+=2*(a*K[27][28]+b*K[27][29]+c*K[28][29])
-                    slope+=mult*cost[r]*146*10**8
+                    slope+=mult*cost[r]*146*10**8*den
                 if r in squares:
                     H=squares[r]
                     part+=d*(d-1)*H[x][y]+d*H[x][x]
-                total-=mult*part
+                total-=mult*part*den
             lines[slope]=min(lines.get(slope,total),total)
         # The active slopes of min(t - B*s) increase as B increases.
         # A line overtaken before it can become active may be dropped.
