@@ -1,0 +1,15 @@
+start 74 seed 6863
+palettes [(38, 3), (40, 158), (42, 889), (44, 1762), (46, 953), (48, 1215), (50, 1221), (52, 662)]
+checked 80
+checked 160
+checked 240
+checked 320
+palette 38 0 0 0
+palette 40 0 0 0
+palette 42 68 68 68
+palette 44 460 457 457
+palette 46 355 354 354
+palette 48 443 440 440
+palette 50 412 383 383
+palette 52 96 77 77
+remaining 74 1779 1779

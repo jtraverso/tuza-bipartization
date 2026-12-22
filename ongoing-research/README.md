@@ -124,3 +124,5 @@ Certo checks scalar polynomial claims. For the earlier Bernstein polynomials, no
 [Balanced random counts](BALANCED-CUT.md) give a further five-vertex cut comparison with two exact examples at order 78.
 
 [Critical-component color bounds](GALLAI-PALETTE.md) reduce the uniform palettes to 56 classes at orders 77 and 78.
+
+[Color bounds from clique reserves and paired cut interpolation](palette-transfer/README.md) give simultaneous exclusions in the canonical windows at orders 73 through 75. A colored balanced-count comparison also gives an exact exclusion at order 76.

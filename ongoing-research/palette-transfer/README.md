@@ -1,0 +1,179 @@
+# Clique reserves for the color bound
+
+Let \(J\) have \(n\) vertices and contain a clique \(C\) of order \(c\). Write
+\(O=V(J)\setminus C\), \(o=|O|\), and \(x=e(C,O)\). Let \(p_c=\nu_3(K_c)\)
+and \(\ell_c=\binom c2-3p_c\). Take a maximum packing of triangles with
+one vertex in \(O\) and two vertices in \(C\), with size \(h\) and set of
+clique bases \(F\). For each \(z\in O\), the clique neighbors for which
+\(zv\) is unused constitute a clique in \(F\). If a pair of those
+neighbors were missing from \(F\), its triangle through \(z\) could be
+added. The total number of unused spokes is \(x-2h\).
+
+Fix \(s\ge3\) with \(c\ge2s+1\). There is a maximum triangle packing of
+\(K_c\) containing a maximum triangle packing of a prescribed
+\(s\)-set. The numerical condition is sufficient by the embedding
+theorem of Fu, Lindner, and Rodger. [Theorem 5.1](https://doi.org/10.1016/S0012-365X(97)81817-1).
+
+If \(F\) contains \(K_s\), use that set for the embedded packing.
+Remove the \(p_s\) embedded blocks and pay at most one more removed block
+per base of \(F\) outside those \(3p_s\) edges. Adding the exterior
+triangles gives a packing of size at least \(p_c+2p_s\). It uses no edges
+internal to \(O\).
+
+Otherwise every exterior vertex has at most \(s-1\) unused spokes, so
+$$
+h\ge h_0=\max\{0,\lceil(x-o(s-1))/2\rceil\}.
+$$
+Uniformly permute a maximum triangle packing of \(K_c\), and remove
+each block meeting \(F\). If a block contains \(j>0\) bases of \(F\),
+the saving relative to one removal per base is
+\(j-1=\binom j2-\mathbf1_{\{j=3\}}\). Bases in the leave cost nothing.
+Writing \(P(F)=\sum_v\binom{d_F(v)}2\) and \(T(F)\) for the triangle
+count, the expected gain after adjoining the exterior triangles is
+$$
+\frac{\ell_c h}{\binom c2}
++\frac{p_c}{\binom c3}\bigl(P(F)-T(F)\bigr).
+$$
+The probability of a fixed triple being a block is
+\(p_c/\binom c3\), and the probability of a fixed pair landing in the
+leave is \(\ell_c/\binom c2\). This gives the two terms independently of
+the distribution of \(F\).
+
+Let \(t_j(d)\) denote the edge count of the Turán graph on \(d\) vertices
+with \(j\) parts. Each neighborhood in \(F\) is \(K_{s-1}\)-free, giving
+$$
+3\bigl(P(F)-T(F)\bigr)
+\ge \sum_{v\in C}
+   \left[3\binom{d_F(v)}2-t_{s-2}\bigl(d_F(v)\bigr)\right].
+$$
+The summand is a nondecreasing discrete-convex function of its argument.
+In fact \(t_j(d+1)-t_j(d)=d-\lfloor d/j\rfloor\). Thus the increment of
+the summand is \(2d+\lfloor d/j\rfloor\). Its sum is bounded below by
+balancing \(2h_0\) among the \(c\) vertices. Taking a ceiling in the
+expected gain gives the integer bound in the checker.
+
+For each \(s\), take the smaller gain from the two branches and then
+maximize over \(s\). An Erdős–Goodman–Pósa packing internal to \(O\) is
+disjoint from both constructions. Minimizing the resulting total over
+the compatible counts \(e(J[O])\) gives a bound using only \(n,e,c\).
+It replaces the packing bound for a pure clique obstruction in the
+critical-graph palette test and may be combined with the previous
+two-host path bound by taking the maximum.
+
+## Interpolating paired cut records
+
+Fix an order and stage, and suppose the auxiliary local price has been
+checked with the original 74-color product. The local price comparison
+remains valid at any smaller even palette. The paired product equals
+$$
+ab-\lambda(1+ab-|a+b|),\qquad \lambda=1/(k-1).
+$$
+Its coefficient of \(\lambda\) is nonpositive. In the local price
+verification these products have nonnegative multipliers and the
+quadrature also has nonnegative coefficients.
+
+For a fixed cut excess \(B\), every five-position lower-bound expression
+of an ordinary paired record is affine in \(\lambda\). The other
+coefficients of the scalar test remain fixed. The minimum over the
+five-position expressions is concave in \(\lambda\), so its chord
+between two checked palettes is a certified lower bound at every
+intermediate palette. Consequently one can carry each transferred
+record through several density bands with just its two endpoint
+evaluations. A numerical fit can use these chords for search, and the
+verification uses rational interpolation throughout.
+
+The certified palette can be computed for the graph after deleting the
+reserved sides. Thus the terminal and threshold-three stages use
+\(m+r-u\) edges, threshold six uses \(m+r-v\), and threshold twelve
+uses \(m+r-t\). In the latter two stages the palette remains fixed while
+the last count \(u\) decreases. The same extremal-history projection
+therefore applies with these smaller stage palettes.
+
+## Simultaneous checks on three canonical windows
+
+Write $m=e-r$. Start with all pairs left by preliminary polarization
+and the public block-pruning bound in the window
+$\lfloor n(n-1)/4\rfloor+1\le m\le\lfloor n(n+1)/4\rfloor$.
+Reprice the same set of paired records from orders 77 and 78.
+The line interpolation uses the profile color bound from the order-77
+proof. The subsystem argument above can be applied to this frontier in
+a further pass.
+
+| Order | Input profiles | Remaining profiles | Values of $m$ excluded at the upper end of the window |
+|---:|---:|---:|---:|
+| 73 | 6,645 | 1,939 | 1,331–1,350 |
+| 74 | 6,863 | 1,779 | 1,366–1,387 |
+| 75 | 6,923 | 1,517 | 1,401–1,425 |
+
+The retained profiles include the lower end of each window. The
+[order-77 theorem](../order77/README.md) remains the universal cutoff.
+
+Run the paired transfer for one order, or omit the order to check all three.
+
+~~~console
+python -B -O palette-transfer/check_seed_windows.py 75
+~~~
+
+## Balance on the selected color classes
+
+The [balanced-count cut](../BALANCED-CUT.md) can be applied to
+independent color classes. Fix a proper coloring of the graph used
+in the cut. A class is selected when it contains a vertex in the
+root-dependent selected set. If there are \(s\) selected classes,
+choose the balanced random count over these classes and use each
+class's membership indicator for all its selected vertices. Sample
+the signs conditionally as in the balanced-count cut. Both endpoints
+of every edge have different colors, so the covariance formula for
+two distinct selected classes applies on each selected edge.
+
+If \(a\) is the number of selected vertices and the palette is bounded
+by \(k\), then \(s\le\min(a,k,n-2)\). For a nonnegative slope \(\mu\)
+we may use the lower bound
+$$
+D d_{j/4}(s)\ge\lambda-\mu a,\qquad
+\lambda=\min_{2\le i\le\min(k,n-2)}
+             \left(\lfloor Dd_{j/4}(i)\rfloor+\mu i\right).
+$$
+On edges with both endpoints outside the selected set, use the
+ordinary paired product on the proper coloring there. Use independent
+randomizations for the two sets, so their crossing edges have the
+ordinary product of their sign means. The unconditional sign means
+in all parts are unchanged. This gives a valid cut comparison in
+the same five-position enumeration as the balanced-count cut.
+
+The checked example uses a 52-color palette at order 76, with
+\((r,m,t,v,u)=(441,1426,1,52,189)\). The threshold-twelve test
+has positive integer slack \(537113968935522\) at \(u=189\).
+Removing the new cut terms from the same record yields negative slack
+\(-44427966646216180\). The plain verifier recomputes both quantities.
+
+~~~console
+python -B -O palette-transfer/check_colored_example.py
+~~~
+
+## A witness restriction on triangles that open later
+
+Suppose that one vertex witnesses all three sides of an intact packed
+triangle. The free graphs grow with the opening rounds, so this
+witness persists while the triangle stays intact. The triangle cannot
+open in a later round. Before its alleged opening at threshold twelve,
+six, or three, it would have a second witness on the side that triggers
+the opening. Use that witness on that side and the persistent witness on
+a different side. The two resulting triangles require four distinct
+free edges. Those edges can be freed together in the reference graph
+before the alleged opening, while preserving the intact triangle.
+Replacing it by the two triangles increases the maximum packing.
+
+In the [joint witness comparison](../WINDOW78.md), write \(a\) for the
+number of distinct witnesses, and \(C,H,E\) for the nonnegative price
+coefficients. A nontriple piece contributes
+\(Ca-Ha(q-1-a)-E\) in the threshold-\(q\) comparison. A piece that
+opens later may have at most five or eleven witnesses in the earlier
+reference graph, depending on its opening round. The convex bound
+for its reward after adding back \(E\) is therefore
+\(\max\{0,5C-5H(q-6)\}\) or
+\(\max\{0,11C-11H(q-12)\}\), respectively.
+Every piece between the earlier opening count \(k\) and the final
+opening count \(u\) pays the nontriple charge at the earlier stage.
+This adds \(u-k\) to the earlier lower bound on the number of
+nontriple pieces when fitting a cut record.
