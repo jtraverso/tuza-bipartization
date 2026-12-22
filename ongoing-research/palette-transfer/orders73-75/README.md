@@ -45,3 +45,28 @@ The other slices in the table were outside this further check.
 
 Use the same verifier, with the public ongoing-research directory as
 the second argument and the further75 directory as the third.
+
+## Ambient-edge palettes at orders 73 through 75
+
+The comparison graph has \(m+r-k\) edges when \(k\) sides have been
+reserved. In the clique branch of the color proof, use the same clique
+in the original graph, with \(m+r\) edges and packing number \(r\).
+This gives the ambient-edge color bound without changing the critical
+subgraph edge threshold in the comparison graph.
+
+| Order | Additional profiles excluded | Records in the compact replay | New consecutive upper slice of the canonical window |
+|---:|---:|---:|---:|
+| 73 | 4 | 12 | \(1330\le m\le1350\) |
+| 74 | 9 | 23 | \(1364\le m\le1387\) |
+| 75 | 16 | 15 | \(1397\le m\le1425\) |
+
+At order 75 these 16 exclusions are below the already verified upper
+slice. At orders 73 and 74 the top remaining values of \(m\) in the
+canonical windows are now 1329 and 1363, respectively. The independent
+verifier reproduces all three certificate sets.
+
+From the public ongoing-research directory, run for example:
+
+~~~console
+python -B -O palette-transfer/orders73-75/ambient/verify_ambient_lower.py 73
+~~~
