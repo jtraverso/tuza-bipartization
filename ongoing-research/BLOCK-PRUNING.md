@@ -7,7 +7,7 @@ The [adaptive pruning argument](PODA80.md) reduces the low-packing range to a bi
 | 17 through 19 | $r\le 2$ |
 | 20 through 83 | $r\le\lfloor 0.0085n^2\rfloor$ |
 | 31 through 83 | $r\le\lfloor 0.01n^2\rfloor$ |
-| 56 through 80 | $r\le\lfloor 0.0106n^2\rfloor$ |
+| 56 through 83 | $r\le\lfloor 0.0106n^2\rfloor$ |
 
 These are portions of the intermediate range. The universal cutoff requires a proof in the higher packing ranges as well.
 

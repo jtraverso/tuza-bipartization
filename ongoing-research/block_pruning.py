@@ -206,8 +206,8 @@ if __name__ == "__main__":
 
 
     extra_profiles=0
-    for order in range(56,81):
+    for order in range(56,84):
         for packing in range(order**2//100+1,10600*order**2//1000000+1):
             check(order,packing,blocks=True)
             extra_profiles+=1
-    print(56,80,10600,extra_profiles,"additional profiles PASS",flush=True)
+    print(56,83,10600,extra_profiles,"additional profiles PASS",flush=True)
