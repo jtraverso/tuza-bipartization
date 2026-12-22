@@ -175,7 +175,12 @@ def split_cost(limits, large, small, missing, budget, old_edges, packing, pair_c
 if __name__ == "__main__":
     from poda80 import check
 
-    for first, numerator in ((20, 8500), (36, 9000), (60, 9500), (75, 10000)):
+    for order in range(17, 20):
+        for packing in range(3):
+            check(order, packing, blocks=True)
+    print(17, 19, "r <= 2", 9, "PASS", flush=True)
+
+    for first, numerator in ((20, 8500), (31, 10000)):
         profiles = 0
         for order in range(first, 84):
             for packing in range(numerator * order ** 2 // 10 ** 6 + 1):

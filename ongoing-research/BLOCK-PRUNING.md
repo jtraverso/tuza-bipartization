@@ -4,10 +4,9 @@ The [adaptive pruning argument](PODA80.md) reduces the low-packing range to a bi
 
 | Orders checked | Sufficient range of packing numbers |
 |---|---:|
+| 17 through 19 | $r\le 2$ |
 | 20 through 83 | $r\le\lfloor 0.0085n^2\rfloor$ |
-| 36 through 83 | $r\le\lfloor 0.009n^2\rfloor$ |
-| 60 through 83 | $r\le\lfloor 0.0095n^2\rfloor$ |
-| 75 through 83 | $r\le\lfloor 0.01n^2\rfloor$ |
+| 31 through 83 | $r\le\lfloor 0.01n^2\rfloor$ |
 
 These are portions of the intermediate range. The universal cutoff requires a proof in the higher packing ranges as well.
 
@@ -54,6 +53,23 @@ edges. For each feasible size of the larger side we use the better
 bound and require at least three. Consequently an intact packed side
 has at most two common neighbors in the original free graph.
 The estimates below use this value.
+
+The first pruning does not have to use one degree threshold
+throughout. At each order, the restoration and common-neighbor
+inequalities give a minimum usable threshold. If the cut extension
+does not close at that threshold, the checker tries up to four
+increments. A larger minimum degree strengthens the estimate for a
+monochromatic triangle with a core vertex. It also increases the
+degree allowance for the next deletion, so the checker always uses
+the first threshold that pays for the extension.
+
+This choice depends only on the current integer budgets. When
+the graph meets the chosen minimum degree, the core proof applies.
+Otherwise a smaller-degree vertex can be deleted, and the chosen
+threshold minus one bounds the number of lost edges. The next
+step uses that allowance in the new edge lower bound. Mantel's
+theorem excludes a pruning sequence once its lower bound exceeds
+the number of edges possible in a triangle-free graph of that order.
 
 ## The integer cost of one placement
 
