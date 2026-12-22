@@ -14,7 +14,7 @@ def larger(m,e):
 
 def check(n,r,*,blocks=False):
     if blocks:
-        from block_pruning import placement_cap, certificate_extra
+        from block_pruning import placement_cap, certificate_extra, split_cost
     limits=[]
     start=n*(n-1)//4+1-2*r
     checks=0
@@ -38,33 +38,40 @@ def check(n,r,*,blocks=False):
             require(min(limits)>0)
             den=prod(limits)
             num=sum(4*(den//t) for t in limits)
-            for M in range(B+1):
-                g=B-M
-                # 2 sum(s_i) <= G + M sum(4/D_i)
-                z=isqrt(M)
-                cap=min(k*z,(g+pairs+M*num//den)//2)
-                if blocks and cap+2*pairs>r:
-                    cap=min(cap,placement_cap(limits,M,g+pairs))
-                if cap+2*pairs<=r:continue
-                # if W>0, choose bad pairs, each gives at most two, E0 pairs cost one at most
-                if k==1 and 8*r<n-5:continue
-                require(k>=2)
-                for E0 in range((k*k//4 if blocks else pairs)+1):
-                    G=g+E0
-                    cap=min(k*z,(G+M*num//den)//2)
-                    if blocks and cap+2*pairs-E0>r:
-                        cap=min(cap,placement_cap(limits,M,G))
-                    if cap+2*pairs-E0<=r:continue
-                    K=pairs
-                    for u in range(2,k+1):
-                        if sum(sorted(limits)[:u])-G-min(u*z,cap)>a+3*u*(u-1)//2:
-                            h=u-1
-                            K=pairs-sum((k+j)//h*((k+j)//h-1)//2 for j in range(h))
-                            break
-                    extra=min(2*K,K+pairs-E0)
-                    if blocks and cap+extra>r:
-                        extra=min(extra,certificate_extra(limits,a,G,cap,z,g,E0,K,r))
-                    require(cap+extra<=r)
+            for a in range((m+1)//2,a+1) if blocks else (a,):
+                B=a*(m-a)-lower
+                for M in range(B+1):
+                    g=B-M
+                    # 2 sum(s_i) <= G + M sum(4/D_i)
+                    z=isqrt(M)
+                    cap=min(k*z,(g+pairs+M*num//den)//2)
+                    if blocks and cap+2*pairs>r:
+                        cap=min(cap,placement_cap(limits,M,g+pairs))
+                    if cap+2*pairs<=r:continue
+                    # if W>0, choose bad pairs, each gives at most two, E0 pairs cost one at most
+                    if k==1 and 8*r<n-5:continue
+                    require(k>=2)
+                    for E0 in range((k*k//4 if blocks else pairs)+1):
+                        G=g+E0
+                        cap=min(k*z,(G+M*num//den)//2)
+                        if blocks and cap+2*pairs-E0>r:
+                            cap=min(cap,placement_cap(limits,M,G))
+                        if cap+2*pairs-E0<=r:continue
+                        K=pairs
+                        for u in range(2,k+1):
+                            if sum(sorted(limits)[:u])-G-min(u*z,cap)>a+3*u*(u-1)//2:
+                                h=u-1
+                                K=pairs-sum((k+j)//h*((k+j)//h-1)//2 for j in range(h))
+                                break
+                        extra=min(2*K,K+pairs-E0)
+                        if blocks and cap+extra>r:
+                            extra=min(extra,certificate_extra(limits,a,G,cap,z,g,E0,K,r))
+                        if blocks and cap+extra>r:
+                            adjusted=[D-min(E0,k-i-1) for i,D in enumerate(limits)]
+                            require(split_cost(limits,a,m-a,M,G,E0,r,K,cap) or
+                                    split_cost(adjusted,a,m-a,M,g,E0,r,K,cap))
+                        else:
+                            require(cap+extra<=r)
         for v in range(m,0,-1):
             if 4*lower>v*v:
                 break

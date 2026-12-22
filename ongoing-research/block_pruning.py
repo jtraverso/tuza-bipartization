@@ -107,10 +107,59 @@ def certificate_extra(limits, large_side, total_budget, placement, per_vertex,
     return cut_cost
 
 
+@lru_cache(maxsize=30000)
+def placement_on_side(limits, missing, across):
+    """Find the least loss for each placement total with a fixed opposite side."""
+    table=[0]
+    z=isqrt(missing)
+    for limit in limits:
+        losses=[max(0,limit-across)]
+        losses.extend(max(0,limit-s-min(across,missing//s))
+                      for s in range(1,z+1))
+        next_table=[10**6]*(len(table)+z)
+        for count,budget in enumerate(table):
+            for add,loss in enumerate(losses):
+                next_table[count+add]=min(next_table[count+add],budget+loss)
+        table=next_table
+    return table
+
+def split_cost(limits, large, small, missing, budget, old_edges, packing, pair_cap, cap):
+    """Return true if each assignment and split can pay for the extension."""
+    k=len(limits)
+    sizes=(large,small)
+    z=isqrt(missing)
+    candidates=set()
+    for flags in range(1<<k):
+        groups=tuple(tuple(sorted(d for i,d in enumerate(limits) if ((flags >> i) & 1) == side))
+                     for side in range(2))
+        candidates.add(groups)
+    for one,two in candidates:
+        l=len(one)
+        cross=l*(k-l)
+        counted=max(0,old_edges-cross)
+        K=min(pair_cap,comb(l,2)+comb(k-l,2))
+        if cap+2*K-counted<=packing:
+            continue
+        max_one=placement_on_side(one,missing,large)
+        max_two=placement_on_side(two,missing,small)
+        for used in range(min(max_one),budget-min(max_two)+1):
+            rem=budget-used
+            C1=max(i for i,cost in enumerate(max_one) if cost<=used)
+            C2=max(i for i,cost in enumerate(max_two) if cost<=rem)
+            C=min(cap,C1+C2)
+            if C+2*K-counted<=packing:
+                continue
+            K1=bad_pair_bound(one,large,used,min(cap,C1),z)
+            K2=bad_pair_bound(two,small,rem,min(cap,C2),z)
+            if C+2*min(K,K1+K2)-counted>packing:
+                return False
+    return True
+
+
 if __name__ == "__main__":
     from poda80 import check
 
-    for first, numerator in ((27, 5000), (36, 6200), (44, 6700)):
+    for first, numerator in ((20, 4000), (23, 5000), (31, 6500), (39, 7000), (64, 7200)):
         profiles = 0
         for order in range(first, 84):
             for packing in range(numerator * order ** 2 // 10 ** 6 + 1):

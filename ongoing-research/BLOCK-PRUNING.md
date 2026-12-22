@@ -4,9 +4,11 @@ The [adaptive pruning argument](PODA80.md) reduces the low-packing range to a bi
 
 | Orders checked | Sufficient range of packing numbers |
 |---|---:|
-| 27 through 83 | $r\le\lfloor n^2/200\rfloor$ |
-| 36 through 83 | $r\le\lfloor 0.0062n^2\rfloor$ |
-| 44 through 83 | $r\le\lfloor 0.0067n^2\rfloor$ |
+| 20 through 83 | $r\le\lfloor 0.004n^2floor$ |
+| 23 through 83 | $r\le\lfloor 0.005n^2floor$ |
+| 31 through 83 | $r\le\lfloor 0.0065n^2floor$ |
+| 39 through 83 | $r\le\lfloor 0.007n^2floor$ |
+| 64 through 83 | $r\le\lfloor 0.0072n^2floor$ |
 
 These are portions of the intermediate range. The universal cutoff requires a proof in the higher packing ranges as well.
 
@@ -46,6 +48,28 @@ $$
 Indeed only the pairs charged to monochromatic triangles can contribute two units. The other pairs contribute at most one.
 
 When the loss budget is small, the checker sharpens $K$ by enumerating sorted lists of integer lower bounds on the across degrees. Suppose the allowances are $b_i$ and their possible losses sum to at most $g$. After decreasing the bounds further if needed, the list sums to $\sum b_i-g$. Sorting it gives a list componentwise bounded by the sorted allowances, since such a pairing existed before sorting. All eligible pairs have the sum of their bounds at most $a+3$. For this threshold graph, any side with $l$ vertices meets at least the sum of its $l$ smallest degrees minus $l(l-1)$ crossing edges. Use this in (2) when it improves the bound. Skipping this enumeration when the composition count is large preserves the preceding upper bound.
+
+## Keeping the two sides of the core separate
+
+Let the actual core sides have sizes $a,b$ with $a\ge b$. If $E_k$ is
+the lower bound on the edges of the core, its budget is $ab-E_k$.
+This replaces $\lfloor(a+b)^2/4\rfloor-E_k$ in the placement and
+bad-pair calculations. The checker considers each feasible size $a$.
+
+If a deleted vertex is placed opposite a core side of size $c$, then
+$t_i\le c$. The dynamic program for that side uses the cost
+$$
+ \max\{0,D_i-s_i-\min(c,\lfloor M/s_i\rfloor)\}
+$$
+for $s_i>0$, and $\max(0,D_i-c)$ for $s_i=0$. The checker considers
+the assignments of the deleted vertices to the two sides. For each
+assignment it splits the degree-deficit budget between the two groups,
+computes a placement cap for each group, and bounds their bad pairs
+separately using (1) with the relevant opposite side size. The sum of
+the pair bounds is another upper bound on $K$ in (2). The checker can
+do this with either the original or the adjusted allowances because
+each set has its own valid deficit budget. This only examines binary
+assignments of the deleted vertices and splits of an integer budget.
 
 The final comparison is $C+W\le r$. All other pruning and restoration conditions are the same as before. The checker invokes the new estimates on a state left open by the earlier estimates. It enumerates only degree allowances and budgets. Run from this directory with standard-library Python.
 
