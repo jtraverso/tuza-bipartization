@@ -1,0 +1,54 @@
+# Degree budgets shared by several deleted vertices
+
+The [adaptive pruning argument](PODA80.md) reduces the low-packing range to a bipartite core and a set of deleted vertices. Its main estimates can use the integer placement costs and the order of deletion. The refinement below gives the following ranges for the implication $2(e-r)>\binom n2\Longrightarrow b\le2r$.
+
+| Orders checked | Sufficient range of packing numbers |
+|---|---:|
+| 27 through 83 | $r\le\lfloor n^2/200\rfloor$ |
+| 36 through 83 | $r\le\lfloor 0.0062n^2\rfloor$ |
+| 44 through 83 | $r\le\lfloor 0.0067n^2\rfloor$ |
+
+These are portions of the intermediate range. The universal cutoff requires a proof in the higher packing ranges as well.
+
+## The integer cost of one placement
+
+Retain the notation of the pruning argument. There are $k$ deleted vertices with deletion degree allowances $D_i$. Their free neighbors in the original core number $D_i-g_i$. Let $M$ count the absent pairs across the core. The enlarged free graph has $s_i\le t_i$ neighbors of deleted vertex $i$ on the two sides. It is triangle-free, so $s_it_i\le M$. Since $D_i-g_i\le s_i+t_i$, a nonzero choice $s_i=s$ consumes at least
+$$
+ \max(0,D_i-s-\lfloor M/s\rfloor)
+$$
+units of the degree deficit $g_i$. The possible values of $s_i$ are between 0 and $\lfloor\sqrt M\rfloor$. Value zero has cost zero in this lower estimate.
+
+Thus, for a given budget on $\sum_i g_i$, a finite dynamic program bounds $\sum_i s_i$. It stores, for each integer sum of the $s_i$ encountered so far, the least allowed cost. This bound also applies to any prefix of the graph pruning whose current core meets the restoration tests. Using the integer budget matters when $M$ is small. For example, if $M=4$ and $D_i=22$, even one internal spoke at $i$ consumes at least 17 units.
+
+## Deficits imposed by bad pairs
+
+Let $P$ consist of the internal free edges among the deleted vertices and one deleted pair from every monochromatic intact triangle. These pairs are distinct. Let $C$ bound the total placement cost, $a$ bound either side of the core, and $G$ bound $\sum g_i$. For an edge $ij$ of $P$, the two deleted vertices were placed on the same side. In the **original** free graph they have at most three common neighbors in the opposite core part. A free edge has no such common neighbor even in the enlarged free graph. A pair from an intact triangle has at most three in the original free graph, since four would have opened the triangle. Each vertex has at least $D_i-g_i-s_i$ original free neighbors across the cut. Inclusion and exclusion therefore gives
+$$
+ (g_i+s_i)+(g_j+s_j)\ge D_i+D_j-a-3 .
+ \tag{1}
+$$
+
+Take a subset of $q$ deleted vertices whose allowances are all at least $d$. When $2d-a-3>0$, equation (1) gives a fractional vertex cover on its induced subgraph of $P$, of weight at most $(G+\min(C,q\lfloor\sqrt M\rfloor))/(2d-a-3)$. It can be rounded to weights $0,1/2,1$ with no increase in total weight. In fact first clamp the fractional weights to $[0,1]$, choose $\theta$ uniformly in $(0,1/2)$, assign zero below $\theta$, one above $1-\theta$, and one half between them. Every edge remains covered and the expected weight of each vertex equals its fractional weight. With $u$ vertices of weight one and $v$ of weight one half, the eligible pairs number at most $u(q-u)+\binom u2+\binom v2$. The checker uses each suffix of the sorted list of allowances in this argument.
+
+Now count $E_0$ original free edges with both endpoints in the deleted set. Orient them from the vertex deleted first to the vertex deleted later. If $h_i$ is the outdegree of $i$ in this orientation, then $\sum h_i=E_0$, $h_i\le\min(E_0,k-i)$ when positions start at one, and $h_i\le g_i$. The last inequality holds because the recorded allowance at deletion also included those later neighbors. The actual unused degree budget is
+$$
+ \sum_i(g_i-h_i)\le B-M ,
+$$
+where $B$ bounds the core deficit. Apply (1) again with allowances $D_i-\min(E_0,k-i)$ and losses $g_i-h_i+s_i$. The budget on the first term is now $B-M$ rather than $B-M+E_0$. The checker also uses the triangle-free bound $E_0\le\lfloor k^2/4\rfloor$.
+
+## The cut of the exceptional set
+
+If the two sizes of the cut on the deleted vertices are $l,k-l$, there are $Z=l(k-l)$ crossing pairs. Every edge of $P$ is internal, and at least $\max(0,E_0-Z)$ of them are original free edges. Write $K$ for an upper bound on $e(P)$. The extra cut cost $W$ among deleted vertices is at most
+$$
+ 2\min\left(K,\binom k2-Z\right)-\max(0,E_0-Z).
+ \tag{2}
+$$
+Indeed only the pairs charged to monochromatic triangles can contribute two units. The other pairs contribute at most one.
+
+When the loss budget is small, the checker sharpens $K$ by enumerating sorted lists of integer lower bounds on the across degrees. Suppose the allowances are $b_i$ and their possible losses sum to at most $g$. After decreasing the bounds further if needed, the list sums to $\sum b_i-g$. Sorting it gives a list componentwise bounded by the sorted allowances, since such a pairing existed before sorting. All eligible pairs have the sum of their bounds at most $a+3$. For this threshold graph, any side with $l$ vertices meets at least the sum of its $l$ smallest degrees minus $l(l-1)$ crossing edges. Use this in (2) when it improves the bound. Skipping this enumeration when the composition count is large preserves the preceding upper bound.
+
+The final comparison is $C+W\le r$. All other pruning and restoration conditions are the same as before. The checker invokes the new estimates on a state left open by the earlier estimates. It enumerates only degree allowances and budgets. Run from this directory with standard-library Python.
+
+~~~console
+python -B block_pruning.py
+~~~
