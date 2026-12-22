@@ -107,3 +107,12 @@ of its number of directed edges, including a cycle of length two.
 This gives a matching of size at least $T/3$. A lower bound on $T$
 in the remaining density ranges would turn (4) into a numerical
 improvement. The present cutoff uses the paired cut alone.
+
+For $0.300\le p\le0.305$ and $0.210\le b\le0.220$, both gains
+in (4) are at least $1/4$. The conditional probabilities above are
+admissible on these intervals. The scalar comparison is independently
+reproducible with [Certo](certo_witness_coupling.cert.json).
+
+~~~console
+certo verify certo_witness_coupling.cert.json --spec certo_witness_coupling.py --expect sign --complete
+~~~

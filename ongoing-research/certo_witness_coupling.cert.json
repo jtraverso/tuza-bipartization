@@ -1,0 +1,54 @@
+{
+  "schema": 5,
+  "kind": "polynomial_nonneg",
+  "solver_free": true,
+  "note_key": "cert.note.polynomial_nonneg",
+  "note_args": {},
+  "note": "A polynomial >= 0 on a box, cut by a region: Bernstein coefficients on every leaf of a subdivision, with constant multipliers of the region's conditions -- or the point where it is negative.",
+  "provenance": {
+    "certo_version": "0.40.0",
+    "created": "2026-12-22T02:23:39+00:00",
+    "spec_path": "certo_witness_coupling.py",
+    "spec_sha256": "a364dbee2a38d5e997d7389675fb6df10a264b580651095215d6b34d99f4b3f8"
+  },
+  "payload": {
+    "parameters": [
+      "p",
+      "b",
+      "theta"
+    ],
+    "poly": {
+      "1 1 1": "4",
+      "0 0 0": "7/4",
+      "1 0 0": "-8",
+      "2 0 0": "8",
+      "0 0 1": "-2",
+      "1 0 1": "8",
+      "2 0 1": "-8"
+    },
+    "box": {
+      "p": [
+        "3/10",
+        "61/200"
+      ],
+      "b": [
+        "21/100",
+        "11/50"
+      ],
+      "theta": [
+        "0",
+        "1"
+      ]
+    },
+    "region": {},
+    "title": "Each matched witness request adds at least one quarter",
+    "holds": true,
+    "tree": {
+      "deg": [
+        3,
+        3,
+        3
+      ]
+    }
+  }
+}
