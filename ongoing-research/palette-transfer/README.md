@@ -177,3 +177,16 @@ Every piece between the earlier opening count \(k\) and the final
 opening count \(u\) pays the nontriple charge at the earlier stage.
 This adds \(u-k\) to the earlier lower bound on the number of
 nontriple pieces when fitting a cut record.
+
+## Six further order-76 profile exclusions
+
+Starting from the strengthened order-76 frontier, the six profiles
+with $m=1429$ had twenty retained opening histories. All twenty are
+excluded by seventeen records with stage-specific palettes and the
+later-opened-piece witness charge. The archive records the input
+histories and the exact rows. The replay checks every admissible
+integer value of the final opening count.
+
+~~~console
+python -B -O palette-transfer/check_late_histories76.py .
+~~~
