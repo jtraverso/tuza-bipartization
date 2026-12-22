@@ -1,10 +1,10 @@
-# Ongoing research · Bipartization from order 86
+# Ongoing research · Bipartization from order 84
 
 **Juan Pablo Traverso Gianini**
 
 For a finite simple graph $J$ on $n$ vertices let $e$ count edges, $r$ be the maximum number of edge-disjoint triangles, and $b$ the minimum number of edges whose deletion makes $J$ bipartite. The current sufficient bound is
 $$
-n\ge86,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r.
+n\ge84,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r.
 $$
 
 The [published preprint](https://doi.org/10.5281/zenodo.25457087) proves this implication from order 1,153. The subsequent research uses results of [Hicks, version 1](https://hexagonmath.org/pdf/2612.03200v1), written proofs, and exact computation. Lemma 4 of the preprint gives a split-graph corollary. The [Palomar entry](https://delphi.science/r/palomar/PALOMAR-2026-12-04-000062) covers the earlier asymptotic theorem. The explicit bounds have no complete Lean proof.
@@ -29,7 +29,9 @@ Adding isolated vertices preserves $e,r,b$. Work at the largest order still sati
 | 92, 91 | [Five-vertex averages](WINDOW91.md) · [domain audit](audit_five.py) · [order 92](dual92.json) · [order 91](dual91.json) · [exact checks](check_window.py) · [Certo](certo_window.cert.json) |
 | 90 | [Five-site proof](WINDOW90.md) · [103 certificates](dual90.json) · [exact checks](check_window.py) · [Certo](certo_lower.cert.json) |
 | 89, 88 | [Proof and counts](WINDOW88.md) · [121 certificates at 89](dual89.json) · [115 at 88](dual88.json) · [exact checks](check_window.py) |
-| 87, **86** | [Monotone reduction](WINDOW86.md) · [paired moves](PAIRING.md) · [151 records at 87](dual87.json) · [399 at 86](dual86.json) · [projection](envelope.py) · [Certo](certo_pairmove.cert.json) |
+| 87, 86 | [Monotone reduction](WINDOW86.md) · [paired moves](PAIRING.md) · [151 records at 87](dual87.json) · [399 at 86](dual86.json) · [projection](envelope.py) · [Certo](certo_pairmove.cert.json) |
+| 85 | [Proof](WINDOW85.md) · [534 exact records](dual85.json) · [integer witness counts](INTEGER-MOVEMENT.md) |
+| **84** | [Proof](WINDOW84.md) · [707 exact records](dual84.json) |
 
 The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter both arguments. At 87 and 86 the projection keeps only the largest feasible final opening count for each intermediate count. It excludes all 4,028 and 4,398 parameter pairs left by polarization, respectively. The earlier comparisons exclude 1,384,167 histories at 90, 2,202,514 at 89, and 3,670,618 at 88. At 92 and 91, the same five-vertex test rules out 176,764 and 637,350 histories, respectively. At 93, cuts and conditional squares on five vertices exclude 39,511 histories across the last three edge levels. At 94 the last step checks 8,388 histories. The order-95 proof checks all 1,681 initial histories. The [integer filter](ENTERO95.md), [repeated-label count](COINCIDENCIAS95.md), and [individual tangents](TANGENCIA95.md) record earlier progress and are optional. The notes link to their original revisions for the historical calculations. Cite a commit to identify a fixed version.
 
@@ -41,7 +43,7 @@ The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter
 - **Bipartite leaves at 17.** The [cut extension](BIPARTITE-LEAVE.md) applies at arbitrary order. The [55-edge bound](LEAVE55.md) settles every density case with $r\le7$ whose maximum packing can be chosen to have a bipartite leave. The proof uses cut counting and packing exchanges.
 - **Low-degree leave vertices at 17.** For six packed triangles, [a pentagon argument and a two-triangle exchange](DEGREEONE17.md) prove the claim whenever some maximum packing leaves a vertex of degree at most one. The proof also gives a criterion in terms of the original neighborhood of that vertex.
 - **Dense bipartite cores.** A [two-vertex cut extension](DEGREETWO17.md) gives a criterion at every order from 17. At 17 it includes the case of six packed triangles and a degree-two leave vertex whose removal makes the leave bipartite.
-- **17–85** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. Neither the 86 threshold nor the capacity-ten lemma requires H15.
+- **17–83** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. Neither the 84 threshold nor the capacity-ten lemma requires H15.
 
 [Integer witness bounds](INTEGER-MOVEMENT.md) keep whole counts of single, double, and triple pieces and preserve the monotonicity used at 86. The formula was compared with direct minimization in 990 parameter profiles.
 
@@ -67,6 +69,8 @@ python -B -O window93.py 89
 python -B -O window93.py 88
 python -B -O window93.py 87
 python -B -O window93.py 86
+python -B -O window93.py 85
+python -B -O window93.py 84
 python -B cuatro.py
 python -B perfiles_reserva16.py
 python -B profiles16.py

@@ -3,7 +3,7 @@ from math import ceil,floor
 from three import three
 from hybrid import demand
 
-def project(n,initial,sig,bank,state,records):
+def project(n,initial,sig,bank,state,records,witness_factory=None):
     N=n*n
     demand(0<sig<5)
     groups=[[] for _ in bank]
@@ -40,7 +40,8 @@ def project(n,initial,sig,bank,state,records):
         return low
     for r,m,U,V,Z,last in state:
         H=initial(r,m)
-        top=floor(H+(5-sig)*U)+6*V
+        W_at = (lambda u: floor(H-sig*u)) if witness_factory is None else witness_factory(r,m)
+        top=W_at(U)+5*U+6*V
         need={}
         for t in range(Z+1):
             c=required(3,0,t,top-11*t)
@@ -52,7 +53,7 @@ def project(n,initial,sig,bank,state,records):
             if top-6*(V-v)<minimum:break
             for u in range(U,v-1,-1):
                 if u not in terminal:
-                    terminal[u]=floor(H-sig*u),required(0,u,u,0)==0
+                    terminal[u]=W_at(u),required(0,u,u,0)==0
                 W,ok=terminal[u]
                 D=W+5*(u-v)
                 if D+11*v<minimum:break
