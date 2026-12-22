@@ -1,0 +1,8 @@
+start 75 1145
+checked 75 60
+checked 75 120
+checked 75 180
+checked 75 240
+checked 75 300
+plain 75 1030 46476
+strengthened 75 1030 highest remaining m 1397

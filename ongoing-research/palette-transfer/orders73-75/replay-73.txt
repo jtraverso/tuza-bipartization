@@ -1,0 +1,9 @@
+start 73 1939
+checked 73 60
+checked 73 120
+checked 73 180
+checked 73 240
+checked 73 300
+checked 73 360
+plain 73 1748 128153
+strengthened 73 1748 highest remaining m 1330

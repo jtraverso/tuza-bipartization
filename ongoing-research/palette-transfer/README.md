@@ -206,3 +206,20 @@ python -B -O palette-transfer/check_late_histories76.py . palette-transfer/late-
 ~~~
 
 The exact replay returned `PASS 24 91 47 0 0`.
+
+## The 120-record check
+
+The retained witness charge, combined with the stage-specific palette,
+reduces the original 172 profiles and 1,268 histories to 98 profiles
+and 497 histories. The 65 profiles at $m=1426$ have 432 histories.
+The 33 at $m=1427$ have 65 histories. The exact replayer starts
+with the full 172-profile frontier and tests every admissible integer
+value of the last opening count.
+
+~~~console
+python -B -O palette-transfer/check_late_histories76.py . palette-transfer/order76-frontier-120.json.gz
+~~~
+
+The exact replay returned `PASS 172 1268 120 98 497`.
+
+The [transfer at orders 73 through 75](orders73-75/README.md) gives the surviving profiles and the repriced cut comparisons.

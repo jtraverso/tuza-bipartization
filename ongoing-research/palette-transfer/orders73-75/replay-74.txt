@@ -1,0 +1,8 @@
+start 74 1779
+checked 74 60
+checked 74 120
+checked 74 180
+checked 74 240
+checked 74 300
+plain 74 1562 102450
+strengthened 74 1562 highest remaining m 1364
