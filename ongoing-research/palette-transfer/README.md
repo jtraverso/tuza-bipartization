@@ -190,3 +190,19 @@ integer value of the final opening count.
 ~~~console
 python -B -O palette-transfer/check_late_histories76.py .
 ~~~
+
+## The next density slice
+
+The same method excludes the 24 profiles and all 91 histories at
+$m=1428$. The archive supplies 47 cut records, with the color bound
+and the witness charge checked separately at each opening stage.
+The order-76 implication therefore holds whenever $m\ge1428$.
+The values 1,426 and 1,427 remain under study.
+
+From the public `ongoing-research` directory run:
+
+~~~console
+python -B -O palette-transfer/check_late_histories76.py . palette-transfer/late-m1428.json.gz
+~~~
+
+The exact replay returned `PASS 24 91 47 0 0`.
