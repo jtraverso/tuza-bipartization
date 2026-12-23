@@ -21,7 +21,12 @@ def check(path):
     bank=[[] for _ in q]
     evaluate=lru_cache(None)(at_palette)
     for j,width,record in raw:
-        bank[j].append((width,evaluate(width)(record,n,q[j])))
+        if any(flag[0]==17 for flag in record[2]):
+            from check_one_root_extension import check_at as evaluate_extension
+            row=evaluate_extension(width)(record,n,q[j])
+        else:
+            row=evaluate(width)(record,n,q[j])
+        bank[j].append((width,row))
     @lru_cache(None)
     def rows(j,r,m,k):
         width=classes(n,r+m-k,r,r+m)

@@ -358,3 +358,17 @@ remaining histories belong to 20 profiles.
 ~~~console
 python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-two-more1426.json.gz
 ~~~
+
+## One-root conditional squares
+
+The additional comparison uses a pair of vertices as each extension
+of a fixed root. It certifies the remaining histories for
+\(r=374,376,389\) at \(m=1426\). The independent verifier expands
+the equality partitions of the four extension positions using exact
+integers. Together the archives cover 393 of the original 432
+opening histories. The 39 remaining histories belong to 17 profiles.
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-squares1426.json.gz
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-square376.json.gz
+~~~

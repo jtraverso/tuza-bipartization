@@ -70,3 +70,42 @@ values \(13,7,4\).
 
 These extra comparisons are separate from the rational archive
 used for the latest exact exclusions.
+
+## Completing the movement square before splitting the orientations
+
+At vertex \(i\), let \(d_i\) be its normalized degree in the auxiliary
+graph, \(w_i\) its arm degree, and \(q_i\) its incoming arm degree.
+Put \(s=q_i/w_i\) when \(w_i>0\), and set
+\[
+I=1+p-2b-p^2,\qquad J=1+b-2p+\alpha.
+\]
+Sum the arm contributions incident to \(i\) before completing the
+square. The coefficient of \(d_i w_i\) is \(J+(I-J)s\).
+The quadratic in \(w_i\) has coefficient
+\[
+E(s)=b+(p-b^2-\alpha)s+(p-p^2-b)s^2.
+\]
+The auxiliary transfer coefficient cancels: its three summands at a
+vertex are \(w_iq_i\), \(-q_i^2\), and \(-q_i(w_i-q_i)\).
+Thus the movement proof only needs
+\[
+ E(s)-[J+(I-J)s]^2/4\ge0\quad(0\le s\le1).
+\]
+For \(p=30575/100000\), \(b=20874/100000\), and
+\(\alpha=31652/100000\), both move probabilities belong to
+\([0,1/2]\) and \(p^2\le\alpha\le2p\), as required for the
+per-arm estimates. The [Certo certificate](certo_oriented76.cert.json)
+checks the displayed quadratic.
+
+The square at each vertex leaves
+\(\mu w_i[J+(I-J)s]\). The total incoming and outgoing arm degrees
+are equal, so the movement coefficient of the single-witness class
+can be increased to
+\[
+R=\frac{27336751}{32000000}
+  -\frac{8847307437}{10^{10}\mu n}.
+\]
+The finite term uses the same exclusive pairing of the two arms at a
+center. The coefficients for the triple and double classes are
+unchanged. This improvement is independent of the one-root square
+certificates used in the latest history replay.
