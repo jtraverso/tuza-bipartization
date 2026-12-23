@@ -170,7 +170,12 @@ def main():
             final.append([r,m,t,v,u])
             active.add((r,m))
             break
-    if final!=expected:
+    if '--scope-only' in sys.argv[4:]:
+        def profiles(rows):
+            return {tuple(h[:2]) for h in rows}
+        if not profiles(final) <= profiles(expected):
+            raise ArithmeticError(('uncovered profiles',sorted(profiles(final)-profiles(expected))))
+    elif final!=expected:
         raise ArithmeticError(('frontier differs',len(final),len(expected)))
     print('PASS',n,len(source),len(final),max(h[1] for h in final),flush=True)
 

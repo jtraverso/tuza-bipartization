@@ -1,0 +1,10 @@
+75 40 0
+75 42 0
+75 44 294
+75 46 343
+75 48 374
+75 50 345
+75 52 161
+75 54 0
+PASS 75 326 6923 1517 1400
+PASS canonical seed profiles and opening bounds 1517

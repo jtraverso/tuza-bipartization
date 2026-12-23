@@ -106,7 +106,7 @@ a further pass.
 | 75 | 6,923 | 1,517 | 1,401–1,425 |
 
 The retained profiles include the lower end of each window. The
-[current universal cutoff is 76](../WINDOW76.md).
+[current universal cutoff is 75](../WINDOW75.md).
 
 Run the paired transfer for one order, or omit the order to check all three.
 

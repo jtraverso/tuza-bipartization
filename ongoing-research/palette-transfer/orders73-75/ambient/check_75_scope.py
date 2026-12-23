@@ -18,6 +18,14 @@ here = Path(__file__).resolve().parent
 initial, retained = load(here.parent / "window-75.json.gz")
 previous, after = load(here.parent / "further75/window-75.json.gz")
 earlier, _, _, _ = load(here / "ambient-lower75.json.gz")
+if (not all(1388 <= m <= 1425 for r,m,*_ in initial)
+        or not profiles(retained) <= profiles(initial)
+        or not set(map(tuple,previous)) <= set(map(tuple,initial))
+        or not profiles(previous) <= profiles(retained)
+        or not profiles(after) <= profiles(previous)
+        or not set(map(tuple,earlier)) <= set(map(tuple,initial))
+        or not profiles(earlier) <= ((profiles(retained) - profiles(previous)) | profiles(after))):
+    raise ArithmeticError("the predecessor windows do not join")
 frontier = ((profiles(retained) - profiles(previous)) | profiles(after)) - profiles(earlier)
 allowed = {tuple(row) for row in initial if tuple(row[:2]) in frontier}
 

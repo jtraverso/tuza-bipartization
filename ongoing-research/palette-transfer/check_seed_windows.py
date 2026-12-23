@@ -114,9 +114,22 @@ def check(n):
     if actual!=EXPECTED[n]:
         raise ArithmeticError((n,actual,EXPECTED[n]))
     print('PASS',n,len(checked),*actual,flush=True)
+    retained={tuple(p[:2]) for p in pool}
+    return {tuple(row) for row in scope['state'] if tuple(row[:2]) in retained}
 
 if __name__=='__main__':
-    args=[int(x) for x in sys.argv[1:]]
-    os.chdir(ROOT)
-    for order in args or sorted(EXPECTED):
-        check(order)
+    if len(sys.argv)==3 and sys.argv[1]=='--compare75':
+        with gzip.open(Path(sys.argv[2]).resolve(),'rt',encoding='utf-8') as stream:
+            seed,subsystem=json.load(stream)
+        expected=set(map(tuple,seed))
+        if not set(map(tuple,subsystem)) <= expected:
+            raise ArithmeticError('subsystem profiles use different opening bounds')
+        os.chdir(ROOT)
+        if check(75)!=expected:
+            raise ArithmeticError('the seed profiles or opening bounds differ')
+        print('PASS canonical seed profiles and opening bounds',len(expected),flush=True)
+    else:
+        args=[int(x) for x in sys.argv[1:]]
+        os.chdir(ROOT)
+        for order in args or sorted(EXPECTED):
+            check(order)
