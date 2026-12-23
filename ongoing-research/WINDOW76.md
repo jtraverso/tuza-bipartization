@@ -39,9 +39,9 @@ From the \(\texttt{ongoing-research}\) directory run
 python -B -O palette-transfer/verify_order76.py .
 ~~~
 
-The verifier recomputes the rational comparisons and checks that the
-archives collectively cover every retained opening history, with the
-original upper bounds. The split-graph consequence follows from Lemma 4 of
+The [complete replay](palette-transfer/order76-full-replay.txt) checked all 497 retained opening
+histories using exact rational arithmetic and verified the original
+upper bounds for their collective coverage. The split-graph consequence follows from Lemma 4 of
 the [preprint](https://doi.org/10.5281/zenodo.25457087). The order-76
 implication uses written arguments and exact certificates. Formalization
 of this explicit bound in Lean remains open.

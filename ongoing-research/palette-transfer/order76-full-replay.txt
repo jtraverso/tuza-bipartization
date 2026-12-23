@@ -1,0 +1,49 @@
+PASS 8 172 1268
+PASS 172 profiles and 1,268 histories reduced to 98 and 497
+warm76-latest-1427
+PASS 31 61 20 0
+warm76-final-two1427
+PASS 2 4 2 0
+warm76-latest-1426
+PASS 10 63 13 0
+warm76-extra1426
+PASS 8 70 15 0
+warm76-next1426
+PASS 4 28 11 0
+warm76-terminal1426
+PASS 8 36 12 0
+warm76-updated1426
+PASS 10 32 17 0
+warm76-cut76last
+PASS 2 17 5 0
+warm76-crossed1426
+PASS 25 158 36 0
+warm76-two-more1426
+PASS 2 2 3 0
+warm76-squares1426
+PASS 2 2 4 0
+warm76-square376
+PASS 1 2 2 0
+warm76-square372
+PASS 1 2 2 0
+warm76-last-plain
+PASS 2 4 4 0
+warm76-followup-faces
+PASS 2 2 4 0
+warm76-face370
+PASS 1 1 6 0
+warm76-joint-stage6
+PASS 2 2 1 0
+warm76-threshold12-380
+PASS 1 2 1 0
+warm76-threshold6-range
+PASS 3 3 3 0
+warm76-early-high
+PASS 3 6 5 0
+warm76-stage12-batch
+PASS 4 9 3 0
+warm76-first-three
+PASS 3 5 3 0
+warm76-final1426
+PASS 3 3 3 0
+PASS all 497 opening histories at order 76
