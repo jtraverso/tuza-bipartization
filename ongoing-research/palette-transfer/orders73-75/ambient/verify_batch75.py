@@ -34,10 +34,23 @@ def main():
         raise ArithmeticError("incorrect palette interval")
 
     banks = {k: [[] for _ in QS] for k in range(lo, hi+1, 2)}
-    for stage, record in raw:
+    for entry in raw:
+        if len(entry) not in (2, 3):
+            raise ArithmeticError("incorrect record format")
+        stage, *width, record = entry
         if stage not in range(len(QS)):
             raise ArithmeticError("incorrect opening stage")
         evaluate = check_at if any(flag[0] == 17 for flag in record[2]) else at_palette
+        if width:
+            k, = width
+            if k not in banks:
+                raise ArithmeticError("unverified palette width")
+            row = evaluate(k)(record, n, QS[stage])
+            # Pad any smaller proper coloring with empty classes.
+            for smaller in banks:
+                if smaller <= k:
+                    banks[smaller][stage].append(row)
+            continue
         a, b = (evaluate(k)(record, n, QS[stage]) for k in (lo, hi))
         for k in banks:
             row = a if k == lo else b if k == hi else interpolate(a, b, k, lo, hi)
