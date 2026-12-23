@@ -88,16 +88,16 @@ A joint charge for missing critical-core pairs and exterior bases is developed i
 
 ## Continued order-75 check
 
-The independent replay excludes 25 further profiles (25 at 1394).
-The cumulative check leaves 838 profiles in
-\(1388\le m\le 1394\), including 33 at \(m=1394\).
+The independent replay excludes 15 further profiles (15 at 1394).
+The cumulative check leaves 823 profiles in
+\(1388\le m\le 1394\), including 18 at \(m=1394\).
 The largest unresolved slice has packing numbers
-320, 339, 340, 341, 342, 343, 346, 347, 348, 349, 356, 357, 358, 359, 360, 361, 362, 364, 366, 367, 368, 369, 370, 371, 385, 386, 387, 394, 395, 397, 398, 403, 417.
+320, 339, 340, 341, 342, 343, 346, 347, 358, 367, 368, 369, 370, 371, 385, 395, 403, 417.
 
 From the public ongoing-research directory run
 
 ~~~console
-python -B -O palette-transfer/orders73-75/ambient/verify_batch75.py 75 . palette-transfer/orders73-75/ambient/order75-continued-next-slice.json.gz
+python -B -O palette-transfer/orders73-75/ambient/verify_batch75.py 75 . palette-transfer/orders73-75/ambient/order75-continued-terminal1394.json.gz
 ~~~
 
 Together with the previous upper slices, the replay proves the
@@ -119,7 +119,7 @@ opening counts.
 | 1391 | 132 |
 | 1392 | 113 |
 | 1393 | 87 |
-| 1394 | 33 |
+| 1394 | 18 |
 
 The exact archives and their replay outputs cover the cumulative exclusions.
 
@@ -129,10 +129,11 @@ The exact archives and their replay outputs cover the cumulative exclusions.
 - [Certificate 4](ambient/order75-continued-joint.json.gz) · [Replay](ambient/order75-continued-joint-replay.txt)
 - [Certificate 5](ambient/order75-continued-lower.json.gz) · [Replay](ambient/order75-continued-lower-replay.txt)
 - [Certificate 6](ambient/order75-continued-native.json.gz) · [Replay](ambient/order75-continued-native-replay.txt)
-- [Certificate 7](ambient/order75-continued-opening.json.gz) · [Replay](ambient/order75-continued-opening-replay.txt)
-- [Certificate 8](ambient/order75-continued-slim.json.gz) · [Replay](ambient/order75-continued-slim-replay.txt)
-- [Certificate 9](ambient/order75-continued-width.json.gz) · [Replay](ambient/order75-continued-width-replay.txt)
-- [Certificate 10](ambient/order75-continued-next-slice.json.gz) · [Replay](ambient/order75-continued-next-slice-replay.txt)
+- [Certificate 7](ambient/order75-continued-next-slice.json.gz) · [Replay](ambient/order75-continued-next-slice-replay.txt)
+- [Certificate 8](ambient/order75-continued-opening.json.gz) · [Replay](ambient/order75-continued-opening-replay.txt)
+- [Certificate 9](ambient/order75-continued-slim.json.gz) · [Replay](ambient/order75-continued-slim-replay.txt)
+- [Certificate 10](ambient/order75-continued-width.json.gz) · [Replay](ambient/order75-continued-width-replay.txt)
+- [Certificate 11](ambient/order75-continued-terminal1394.json.gz) · [Replay](ambient/order75-continued-terminal1394-replay.txt)
 
 The [scope check](ambient/check_75_scope.py) combines the verified
 profiles and confirms the consecutive upper slice. Run it with
