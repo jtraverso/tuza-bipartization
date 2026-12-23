@@ -430,3 +430,14 @@ There are now 28 histories across 11 open profiles.
 ~~~console
 python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-joint-stage6.json.gz
 ~~~
+
+## Closing the packing profiles 380
+
+The independent verifier checks 1 inequalities and excludes
+2 further opening histories at \(m=1426\). The same bank of
+conditional-square inequalities was tested across all remaining profiles.
+There are now 26 histories across 10 open profiles.
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-threshold12-380.json.gz
+~~~
