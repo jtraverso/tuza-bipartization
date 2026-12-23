@@ -106,7 +106,7 @@ a further pass.
 | 75 | 6,923 | 1,517 | 1,401–1,425 |
 
 The retained profiles include the lower end of each window. The
-[order-77 theorem](../order77/README.md) remains the universal cutoff.
+[current universal cutoff is 76](../WINDOW76.md).
 
 Run the paired transfer for one order, or omit the order to check all three.
 
@@ -474,3 +474,27 @@ There are now 8 histories across 5 open profiles.
 ~~~console
 python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-stage12-batch.json.gz
 ~~~
+
+## Closing the packing profiles 391, 398
+
+The independent verifier checks 3 inequalities and excludes
+5 further opening histories at \(m=1426\). The same bank of
+conditional-square inequalities was tested across all remaining profiles.
+There are now 3 histories across 3 open profiles.
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-first-three.json.gz
+~~~
+
+## Closing the packing profiles 384, 386, 390
+
+All three histories have first-opening counts \(t=3\) and \(v=43\).
+Three threshold-twelve comparisons exclude them with strict rational
+margins. This exhausts all 432 histories at \(m=1426\).
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-final1426.json.gz
+~~~
+
+The [order-76 proof and combined replay](../WINDOW76.md)
+record the resulting universal sufficient order.
