@@ -291,3 +291,14 @@ value remain. The independent check returned **PASS 8 70 15 0**.
 ~~~console
 python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-extra1426.json.gz
 ~~~
+
+## Four further profile exclusions at \(m=1426\)
+
+The exact verifier excludes \(r=359,360,366,377\). The certificate
+covers all 28 original opening histories of these four profiles with
+11 cut records. This leaves 43 of the original 65 profiles at \(m=1426\).
+The independent replay returned **PASS 4 28 11 0**.
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-next1426.json.gz
+~~~
