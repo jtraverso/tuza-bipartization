@@ -7,6 +7,7 @@ from pathlib import Path
 import three
 from check_gallai_palette import at_palette
 from check_reserve75 import universe
+from check_one_root_extension import extension_totals
 
 
 @lru_cache(None)
@@ -42,22 +43,26 @@ def check_packed_at(width):
     if not marked or any(len(f)!=3 or not all(type(x) is int for x in f)
                                  or not 0<=f[1]<2187 or f[2]<0 for f in marked):
         raise ArithmeticError("invalid matching multipliers")
-    flags = [f for f in flags if f[0]!=18]
+    extension = [f for f in flags if f[0]==17]
+    flags = [f for f in flags if f[0] not in (17,18)]
     weights = Counter()
     for _,root,weight in marked:
         weights[root]+=weight
     amounts=[sum(x*weights[i] for i,x in row) for row in contributions(n)]
+    extension_prices=extension_totals(extension,n) if extension else None
     cuts={}''',1)
     old='''        for (labels,roots),(gain,rate) in zip(patterns(),extra):
             total=sum(four[i] for i in labels)-73*100*gain'''
     new='''        for index,((labels,roots),(gain,rate)) in enumerate(zip(patterns(),extra)):
             total=sum(four[i] for i in labels)-73*100*gain
-            total-=Fraction(scale*amounts[index],n)'''
+            total-=Fraction(scale*amounts[index],n)
+            if extension_prices is not None:
+                total-=Fraction(scale*extension_prices[index],(n-1)**4*10**8)'''
     if source.count(old)!=1:
         raise ArithmeticError("unexpected price lift")
     source=source.replace(old,new,1)
     context=dict(three.__dict__,prod=env["prod"],check=env["check"],
-                 Fraction=Fraction,Counter=Counter,contributions=contributions)
+                 Fraction=Fraction,Counter=Counter,contributions=contributions,extension_totals=extension_totals)
     exec("def three("+source.replace("146",str(2*(width-1))).replace("73*",str(width-1)+"*"),context)
     price=context["three"]
 
