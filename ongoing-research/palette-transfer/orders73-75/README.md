@@ -85,3 +85,21 @@ python -B palette-transfer/orders73-75/ambient/check_73_scope.py
 ~~~
 
 A joint charge for missing critical-core pairs and exterior bases is developed in the [critical-core reserve note](critical-core-joint-reserve.md).
+
+## Continued order-75 check
+
+The independent replay excludes 3 further profiles (3 at 1396).
+The cumulative check leaves 1000 profiles in
+\(1388\le m\le 1396\), including 11 at \(m=1396\).
+The largest unresolved slice has packing numbers
+373, 378, 379, 380, 381, 382, 383, 384, 389, 408, 430.
+
+From the public ongoing-research directory run
+
+~~~console
+python -B -O palette-transfer/orders73-75/ambient/verify_batch75.py 75 . palette-transfer/orders73-75/ambient/order75-continued-first.json.gz
+~~~
+
+The checker verifies the local arithmetic after re-evaluating the
+cut records at order 75 and checks their domain against the archived
+frontier.
