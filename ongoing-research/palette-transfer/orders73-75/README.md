@@ -61,7 +61,7 @@ subgraph edge threshold in the comparison graph.
 | 75 | 16 | 15 | \(1397\le m\le1425\) |
 
 At order 75 these 16 exclusions are below the already verified upper
-slice. At orders 73 and 74 the top remaining values of \(m\) in the
+slice. At that checkpoint the top remaining values at orders 73 and 74 of \(m\) in the
 canonical windows are now 1329 and 1363, respectively. The independent
 verifier reproduces all three certificate sets.
 
@@ -70,3 +70,18 @@ From the public ongoing-research directory, run for example:
 ~~~console
 python -B -O palette-transfer/orders73-75/ambient/verify_ambient_lower.py 73
 ~~~
+
+## The slice \(m=1329\) at order 73
+
+The exact cut-verifier replay excludes packing numbers 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 368 in this
+slice. It uses cut comparisons transferred from order 76 and evaluated
+at the order-73 color allowances. This completes the slice at \(m=1329\). The consecutive upper slice of the canonical window at order 73 is now \(1329\le m\le1350\).
+The checked output is **PASS 73 12 6**.
+
+From the public ongoing-research directory, run:
+~~~console
+python -B -O palette-transfer/orders73-75/ambient/verify_ambient_lower.py 73 . palette-transfer/orders73-75/ambient/order73-m1329.json.gz
+python -B palette-transfer/orders73-75/ambient/check_73_scope.py
+~~~
+
+A joint charge for missing critical-core pairs and exterior bases is developed in the [critical-core reserve note](critical-core-joint-reserve.md).

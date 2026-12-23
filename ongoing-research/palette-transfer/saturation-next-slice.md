@@ -21,7 +21,7 @@ has distance two and its two-edge path is simultaneously available
 in some maximum packing. The packing can depend on the pair.
 
 This applies at the highest remaining canonical densities
-\((n,m_0)=(73,1329),(74,1363),(75,1396),(76,1426)\).
+\((n,m_0)=(73,1328),(74,1363),(75,1396),(76,1426)\).
 The four proved successor slices suffice for this implication.
 
 ## Effect of reserved sides

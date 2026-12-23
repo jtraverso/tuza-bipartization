@@ -10,6 +10,7 @@ import sys
 
 DATA=Path(__file__).resolve().parent
 n=int(sys.argv[1])
+ARCHIVE=Path(sys.argv[3]).resolve() if len(sys.argv)>3 else DATA/f'ambient-lower{n}.json.gz'
 ROOT=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else DATA.parent.parent.parent
 BASE=ROOT/'palette-transfer/orders73-75'
 sys.path[:0]=[str(BASE),str(ROOT/'palette-transfer'),str(ROOT/'order77'),str(ROOT)]
@@ -30,7 +31,7 @@ exec(compile(body,str(BASE/'verify_transfer.py'),'exec'),scope)
 project=scope['project']
 
 def main():
-    with gzip.open(DATA/f'ambient-lower{n}.json.gz','rt',encoding='utf-8') as f:
+    with gzip.open(ARCHIVE,'rt',encoding='utf-8') as f:
         state,raw,lo,hi=json.load(f)
     banks=defaultdict(lambda:[[] for _ in QS])
     bonus=defaultdict(lambda:[[] for _ in QS])
