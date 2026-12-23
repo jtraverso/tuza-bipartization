@@ -216,3 +216,40 @@ The exact archives and their replay outputs cover the cumulative exclusions.
 The [scope check](ambient/check_75_scope.py) combines the verified
 profiles and confirms the consecutive upper slice. Run it with
 Python 3 from either archive.
+
+## Continued order-74 check
+
+Write \(m=e-r\). The strict density hypothesis at order 74 gives
+\(m\ge1351\). For \(m\ge1388\) the order-75 theorem applies after
+adjoining an isolated vertex. The earlier archives cover the upper
+part of the canonical window and leave 1,553 profiles.
+
+The continuation recalculates the prices at order 74. It uses the
+[five-position exchange](../saturation-next-slice.md#excluding-partners-by-a-simultaneous-triangle-exchange), including the simultaneous
+request for a simple four-edge path. Only after rechecking the
+prices and the opening histories do the exclusions enter the scope.
+
+The latest replay excludes 349 previously open profiles.
+The exact replays leave 1204 profiles. In particular, the
+order-74 implication now holds for every \(m\ge1359\).
+
+| \(m\) | Remaining profiles |
+|---:|---:|
+| 1351 | 176 |
+| 1352 | 169 |
+| 1353 | 156 |
+| 1354 | 154 |
+| 1355 | 153 |
+| 1356 | 142 |
+| 1357 | 130 |
+| 1358 | 124 |
+
+From the public ongoing-research directory, use the exact verifier and
+then check the combined scope.
+
+~~~console
+python -B -O palette-transfer/orders73-75/ambient/verify_batch74.py 74 . palette-transfer/orders73-75/ambient/order74-continued-up.json.gz
+python -B palette-transfer/orders73-75/ambient/check_74_scope.py
+~~~
+
+- [Certificate 1](ambient/order74-continued-up.json.gz) · [Replay](ambient/order74-continued-up-replay.txt)
