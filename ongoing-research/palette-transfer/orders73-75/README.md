@@ -229,27 +229,25 @@ The continuation recalculates the prices at order 74. It uses the
 request for a simple four-edge path. Only after rechecking the
 prices and the opening histories do the exclusions enter the scope.
 
-The latest replay excludes 754 previously open profiles.
-The exact replays leave 450 profiles. In particular, the
-order-74 implication now holds for every \(m\ge1358\).
+The latest replay excludes 271 previously open profiles.
+The exact replays leave 179 profiles. In particular, the
+order-74 implication now holds for every \(m\ge1355\).
 
 | \(m\) | Remaining profiles |
 |---:|---:|
-| 1351 | 157 |
-| 1352 | 134 |
-| 1353 | 89 |
-| 1354 | 53 |
-| 1355 | 14 |
-| 1356 | 2 |
-| 1357 | 1 |
+| 1351 | 83 |
+| 1352 | 58 |
+| 1353 | 30 |
+| 1354 | 8 |
 
 From the public ongoing-research directory, use the exact verifier and
 then check the combined scope.
 
 ~~~console
-python -B -O palette-transfer/orders73-75/ambient/verify_batch74.py 74 . palette-transfer/orders73-75/ambient/order74-continued-floor.json.gz
+python -B -O palette-transfer/orders73-75/ambient/verify_batch74.py 74 . palette-transfer/orders73-75/ambient/order74-continued-fit.json.gz
 python -B palette-transfer/orders73-75/ambient/check_74_scope.py
 ~~~
 
-- [Certificate 1](ambient/order74-continued-up.json.gz) · [Replay](ambient/order74-continued-up-replay.txt)
-- [Certificate 2](ambient/order74-continued-floor.json.gz) · [Replay](ambient/order74-continued-floor-replay.txt)
+- [Certificate 1](ambient/order74-continued-floor.json.gz) · [Replay](ambient/order74-continued-floor-replay.txt)
+- [Certificate 2](ambient/order74-continued-up.json.gz) · [Replay](ambient/order74-continued-up-replay.txt)
+- [Certificate 3](ambient/order74-continued-fit.json.gz) · [Replay](ambient/order74-continued-fit-replay.txt)
