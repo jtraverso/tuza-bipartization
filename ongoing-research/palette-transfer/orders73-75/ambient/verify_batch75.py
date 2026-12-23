@@ -40,7 +40,13 @@ def main():
         stage, *width, record = entry
         if stage not in range(len(QS)):
             raise ArithmeticError("incorrect opening stage")
-        evaluate = check_at if any(flag[0] == 17 for flag in record[2]) else at_palette
+        if any(flag[0] == 18 for flag in record[2]):
+            from check_packed_link import check_packed_at
+            if not width:
+                raise ArithmeticError("the matching comparison needs a fixed palette")
+            evaluate = check_packed_at
+        else:
+            evaluate = check_at if any(flag[0] == 17 for flag in record[2]) else at_palette
         if width:
             k, = width
             if k not in banks:

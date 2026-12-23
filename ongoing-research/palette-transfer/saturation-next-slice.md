@@ -344,3 +344,99 @@ The hypothesis \(s\ge2\) concerns the minimum-\(r\) comparison
 over the full interval under consideration. A certificate using
 this inequality at an interior density only excludes that profile
 from this extremal selection.
+
+## Matchings in the links of the intact packing
+
+At the terminal comparison, color 1 consists of exactly the sides
+of the intact packed triangles. Let \(P\) be the graph of these
+edges. For every vertex \(x\), the triangles containing \(x\)
+pair the vertices of \(N_P(x)\) in a perfect matching of
+\(P[N_P(x)]\). This uses the intact packing and applies without
+an extremal choice of packing number. At comparisons made before
+the terminal one, newly opened paths can also have color 1.
+
+Fix distinct \(x,a,b,c\), and choose \(X=\{a\}\), \(\{a,b\}\), or
+\(\{a,b,c\}\), with \(X\subseteq N_P(x)\). Write
+\(d=\nu_2(P[X])\). The fixed perfect matching sends at least
+\(|X|-2d\) distinct partners of \(X\) outside \(X\). Say that \(z\)
+is a partner candidate if \(xz\) and at least one edge from \(z\)
+to \(X\) have color 1. The first four positions specify the number
+\(j\) of such candidates in \(\{a,b,c\}\setminus X\). For \(z\)
+uniformly chosen outside the first four positions,
+\[
+j+(n-4)\Pr(z\text{ is a partner candidate}\mid x,a,b,c)
+\ \ge\ |X|-2d.
+\]
+The inequality can be multiplied by the indicator of any labeled
+color pattern on the first four positions. The terminal verifier
+uses the singleton, the pair with \(ab\) of color other than 1,
+and all three choices of \(X\). There is no deletion penalty
+because only intact pieces supply color 1 at this comparison.
+
+The same comparison has a deletion charge before the terminal
+stage. At an opening with counts \(y\le k\), the color-1 graph
+consists of intact triangles and \(k-y\) newly opened paths.
+If a chosen spoke lies in one of those paths, allow one fewer
+partner. The remaining spokes still have distinct partners in
+the intact packing, except for at most \(2d\) partners inside
+\(X\). For a fixed spoke position, the path probability is
+\(4(k-y)/(n(n-1))\), before any conditioning on the other
+positions. Thus the expected right side is charged by
+\(4|X|(k-y)/(n(n-1))\). The comparison uses the same five
+positions and the same left side.
+
+The checker divides each matching flag by \(n\) in its
+normalization. If their multipliers are \(w_i\) and the
+corresponding spoke counts are \(p_i\), it adds the integer
+\(\lceil 2\sum_i p_iw_i/(n-1)\rceil\) to each of the three path
+prices. Since the ordered-pair masses in the price formula sum
+to \(n^2\), this pays the entire loss for \(k-y\) paths. All
+three increases vanish from the terminal comparison because
+\(k=y\).
+
+## Expansion in the links of a minimum-packing counterexample
+
+There is a complementary strengthening in \(J\) itself. Keep the
+minimum-\(r\) choice and put \(s=m-m_{\min}\).
+In the link \(H=J[N_J(x)]\), every independent set \(X\) of
+nonisolated vertices with \(1\le |X|\le s\) satisfies
+\[
+|N_H(X)|\ge |X|+1 .
+\]
+Otherwise choose a smallest nonempty subset \(Y\subseteq X\)
+with \(|N_H(Y)|\le |Y|\). Nonisolation gives equality if
+\(|Y|=1\). When \(|Y|>1\), each deletion of one vertex leaves
+a set with at least \(|Y|\) neighbors, again giving equality.
+The proper subsets satisfy Hall's condition by minimality, so
+there is a matching from \(Y\) onto \(N_H(Y)\). The corresponding
+triangles through \(x\) are edge-disjoint. Designate the sides
+\(xy\) for \(y\in Y\). Deleting the other two sides of every
+chosen triangle deletes every edge from \(x\) to \(N_H(Y)\).
+None of the designated sides belongs to a remaining triangle.
+This contradicts the simultaneous reserve for \(|Y|\le s\).
+
+For three independent nonisolated neighbors of \(x\), this gives
+at least four distinct partner candidates in \(J\) when \(s\ge3\).
+If the three spokes lie in the original packing, the packing
+already guarantees three candidates. The expansion supplies the
+fourth. This yields another five-position comparison at an early
+opening. Let \(L=J-R\) and \(k=|R|\). Use the rooted claw \(D\)
+on \(x,a,b,c\) with all spokes of color 1 and outer pairs absent
+in \(L\), and let \(Z\) be the event that \(xz\) and some edge
+from \(z\) to \(\{a,b,c\}\) belong to \(L\). For \(s\ge3\),
+and any event \(E\) on the first four colored positions,
+\[
+\mathbb E[\mathbf1_D\mathbf1_E((n-4)\mathbf1_Z-4)]
+\ \ge\ -8k/n.
+\]
+A deleted outer pair can spoil independence on at most
+\(6(n-2)(n-3)\) ordered roots, with deficit at most four on
+each root. On all other roots the required candidates in \(J\)
+lie outside the first four vertices. Each lost candidate uses
+a deleted edge in one of four roles, \(xz,az,bz,cz\).
+These account for at most \(8(n-2)(n-3)(n-4)\) ordered
+root-candidate incidences per deleted edge. Dividing the sum of
+both errors by \(n(n-1)(n-2)(n-3)\) gives the stated correction.
+At the first comparison with no reserved sides, the correction
+vanishes. The expansion hypothesis pertains to a minimum-\(r\)
+counterexample over the selected interval.
