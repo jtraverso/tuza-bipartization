@@ -201,3 +201,104 @@ its missing pair is inserted. The choice of packing can depend on the
 path. This restriction is available throughout the unresolved density
 interval for a minimum-(r) counterexample. It is separate from the
 certificates that exclude individual profiles.
+
+### Reserving a pair at the minimum density
+
+The two-edge conclusion also has an endpoint form when (m=m_{min}).
+Let (F) consist of two edges and put (R=J-F). If (R) has a
+nonadjacent pair with no common neighbor, then (
+u_3(R)=r).
+
+Deleting (F) lowers the packing number by at most two. A drop of two
+would give (e(R)-
+u_3(R)=m_{min}) and
+(b(R)ge2r-1>2(r-2)), contradicting the choice of (r).
+If the drop were one, insert the nonadjacent pair with no common neighbor
+in (R). This insertion creates no triangle, restores (e-
+u_3) to
+(m_{min}), and does not decrease (b). Since (b(R)ge2r-1>2(r-1)),
+the new graph would again have been a counterexample with smaller
+packing number.
+
+For example, if a nonadjacent pair has exactly one common neighbor in
+(J), the two edges through that neighbor can be reserved together in
+some maximum packing at the minimum density. The argument reserves
+one prescribed pair at a time and does not enter the numerical replay.
+
+### Edges that occur in only one triangle
+
+If (m>m_{min}), any edge that occurs in a triangle of the
+minimum-(r) counterexample must occur in at least two triangles.
+Indeed, take a triangle (T) and an edge (a) of (T). Reserve the
+other two edges of (T) in the leave of a maximum packing. The
+packing must use (a), since otherwise it could add (T). Its
+triangle on (a) differs from (T), whose other edges are unused.
+
+At (m=m_{min}), each triangle can have at most one edge that
+belongs only to that triangle. Suppose distinct edges (a,b) of
+(T) have that property, and let (c) be its third edge. Deleting
+(b,c) leaves the endpoints of (b) nonadjacent with no common
+neighbor. The endpoint reserve therefore gives a maximum packing
+avoiding (b,c). It must use (a) in a triangle other than (T),
+which is impossible.
+
+### A four-vertex inequality after removing reserved sides
+
+Let (L=J-R) be a comparison graph after deleting (k) reserved
+sides. Write (T(L)) for its number of triangles and (ell_L(e))
+for the number of triangles containing an edge (e) of (L).
+Set (eta=1) at (m=m_{min}) and (eta=0) above that
+density. Then
+[
+sum_{ein E(L)}ell_L(e)(ell_L(e)-1)
+     ge (3-eta)T(L)-2k(n-2).
+]
+To see this, call an edge a singleton when it belongs to exactly one
+triangle. Every new singleton of (L) was in some triangle of (J)
+destroyed by a deleted edge. There are at most (k(n-2)) destroyed
+triangles, and each contains at most two edges surviving in (L).
+Thus there are at most (2k(n-2)) new singletons. The number of
+singletons of (L) that were already singletons in (J) is at most
+(eta T(L)), by the preceding property applied to the surviving
+triangles. The inequality follows from
+(ell(2-ell)lemathbf{1}_{ell=1}) for nonnegative integral
+(ell) and (sum_eell_L(e)=3T(L)).
+
+The left side counts pairs of distinct triangles sharing an edge,
+with the triangles ordered. The correction only involves the number
+of sides deleted before the comparison. This gives a local inequality
+that can be priced at early openings, where that number is small.
+No numerical exclusions in the current archive use this inequality.
+
+### Conditioning on a fourth vertex
+
+A local version fits the five-position comparisons. Sample distinct
+ordered vertices (u,v,w,z,x) of (L), with (nge5). Let
+(mathbf{1}_{E}) specify any event depending on the induced
+labeled graph on (u,v,w,z), and write (P=uvw) for the first
+three positions and (mathbf{1}_P) for their triangle indicator.
+For an edge (a b) of this triangle, let (C_y(a b)) indicate that
+(y) is adjacent in (L) to both endpoints. Then
+[
+mathbb E!left[
+mathbf{1}_Pmathbf{1}_{E}
+left(sum_{ein E(P)}(C_z(e)+(n-4)C_x(e))-(3-eta)
+ight)
+
+ight]
+ ge -rac{12k}{n(n-1)}.
+]
+Conditional on the first four vertices and their edges, the expected
+sum is (sum_{ein E(P)}(ell_L(e)-1)). Each such sum is at
+least (3-eta) minus the number of new singleton edges in (P).
+Every new singleton occurs in one triangle of (L), and there are
+six orders of its triangle. The left side is therefore bounded below
+by (-6cdot2k(n-2)/(n(n-1)(n-2))), even after restricting to
+the event (E).
+
+Above the minimum density one can require a particular side of (P)
+to extend. For (e=uv), replace the inner expression by
+(C_z(e)+(n-4)C_x(e)-1) and the right side by
+(-4k/(n(n-1))). A new singleton is then counted in just two of
+the ordered copies of its triangle. Both inequalities use only
+indicators of edges on the five sampled positions.
