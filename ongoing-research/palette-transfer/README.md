@@ -408,3 +408,14 @@ python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-follo
 ~~~
 
 [Two additional cut comparisons](stratified-color76.md) give a common inequality for further use at this order.
+
+## Closing the packing profiles 370
+
+The independent verifier checks 6 inequalities and excludes
+1 further opening histories at \(m=1426\). The same bank of
+conditional-square inequalities was tested across all remaining profiles.
+There are now 30 histories across 13 open profiles.
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-face370.json.gz
+~~~
