@@ -20,9 +20,10 @@ both \(xz\) and \(yz\). In particular, each nonadjacent pair in \(J\)
 has distance two and its two-edge path is simultaneously available
 in some maximum packing. The packing can depend on the pair.
 
-This applies at the highest remaining canonical densities
+The previously proved successor slices give examples at
 \((n,m_0)=(73,1328),(74,1363),(75,1396),(76,1426)\).
-The four proved successor slices suffice for this implication.
+The order-75 continuation now proves every \(m\ge1390\), so the same
+saturation argument applies to any counterexample at \(n=75,\ m=1389\).
 
 ## Effect of reserved sides
 

@@ -134,16 +134,17 @@ the prices on each five-vertex type.
 
 ## Continued order-75 check
 
-The independent replay excludes 7 further profiles (7 at 1390).
-The cumulative check leaves 221 profiles in
-\(1388\le m\le 1389\), including 85 at \(m=1389\).
+The two latest independent replays exclude 39 additional profiles at
+\(m=1388\) and 52 at \(m=1389\).
+The cumulative check leaves 130 profiles in
+\(1388\le m\le 1389\), including 33 at \(m=1389\).
 The largest unresolved slice has packing numbers
-311, 313, 314, 315, 316, 317, 318, 319, 323, 325, 326, 330, 331, 332, 333, 338, 342, 343, 347, 350, 351, 352, 353, 354, 355, 356, 357, 358, 361, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 397, 398, 399, 400, 401, 402, 403, 404, 405, 408, 409, 410, 411, 412, 413, 419, 420, 421, 422, 449, 450, 451, 452, 453, 454.
+311, 323, 325, 326, 330, 331, 332, 333, 338, 342, 343, 347, 355, 356, 357, 358, 361, 364, 367, 368, 369, 371, 372, 373, 374, 375, 376, 378, 379, 380, 381, 399, 405.
 
 From the public ongoing-research directory run
 
 ~~~console
-python -B -O palette-transfer/orders73-75/ambient/verify_batch75.py 75 . palette-transfer/orders73-75/ambient/order75-continued-pack1390c.json.gz
+python -B -O palette-transfer/orders73-75/ambient/verify_batch75.py 75 . palette-transfer/orders73-75/ambient/order75-continued-pack1388.json.gz
 ~~~
 
 Together with the previous upper slices, the replay proves the
@@ -159,8 +160,8 @@ opening counts.
 
 | $m$ | Remaining profiles |
 |---:|---:|
-| 1388 | 136 |
-| 1389 | 85 |
+| 1388 | 97 |
+| 1389 | 33 |
 
 The exact archives and their replay outputs cover the cumulative exclusions.
 
@@ -177,18 +178,20 @@ The exact archives and their replay outputs cover the cumulative exclusions.
 - [Certificate 11](ambient/order75-continued-neighbor.json.gz) · [Replay](ambient/order75-continued-neighbor-replay.txt)
 - [Certificate 12](ambient/order75-continued-next-slice.json.gz) · [Replay](ambient/order75-continued-next-slice-replay.txt)
 - [Certificate 13](ambient/order75-continued-opening.json.gz) · [Replay](ambient/order75-continued-opening-replay.txt)
-- [Certificate 14](ambient/order75-continued-pack1390.json.gz) · [Replay](ambient/order75-continued-pack1390-replay.txt)
-- [Certificate 15](ambient/order75-continued-pack1390b.json.gz) · [Replay](ambient/order75-continued-pack1390b-replay.txt)
-- [Certificate 16](ambient/order75-continued-pack1391.json.gz) · [Replay](ambient/order75-continued-pack1391-replay.txt)
-- [Certificate 17](ambient/order75-continued-pack1392.json.gz) · [Replay](ambient/order75-continued-pack1392-replay.txt)
-- [Certificate 18](ambient/order75-continued-packlow2.json.gz) · [Replay](ambient/order75-continued-packlow2-replay.txt)
-- [Certificate 19](ambient/order75-continued-packlower.json.gz) · [Replay](ambient/order75-continued-packlower-replay.txt)
-- [Certificate 20](ambient/order75-continued-slim.json.gz) · [Replay](ambient/order75-continued-slim-replay.txt)
-- [Certificate 21](ambient/order75-continued-terminal-lower.json.gz) · [Replay](ambient/order75-continued-terminal-lower-replay.txt)
-- [Certificate 22](ambient/order75-continued-terminal1394-second.json.gz) · [Replay](ambient/order75-continued-terminal1394-second-replay.txt)
-- [Certificate 23](ambient/order75-continued-terminal1394.json.gz) · [Replay](ambient/order75-continued-terminal1394-replay.txt)
-- [Certificate 24](ambient/order75-continued-width.json.gz) · [Replay](ambient/order75-continued-width-replay.txt)
-- [Certificate 25](ambient/order75-continued-pack1390c.json.gz) · [Replay](ambient/order75-continued-pack1390c-replay.txt)
+- [Certificate 14](ambient/order75-continued-pack1389.json.gz) · [Replay](ambient/order75-continued-pack1389-replay.txt)
+- [Certificate 15](ambient/order75-continued-pack1390.json.gz) · [Replay](ambient/order75-continued-pack1390-replay.txt)
+- [Certificate 16](ambient/order75-continued-pack1390b.json.gz) · [Replay](ambient/order75-continued-pack1390b-replay.txt)
+- [Certificate 17](ambient/order75-continued-pack1390c.json.gz) · [Replay](ambient/order75-continued-pack1390c-replay.txt)
+- [Certificate 18](ambient/order75-continued-pack1391.json.gz) · [Replay](ambient/order75-continued-pack1391-replay.txt)
+- [Certificate 19](ambient/order75-continued-pack1392.json.gz) · [Replay](ambient/order75-continued-pack1392-replay.txt)
+- [Certificate 20](ambient/order75-continued-packlow2.json.gz) · [Replay](ambient/order75-continued-packlow2-replay.txt)
+- [Certificate 21](ambient/order75-continued-packlower.json.gz) · [Replay](ambient/order75-continued-packlower-replay.txt)
+- [Certificate 22](ambient/order75-continued-slim.json.gz) · [Replay](ambient/order75-continued-slim-replay.txt)
+- [Certificate 23](ambient/order75-continued-terminal-lower.json.gz) · [Replay](ambient/order75-continued-terminal-lower-replay.txt)
+- [Certificate 24](ambient/order75-continued-terminal1394-second.json.gz) · [Replay](ambient/order75-continued-terminal1394-second-replay.txt)
+- [Certificate 25](ambient/order75-continued-terminal1394.json.gz) · [Replay](ambient/order75-continued-terminal1394-replay.txt)
+- [Certificate 26](ambient/order75-continued-width.json.gz) · [Replay](ambient/order75-continued-width-replay.txt)
+- [Certificate 27](ambient/order75-continued-pack1388.json.gz) · [Replay](ambient/order75-continued-pack1388-replay.txt)
 
 The [scope check](ambient/check_75_scope.py) combines the verified
 profiles and confirms the consecutive upper slice. Run it with
