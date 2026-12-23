@@ -161,3 +161,43 @@ and packing numbers that contains all still possible counterexamples.
 At a fixed \(m\) the same reduction uses the already covered larger
 \(m\) values. The choices of maximum packing certifying avoidability
 and saturation may depend on the prescribed edge or pair.
+
+## Deleting a prescribed set of edges
+
+Fix the order and a lower bound (m_{min}) satisfying the strict density
+hypothesis. Among counterexamples with (mge m_{min}), choose one with
+the smallest packing number (r). Write (s=m-m_{min}) and
+(h=b(J)-2rge1). For a prescribed set (F) of (kge1) edges, put
+(delta=r-
+u_3(J-F)). Then
+[
+delta < maxleft{1, k-s, leftlceilrac{k-h+1}{2}
+ight
+ceil
+ight}.
+]
+Indeed, if (delta) reached the maximum on the right, the graph (J-F)
+would have smaller packing number and would still satisfy
+[
+e(J-F)-
+u_3(J-F)=m-k+deltage m_{min},qquad
+b(J-F)-2
+u_3(J-F)ge h-k+2deltage1.
+]
+The second inequality follows by restoring the deleted edges in an
+optimal cut of (J-F). This would contradict the choice of (r).
+
+In particular, for (1le kle 2s+1),
+[
+
+u_3(J-F)ge r-leftlfloorrac{k-1}{2}
+ight
+floor.
+]
+When (sge1), every prescribed pair of edges can therefore be left
+unused by a single maximum packing. Each two-edge path between
+nonadjacent vertices can serve as the two legs of an augmentation when
+its missing pair is inserted. The choice of packing can depend on the
+path. This restriction is available throughout the unresolved density
+interval for a minimum-(r) counterexample. It is separate from the
+certificates that exclude individual profiles.
