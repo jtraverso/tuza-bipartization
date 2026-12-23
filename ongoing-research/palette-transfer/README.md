@@ -372,3 +372,13 @@ opening histories. The 39 remaining histories belong to 17 profiles.
 python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-squares1426.json.gz
 python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-square376.json.gz
 ~~~
+
+## Two further histories at \(r=372\)
+
+The independent replay excludes two of the three remaining opening
+histories at \(r=372\). There are now 37 histories across the 17
+open profiles at \(m=1426\).
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-square372.json.gz
+~~~
