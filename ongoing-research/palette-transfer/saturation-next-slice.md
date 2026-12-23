@@ -164,141 +164,183 @@ and saturation may depend on the prescribed edge or pair.
 
 ## Deleting a prescribed set of edges
 
-Fix the order and a lower bound (m_{min}) satisfying the strict density
-hypothesis. Among counterexamples with (mge m_{min}), choose one with
-the smallest packing number (r). Write (s=m-m_{min}) and
-(h=b(J)-2rge1). For a prescribed set (F) of (kge1) edges, put
-(delta=r-
-u_3(J-F)). Then
-[
-delta < maxleft{1, k-s, leftlceilrac{k-h+1}{2}
-ight
-ceil
-ight}.
-]
-Indeed, if (delta) reached the maximum on the right, the graph (J-F)
-would have smaller packing number and would still satisfy
-[
-e(J-F)-
-u_3(J-F)=m-k+deltage m_{min},qquad
-b(J-F)-2
-u_3(J-F)ge h-k+2deltage1.
-]
-The second inequality follows by restoring the deleted edges in an
-optimal cut of (J-F). This would contradict the choice of (r).
+Fix the order and a lower bound \(m_{\min}\) satisfying the strict density
+hypothesis. Among counterexamples with \(m\ge m_{\min}\), choose one with
+the smallest packing number \(r\). Let \(s=m-m_{\min}\) and
+\(h=b(J)-2r\ge1\). For a prescribed set \(F\) of \(k\ge1\) edges, put
+\(\delta=r-\nu_3(J-F)\). Then
+\[
+\delta<\max\left\{1,\ k-s,\ \left\lceil\frac{k-h+1}{2}\right\rceil\right\}.
+\]
+If \(\delta\) reached this maximum, \(J-F\) would have smaller packing
+number and would still satisfy
+\[
+e(J-F)-\nu_3(J-F)=m-k+\delta\ge m_{\min},
+\qquad
+b(J-F)-2\nu_3(J-F)\ge h-k+2\delta\ge1.
+\]
+Restoring the deleted edges in an optimal cut of \(J-F\) proves the
+second inequality. Thus \(J-F\) would contradict the choice of \(r\).
 
-In particular, for (1le kle 2s+1),
-[
-
-u_3(J-F)ge r-leftlfloorrac{k-1}{2}
-ight
-floor.
-]
-When (sge1), every prescribed pair of edges can therefore be left
-unused by a single maximum packing. Each two-edge path between
-nonadjacent vertices can serve as the two legs of an augmentation when
+For \(1\le k\le2s+1\), this gives
+\[
+\nu_3(J-F)\ge r-\left\lfloor\frac{k-1}{2}\right\rfloor.
+\]
+In particular, if \(s\ge1\), every prescribed pair of edges can be
+left unused by a single maximum packing. Each two-edge path between
+nonadjacent vertices can serve as the legs of an augmentation when
 its missing pair is inserted. The choice of packing can depend on the
-path. This restriction is available throughout the unresolved density
-interval for a minimum-(r) counterexample. It is separate from the
-certificates that exclude individual profiles.
+path.
 
 ### Reserving a pair at the minimum density
 
-The two-edge conclusion also has an endpoint form when (m=m_{min}).
-Let (F) consist of two edges and put (R=J-F). If (R) has a
-nonadjacent pair with no common neighbor, then (
-u_3(R)=r).
+Suppose \(m=m_{\min}\), and let \(F\) consist of two edges. If
+\(R=J-F\) has a nonadjacent pair with no common neighbor, then
+\(\nu_3(R)=r\).
 
-Deleting (F) lowers the packing number by at most two. A drop of two
-would give (e(R)-
-u_3(R)=m_{min}) and
-(b(R)ge2r-1>2(r-2)), contradicting the choice of (r).
-If the drop were one, insert the nonadjacent pair with no common neighbor
-in (R). This insertion creates no triangle, restores (e-
-u_3) to
-(m_{min}), and does not decrease (b). Since (b(R)ge2r-1>2(r-1)),
-the new graph would again have been a counterexample with smaller
-packing number.
+Deleting \(F\) lowers the packing number by at most two. A drop of two
+would give \(e(R)-\nu_3(R)=m_{\min}\) and
+\(b(R)\ge2r-1>2(r-2)\), contrary to minimality of \(r\).
+If the drop were one, insert the nonadjacent pair with no common
+neighbor in \(R\). This creates no triangle, restores \(e-\nu_3\) to
+\(m_{\min}\), and does not decrease \(b\). Since
+\(b(R)\ge2r-1>2(r-1)\), the new graph would again give a counterexample
+with smaller packing number.
 
 For example, if a nonadjacent pair has exactly one common neighbor in
-(J), the two edges through that neighbor can be reserved together in
-some maximum packing at the minimum density. The argument reserves
-one prescribed pair at a time and does not enter the numerical replay.
+\(J\), the two edges through that neighbor can be reserved together in
+some maximum packing at the minimum density.
 
 ### Edges that occur in only one triangle
 
-If (m>m_{min}), any edge that occurs in a triangle of the
-minimum-(r) counterexample must occur in at least two triangles.
-Indeed, take a triangle (T) and an edge (a) of (T). Reserve the
-other two edges of (T) in the leave of a maximum packing. The
-packing must use (a), since otherwise it could add (T). Its
-triangle on (a) differs from (T), whose other edges are unused.
+If \(m>m_{\min}\), every edge of a triangle in the minimum-\(r\)
+counterexample belongs to at least two triangles. To see this, take a
+triangle \(T\) and an edge \(a\) of \(T\). Reserve the other two edges
+of \(T\) in the leave of a maximum packing. The packing must use \(a\),
+since otherwise it could add \(T\). Its triangle on \(a\) differs from
+\(T\), whose other edges are unused.
 
-At (m=m_{min}), each triangle can have at most one edge that
-belongs only to that triangle. Suppose distinct edges (a,b) of
-(T) have that property, and let (c) be its third edge. Deleting
-(b,c) leaves the endpoints of (b) nonadjacent with no common
-neighbor. The endpoint reserve therefore gives a maximum packing
-avoiding (b,c). It must use (a) in a triangle other than (T),
+At \(m=m_{\min}\), each triangle can have at most one edge that
+belongs only to that triangle. Suppose distinct edges \(a,b\) of
+\(T\) have that property, and let \(c\) be its third edge. Deleting
+\(b,c\) leaves the endpoints of \(b\) nonadjacent with no common
+neighbor. The endpoint reserve gives a maximum packing avoiding both
+\(b\) and \(c\). It must use \(a\) in a triangle other than \(T\),
 which is impossible.
 
 ### A four-vertex inequality after removing reserved sides
 
-Let (L=J-R) be a comparison graph after deleting (k) reserved
-sides. Write (T(L)) for its number of triangles and (ell_L(e))
-for the number of triangles containing an edge (e) of (L).
-Set (eta=1) at (m=m_{min}) and (eta=0) above that
-density. Then
-[
-sum_{ein E(L)}ell_L(e)(ell_L(e)-1)
-     ge (3-eta)T(L)-2k(n-2).
-]
-To see this, call an edge a singleton when it belongs to exactly one
-triangle. Every new singleton of (L) was in some triangle of (J)
-destroyed by a deleted edge. There are at most (k(n-2)) destroyed
-triangles, and each contains at most two edges surviving in (L).
-Thus there are at most (2k(n-2)) new singletons. The number of
-singletons of (L) that were already singletons in (J) is at most
-(eta T(L)), by the preceding property applied to the surviving
-triangles. The inequality follows from
-(ell(2-ell)lemathbf{1}_{ell=1}) for nonnegative integral
-(ell) and (sum_eell_L(e)=3T(L)).
+Let \(L=J-R\) be a comparison graph after deleting \(k\) reserved
+sides. Write \(T(L)\) for its number of triangles and \(\ell_L(e)\)
+for the number of triangles containing an edge \(e\) of \(L\).
+Set \(\beta=1\) at \(m=m_{\min}\) and \(\beta=0\) above that density.
+Then
+\[
+\sum_{e\in E(L)}\ell_L(e)(\ell_L(e)-1)
+\ge(3-\beta)T(L)-2k(n-2).
+\]
 
-The left side counts pairs of distinct triangles sharing an edge,
-with the triangles ordered. The correction only involves the number
-of sides deleted before the comparison. This gives a local inequality
-that can be priced at early openings, where that number is small.
-No numerical exclusions in the current archive use this inequality.
+Call an edge a singleton if it belongs to exactly one triangle.
+Every new singleton of \(L\) was in some triangle of \(J\) destroyed
+by a deleted edge. There are at most \(k(n-2)\) destroyed triangles,
+and each contains at most two edges surviving in \(L\). Thus there
+are at most \(2k(n-2)\) new singletons. The number of singletons of
+\(L\) that were already singletons in \(J\) is at most \(\beta T(L)\),
+by the preceding property applied to the surviving triangles. The
+inequality follows from \(\ell(2-\ell)\le\mathbf1_{\ell=1}\) for
+nonnegative integers \(\ell\) and \(\sum_e\ell_L(e)=3T(L)\).
 
 ### Conditioning on a fourth vertex
 
-A local version fits the five-position comparisons. Sample distinct
-ordered vertices (u,v,w,z,x) of (L), with (nge5). Let
-(mathbf{1}_{E}) specify any event depending on the induced
-labeled graph on (u,v,w,z), and write (P=uvw) for the first
-three positions and (mathbf{1}_P) for their triangle indicator.
-For an edge (a b) of this triangle, let (C_y(a b)) indicate that
-(y) is adjacent in (L) to both endpoints. Then
-[
-mathbb E!left[
-mathbf{1}_Pmathbf{1}_{E}
-left(sum_{ein E(P)}(C_z(e)+(n-4)C_x(e))-(3-eta)
-ight)
+Sample distinct ordered vertices \(u,v,w,z,x\) of \(L\), with
+\(n\ge5\). Let \(E\) be any event depending on the labeled induced
+graph on \(u,v,w,z\), put \(P=uvw\), and let \(\mathbf1_P\) indicate
+that \(P\) is a triangle. For a pair \(ab\) in \(P\), let \(C_y(ab)\)
+indicate adjacency in \(L\) from \(y\) to both endpoints. Then
+\[
+\mathbb E\!\left[\mathbf1_P\mathbf1_E
+\left(\sum_{e\in E(P)}\bigl(C_z(e)+(n-4)C_x(e)\bigr)-(3-\beta)\right)
+\right]\ge-\frac{12k}{n(n-1)}.
+\]
+Conditional on the first four vertices, the expected sum is
+\(\sum_{e\in E(P)}(\ell_L(e)-1)\). It is at least \(3-\beta\) minus
+the number of new singleton edges in \(P\). Every new singleton
+occurs in just one triangle of \(L\), with six orders of that triangle.
+There are at most \(2k(n-2)\) such edges. Dividing the count of orders
+by \(n(n-1)(n-2)\) gives the bound, including after restriction to \(E\).
 
-ight]
- ge -rac{12k}{n(n-1)}.
-]
-Conditional on the first four vertices and their edges, the expected
-sum is (sum_{ein E(P)}(ell_L(e)-1)). Each such sum is at
-least (3-eta) minus the number of new singleton edges in (P).
-Every new singleton occurs in one triangle of (L), and there are
-six orders of its triangle. The left side is therefore bounded below
-by (-6cdot2k(n-2)/(n(n-1)(n-2))), even after restricting to
-the event (E).
+Above the minimum density one can require a particular side of \(P\)
+to extend. For \(e=uv\), replace the inner expression by
+\(C_z(e)+(n-4)C_x(e)-1\) and the right side by
+\(-4k/(n(n-1))\). Only two orders of a triangle put a particular
+singleton edge at \(uv\). These inequalities fit the five-position
+comparisons. Their use in a certificate must respect whether the
+density is at the endpoint of the chosen interval.
 
-Above the minimum density one can require a particular side of (P)
-to extend. For (e=uv), replace the inner expression by
-(C_z(e)+(n-4)C_x(e)-1) and the right side by
-(-4k/(n(n-1))). A new singleton is then counted in just two of
-the ordered copies of its triangle. Both inequalities use only
-indicators of edges on the five sampled positions.
+## Reserving several triangles together
+
+Keep the choice of a minimum-\(r\) counterexample with
+\(s=m-m_{\min}\). Let \(P_1,\ldots,P_p\) be pairwise edge-disjoint
+triangles. Designate one edge \(a_i\) of each \(P_i\) and let \(F\)
+consist of the other \(2p\) edges. If \(p\le s\), some \(a_i\) lies
+in a triangle of \(J-F\). Indeed, if all \(a_i\) were in no triangle
+of \(J-F\), one could add all \(P_i\) to a maximum packing of \(J-F\).
+That would give
+\[
+r\ge \nu_3(J-F)+p\ge r-(p-1)+p,
+\]
+where the second inequality uses the prescribed deletion bound.
+
+If \(p>s\), the same configuration is impossible whenever the
+nonadjacent pairs of \(J-F\) with no common neighbor contain a
+matching of size \(p-s\). To see this, suppose every \(a_i\) belongs
+to no triangle of \(J-F\). Adding the \(P_i\) to a packing as above
+shows \(\delta=r-\nu_3(J-F)\ge p\). Adding the \(p-s\) missing
+matching edges creates no triangle. The graph that results has
+\[
+m'\ge m-2p+(p-s)+\delta\ge m_{\min},
+\qquad
+b'\ge b(J)-2p\ge2(r-\delta)+1.
+\]
+This again contradicts the choice of \(r\).
+
+### A five-vertex inequality rooted at two triangles
+
+Suppose \(s\ge2\). For \(a,c\in N_J(x)\), let
+\(A=N_J(x)\cap N_J(a)\) and \(C=N_J(x)\cap N_J(c)\).
+If \(a\ne c\) and \(A\cap C\ne\varnothing\), then
+\[
+|A\cup C|\ge3.
+\]
+Each of \(A,C\) has at least two elements by the two-edge reserve.
+If their union consisted of two vertices \(b,d\), the edge-disjoint
+triangles \(xab\) and \(xcd\) would contradict the two-triangle
+reserve. Their designated edges \(xa,xc\) would both have no
+triangle after deleting \(xb,ab,xd,cd\).
+
+For a comparison graph \(L=J-R\), let \(|R|=k\). Sample distinct
+ordered vertices \(x,a,c,b,z\). Let \(D\) be the event that the
+first four induce the diamond with missing edge \(ac\), and let
+\(Z\) be the event that \(xz\) and at least one of \(az,cz\) are
+edges of \(L\). Thus \(D\) requires \(xa,xc,xb,ab,cb\) in \(L\).
+For any event \(E\) determined by the first four labeled vertices,
+\[
+\mathbb E\bigl[\mathbf1_D\mathbf1_E((n-4)\mathbf1_Z-2)\bigr]
+\ge-\frac{(6n-20)k}{n(n-1)}.
+\]
+Conditional on the first four vertices, the expected number of
+additional witnesses in \(L\) is \((n-4)\Pr(Z\mid x,a,c,b)\).
+In \(J\) there are at least two additional witnesses besides \(b\).
+An omitted witness outside the first four must have lost one of
+\(xz,az,cz\). For each deleted edge there are at most
+\(6(n-2)(n-3)(n-4)\) ordered choices realizing one of these
+three losses. If \(ac\) itself was deleted, the two vertices
+\(a,c\) can also have been lost as witnesses. This contributes at
+most \(4(n-2)(n-3)\) more ordered choices per deleted edge.
+Divide by \(n(n-1)(n-2)(n-3)\). Restricting to \(E\) only reduces
+this count. The inequality is exact with zero correction at \(k=0\).
+
+The hypothesis \(s\ge2\) concerns the minimum-\(r\) comparison
+over the full interval under consideration. A certificate using
+this inequality at an interior density only excludes that profile
+from this extremal selection.
