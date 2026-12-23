@@ -88,34 +88,34 @@ A joint charge for missing critical-core pairs and exterior bases is developed i
 
 ## Continued order-75 check
 
-The independent replay excludes 4 further profiles (4 at 1396).
-The cumulative check leaves 973 profiles in
-\(1388\le m\le 1395\), including 37 at \(m=1395\).
+The independent replay excludes 48 further profiles (3 at 1390, 8 at 1391, 16 at 1392, 21 at 1393).
+The cumulative check leaves 902 profiles in
+\(1388\le m\le 1395\), including 14 at \(m=1395\).
 The largest unresolved slice has packing numbers
-352, 366, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 388, 389, 390, 391, 392, 400, 402, 405, 406, 407, 408, 409, 428, 429, 430, 431, 432, 433, 434.
+352, 366, 373, 374, 375, 376, 382, 385, 388, 390, 391, 392, 400, 402.
 
 From the public ongoing-research directory run
 
 ~~~console
-python -B -O palette-transfer/orders73-75/ambient/verify_batch75.py 75 . palette-transfer/orders73-75/ambient/order75-continued-width.json.gz
+python -B -O palette-transfer/orders73-75/ambient/verify_batch75.py 75 . palette-transfer/orders73-75/ambient/order75-continued-lower.json.gz
 ~~~
 
-The last certificate exhausts the slice \(m=1396\). Together with
-the previous upper slices, this proves the order-75 implication for
-every \(m\ge1396\). When \(m\ge1426\), this also follows by appending
-an isolated vertex and applying the order-76 implication.
+Together with the previous upper slices, the replay proves the
+order-75 implication for every \(m\ge1396\). When \(m\ge1426\),
+the order-76 theorem also applies after adjoining an isolated vertex.
 
-A cut record can be certified at its own even color allowance.
 A proper coloring with fewer colors can be padded with empty classes.
-The local prices therefore need only be checked at the allowance
-attached to the record. Records shared across an interval of allowances
-can still be checked at its two endpoints. The independent replay
-checks the allowance at each opening stage, reevaluates the rational
-prices, and tests every admissible final opening count.
+A cut record with its own certified allowance therefore applies to
+any smaller palette. Records shared across an interval of allowances
+are checked at both endpoints. The independent replay verifies the
+allowance at each opening stage and scans all admissible final
+opening counts.
 
 The exact archives and their replay outputs cover the cumulative exclusions.
 
 - [Certificate 1](ambient/order75-continued-band.json.gz) · [Replay](ambient/order75-continued-band-replay.txt)
 - [Certificate 2](ambient/order75-continued-first.json.gz) · [Replay](ambient/order75-continued-first-replay.txt)
 - [Certificate 3](ambient/order75-continued-native.json.gz) · [Replay](ambient/order75-continued-native-replay.txt)
-- [Certificate 4](ambient/order75-continued-width.json.gz) · [Replay](ambient/order75-continued-width-replay.txt)
+- [Certificate 4](ambient/order75-continued-slim.json.gz) · [Replay](ambient/order75-continued-slim-replay.txt)
+- [Certificate 5](ambient/order75-continued-width.json.gz) · [Replay](ambient/order75-continued-width-replay.txt)
+- [Certificate 6](ambient/order75-continued-lower.json.gz) · [Replay](ambient/order75-continued-lower-replay.txt)
