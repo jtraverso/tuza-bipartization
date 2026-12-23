@@ -86,18 +86,38 @@ python -B palette-transfer/orders73-75/ambient/check_73_scope.py
 
 A joint charge for missing critical-core pairs and exterior bases is developed in the [critical-core reserve note](critical-core-joint-reserve.md).
 
-## Continued order-75 check
+## Boundary reserve replay
 
-The independent replay excludes 93 further profiles (5 at 1388, 7 at 1389, 10 at 1390, 14 at 1391, 28 at 1392, 29 at 1393).
-The cumulative check leaves 730 profiles in
-\(1388\le m\le 1394\), including 18 at \(m=1394\).
-The largest unresolved slice has packing numbers
-320, 339, 340, 341, 342, 343, 346, 347, 358, 367, 368, 369, 370, 371, 385, 395, 403, 417.
+An exact comparison uses the [five-position reserve inequality](../saturation-next-slice.md#conditioning-on-a-fourth-vertex)
+with \(m_{\min}=1394\), at the minimum packing number in the
+counterexample selection. At \(r=320\), the comparison excludes
+the two opening histories \((t,v,u)=(1,24,146)\) and \((1,23,146)\).
+The verifier also checks both histories with the corresponding
+multiplier set to zero. Both pass that ordinary comparison.
+This replay tests the contribution of the reserve coefficient on
+two histories and makes no assertion about their whole packing profile.
 
 From the public ongoing-research directory run
 
 ~~~console
-python -B -O palette-transfer/orders73-75/ambient/verify_batch75.py 75 . palette-transfer/orders73-75/ambient/order75-continued-terminal-lower.json.gz
+python -B palette-transfer/orders73-75/ambient/check_reserve75.py .
+~~~
+
+The same verifier in the private mirror accepts the public ongoing-research
+directory as its argument. See the [exact output](ambient/check-reserve75-replay.txt).
+
+## Continued order-75 check
+
+The independent replay excludes 13 further profiles (13 at 1394).
+The cumulative check leaves 717 profiles in
+\(1388\le m\le 1394\), including 5 at \(m=1394\).
+The largest unresolved slice has packing numbers
+358, 385, 395, 403, 417.
+
+From the public ongoing-research directory run
+
+~~~console
+python -B -O palette-transfer/orders73-75/ambient/verify_batch75.py 75 . palette-transfer/orders73-75/ambient/order75-continued-terminal1394-second.json.gz
 ~~~
 
 Together with the previous upper slices, the replay proves the
@@ -119,7 +139,7 @@ opening counts.
 | 1391 | 118 |
 | 1392 | 85 |
 | 1393 | 58 |
-| 1394 | 18 |
+| 1394 | 5 |
 
 The exact archives and their replay outputs cover the cumulative exclusions.
 
@@ -132,9 +152,10 @@ The exact archives and their replay outputs cover the cumulative exclusions.
 - [Certificate 7](ambient/order75-continued-next-slice.json.gz) · [Replay](ambient/order75-continued-next-slice-replay.txt)
 - [Certificate 8](ambient/order75-continued-opening.json.gz) · [Replay](ambient/order75-continued-opening-replay.txt)
 - [Certificate 9](ambient/order75-continued-slim.json.gz) · [Replay](ambient/order75-continued-slim-replay.txt)
-- [Certificate 10](ambient/order75-continued-terminal1394.json.gz) · [Replay](ambient/order75-continued-terminal1394-replay.txt)
-- [Certificate 11](ambient/order75-continued-width.json.gz) · [Replay](ambient/order75-continued-width-replay.txt)
-- [Certificate 12](ambient/order75-continued-terminal-lower.json.gz) · [Replay](ambient/order75-continued-terminal-lower-replay.txt)
+- [Certificate 10](ambient/order75-continued-terminal-lower.json.gz) · [Replay](ambient/order75-continued-terminal-lower-replay.txt)
+- [Certificate 11](ambient/order75-continued-terminal1394.json.gz) · [Replay](ambient/order75-continued-terminal1394-replay.txt)
+- [Certificate 12](ambient/order75-continued-width.json.gz) · [Replay](ambient/order75-continued-width-replay.txt)
+- [Certificate 13](ambient/order75-continued-terminal1394-second.json.gz) · [Replay](ambient/order75-continued-terminal1394-second-replay.txt)
 
 The [scope check](ambient/check_75_scope.py) combines the verified
 profiles and confirms the consecutive upper slice. Run it with
