@@ -316,3 +316,17 @@ slice. The independent replay returned **PASS 8 36 12 0**.
 ~~~console
 python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-terminal1426.json.gz
 ~~~
+
+## Ten further profiles
+
+The terminal comparison uses the joint feasible values of the witness
+count and the single- and triple-contact terms. A cut record may
+exclude these joint values even when separate worst-case bounds leave
+the history open. The archive below excludes all 32 original
+opening histories of 10 further profiles at $m=1426$ using
+17 cut records. There are 25 profiles still open in this
+slice. The independent replay returned **PASS 10 32 17 0**.
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-updated1426.json.gz
+~~~
