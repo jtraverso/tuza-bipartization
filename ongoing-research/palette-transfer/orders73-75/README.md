@@ -94,8 +94,13 @@ counterexample selection. At \(r=320\), the comparison excludes
 the two opening histories \((t,v,u)=(1,24,146)\) and \((1,23,146)\).
 The verifier also checks both histories with the corresponding
 multiplier set to zero. Both pass that ordinary comparison.
-This replay tests the contribution of the reserve coefficient on
-two histories and makes no assertion about their whole packing profile.
+At \(m=1393\), take \(m_{\min}=1391\) for the extremal selection
+and use the [rooted diamond inequality](../saturation-next-slice.md#a-five-vertex-inequality-rooted-at-two-triangles).
+With the diamond terms, the verifier excludes the histories
+\((r,t,v,u)=(318,0,49,145)\) and \((319,0,49,145)\).
+Deleting just the diamond multipliers makes both comparisons feasible
+in the verifier. These are conditional history exclusions and do not
+enter the unconditional profile totals.
 
 From the public ongoing-research directory run
 
@@ -108,20 +113,20 @@ directory as its argument. See the [exact output](ambient/check-reserve75-replay
 
 ## Continued order-75 check
 
-The independent replay excludes 13 further profiles (13 at 1394).
-The cumulative check leaves 717 profiles in
-\(1388\le m\le 1394\), including 5 at \(m=1394\).
+The independent replay excludes 5 further profiles (5 at 1394).
+The cumulative check leaves 712 profiles in
+\(1388\le m\le 1393\), including 58 at \(m=1393\).
 The largest unresolved slice has packing numbers
-358, 385, 395, 403, 417.
+318, 319, 320, 321, 329, 330, 331, 332, 333, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 357, 358, 359, 365, 366, 367, 368, 369, 370, 371, 373, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 394, 395, 396, 397, 403, 416, 417, 418, 419, 420, 433, 434, 435, 436.
 
 From the public ongoing-research directory run
 
 ~~~console
-python -B -O palette-transfer/orders73-75/ambient/verify_batch75.py 75 . palette-transfer/orders73-75/ambient/order75-continued-terminal1394-second.json.gz
+python -B -O palette-transfer/orders73-75/ambient/verify_batch75.py 75 . palette-transfer/orders73-75/ambient/order75-continued-close1394.json.gz
 ~~~
 
 Together with the previous upper slices, the replay proves the
-order-75 implication for every \(m\ge1395\). When \(m\ge1426\),
+order-75 implication for every \(m\ge1394\). When \(m\ge1426\),
 the order-76 theorem also applies after adjoining an isolated vertex.
 
 A proper coloring with fewer colors can be padded with empty classes.
@@ -139,7 +144,6 @@ opening counts.
 | 1391 | 118 |
 | 1392 | 85 |
 | 1393 | 58 |
-| 1394 | 5 |
 
 The exact archives and their replay outputs cover the cumulative exclusions.
 
@@ -153,9 +157,10 @@ The exact archives and their replay outputs cover the cumulative exclusions.
 - [Certificate 8](ambient/order75-continued-opening.json.gz) · [Replay](ambient/order75-continued-opening-replay.txt)
 - [Certificate 9](ambient/order75-continued-slim.json.gz) · [Replay](ambient/order75-continued-slim-replay.txt)
 - [Certificate 10](ambient/order75-continued-terminal-lower.json.gz) · [Replay](ambient/order75-continued-terminal-lower-replay.txt)
-- [Certificate 11](ambient/order75-continued-terminal1394.json.gz) · [Replay](ambient/order75-continued-terminal1394-replay.txt)
-- [Certificate 12](ambient/order75-continued-width.json.gz) · [Replay](ambient/order75-continued-width-replay.txt)
-- [Certificate 13](ambient/order75-continued-terminal1394-second.json.gz) · [Replay](ambient/order75-continued-terminal1394-second-replay.txt)
+- [Certificate 11](ambient/order75-continued-terminal1394-second.json.gz) · [Replay](ambient/order75-continued-terminal1394-second-replay.txt)
+- [Certificate 12](ambient/order75-continued-terminal1394.json.gz) · [Replay](ambient/order75-continued-terminal1394-replay.txt)
+- [Certificate 13](ambient/order75-continued-width.json.gz) · [Replay](ambient/order75-continued-width-replay.txt)
+- [Certificate 14](ambient/order75-continued-close1394.json.gz) · [Replay](ambient/order75-continued-close1394-replay.txt)
 
 The [scope check](ambient/check_75_scope.py) combines the verified
 profiles and confirms the consecutive upper slice. Run it with
