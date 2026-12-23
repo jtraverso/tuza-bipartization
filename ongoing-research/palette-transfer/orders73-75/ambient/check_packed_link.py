@@ -28,6 +28,9 @@ def contributions(n):
                 counts[root+729]+=int(h==1 and 1 in (j,l))+(n-4)*int(i==1 and 1 in (k,v))-2
             if b==h==1:
                 counts[root+1458]+=(n-4)*int(i==1 and 1 in (k,v,f))-3+2*int(1 in (c,j,l))
+            if b==h==2 and 2 in (c,j):
+                can_exchange = (c==f==2) or (j==v==2)
+                counts[root+2187]+=(n-4)*int(i==k==1 and not can_exchange)-1
         result.append(tuple((i,x) for i,x in counts.items() if x))
     return tuple(result)
 
@@ -41,7 +44,7 @@ def check_packed_at(width):
         raise ArithmeticError("unexpected price setup")
     source=source.replace(old,'''    marked = [f for f in flags if f[0]==18]
     if not marked or any(len(f)!=3 or not all(type(x) is int for x in f)
-                                 or not 0<=f[1]<2187 or f[2]<0 for f in marked):
+                                 or not 0<=f[1]<2916 or f[2]<0 for f in marked):
         raise ArithmeticError("invalid matching multipliers")
     extension = [f for f in flags if f[0]==17]
     flags = [f for f in flags if f[0] not in (17,18)]
@@ -69,7 +72,7 @@ def check_packed_at(width):
     def checked(record,n,q):
         low,c,w,z,fees=price(record,n,q)
         if q:
-            mass=sum((i//729+1)*weight for kind,i,weight in
+            mass=sum((i//729+1 if i<2187 else 1)*weight for kind,i,weight in
                      (flag for flag in record[2] if flag[0]==18))
             charge=-(-2*mass//(n-1))
             fees=[fee+charge for fee in fees]

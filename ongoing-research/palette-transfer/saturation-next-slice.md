@@ -441,3 +441,38 @@ both errors by \(n(n-1)(n-2)(n-3)\) gives the stated correction.
 At the first comparison with no reserved sides, the correction
 vanishes. The expansion hypothesis pertains to a minimum-\(r\)
 counterexample over the selected interval.
+
+## Excluding partners by a simultaneous triangle exchange
+
+At any opening comparison, use color 2 for the current free graph.
+Color 1 consists of the intact pieces and the \(k-y\) newly opened paths.
+The [opening request property](../DESCENSO128.md#1-requests) preserves the
+intact pieces and can free the four edges of a simple four-edge path
+together. The first comparison starts with the original leave. The
+intermediate comparisons allow at least six arbitrary requests, and the
+terminal comparison allows the four-edge path.
+Fix distinct positions \(x,a,z,w\)
+with \(xa\) of color 1, \(xz,xw\) of color 2, and at least one of
+\(az,aw\) of color 2.
+
+If \(xa\) belongs to an intact triangle \(xab\), its partner \(b\) is
+outside these four positions. Neither \(z\) nor \(w\) can be the partner,
+since \(xz,xw\) have color 2. If \(az\) and \(bw\) have color 2, the four edges
+form the simple path \(a,z,x,w,b\). Request those four edges together
+while retaining \(xab\), then replace \(xab\) by \(xaz\) and \(xbw\).
+The two triangles are edge-disjoint, so this increases the packing.
+The same argument rules out \(aw\) and \(bz\) both of color 2.
+
+Call an outside position \(b\) eligible if \(xb,ab\) have color 1 and
+both forbidden pairs of color-2 edges are absent. Write \(D\) for the
+root condition above. For any event \(E\) on the first four positions,
+\[
+\mathbb E\!\left[\mathbf1_D\mathbf1_E
+             \big((n-4)\mathbf1_{\{b\text{ eligible}\}}-1\big)\right]
+\ \ge\ -\frac{4(k-y)}{n(n-1)}.
+\]
+Indeed, the conditional count is at least one whenever \(xa\) is
+intact. If \(xa\) is in a newly opened path, the deficit is at most one.
+Those paths contribute \(4(k-y)\) ordered spokes. The normalization and
+charge are the same as for a singleton matching comparison. At the
+terminal comparison, \(k=y\), so the correction vanishes.
