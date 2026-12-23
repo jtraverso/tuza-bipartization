@@ -101,3 +101,63 @@ at most \(1/n\). This allows the short-path constraint to be tested
 separately on different rooted color patterns. A proof of the next
 density slice requires combining these constraints with the cut and
 packing inequalities.
+
+## Saturation across an interval
+
+For a fixed order and a fixed packing number \(r\), if there is a
+counterexample, choose a counterexample with as many edges as possible.
+Any insertion that leaves \(r\) unchanged preserves both hypotheses of
+a counterexample: it increases \(m=e-r\) by one and cannot decrease
+\(b\). Consequently this chosen counterexample is saturated, even if
+several successive values of \(m\) are unproved. In a finite verified
+window one can therefore restrict attention to saturated comparisons
+at every unsettled value of \(m\), provided the upper tail for the same
+order is covered. The closure preserves \(r\), although the starting
+edge count can change.
+
+There is also a direct constraint on a graph at its original edge
+count. Suppose the slice at \(m+d\) has been proved at the same order,
+with \(d\ge1\), and let \(B\) be the graph of pairs that are missing in
+\(J\) and have no common neighbor in \(J\). A matching of \(d\) edges
+of \(B\) could be added without introducing any triangle. A triangle
+could not use two matching edges, and a triangle using one added edge
+would require a preexisting common neighbor. This would preserve \(r\)
+and give a counterexample at \(m+d\). It follows that
+\[
+\nu_2(B)\le d-1.
+\]
+The endpoints of a maximum matching in \(B\) meet every edge of \(B\).
+Thus after designating at most \(2(d-1)\) exceptional vertices, every
+missing pair between other vertices has a common neighbor in \(J\).
+
+When \(d=2\), there is a sharper description. Any two distinct edges of
+\(B\) must share an endpoint, and their other endpoints must be adjacent
+in \(J\). Otherwise adding those two pairs creates no triangle and
+reaches the proved slice. A pairwise-intersecting set of two-element
+edges is a star or the three edges of a triangle. The triangle is
+excluded here because the endpoints other than the shared endpoint
+would have to be adjacent in \(J\). Hence \(B\) is a star, and its
+leaves form a clique in \(J\). This conclusion limits the exceptional
+pairs to at most \(\omega(J)\), with one common endpoint.
+
+
+## An extremal comparison with every edge avoidable
+
+Fix the order and any lower bound on \(m\) satisfying the strict density
+hypothesis. Among the remaining counterexamples, first minimize \(r\)
+and then maximize \(m\). This choice is saturated by the argument above.
+It has a second property: every edge can be omitted in some maximum
+packing. Indeed, if an edge \(a\) belonged to every maximum packing,
+then \(J-a\) would have packing number \(r-1\). The upper bound follows
+from the assumption on \(a\), and the lower bound follows by removing
+the triangle containing \(a\) from one maximum packing. In \(J-a\),
+\(m\) is unchanged, and
+\[
+b(J-a)\ge b(J)-1\ge2r>2(r-1).
+\]
+This contradicts the first minimization. Thus one can impose both
+conditions simultaneously when aiming to close an interval of densities
+and packing numbers that contains all still possible counterexamples.
+At a fixed \(m\) the same reduction uses the already covered larger
+\(m\) values. The choices of maximum packing certifying avoidability
+and saturation may depend on the prescribed edge or pair.
