@@ -330,3 +330,31 @@ slice. The independent replay returned **PASS 10 32 17 0**.
 ~~~console
 python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-updated1426.json.gz
 ~~~
+
+## Cross-stage comparison
+
+Together the two new archives exclude packing numbers \(r=397,401,408\)
+at \(m=1426\). The compact replay for \(r=401,408\) uses five cut
+records. The second replay combines 36 records and excludes 158
+original opening histories, including all histories at \(r=397\).
+Across the archives, 387 of the original 432 histories are excluded.
+The remaining 45 histories belong to 22 profiles.
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-cut76last.json.gz
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-crossed1426.json.gz
+~~~
+
+The [additional cut constraints](order76-next-constraints.md) give
+further comparisons for the remaining histories.
+
+## Two more completed profiles
+
+Three exact cut records exclude the remaining opening histories at
+\(r=363\) and \(r=364\) in the slice \(m=1426\). The verified union
+of archives now excludes 389 of 432 original histories. The 43
+remaining histories belong to 20 profiles.
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-two-more1426.json.gz
+~~~
