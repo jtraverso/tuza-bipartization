@@ -22,8 +22,8 @@ in some maximum packing. The packing can depend on the pair.
 
 The previously proved successor slices give examples at
 \((n,m_0)=(73,1328),(74,1363),(75,1396),(76,1426)\).
-The order-75 continuation now proves every \(m\ge1390\), so the same
-saturation argument applies to any counterexample at \(n=75,\ m=1389\).
+The order-75 continuation now proves every \(m\ge1389\), so the same
+saturation argument applies to any counterexample at \(n=75,\ m=1388\).
 
 ## Effect of reserved sides
 
