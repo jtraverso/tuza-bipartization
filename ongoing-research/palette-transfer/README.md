@@ -382,3 +382,16 @@ open profiles at \(m=1426\).
 ~~~console
 python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-square372.json.gz
 ~~~
+
+## Closing the packing numbers 372 and 399
+
+One bank of exact inequalities excludes all four remaining histories at
+\(r=372\) and \(r=399\). The bank uses conditional squares with one fixed
+vertex to separate feasible terminal witness counts. The independent
+verifier checks all four inequalities and their collective coverage of the
+four original histories. At \(m=1426\), 33 histories across 15 of the
+original 65 profiles remain.
+
+~~~console
+python -B -O palette-transfer/check_ambient76.py . palette-transfer/warm76-last-plain.json.gz
+~~~
