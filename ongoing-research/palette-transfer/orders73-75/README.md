@@ -229,25 +229,28 @@ The continuation recalculates the prices at order 74. It uses the
 request for a simple four-edge path. Only after rechecking the
 prices and the opening histories do the exclusions enter the scope.
 
-The latest replay excludes 271 previously open profiles.
-The exact replays leave 179 profiles. In particular, the
-order-74 implication now holds for every \(m\ge1355\).
+See the [two-witness comparison and conditional threshold](ORDER74-EXCHANGES.md).
+
+The latest replay excludes 27 previously open profiles.
+The exact replays leave 36 profiles. In particular, the
+order-74 implication now holds for every \(m\ge1353\).
 
 | \(m\) | Remaining profiles |
 |---:|---:|
-| 1351 | 83 |
-| 1352 | 58 |
-| 1353 | 30 |
-| 1354 | 8 |
+| 1351 | 24 |
+| 1352 | 12 |
 
 From the public ongoing-research directory, use the exact verifier and
 then check the combined scope.
 
 ~~~console
-python -B -O palette-transfer/orders73-75/ambient/verify_batch74.py 74 . palette-transfer/orders73-75/ambient/order74-continued-fit.json.gz
+python -B -O palette-transfer/orders73-75/ambient/verify_batch74.py 74 . palette-transfer/orders73-75/ambient/order74-continued-upper-closed.json.gz
 python -B palette-transfer/orders73-75/ambient/check_74_scope.py
 ~~~
 
-- [Certificate 1](ambient/order74-continued-floor.json.gz) · [Replay](ambient/order74-continued-floor-replay.txt)
-- [Certificate 2](ambient/order74-continued-up.json.gz) · [Replay](ambient/order74-continued-up-replay.txt)
-- [Certificate 3](ambient/order74-continued-fit.json.gz) · [Replay](ambient/order74-continued-fit-replay.txt)
+- [Certificate 1](ambient/order74-continued-fit.json.gz) · [Replay](ambient/order74-continued-fit-replay.txt)
+- [Certificate 2](ambient/order74-continued-floor.json.gz) · [Replay](ambient/order74-continued-floor-replay.txt)
+- [Certificate 3](ambient/order74-continued-local.json.gz) · [Replay](ambient/order74-continued-local-replay.txt)
+- [Certificate 4](ambient/order74-continued-two-witness.json.gz) · [Replay](ambient/order74-continued-two-witness-replay.txt)
+- [Certificate 5](ambient/order74-continued-up.json.gz) · [Replay](ambient/order74-continued-up-replay.txt)
+- [Certificate 6](ambient/order74-continued-upper-closed.json.gz) · [Replay](ambient/order74-continued-upper-closed-replay.txt)
