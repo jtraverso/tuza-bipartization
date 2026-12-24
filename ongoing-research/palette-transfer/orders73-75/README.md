@@ -229,28 +229,37 @@ The continuation recalculates the prices at order 74. It uses the
 request for a simple four-edge path. Only after rechecking the
 prices and the opening histories do the exclusions enter the scope.
 
-See the [two-witness comparison and conditional threshold](ORDER74-EXCHANGES.md).
+The exact replays exclude all 1,553 profiles. They close the
+order-74 density window \(1351\le m\le1387\). The
+[clique reserve calculation](ORDER74-CLIQUE-RESERVE.md) counts
+collisions within and outside an embedded maximum packing.
+[The order-74 theorem](WINDOW74.md) combines these checks with
+the order-75 result.
 
-The latest replay excludes 27 previously open profiles.
-The exact replays leave 36 profiles. In particular, the
-order-74 implication now holds for every \(m\ge1353\).
-
-| \(m\) | Remaining profiles |
-|---:|---:|
-| 1351 | 24 |
-| 1352 | 12 |
+| Profiles excluded | Exact check |
+|---:|---|
+| 349 | [Replay](ambient/order74-continued-upper-replay.txt) |
+| 754 | [Replay](ambient/order74-continued-floor-replay.txt) |
+| 271 | [Replay](ambient/order74-continued-fit-replay.txt) |
+| 64 | [Replay](ambient/order74-continued-local-replay.txt) |
+| 52 | [Replay](ambient/order74-continued-two-witness-replay.txt) |
+| 27 | [Replay](ambient/order74-continued-upper-closed-replay.txt) |
+| 20 | [Replay](ambient/order74-continued-clique-reserve-replay.txt) |
+| 16 | [Replay](ambient/order74-continued-final-replay.txt) |
 
 From the public ongoing-research directory, use the exact verifier and
 then check the combined scope.
 
 ~~~console
-python -B -O palette-transfer/orders73-75/ambient/verify_batch74.py 74 . palette-transfer/orders73-75/ambient/order74-continued-upper-closed.json.gz
+python -B -O palette-transfer/orders73-75/ambient/verify_batch74.py 74 . palette-transfer/orders73-75/ambient/order74-continued-final.json.gz
 python -B palette-transfer/orders73-75/ambient/check_74_scope.py
 ~~~
 
-- [Certificate 1](ambient/order74-continued-fit.json.gz) · [Replay](ambient/order74-continued-fit-replay.txt)
-- [Certificate 2](ambient/order74-continued-floor.json.gz) · [Replay](ambient/order74-continued-floor-replay.txt)
-- [Certificate 3](ambient/order74-continued-local.json.gz) · [Replay](ambient/order74-continued-local-replay.txt)
-- [Certificate 4](ambient/order74-continued-two-witness.json.gz) · [Replay](ambient/order74-continued-two-witness-replay.txt)
-- [Certificate 5](ambient/order74-continued-up.json.gz) · [Replay](ambient/order74-continued-up-replay.txt)
-- [Certificate 6](ambient/order74-continued-upper-closed.json.gz) · [Replay](ambient/order74-continued-upper-closed-replay.txt)
+- [Certificate 1](ambient/order74-continued-clique-reserve.json.gz) · [Replay](ambient/order74-continued-clique-reserve-replay.txt)
+- [Certificate 2](ambient/order74-continued-fit.json.gz) · [Replay](ambient/order74-continued-fit-replay.txt)
+- [Certificate 3](ambient/order74-continued-floor.json.gz) · [Replay](ambient/order74-continued-floor-replay.txt)
+- [Certificate 4](ambient/order74-continued-local.json.gz) · [Replay](ambient/order74-continued-local-replay.txt)
+- [Certificate 5](ambient/order74-continued-two-witness.json.gz) · [Replay](ambient/order74-continued-two-witness-replay.txt)
+- [Certificate 6](ambient/order74-continued-up.json.gz) · [Replay](ambient/order74-continued-up-replay.txt)
+- [Certificate 7](ambient/order74-continued-upper-closed.json.gz) · [Replay](ambient/order74-continued-upper-closed-replay.txt)
+- [Certificate 8](ambient/order74-continued-final.json.gz) · [Replay](ambient/order74-continued-final-replay.txt)

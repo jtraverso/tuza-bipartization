@@ -5,7 +5,10 @@ from pathlib import Path
 import gzip
 import json
 
-from verify_ambient_lower import ARCHIVE, BASE, QS, at_palette, classes, context, interpolate, n, project
+from verify_ambient_lower import ARCHIVE, BASE, QS, at_palette, context, interpolate, n, project
+from mixed_palette74 import classes
+
+project.__globals__["classes"] = classes
 from check_one_root_extension import check_at
 from integer_movement import witness_factory
 from opened_witness_prices import fits, requirements
