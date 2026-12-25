@@ -72,18 +72,21 @@ to the two stages.
 Every order in the table has its whole density window excluded. Together with
 [order 69](../WINDOW69.md) and the earlier notes this proves
 $$
- n\ge67,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
+ n\ge66,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
 $$
 
 | Order | Profiles | Histories | Single-stage certificates | Linked certificates | Data |
 |---:|---:|---:|---:|---:|---|
 | 68 | 6,217 | 398,970,664 | 269 | 1 | [archive](order68.json.gz) · [replay](order68-replay.txt) |
 | 67 | 6,248 | 376,565,315 | 321 | 47 | [archive](order67.json.gz) · [replay](order67-replay.txt) |
+| 66 | 6,050 | 342,598,134 | 151 | 57 | [archive](order66.json.gz) · [replay](order66-replay.txt) |
 
 ## The exact replay
 
 [`verify_linked.py`](verify_linked.py) generates the density window and the
-opening caps from the archived reductions. It evaluates each certificate in
+opening caps from the archived reductions. Lower packing numbers are covered by
+[block pruning](../BLOCK-PRUNING.md), and the signs in the movement bound by a
+[Certo certificate](../certo_movement_range.cert.json) for $n\ge37$. It evaluates each certificate in
 rational arithmetic with the archived five-vertex evaluator, adding
 $\pm\lambda_{|T|}$ to the type totals. The comparison over the histories uses
 64-bit integers after rounding every coefficient against the exclusion. The
@@ -91,7 +94,7 @@ archive also lists which certificates to apply to each profile. This list only
 saves time, because every history must still be excluded by a comparison.
 
 ~~~console
-python -B verify_linked.py 67 order67.json.gz
+python -B verify_linked.py 66 order66.json.gz
 ~~~
 
 These results have no complete Lean proof and no independent audit.

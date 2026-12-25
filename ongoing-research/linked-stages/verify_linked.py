@@ -28,7 +28,9 @@ BASE = ROOT/"palette-transfer/orders73-75"
 AMBIENT = BASE/"ambient"
 sys.path[:0] = [str(AMBIENT), str(BASE), str(ROOT/"palette-transfer"), str(ROOT/"order77"), str(ROOT)]
 n = int(sys.argv[1])
-LOWEST = 56
+# Block pruning covers r <= RATE*n^2/10000. The movement signs are certified from order 37.
+LOWEST = 37
+RATE = 106 if n >= 56 else 100
 QS = (0, 3, 6, 12)
 N = n*n
 
@@ -174,9 +176,9 @@ class Grid:
 
 def window():
     """Every profile of the density window above the block-pruning range, with its opening caps."""
-    require(LOWEST <= n <= 72, "the block-pruning bound is used from order 56")
+    require(LOWEST <= n <= 72, "order outside the checked range")
     low, high = n*(n-1)//4+1, n*(n+1)//4
-    rows = [tuple(x) for x in window_module(n)["state"] if x[0] > 106*N//10000]
+    rows = [tuple(x) for x in window_module(n)["state"] if x[0] > RATE*N//10000]
     require(rows and all(low <= x[1] <= high for x in rows), "incorrect canonical window")
     require(len({x[:2] for x in rows}) == len(rows), "repeated profile")
     return sorted(rows)
