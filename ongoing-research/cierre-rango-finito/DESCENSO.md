@@ -55,6 +55,19 @@ de 0,13 aristas por testigo. Bajar \(W(u)\) en ocho
 testigos daría cerca de una arista. Ese es el lema que más ayudaría a seguir
 bajando.
 
-El orden 68 no está cerrado. En su búsqueda, con \(m=1140\) y \(r\) entre 296 y
-306, algunas historias se excluyen con holguras de 0,04 a 0,3 aristas. El método
-está cerca de su límite en esa zona.
+## Enlazar dos etapas
+
+En la primera búsqueda del orden 68 quedó una sola historia abierta:
+\((r,m)=(304,1140)\) y \((t,v,u)=(3,33,129)\). Ninguna etapa la excluía por
+separado. La mejor holgura era de −0,26 aristas.
+
+La etapa terminal y la de umbral 3 describen el mismo grafo con dos coloreados
+distintos, así que sus conteos de subgrafos de cinco vértices sin colorear
+tienen que coincidir. Un precio \(\lambda_H\) por cada uno de los 34 grafos
+\(H\), sumado en una etapa y restado en la otra, da una desigualdad válida para
+la suma. En esa historia el LP llegó a más de 22 aristas de holgura antes de
+detenerlo. La demostración está en
+[LINKED-STAGES.md](../linked-stages/LINKED-STAGES.md).
+
+Con este enlace la zona difícil se desplaza a las historias con \(v\) pequeño,
+donde ayudan las etapas de umbral 6 y 12.

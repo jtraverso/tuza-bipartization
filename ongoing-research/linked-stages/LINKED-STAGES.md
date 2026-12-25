@@ -1,0 +1,97 @@
+# Two stages of an opening history see the same graph
+
+Keep the notation of the [opening histories](../WINDOW71.md). A history
+$(t,v,u)$ records how many triangles of a maximum packing have been opened
+after the rounds at thresholds 12, 6 and 3. The previous proofs refute a
+history with one cut inequality at one of its four stages. This note combines
+the terminal stage and the threshold-three stage in one inequality.
+
+## The common graph
+
+Let $J_u$ be the graph obtained from $J$ by deleting the $u$ sides reserved
+when the first $u$ triangles were opened. Both stages describe this graph. A
+present edge is free or not free.
+
+- At the threshold-three stage the free graph is $F_v$, the leave after $v$
+  openings. The two released sides of each of the last $u-v$ opened triangles
+  are present and not free.
+- At the terminal stage the free graph is $F_u$, the leave after all $u$
+  openings. Those $2(u-v)$ sides are now free.
+
+The parameters agree with this description. For $k$ removed reserved sides and
+$y$ openings counted in the leave, the edge count is $e(J)-k$ and the free edge
+count is $e(J)-3r+2y$. The stages have $(y,k)=(v,u)$ and $(y,k)=(u,u)$.
+
+For a colored graph $T$ on five vertices let $x^0_T$ and $x^1_T$ be the
+proportions of five-vertex sets of $J_u$ that induce $T$ with the terminal
+coloring and with the threshold-three coloring. Write $|T|$ for the graph on
+five vertices obtained by forgetting which present edges are free. Each
+five-vertex set induces one unlabeled graph, whatever the coloring, so for each
+of the 34 graphs $H$ on five vertices
+$$
+ \sum_{|T|=H}x^0_T=\sum_{|T|=H}x^1_T .
+ \tag{1}
+$$
+
+## Linked certificates
+
+A [cut certificate](../WINDOW91.md) for a stage $j$ assigns a number
+$g^j_T$ to each of the 567 colored types, with
+$$
+ \sum_T g^j_T\,x^j_T\le D_j ,
+ \tag{2}
+$$
+where $D_j$ is computed from $(r,m,t,v,u)$. The number $g^j_T$ depends on
+$B=m-3r+k-2$, which is the same at the two stages. At the threshold-three stage
+$D_1$ includes the charge for the integer bound on the number of witnesses.
+
+**Lemma.** For any real numbers $\lambda_H$, every history of a counterexample
+satisfies
+$$
+ \min_T\bigl(g^0_T+\lambda_{|T|}\bigr)+\min_T\bigl(g^1_T-\lambda_{|T|}\bigr)
+ \le D_0+D_1 .
+ \tag{3}
+$$
+
+**Proof.** Add the two inequalities (2). By (1),
+$\sum_T\lambda_{|T|}x^0_T-\sum_T\lambda_{|T|}x^1_T=0$, so this quantity can be
+added on the left. Each $x^j$ has nonnegative entries with sum one. The two
+resulting averages are at least the two minima. $\square$
+
+With $\lambda=0$ the inequality (3) is the sum of the two separate ones and
+excludes nothing new. A nonzero $\lambda$ excludes a history as soon as the two
+stages can only be satisfied by graphs with different five-vertex statistics.
+The minima in (3) cannot be rounded separately, since the inequality holds for
+their sum.
+
+The color bound used in the two cuts is the one of $J_u$, so it is also common
+to the two stages.
+
+## Orders proved
+
+Every order in the table has its whole density window excluded. Together with
+[order 69](../WINDOW69.md) and the earlier notes this proves
+$$
+ n\ge67,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
+$$
+
+| Order | Profiles | Histories | Single-stage certificates | Linked certificates | Data |
+|---:|---:|---:|---:|---:|---|
+| 68 | 6,217 | 398,970,664 | 269 | 1 | [archive](order68.json.gz) · [replay](order68-replay.txt) |
+| 67 | 6,248 | 376,565,315 | 321 | 47 | [archive](order67.json.gz) · [replay](order67-replay.txt) |
+
+## The exact replay
+
+[`verify_linked.py`](verify_linked.py) generates the density window and the
+opening caps from the archived reductions. It evaluates each certificate in
+rational arithmetic with the archived five-vertex evaluator, adding
+$\pm\lambda_{|T|}$ to the type totals. The comparison over the histories uses
+64-bit integers after rounding every coefficient against the exclusion. The
+archive also lists which certificates to apply to each profile. This list only
+saves time, because every history must still be excluded by a comparison.
+
+~~~console
+python -B verify_linked.py 67 order67.json.gz
+~~~
+
+These results have no complete Lean proof and no independent audit.
