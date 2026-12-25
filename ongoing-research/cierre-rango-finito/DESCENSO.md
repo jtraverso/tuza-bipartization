@@ -1,0 +1,60 @@
+# Descenso desde el orden 73: qué lo acelera y qué no
+
+Complementa el [informe del rango finito](INFORME.md). Cada orden cerrado tiene
+su nota `WINDOW*.md`, cuatro archivos de registros y una comprobación de
+alcance `order*-scope.txt`. Las mediciones de esta nota salen de un LP en coma
+flotante y orientan la búsqueda. Las pruebas solo usan los registros que
+`verify_order.py` recalcula en enteros.
+
+## Qué aceleró la búsqueda
+
+La unidad es la **holgura en aristas**: cuánto supera el corte esperado al
+corte máximo permitido, con el peso total de los cortes aleatorios fijado en
+uno. Un registro excluye una historia de aperturas \((t,v,u)\) si su holgura es
+positiva.
+
+| Cambio | Efecto medido |
+|---|---|
+| Fijar en uno el peso de los cortes en el LP | Holguras comparables entre etapas y perfiles |
+| Elegir una historia central entre las vivas y quitar todas las que excluye el registro nuevo | El perfil (332,1243) del orden 71 baja de 154.368 historias a ninguna con diez registros |
+| Descartar las historias ya excluidas antes de evaluar el registro siguiente | De unos 25 s a 1 s por perfil |
+| Símplex primal después de agregar columnas | 26 rondas en 52 s, contra 11 en 53 s con el dual |
+| Partir de los mejores registros transportados para ese punto | Evita que el primer LP agote su tiempo en las etapas 1, 2 y 3 |
+
+## Ideas descartadas
+
+**Abrir también las piezas con testigo doble o triple.** La cota de testigos
+\(W(u)\) sale de un corte por la vecindad de un pivote en un grafo auxiliar con
+esas piezas abiertas. El certificado terminal es mucho más fuerte que ese
+corte, y aplicarlo al grafo auxiliar podría acotar el número de piezas dobles y
+triples. No funciona tal como está. El certificado terminal necesita que cada
+triángulo intacto tenga a lo más un testigo triple. En el orden 66, con
+\((r,m)=(287,1073)\) y \(u=115\), la holgura es −21 aristas con esa
+restricción y −140 sin ella. En el grafo auxiliar la restricción no está
+probada: un camino de cuatro aristas puede pasar por cuatro piezas abiertas con
+solo dos testigos, y repararlas pide ocho aristas libres. El argumento
+disponible evita seis. Para rescatar la idea haría falta un lema que evite esas
+ocho aristas, o que cuente los triángulos con dos testigos triples.
+
+**Un umbral terminal de 4 o 5 en vez de 3.** En el orden 66, con
+\((t,v,u)=(3,27,115)\), pasar el umbral de 3 a 5 sube la holgura de −12,2 a
+−11,9 aristas tras el mismo tiempo de LP. No compensa la rama adicional.
+
+**Ajustar las probabilidades de movimiento.** El coeficiente de las piezas con
+un testigo es 0,85395. La versión que completa el cuadrado por orientación
+(`palette-transfer/certo_oriented76.py`) llega a 0,85427. La diferencia es
+menor que un testigo en estos órdenes.
+
+## Dónde aprieta
+
+La dificultad está en el menor \(m\) de cada ventana, con \(r\approx0{,}065\,n^2\)
+y aperturas cercanas a \((t,v,u)=(0{,}01r,\,0{,}11r,\,0{,}43r)\). En ese punto
+compiten las cuatro etapas y ninguna tiene mucha holgura. En el orden 66 el
+término de testigos cuesta allí unas 31 aristas en la etapa de umbral 3, a razón
+de 0,13 aristas por testigo. Bajar \(W(u)\) en ocho
+testigos daría cerca de una arista. Ese es el lema que más ayudaría a seguir
+bajando.
+
+El orden 68 no está cerrado. En su búsqueda, con \(m=1140\) y \(r\) entre 296 y
+306, algunas historias se excluyen con holguras de 0,04 a 0,3 aristas. El método
+está cerca de su límite en esa zona.
