@@ -235,9 +235,19 @@ herramientas:
   colores en el orden 50, 41 en el 57 y 45 en el 63. Aunque se bajara a 34,
   la ganancia sería de 0,7 aristas.
 - **Corte gaussiano** (§13). Usa vectores que dependen del grado de cada
-  vértice y un umbral en el cuantil 1/3. Depende de grados y codegrados
-  globales, no de densidades de cinco vértices, así que haría falta otro
-  evaluador. Es la única herramienta de Hicks que no se midió.
+  vértice y un umbral en un cuantil. Se descartó con la prueba siguiente. En
+  la historia \((158,613;1,5,62)\) del orden 50 se tomó el adversario de la
+  etapa terminal, resuelta con bloques semidefinidos. Su grafo \(J_u\) tiene
+  densidad de aristas 0,579, codegrado medio 0,382 sobre las aristas y
+  varianzas de grado y codegrado de 0,014. El corte gaussiano más favorable
+  con esas estadísticas toma grado y codegrado iguales a su media, lo que por
+  concavidad solo lo favorece. Además se optimizó el umbral y los dos pesos.
+  Aun así corta el 52,5 % de las 709 aristas de \(J_u\), unas 372. Un
+  contraejemplo admite hasta 454 aristas cortadas, así que harían falta más
+  de 454, el 64 %. Faltan unas 82 aristas.
+  Las estadísticas de pares de este adversario son las de un grafo casi
+  aleatorio. Lo que hay que contradecir es la estructura del empaquetamiento,
+  y un corte que solo ve pares no la ve.
 
 ### Qué haría falta
 
