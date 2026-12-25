@@ -71,3 +71,39 @@ detenerlo. La demostración está en
 
 Con este enlace la zona difícil se desplaza a las historias con \(v\) pequeño,
 donde ayudan las etapas de umbral 6 y 12.
+
+## Resolver mejor el LP enlazado
+
+El LP avanzaba despacio porque cada columna nueva era el cuadrado de un solo
+vector propio. Dos cambios lo aceleraron. El primero es resolver con punto
+interior, sin pasar a un vértice, en lugar de símplex. El segundo es agregar
+también cuadrados de combinaciones de un vector propio nuevo con otro nuevo o
+con uno ya en uso. En la historia \((262,1041;3,22,103)\) del orden 65, con unos
+70 segundos de cálculo, la holgura llegó a 5,6 aristas. Con símplex había
+llegado a 2,3 en 90 segundos.
+
+Esto solo cambia cómo se buscan los certificados. El verificador exacto no usa
+nada del LP.
+
+La historia del orden 68 que motivó el enlace sigue sin excluirse con una sola
+etapa. Con este método la etapa de umbral 12 llegó a −0,25 y la de umbral 6 a
+−0,54. La enlazada llegó a +20,0.
+
+## Hasta dónde puede llegar
+
+Las cifras siguientes son estimaciones del LP en coma flotante en historias
+elegidas, no demostraciones. En cada una se muestra la mejor holgura entre las
+opciones probadas.
+
+| Orden | Historia \((r,m;t,v,u)\) | Mejor holgura |
+|---:|---|---:|
+| 60 | (229, 886; 1, 8, 95) | +1,8 |
+| 60 | (229, 886; 1, 6, 91) | +4,9 |
+| 57 | (206, 799; 1, 8, 86) | +0,7 |
+| 50 | (158, 613; 2, 11, 66) | +2,6 |
+| 50 | (158, 613; 1, 5, 62) | −9,8 |
+
+En el orden 50 el obstáculo está en \(v\) pequeño: ninguna etapa se acerca a
+cero, y enlazar tres o cuatro etapas con precios sobre los subgrafos y sobre
+las aristas libres no lo mejora. El método actual debería alcanzar un orden
+entre 51 y 57. Para bajar más hace falta una idea nueva en esa zona.
