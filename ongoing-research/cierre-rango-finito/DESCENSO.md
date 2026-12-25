@@ -208,6 +208,37 @@ mejoran la cota de \(r\) del corte balanceado en el fondo de la ventana. En
 el orden 63 la bajan de 318 a 316 y 314; en el orden 50, de 198 a 197 y 195.
 Solo eliminan los perfiles de \(r\) más alto, que el LP ya cierra.
 
+### Qué se puede tomar de Hicks para los órdenes bajos
+
+[Hicks, versión 1](https://hexagonmath.org/pdf/2612.03200v1) llega hasta
+\(n=16\) con doce intervalos de órdenes (§14.1). Se revisaron sus
+herramientas:
+
+- **Testigos.** Usa el mismo esquema 12, 6, 3 y el mismo coeficiente 5 por
+  pieza que se abre en la última ronda: en (105), \(U_0=J_0+(5-q)V_*-5y\).
+  No trae una cota de testigos mejor que la nuestra.
+- **Desigualdades propias de grafos split.** La presión (3) y los inventarios
+  de pares vacantes (§14.2) le dan \(v-x>g\), una cota inferior de lo que el
+  empaquetamiento puede ganar. Salen de los triángulos mixtos y no tienen
+  análogo para un grafo cualquiera (ver [HICKS.md](../HICKS.md)). Es lo que
+  le permite bajar a 16.
+- **Completar un corte parcial con Edwards** (§12.2, (82)–(83)). Gana unas
+  \(\sqrt{e/8}\) aristas, unas 9,8 en el orden 50. Nuestro corte ya obtiene
+  una ganancia del mismo tamaño con el emparejamiento de \(k\) clases de
+  color, \(e/(2(k-1))\approx11\) aristas con \(k=36\). Para combinar las
+  dos habría que activar cada vértice con probabilidad \(\alpha\). Eso
+  conserva \(ab\), pero la ganancia de Edwards escala como
+  \((1-\alpha)^2\) y la pérdida del emparejamiento como \(1-\alpha^2\), que
+  es mayor. No conviene.
+- **Menos colores.** La desigualdad exacta de Győri y Tuza,
+  \(2e-3\nu\le9h^2/16\), no mejora la cota de la paleta: siguen siendo 36
+  colores en el orden 50, 41 en el 57 y 45 en el 63. Aunque se bajara a 34,
+  la ganancia sería de 0,7 aristas.
+- **Corte gaussiano** (§13). Usa vectores que dependen del grado de cada
+  vértice y un umbral en el cuantil 1/3. Depende de grados y codegrados
+  globales, no de densidades de cinco vértices, así que haría falta otro
+  evaluador. Es la única herramienta de Hicks que no se midió.
+
 ### Qué haría falta
 
 Una cota mejor para los testigos en \(F_t\) de las piezas que se abren en la
