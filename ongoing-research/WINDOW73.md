@@ -50,6 +50,8 @@ certo verify certo_movement_range.cert.json --spec certo_movement_range.py --exp
 ~~~
 
 The verifier rejected an archive with half of its records removed, one
-with an altered coefficient, and one with changed opening bounds. The
+with an altered coefficient, and one with changed opening bounds.
+Separate [Certo certificates](palette-transfer/orders73-75/certo73/README.md)
+check the 101 numerical exclusions used to accept the new records. The
 result uses a written proof and exact certificates. It has no complete
 Lean proof and has not had an independent audit.
