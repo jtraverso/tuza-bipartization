@@ -72,7 +72,7 @@ to the two stages.
 Every order in the table has its whole density window excluded. Together with
 [order 69](../WINDOW69.md) and the earlier notes this proves
 $$
- n\ge64,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
+ n\ge63,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
 $$
 
 | Order | Profiles | Histories | Single-stage certificates | Linked certificates | Data |
@@ -82,6 +82,7 @@ $$
 | 66 | 6,050 | 342,598,134 | 151 | 57 | [archive](order66.json.gz) · [replay](order66-replay.txt) |
 | 65 | 5,731 | 305,405,905 | 124 | 47 | [archive](order65.json.gz) · [replay](order65-replay.txt) |
 | 64 | 5,630 | 280,346,086 | 111 | 95 | [archive](order64.json.gz) · [replay](order64-replay.txt) |
+| 63 | 5,599 | 262,523,724 | 139 | 85 | [archive](order63.json.gz) · [replay](order63-replay.txt) |
 
 ## The exact replay
 
@@ -96,7 +97,7 @@ archive also lists which certificates to apply to each profile. This list only
 saves time, because every history must still be excluded by a comparison.
 
 ~~~console
-python -B verify_linked.py 64 order64.json.gz
+python -B verify_linked.py 63 order63.json.gz
 ~~~
 
 These results have no complete Lean proof and no independent audit.
