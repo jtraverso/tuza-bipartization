@@ -92,8 +92,7 @@ etapa. Con este método la etapa de umbral 12 llegó a −0,25 y la de umbral 6 
 ## Hasta dónde puede llegar
 
 Las cifras siguientes son estimaciones del LP en coma flotante en historias
-elegidas, no demostraciones. En cada una se muestra la mejor holgura entre las
-opciones probadas.
+elegidas, no demostraciones.
 
 | Orden | Historia \((r,m;t,v,u)\) | Mejor holgura |
 |---:|---|---:|
@@ -101,9 +100,56 @@ opciones probadas.
 | 60 | (229, 886; 1, 6, 91) | +4,9 |
 | 57 | (206, 799; 1, 8, 86) | +0,7 |
 | 50 | (158, 613; 2, 11, 66) | +2,6 |
-| 50 | (158, 613; 1, 5, 62) | −9,8 |
+| 50 | (158, 613; 1, 5, 62) | −6,4 |
 
-En el orden 50 el obstáculo está en \(v\) pequeño: ninguna etapa se acerca a
-cero, y enlazar tres o cuatro etapas con precios sobre los subgrafos y sobre
-las aristas libres no lo mejora. El método actual debería alcanzar un orden
-entre 51 y 57. Para bajar más hace falta una idea nueva en esa zona.
+### El obstáculo de \(v\) pequeño en el orden 50
+
+Por la [reducción monótona](../WINDOW86.md), para \(t,v\) fijos las etapas de
+umbral 6 y 12 solo tienen que excluir el mayor \(u\) que sobrevive a las
+etapas terminal y de umbral 3. En \((r,m)=(158,613)\) con \((t,v)=(1,5)\):
+
+| \(u\) | Etapa de umbral 6 | Etapas 0 y 1 enlazadas |
+|---:|---:|---:|
+| 40 | +3,0 | |
+| 44 | +1,2 | |
+| 50 | −1,6 | |
+| 56 | | −16,2 (180 s, sigue subiendo unas 0,15 por ronda) |
+| 62 | −6,4 | −9,3 |
+
+La etapa de umbral 6 excluye \(u\le47\). Las etapas 0 y 1 tendrían que
+excluir \(48\le u\le62\), y les faltan más de diez aristas. En la etapa de
+umbral 6 manda la cota agregada de testigos
+\(L=W(u)+5(u-v)\). Con \(4\) en lugar de \(5\) por pieza que se abre después,
+la holgura en \(u=62\) pasaría de −6,7 a +2,4. Con \(3\), a +13.
+
+### Ideas medidas y descartadas para \(v\) pequeño
+
+**Bajar el tope de testigos por pieza en las plantillas locales.** En la
+etapa de umbral 12, usar 5 o 3 en lugar de 11 por pieza mueve la holgura de
+−9,9 a −9,4. Lo que pesa es el total \(L\), no el tope por pieza.
+
+**Enlazar los testigos de las etapas 1 y 2.** Es válido que
+\(T_2\le T_1+5(u-v)\): los testigos en \(F_t\) de las piezas que sobreviven
+son a lo más los que tienen en \(F_v\). En \(u=50\) la holgura queda en −1,56
+con y sin el enlace. En las dos etapas el adversario prefiere tantos testigos
+como permite \(W(u)\).
+
+**Enlazar etapas consecutivas recoloreando aristas.** Las etapas 1 y 2 se
+diferencian en los \(u-v\) lados reservados y en \(2(v-t)\) brazos. Un
+enlace con precios en los 34 grafos sin colorear y en los 14 grafos de
+aristas libres, más una tarifa por arista cambiada, deja la holgura en −6,55
+frente a −6,39 de la etapa sola. Sin tarifa el LP no es acotado, así que toda
+la información está en la tarifa. La tarifa válida no deja ganancia, porque
+los lados cambiados no restringen a los otros tres vértices de una muestra.
+
+**Umbral intermedio menor que 6.** Daría la ganancia de la tabla anterior, pero
+el umbral 6 es el mínimo que admite la capacidad de pedidos del esquema
+12, 6, 3.
+
+### Qué haría falta
+
+Una cota mejor para los testigos en \(F_t\) de las piezas que se abren en la
+ronda de umbral 3, cerca de 4 por pieza en vez de 5, junto con una mejora de
+diez aristas o más en las etapas terminal y de umbral 3 para \(u\) intermedio.
+Con las desigualdades actuales el método debería detenerse entre los órdenes
+51 y 57.
