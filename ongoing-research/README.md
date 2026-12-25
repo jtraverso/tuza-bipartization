@@ -1,10 +1,10 @@
-# Ongoing research · Bipartization from order 74
+# Ongoing research · Bipartization from order 69
 
 **Juan Pablo Traverso Gianini**
 
 For a finite simple graph $J$ on $n$ vertices let $e$ count edges, $r$ be the maximum number of edge-disjoint triangles, and $b$ the minimum number of edges whose deletion makes $J$ bipartite. The current sufficient bound is
 $$
-n\ge74,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r.
+n\ge69,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r.
 $$
 
 The [published preprint](https://doi.org/10.5281/zenodo.25457087) proves this implication from order 1,153. The subsequent research uses results of [Hicks, version 1](https://hexagonmath.org/pdf/2612.03200v1), written proofs, and exact computation. Lemma 4 of the preprint gives a split-graph corollary. The [Palomar entry](https://delphi.science/r/palomar/PALOMAR-2026-12-04-000062) covers the earlier asymptotic theorem. The explicit bounds have no complete Lean proof.
@@ -41,7 +41,12 @@ Adding isolated vertices preserves $e,r,b$. Work at the largest order still sati
 | 77 | [Stage-specific colors and exact cut comparisons](order77/README.md) · [Exact replay](order77/verify_full77.py) |
 | 76 | [Proof](WINDOW76.md) · [Exact replay](palette-transfer/verify_order76.py) |
 | 75 | [Proof](WINDOW75.md) · [Independent audit](palette-transfer/orders73-75/AUDIT75.md) |
-| **74** | [Proof](WINDOW74.md) · [Exact comparisons](palette-transfer/orders73-75/README.md#continued-order-74-check) |
+| 74 | [Proof](WINDOW74.md) · [Exact comparisons](palette-transfer/orders73-75/README.md#continued-order-74-check) |
+| 73 | [Proof](WINDOW73.md) · [Exact replay](palette-transfer/orders73-75/ambient/verify_batch73.py) · [scope](palette-transfer/orders73-75/ambient/order73-scope.txt) |
+| 72 | [Proof](WINDOW72.md) · [Exact replay](palette-transfer/orders73-75/ambient/verify_order.py) · [scope](palette-transfer/orders73-75/ambient/order72-scope.txt) |
+| 71 | [Proof](WINDOW71.md) · [Exact replay](palette-transfer/orders73-75/ambient/verify_order.py) · [scope](palette-transfer/orders73-75/ambient/order71-scope.txt) |
+| 70 | [Proof](WINDOW70.md) · [Exact replay](palette-transfer/orders73-75/ambient/verify_order.py) · [scope](palette-transfer/orders73-75/ambient/order70-scope.txt) |
+| **69** | [Proof](WINDOW69.md) · [Exact replay](palette-transfer/orders73-75/ambient/verify_order.py) · [scope](palette-transfer/orders73-75/ambient/order69-scope.txt) |
 
 The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter both arguments. At 87 and 86 the projection keeps only the largest feasible final opening count for each intermediate count. It excludes all 4,028 and 4,398 parameter pairs left by polarization, respectively. The earlier comparisons exclude 1,384,167 histories at 90, 2,202,514 at 89, and 3,670,618 at 88. At 92 and 91, the same five-vertex test rules out 176,764 and 637,350 histories, respectively. At 93, cuts and conditional squares on five vertices exclude 39,511 histories across the last three edge levels. At 94 the last step checks 8,388 histories. The order-95 proof checks all 1,681 initial histories. The [integer filter](ENTERO95.md), [repeated-label count](COINCIDENCIAS95.md), and [individual tangents](TANGENCIA95.md) record earlier progress and are optional. The notes link to their original revisions for the historical calculations. Cite a commit to identify a fixed version.
 
@@ -54,8 +59,8 @@ The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter
 - **Low-degree leave vertices at 17.** For six packed triangles, [a pentagon argument and a two-triangle exchange](DEGREEONE17.md) prove the claim whenever some maximum packing leaves a vertex of degree at most one. The proof also gives a criterion in terms of the original neighborhood of that vertex.
 - **Dense bipartite cores.** A [two-vertex cut extension](DEGREETWO17.md) gives a criterion at every order from 17. At 17 it includes the case of six packed triangles and a degree-two leave vertex whose removal makes the leave bipartite.
 - **Blocks in the low-packing range.** [Integer budgets and cut extensions](BLOCK-PRUNING.md) cover $r\le\lfloor 0.0085n^2\rfloor$ from 20 through 83 and $r\le\lfloor 0.01n^2\rfloor$ from 31 through 83. The original free neighborhoods extend this to $r\le\lfloor 0.0106n^2\rfloor$ from 56 through 83.
-- **Reserves after deletion.** [The induction and five-vertex constraints](INDUCTION-RESERVE.md) use simultaneous requests in a maximum packing of the smaller graph. They reduce the order-17 neighborhoods to small matching obstructions and verify two full edge-and-packing profiles at 17. The order cutoff remains 74.
-- **17–73** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. The order-77 proof and the capacity-ten lemma hold independently of H15.
+- **Reserves after deletion.** [The induction and five-vertex constraints](INDUCTION-RESERVE.md) use simultaneous requests in a maximum packing of the smaller graph. They reduce the order-17 neighborhoods to small matching obstructions and verify two full edge-and-packing profiles at 17. The order cutoff was 74 at that point.
+- **17–68** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. The order-77 proof and the capacity-ten lemma hold independently of H15.
 
 [Integer witness bounds](INTEGER-MOVEMENT.md) keep whole counts of single, double, and triple pieces and preserve the monotonicity used at 86. The formula was compared with direct minimization in 990 parameter profiles.
 
