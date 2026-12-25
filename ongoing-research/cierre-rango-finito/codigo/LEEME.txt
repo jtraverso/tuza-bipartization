@@ -1,0 +1,22 @@
+Reproducción (Linux, gcc, python3 con numpy/scipy, nauty-geng):
+
+  gcc -O2 -o prof prof.c ; gcc -O2 -o profd profd.c ; gcc -O2 -o oneside oneside.c ; gcc -O2 -o oneside_L oneside_L.c
+  for n in 4 5 6 7 8 9 10; do nauty-geng -q $n | ./prof  > prof$n.txt ; done    # tablas  e nu b cuenta
+  for n in 4 5 6 7 8 9 10; do nauty-geng -q $n | ./profd > profd$n.txt; done    # tablas  e nu gradomin maxb cuenta
+  # copiar junto a estos archivos, SIN modificar, desde ongoing-research/: ventana20.py testigos20.json check_induction_reserve.py
+  python3 -B replay_delta.py 10          # réplica de reservas con base exacta <=10 y grado mínimo heredado
+  NODELTA=1 python3 -B replay_delta.py 10  # control: sin grado mínimo (223 pares en el orden 17)
+  python3 -B closures.py 10              # listas explícitas de perfiles cerrados / abiertos y reparto por zonas
+  for n in 5 6 7 8 9 10; do nauty-geng -q $n | ./oneside ; done      # certificado unilateral, región e-nu >= M(n)
+  for n in 6 7 8 9 10;   do nauty-geng -q $n | ./oneside_L; done     # idem, región e-nu >= floor((n-1)^2/4)+2
+  python3 -B oneside_big.py 1            # prueba de estrés en órdenes 11..14 (grafos densos)
+  python3 -B xcheck.py                   # reimplementación independiente (orden 8)
+
+prof.c / profd.c / oneside*.c suponen a lo más 64 aristas (máscaras de 64 bits).
+
+Orden 11 (unos 65 min en 4 núcleos; luego sumar las cuatro partes por (e,nu,b) en prof11.txt):
+  for i in 0 1 2 3; do (nauty-geng -q 11 $i/4 | ./prof > prof11_$i.txt) & done; wait
+  python3 -B replay_delta.py 11 ; python3 -B closures.py 11
+  GYORI=13 python3 -B replay_delta.py 11     # CONDICIONAL: supone el rango exacto de Győri desde el orden 13
+  python3 -B middle_stress.py 7 150          # estrés del certificado unilateral en el régimen medio, órdenes 12..16
+  ./oneside < CORES.g6                       # certificado unilateral sobre los núcleos de orden 15 (unos 33 min)
