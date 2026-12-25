@@ -146,6 +146,68 @@ los lados cambiados no restringen a los otros tres vértices de una muestra.
 el umbral 6 es el mínimo que admite la capacidad de pedidos del esquema
 12, 6, 3.
 
+### Dónde está la falla dentro de la ventana
+
+En el orden 50 la ventana es \(613\le m\le637\). Para \(r=158\) y
+\((t,v)=(1,5)\), con \(u\) en su máximo \(U\), la etapa de umbral 6 sola da:
+
+| \(m\) | \(U\) | Holgura |
+|---:|---:|---:|
+| 613 | 84 | −15,1 |
+| 620 | 81 | −8,0 |
+| 630 | 76 | +5,1 |
+| 637 | 72 | +16,5 |
+
+La holgura sube unas 1,35 aristas por unidad de \(m\). La falla ocupa la
+mitad inferior de la ventana, donde \(2m\) apenas supera \(\binom n2\).
+
+### Cuánto tendría que bajar la cota por pieza
+
+Misma historia de \(m=613\) y \(u=84\), cambiando solo el coeficiente
+de \(u-v\) en la cota de testigos de la etapa de umbral 6:
+
+| Coeficiente | \((1,5,84)\) | \((1,14,84)\) |
+|---:|---:|---:|
+| 5 (actual) | −15,1 | −23,1 |
+| 4 | −3,9 | −13,1 |
+| 3 | +9,7 | −2,0 |
+| 2 | +26,1 | +11,7 |
+
+Cada unidad vale entre 11 y 13 aristas. Para excluir estas historias solo
+con esta etapa haría falta un coeficiente cercano a 3. Los umbrales no pueden
+darlo: el pedido terminal tiene tres aristas, así que el último umbral es al
+menos 3, y el lema de elevación duplica cada pedido, de modo que el umbral
+intermedio es al menos 6.
+
+### Condiciones estructurales examinadas
+
+**Agregar un vértice sobre un conjunto independiente.** Si todos los órdenes
+mayores que \(n\) están probados, agregar a un contraejemplo un vértice
+adyacente a un conjunto independiente \(S\) no crea triángulos y no baja
+\(b\). Por lo tanto \(\alpha(J)\le\lfloor n(n+1)/4\rfloor-m\). Es válido,
+pero en el fondo de la ventana solo prohíbe conjuntos independientes de
+tamaño \(n/2\), y los perfiles difíciles tienen densidad cercana a 0,63.
+Agregar un gemelo o un vértice cualquiera tampoco sirve: un vértice de grado
+\(d\) puede crear hasta \(\lfloor d/2\rfloor\) triángulos nuevos, mientras que
+la ventana siguiente exige subir \(m\) en cerca de \(n/2\).
+
+**Pasar de un orden a otro.** Borrar o agregar un vértice mueve \(m\) en
+cerca de \(n/2\) y cae en otro orden no probado. La holgura gana 1,35
+aristas por unidad de \(m\), y perder un triángulo empacado cuesta dos. No se
+encontró un traspaso que cierre varios órdenes a la vez.
+
+**Elegir el empaquetamiento máximo.** Cambiar una pieza \(xyz\) por
+\(wxy\), con \(w\) testigo del lado \(xy\), libera \(xz\) e \(yz\), así
+que \(z\) pasa a ser testigo de \(xy\). Los testigos de ese lado son
+\((W\setminus\{w\})\cup\{z\}\) y su número no cambia. Elegir el
+empaquetamiento no baja esa cuenta.
+
+**Cotas de Edwards para el corte máximo.** La cota general
+\(e/2+(\sqrt{8e+1}-1)/8\) y la de grafos conexos, \(e/2+(n-1)/4\),
+mejoran la cota de \(r\) del corte balanceado en el fondo de la ventana. En
+el orden 63 la bajan de 318 a 316 y 314; en el orden 50, de 198 a 197 y 195.
+Solo eliminan los perfiles de \(r\) más alto, que el LP ya cierra.
+
 ### Qué haría falta
 
 Una cota mejor para los testigos en \(F_t\) de las piezas que se abren en la
