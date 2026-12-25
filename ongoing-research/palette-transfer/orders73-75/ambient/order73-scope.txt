@@ -1,0 +1,2 @@
+PASS 1732 1732 0
+Consecutive upper slice starts at 1315

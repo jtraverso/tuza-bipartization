@@ -2,7 +2,7 @@
 
 Notación: `n` vértices, `e` aristas, `ν` empaquetamiento máximo de triángulos arista-disjuntos, `b` número de bipartización, `m = e − ν`, `M(n) = ⌊n(n−1)/4⌋ + 1`, `T(n) = ⌊n²/4⌋`. Región: `m ≥ M(n)`.
 
-Etiquetas: **[PROBADO]** demostración completa aquí; **[VERIFICADO]** cómputo exacto reproducible; **[CONJETURA]** solo evidencia finita; **[LITERATURA]** tomado de resúmenes de búsqueda (arxiv.org está bloqueado en esta sesión: no leí los PDF).
+Etiquetas: **[PROBADO]** demostración completa aquí; **[VERIFICADO]** cómputo exacto reproducible; **[CONJETURA]** solo evidencia finita; **[LITERATURA]** enunciado leído en el PDF citado.
 
 ## 0. Veredicto
 
@@ -42,8 +42,10 @@ La región se parte en dos:
 - **Zona 2**: `m > T(n)`, es decir `ν < e − T(n)`. Grafos con menos triángulos arista-disjuntos que aristas sobre Turán.
 
 **[LITERATURA]**
-- Győri: todo grafo con `T(n) + k` aristas tiene `k` triángulos arista-disjuntos si `k ≤ 2n−10` (`n` impar) o `k ≤ 3n/2−5` (`n` par), para `n` suficientemente grande. En general `k − O(k²/n²)`.
+- Győri: todo grafo con `T(n) + k` aristas tiene `k` triángulos arista-disjuntos si `k ≤ 2n−10` (`n` impar) o `k ≤ 3n/2−5` (`n` par), para `n` suficientemente grande. En general `k − O(k²/n²)`. Ninguno de los cuatro artículos da un `n₀`; citan [E. Győri, 1988, 1991 y 1992], que no leí. No es una cita utilizable en 17–73.
 - [Győri–Keszegh](https://arxiv.org/abs/1506.03306): si el grafo no contiene `K4`, vale para todo `n` y todo `k`. Consecuencia: **todo grafo de la zona 2 contiene un `K4`**.
+- Győri–Keszegh, Teorema 5: **para todo grafo** y toda partición voraz en `ρ` cliques, el número de triángulos es al menos `ρ·(e − n²/4)`. Vale para todo `n`.
+- [Balogh–Wigal](https://arxiv.org/abs/2502.16683), Teorema 1.8: **para todo `n`**, `ν* ≥ (2/3)(e − n²/4)`, con `ν*` fraccionario. Falta el paso a `ν` entero.
 - [Bai–He–Ma–Yan, 2026](https://arxiv.org/abs/2610.41371): la pérdida exacta es `(4/9 + o(1))·k²/n²` cuando `k/n → ∞` y `k/n² → 0`.
 - Contexto: [Packing edge disjoint cliques in graphs](https://arxiv.org/abs/2502.16683), [Decomposing graphs into edges and triangles](https://arxiv.org/abs/1710.08486).
 
@@ -109,8 +111,7 @@ Un contraejemplo de la zona 2 debe tener `ν* ≥ ν + 1/2`. La zona 1 queda fue
 - Doble efecto. Además de vaciar perfiles, elimina los grados bajos dentro de la zona 1: si `G − v` no puede estar en la zona 2, el vértice de grado mínimo cumple `d ≥ m − T(n−1)`. En el orden 17 con `r < 19` eso deja solo `d` entre `m − 64` y 10.
 - **Condicional [VERIFICADO como cómputo, no como teorema]:** suponiendo el rango de Győri desde el orden 13, el orden 17 queda en 67 perfiles y 311 ternas `(r,e,d)` (hoy 187 y 1443); los órdenes 18, 19 y 20 quedan en 133, 143 y 230 perfiles.
 - Tu hipótesis opcional H15 de `SEIS16.md` (a lo más 62 aristas con `ν ≤ 6` en orden 15) es exactamente este tope en `n = 15`, `r = 6`: `T(15) + 6 = 62`.
-- Primer paso: leer el `n₀` de la prueba de Győri. Si es explícito y ≤ 13, es una cita.
-- Si no: probarlo con corte máximo y coloración de aristas (Lema C en versión bilateral), o con una recursión que retire `K4` y triángulos en vez de vértices.
+- Los artículos disponibles no dan un `n₀` explícito, así que hay que probarlo: con corte máximo y coloración de aristas (Lema C en versión bilateral), o con una recursión que retire `K4` y triángulos en vez de vértices.
 - Criterio de muerte: un grafo de orden 17–20 con `ν < e − T(n)` y `r` bajo el rango.
 
 **G2. Zona 1 por certificado unilateral.** Meta: en la franja `M(n) ≤ m ≤ T(n)` fuera del régimen aleatorio, algún corte tiene un lado con pérdida a lo más `(h_A − h_B)/2`.
