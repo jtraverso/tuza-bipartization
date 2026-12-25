@@ -9,7 +9,7 @@ For a simple graph $J$ on $n$ vertices, let $e$ be its number of edges and $r$ t
 | Version | Sufficient order | Evidence |
 |---|---:|---|
 | [Preprint 1.0](https://github.com/jtraverso/tuza-bipartization/tree/v1.0) | $n\ge1\,153$ | [Manuscript](01_manuscript/tuza-en.pdf) · [DOI](https://doi.org/10.5281/zenodo.25457087) |
-| [Ongoing research](ongoing-research/README.md) | **$n\ge66$** | [Proof](ongoing-research/linked-stages/LINKED-STAGES.md) · [Exact checks](ongoing-research/linked-stages/verify_linked.py) · [Certo for the movement bound](ongoing-research/certo_pairmove.cert.json) |
+| [Ongoing research](ongoing-research/README.md) | **$n\ge65$** | [Proof](ongoing-research/linked-stages/LINKED-STAGES.md) · [Exact checks](ongoing-research/linked-stages/verify_linked.py) · [Certo for the movement bound](ongoing-research/certo_pairmove.cert.json) |
 
 Theorem 2 concerns arbitrary simple graphs. Lemma 4 lifts a cut of the residual graph to a triangle cover of a split graph, giving Corollary 3. Section 2 discusses Hicks's subsequent use of this reduction for split graphs of all orders. The [Palomar record](https://delphi.science/r/palomar/PALOMAR-2026-12-04-000062) covers the asymptotic result and the tower bound of height 58. The explicit bounds rely on written arguments and exact checks. A full Lean proof remains open.
 
