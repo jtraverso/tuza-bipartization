@@ -296,6 +296,54 @@ provengan de una misma coloración de cuatro vértices, usando \(F_v\subset F_u\
 La holgura no cambia: 1,18 en el orden 62 y −8,4 en el 50, lo mismo que con el
 enlace por grafos sin color.
 
+### Dónde está la pared
+
+Todo lo de esta sección es coma flotante, con cortes añadidos hasta estabilizar
+la holgura (en aristas). Sirve para decidir qué construir y no prueba ningún caso.
+
+| Orden | Historia \((r,m;t,v,u)\) | Holgura con los cortes de testigos |
+|---:|---|---:|
+| 58 | (214,827;1,17,80) | 0,2 |
+| 55 | (193,743;1,15,72) | −1,9 |
+| 50 | (158,613;1,5,62) | −7,6 |
+
+El déficit del orden 50 está en el borde de densidad. Cambios sobre la misma
+historia:
+
+| Cambio | Holgura |
+|---|---:|
+| \(m=625\) en vez de 613 | 12,9 |
+| \(W\) al 70 % | −6,4 |
+| \(W\) al 40 % | −3,6 |
+| \(t=v=0\) | −10,5 |
+| \(t=v=u=0\) | 26,8 |
+
+Cada unidad de \(m\) vale cerca de 1,7 aristas, de modo que el método sólo falla
+en unos cinco valores de \(m\) junto al borde. Mejorar únicamente la cota de
+testigos no alcanza.
+
+**Crédito de los lados reservados (vivo, ganancia moderada).** Los \(u\) lados
+reservados son aristas de \(J\) que faltan en \(J_u\). Cuando cruzan el corte
+suman \(2\cdot\mathrm{cruce}\) al excedente, y hoy no se cuentan. Con variables
+para el par marcado, condiciones de codegrado y matrices semidefinidas, y
+optimizando también los cortes, la etapa terminal pasa de −1,9 a −1,0 en el
+orden 55 y de −7,6 a −6,0 en el 50. Rinde uno o dos órdenes. Falta el verificador
+exacto y justificar el codegrado mínimo que se usó.
+
+**Descartado:**
+
+- *Menos clases de color.* Usar 18 clases en vez de 30 en el orden 50 mejora la
+  holgura en 0,1. El término \((1+ab-|a+b|)/(k-1)\) es nulo si \(a=\pm1\), y los
+  cortes óptimos usan casi siempre esos valores.
+- *Partición del corte máximo.* Se colorearon los tipos de cuatro vértices con los
+  lados de un corte máximo, exigiendo que ningún cambio con dos raíces lo mejore,
+  la estabilidad localizada en cada vértice y una arista interna por triángulo
+  empacado. El máximo de aristas internas converge a 265,0 en el orden 50 y a
+  323,3 en el 55. La cota de dos raíces sin colorear da 264,95 y 323,2: la
+  partición no aporta.
+- *Bloque terminal en las etapas de umbral 6 y 12.* La holgura no cambia
+  (3,54 a 3,53 y 0,99 a 1,01).
+
 ### Qué haría falta
 
 Una cota mejor para los testigos en \(F_t\) de las piezas que se abren en la
