@@ -89,6 +89,24 @@ La historia del orden 68 que motivó el enlace sigue sin excluirse con una sola
 etapa. Con este método la etapa de umbral 12 llegó a −0,25 y la de umbral 6 a
 −0,54. La enlazada llegó a +20,0.
 
+### Pulir con bloques semidefinidos
+
+Cerca del muro el LP enlazado se detiene antes de converger. Desde el orden 62
+la búsqueda agrega un paso. Los cortes que el LP dejó activos pasan a un
+programa donde los cuadrados condicionales son bloques semidefinidos
+completos. De ahí salen vectores propios enteros, y un LP corto produce el
+certificado. Cifras en aristas de holgura, en coma flotante:
+
+| Orden | Historia \((r,m;t,v,u)\) | Etapa | Solo LP | Tras el pulido |
+|---:|---|---|---:|---:|
+| 63 | (256, 977; 1, 21, 96) | enlazada | −0,73 en 78 s | +0,28 |
+| 62 | (240, 946; 1, 19, 92) | enlazada | −0,36 | +0,43 |
+| 62 | (240, 946; 1, 18, 92) | umbral 12 | −1,23 | +0,86 |
+| 62 | (235, 946; 1, 20, 86) | enlazada | −1,97 | +1,08 |
+
+En el orden 50 no alcanza: en \((158,613;1,5,62)\) la etapa enlazada pasa de
+−11,5 a −8,5 y ahí se estabiliza. Ese muro es del método y no del cálculo.
+
 ## Hasta dónde puede llegar
 
 Las cifras siguientes son estimaciones del LP en coma flotante en historias
@@ -133,6 +151,14 @@ etapa de umbral 12, usar 5 o 3 en lugar de 11 por pieza mueve la holgura de
 son a lo más los que tienen en \(F_v\). En \(u=50\) la holgura queda en −1,56
 con y sin el enlace. En las dos etapas el adversario prefiere tantos testigos
 como permite \(W(u)\).
+
+**Contar los testigos de las piezas que se abren.** Sea \(\omega\) el total de
+testigos en \(F_t\) de las piezas abiertas en la última ronda. La etapa de
+umbral 6 paga \(W(u)+\omega\), con \(\omega\le5(u-v)\). Como
+\(F_t\subseteq F_v\), en la etapa de umbral 3 esas piezas tienen al menos
+\(\max(3(u-v),\omega)\) testigos, y hoy solo se usa \(3(u-v)\). El enlace es
+válido, pero no ayuda. En \((158,613;1,5,62)\) el LP enlazado da −12,05 con
+3, 4, 5 o 10 testigos por pieza: el precio de ese mínimo es casi cero.
 
 **Enlazar etapas consecutivas recoloreando aristas.** Las etapas 1 y 2 se
 diferencian en los \(u-v\) lados reservados y en \(2(v-t)\) brazos. Un
