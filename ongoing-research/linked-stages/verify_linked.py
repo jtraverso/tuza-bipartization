@@ -66,7 +66,6 @@ def module(name, *changes):
 
 import hybrid
 import three
-from check_seed_windows import module as window_module
 from check_one_root_extension import extension_counts
 from check_reserve75 import universe
 from integer_movement import witness_factory
@@ -387,6 +386,28 @@ class Grid:
     def drop(self, mask):
         keep = ~mask
         self.u, self.v, self.t, self.W, self.g = (a[keep] for a in (self.u, self.v, self.t, self.W, self.g))
+
+
+def window_module(n):
+    """The archived window, as check_seed_windows.py loads it. It works with the denominator of its rate sig, which at
+    order 56 is not a multiple of those of the other constants. The arithmetic is exact, so a larger common denominator
+    gives the same bounds."""
+    source = (ROOT/"window93.py").read_text(encoding="utf-8").split("if n<=87:", 1)[0]
+    for old, new, count in (
+            ("require(n in (", f"require(n in ({n},", 1),
+            ("for r in range(start):prune(n,r)", "assert start-1<=106*N//10000", 1),
+            ("    d=sig.denominator\n", "    d=common\n", 2),
+            ("    s=sig.numerator\n", "    s=int(sig*common)\n", 1),
+            ("sig=2*A+C\n", "sig=2*A+C\nfrom math import lcm\n"
+             "common=lcm(*(x.denominator for x in (sig,A,C,A/(4*mu),A*mu*N/4)))\n", 1)):
+        require(source.count(old) == count, "unexpected window", old)
+        source = source.replace(old, new)
+    arguments, sys.argv, scope = sys.argv, ["window93.py", str(n)], {"__name__": "__main__"}
+    try:
+        exec(source, scope)
+    finally:
+        sys.argv = arguments
+    return scope
 
 
 def window():
