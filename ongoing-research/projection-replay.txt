@@ -1,0 +1,9 @@
+PASS 98 863 1 projected 0 direct 0
+PASS 98 863 26 projected 2026 direct 2026
+PASS 98 863 38 projected 2026 direct 2026
+PASS 189 876 1 projected 18864 direct 19743
+PASS 189 876 26 projected 0 direct 0
+PASS 189 876 38 projected 0 direct 0
+PASS 220 856 1 projected 0 direct 84
+PASS 220 856 26 projected 0 direct 0
+PASS 220 856 38 projected 0 direct 0

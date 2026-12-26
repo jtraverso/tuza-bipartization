@@ -1,0 +1,8 @@
+15 138 profiles
+14 164 profiles
+13 152 profiles
+PASS 18 21 113 candidate minimum degrees [8] retained []
+PASS 19 26 113 candidate minimum degrees [8] retained []
+PASS 19 26 114 candidate minimum degrees [8, 9, 10] retained []
+PASS 19 26 130 candidate minimum degrees [12] retained []
+PASS 20 32 139 candidate minimum degrees [12] retained []

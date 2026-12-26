@@ -1,0 +1,75 @@
+window 59 4878 2132465 176355905
+1 0 profiles 45 histories 14205285
+2 0 profiles 298 histories 21720899
+8 0 profiles 388 histories 50361486
+20 0 profiles 491 histories 54750348
+26 2787 profiles 1107 histories 59388688
+33 0 profiles 1221 histories 62231994
+38 7988142 profiles 1468 histories 62969216
+47 0 profiles 1473 histories 71412684
+48 0 profiles 1480 histories 73796771
+50 0 profiles 1511 histories 73999324
+60 0 profiles 1572 histories 77782101
+65 0 profiles 1645 histories 78213470
+76 0 profiles 1645 histories 81551832
+77 0 profiles 1680 histories 82588379
+82 0 profiles 1707 histories 85523935
+87 0 profiles 1707 histories 85803017
+98 0 profiles 1890 histories 87106711
+99 0 profiles 1892 histories 88182057
+97 0 profiles 1904 histories 88501855
+107 0 profiles 1904 histories 91813614
+187 0 profiles 1906 histories 104117996
+75 0 profiles 1906 histories 105219372
+78 0 profiles 1906 histories 112047696
+4 0 profiles 2019 histories 123718317
+5 23026519 profiles 2100 histories 123852887
+6 108290910 profiles 2141 histories 123888634
+7 0 profiles 2158 histories 124132948
+13 0 profiles 2175 histories 131061411
+16 0 profiles 2183 histories 133837803
+23 0 profiles 2202 histories 140515087
+29 0 profiles 2202 histories 141086126
+30 0 profiles 2203 histories 141192490
+32 0 profiles 2203 histories 145730407
+34 140423202 profiles 2254 histories 145804401
+35 0 profiles 2260 histories 148747150
+42 0 profiles 2260 histories 148747220
+44 0 profiles 2260 histories 148779317
+43 0 profiles 2264 histories 148978226
+51 0 profiles 2271 histories 149156404
+56 78410659 profiles 2315 histories 149164333
+55 0 profiles 2318 histories 150730761
+59 0 profiles 2318 histories 150828524
+61 0 profiles 2319 histories 151178934
+m 856 excluded r (inclusive) [[40, 40], [42, 116], [124, 124], [126, 134], [136, 136], [138, 152], [276, 277]]
+m 857 excluded r (inclusive) [[39, 153], [276, 277]]
+m 858 excluded r (inclusive) [[37, 154], [276, 277]]
+m 859 excluded r (inclusive) [[37, 155], [276, 277], [279, 279]]
+m 860 excluded r (inclusive) [[37, 45], [47, 49], [51, 51], [53, 53], [57, 57], [59, 59], [61, 61], [63, 63], [65, 156], [276, 279]]
+m 861 excluded r (inclusive) [[37, 38], [78, 158], [276, 277], [279, 279]]
+m 862 excluded r (inclusive) [[85, 85], [87, 159], [276, 280]]
+m 863 excluded r (inclusive) [[90, 161], [276, 280]]
+m 864 excluded r (inclusive) [[93, 93], [95, 161], [276, 280]]
+m 865 excluded r (inclusive) [[98, 163], [276, 281]]
+m 866 excluded r (inclusive) [[101, 163], [276, 281]]
+m 867 excluded r (inclusive) [[104, 104], [112, 165], [275, 281]]
+m 868 excluded r (inclusive) [[119, 119], [121, 166], [177, 177], [179, 179], [270, 272], [276, 282]]
+m 869 excluded r (inclusive) [[128, 166], [173, 182], [270, 282]]
+m 870 excluded r (inclusive) [[131, 168], [171, 185], [269, 282]]
+m 871 excluded r (inclusive) [[136, 186], [269, 283]]
+m 872 excluded r (inclusive) [[139, 187], [269, 283]]
+m 873 excluded r (inclusive) [[144, 188], [193, 193], [265, 265], [269, 283]]
+m 874 excluded r (inclusive) [[149, 189], [191, 194], [265, 266], [269, 284]]
+m 875 excluded r (inclusive) [[152, 197], [265, 284]]
+m 876 excluded r (inclusive) [[155, 199], [265, 284]]
+m 877 excluded r (inclusive) [[158, 200], [263, 263], [265, 285]]
+m 878 excluded r (inclusive) [[161, 201], [208, 208], [258, 258], [260, 285]]
+m 879 excluded r (inclusive) [[164, 202], [207, 209], [259, 285]]
+m 880 excluded r (inclusive) [[167, 202], [206, 210], [258, 286]]
+m 881 excluded r (inclusive) [[170, 211], [258, 286]]
+m 882 excluded r (inclusive) [[173, 211], [256, 256], [258, 286]]
+m 883 excluded r (inclusive) [[174, 212], [214, 215], [223, 224], [252, 252], [256, 287]]
+m 884 excluded r (inclusive) [[177, 216], [223, 225], [249, 249], [251, 253], [256, 287]]
+m 885 excluded r (inclusive) [[178, 216], [218, 218], [222, 225], [248, 253], [256, 287]]
+retained 2559 25176971
