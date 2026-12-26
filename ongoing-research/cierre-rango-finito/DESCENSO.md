@@ -405,7 +405,8 @@ rondas, sin cortes de testigos, en coma flotante:
 
 Los cortes de testigos suman cerca de 1,4 aristas en una historia del orden 50, y
 cada ronda más suma algo. Con esto el método debería detenerse cerca del orden 55.
-En el orden 58 los certificados de esta zona pasan de 0,6–2 a 2–6 aristas.
+En el orden 58 los certificados de esta zona pasan de 0,6–2 a 2–6 aristas. La
+estimación cambió después con la elección del empaquetamiento inicial.
 
 Medido y descartado:
 
@@ -423,3 +424,39 @@ Medido y descartado:
 El certificado entero se lee ahora directamente de la solución semidefinida, sin
 un segundo programa lineal. En la historia (231,827;2,18,81) del orden 58
 conserva 1,86 de las 2,05 aristas de holgura.
+
+### Elegir el empaquetamiento inicial
+
+Hasta aquí todo partía de un empaquetamiento máximo cualquiera. Se puede elegir el
+que minimiza \(\sum_x d(x)^2-3C\), con \(d\) el grado libre y \(C\) el número total de
+testigos. Cambiar una pieza \(abc\) por \(abz\), con \(z\) testigo de \(ab\), no puede
+bajar esa cantidad, y eso da una desigualdad por cada pieza y testigo
+([demostración](../linked-stages/SWAPS.md)).
+
+Holguras con cinco grafos, una ronda y sin cortes de testigos, en coma flotante:
+
+| Orden | Historia \((r,m;t,v,u)\) | Sin elegir | Sólo \(\sum d^2\) | \(\sum d^2-3C\) |
+|---:|---|---:|---:|---:|
+| 55 | (207,743;0,14,72) | −3,9 | −3,2 | 10 |
+| 50 | (171,613;1,12,60) | | −6,4 | −0,5 |
+| 45 | (138,496;2,10,49) | | | −4,6 |
+
+Las columnas segunda y tercera usan las etapas 0, 1, 3 y 4. El 10 del orden 55 se
+midió con un precio libre para \(C\), algo más de lo que permite un potencial fijo.
+
+En el orden 58 los certificados de la zona difícil pasaron de 2–6 a 14–20 aristas y
+47 certificados de seis grafos bastaron para cerrar el orden.
+
+Lo que se aprendió:
+
+- *Hace falta la etapa 2 cuando \(t>0\).* En (207,743;14,14,72) la holgura pasa de
+  −3,0 a 42 al incluirla.
+- *Los lados reservados en la primera ronda estorban.* \(C\) se cuenta en \(J\), y la
+  primera etapa es \(J\) sin esos \(t\) lados. La corrección cuesta entre una y dos
+  aristas en el orden 50 con \(t\le2\).
+- *Usar \(J\) entero como primera etapa no sirve.* Se pierde que cada pieza intacta
+  tiene a lo sumo 11 testigos, y con eso 8 aristas.
+- *Otros potenciales de tres vértices no aportan.* Con todos los que se pueden leer en
+  los grafos de cinco vértices, la holgura del orden 50 sube de 0,88 a 0,98.
+
+Con esto el método debería detenerse cerca del orden 50.
