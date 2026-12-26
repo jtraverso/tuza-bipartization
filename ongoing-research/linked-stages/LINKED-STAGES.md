@@ -98,6 +98,8 @@ archive also lists which certificates to apply to each profile. This list only
 saves time, because every history must still be excluded by a comparison.
 
 From order 62 down the verifier also uses the [sharper witness bound](MOVEMENT.md).
+From order 61 down a certificate may also bound the witness count by the
+four-vertex statistics of the terminal stage, as in [WITNESS-CUT.md](WITNESS-CUT.md).
 
 ~~~console
 python -B verify_linked.py 62 order62.json.gz

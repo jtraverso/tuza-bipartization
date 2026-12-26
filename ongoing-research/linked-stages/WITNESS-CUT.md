@@ -96,6 +96,9 @@ arithmetic, takes the least $\nu$, and returns (2) with rational coefficients.
 order, rounds the prices of the 567 terminal types downward and the affine
 charge upward, and replays the histories.
 
+[`audit_witness.py`](audit_witness.py) compares the computation over the types
+with a direct evaluation on small random six-colored graphs.
+
 At order 61, with $m=916$, the largest value of (2) at the statistics of the
 terminal stage compares as follows with the bound that depends only on
 $(r,m,u)$.

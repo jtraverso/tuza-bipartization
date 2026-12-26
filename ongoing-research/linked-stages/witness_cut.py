@@ -58,8 +58,8 @@ def counts():
              triangles(words, lambda z: z == [1, 3, 3])])
 
 
-def constant(cert, n, k):
-    """Minimum over the types of the certified combination, as a fraction."""
+def values(cert, n, k):
+    """The certified combination at every type, multiplied by the denominator returned next, and the weight theta."""
     words, _, image, (T, C, I, J, E) = types()
     den, size = cert["den"], cert["size"]
     if k % 2 or k < 4 or den <= 0:
@@ -112,7 +112,13 @@ def constant(cert, n, k):
     if len(price) != len(types()[1]):
         raise ValueError("prices")
     total += common*price[image]
-    return F(min(total), common*den), theta[0]
+    return total, common*den, theta[0]
+
+
+def constant(cert, n, k):
+    """Minimum over the types of the certified combination, as a fraction."""
+    total, denominator, theta = values(cert, n, k)
+    return F(min(total), denominator), theta
 
 
 def affine(cert, n, k):

@@ -275,6 +275,27 @@ herramientas:
   aleatorio. Lo que hay que contradecir es la estructura del empaquetamiento,
   y un corte que solo ve pares no la ve.
 
+### Testigos ligados a la etapa terminal
+
+El grafo que alcanza la cota de testigos no es el que satisface la etapa
+terminal. La [cota lineal ligada](../linked-stages/WITNESS-CUT.md) usa las
+estadísticas de cuatro vértices de esa etapa. Holgura de la desigualdad enlazada
+en aristas, con el programa semidefinido (coma flotante):
+
+| Orden | Historia \((r,m;t,v,u)\) | \(W(u)\) | Cota ligada | Antes | Después |
+|---:|---|---:|---:|---:|---:|
+| 62 | (245,946;1,20,92) | 196 | 171 | 1,2 | 4,0 |
+| 61 | (242,916;1,20,89) | 197 | 171 | 0,4 | 3,6 |
+| 61 | (237,916;1,19,88) | 192 | 168 | −0,2 | 2,6 |
+| 50 | (158,613;1,5,62) | 131 | 113 | −8,5 | −7,6 |
+
+La ganancia baja con el orden, y la pared del orden 50 sigue en pie.
+
+**Descartado:** exigir que las coloraciones de las etapas terminal y de umbral 3
+provengan de una misma coloración de cuatro vértices, usando \(F_v\subset F_u\).
+La holgura no cambia: 1,18 en el orden 62 y −8,4 en el 50, lo mismo que con el
+enlace por grafos sin color.
+
 ### Qué haría falta
 
 Una cota mejor para los testigos en \(F_t\) de las piezas que se abren en la
