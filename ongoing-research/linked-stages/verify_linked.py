@@ -8,12 +8,15 @@ the list of certificates to apply. A wrong or incomplete list can only make the
 replay fail. A linked certificate is a pair of records for the terminal stage
 and the threshold-three stage, together with one integer price per unlabeled
 five-vertex graph, added to the first record and subtracted from the second.
-See LINKED-STAGES.md for the proof.
+A linked certificate may also replace part of the witness charge by bounds that
+depend on the terminal stage. See LINKED-STAGES.md and WITNESS-CUT.md for the
+proofs.
 """
 from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations, permutations
+from math import ceil
 from pathlib import Path
 import gzip
 import json
@@ -59,6 +62,7 @@ from check_reserve75 import universe
 from integer_movement import witness_factory
 from triple_price import deficiency_factory
 from movement_lp import movement_factory
+import witness_cut
 
 classes = module("mixed_palette74", ("if n!=74:", f"if n not in ({n},74):", 1)).classes
 packed = module(
@@ -93,8 +97,32 @@ def shapes():
     return tuple(names.index(a) for a in plain)
 
 
-def evaluate(width, link, record, stage):
-    prices = tuple(link[j] for j in shapes())
+@lru_cache(None)
+def images():
+    """For each five-vertex type, how many of its five four-vertex subgraphs are of each colored type."""
+    names = {w: i for i, w in enumerate(witness_cut.types()[1])}
+    pairs = {pair: i for i, pair in enumerate(combinations(range(5), 2))}
+    result = []
+    for word in universe()[0]:
+        row = [0]*len(names)
+        for four in combinations(range(5), 4):
+            small = [word[pairs[four[a], four[b]]] for a, b in witness_cut.PAIRS]
+            row[names[min(tuple(small[i] for i in order) for order in witness_cut.ORDERS)]] += 1
+        result.append(row)
+    return result
+
+
+class Cut:
+    """W <= (h0+hm m+hr r+hu u) + the average of the prices over the four-vertex sets of the terminal graph."""
+
+    def __init__(self, cert):
+        self.width = cert["k"]
+        self.h, prices = witness_cut.affine(cert, n, self.width)
+        self.prices = [sum(a*b for a, b in zip(row, prices))/5 for row in images()]
+
+
+def evaluate(width, link, record, stage, extra=None):
+    prices = tuple(link[j]+(extra[i] if extra else 0) for i, j in enumerate(shapes()))
     low, c, w, z, fees = packed.check_packed_at(width, prices)(record, n, QS[stage])
     require(all(type(x) is int for x in [*c, *w, *z, *fees]) and min([*c[6:], *w, *z, *fees]) >= 0, "record")
     return low, c, w, z, fees
@@ -115,10 +143,13 @@ def features(r, m, y, k, L, G):
 class Certificate:
     """The rows (record, stage) are added. All arithmetic is in int64 after rounding against us."""
 
-    def __init__(self, width, parts):
+    def __init__(self, width, parts, moved=0, charge=None, common=None):
         self.width, self.stages = width, [stage for stage, _ in parts]
+        # The charge, linear in (1,m,r,u), replaces moved units of the witness charge of the last stage.
+        self.charge, self.common = charge, common
         self.lows = [row[0] for _, row in parts]
         coefficients = [linear(row) for _, row in parts]
+        coefficients[-1][6] -= n*moved
         total = max(1, sum(abs(a) for row in coefficients for a in row))
         # Every feature is below 8 n^4 in absolute value.
         self.scale = max(1, -(-total*8*N*N//2**60))
@@ -144,10 +175,17 @@ class Certificate:
                     low, high = int(x.min()), int(x.max())
                     require(max(-low, high) < 8*N*N, "feature bound")
                     cost += a*x if low >= 0 else b*x if high <= 0 else np.where(x >= 0, a*x, b*x)
+        allowed = True
+        if self.charge:
+            values = [-(-a.numerator//(a.denominator*self.scale)) for a in self.charge]
+            require(max(map(abs, values)) < 2**60//(4*N), "charge bound")
+            # m, r and u are nonnegative, so rounding every coefficient upward is against us.
+            cost += values[0]+values[1]*g.m+values[2]*g.r+values[3]*g.u
+            allowed = int(g.width[0]) <= self.common
         k = g.stage(self.stages[0])[1]
         values, where = np.unique(g.m-3*g.r+k-2, return_inverse=True)
         low = np.array([self.low(int(B)) for B in values], np.int64)[where]
-        return (low > cost) & (g.width[k] <= self.width)
+        return (low > cost) & (g.width[k] <= self.width) & allowed
 
 
 witnesses, lack = witness_factory(n), deficiency_factory(n)
@@ -194,7 +232,8 @@ def window():
 def main():
     part, parts = map(int, sys.argv[3:5]) if len(sys.argv) > 4 else (0, 1)
     with gzip.open(sys.argv[2], "rt", encoding="utf-8") as stream:
-        records, plan = json.load(stream)
+        records, plan, *rest = json.load(stream)
+    cuts = lru_cache(None)(lambda i: Cut(rest[0][i]))
     plan = {(r, m): used for r, m, used in plan}
     rows = window()[part::parts]
 
@@ -206,6 +245,16 @@ def main():
             require(len(link) == 34 and all(type(a) is int for a in link), "link")
             return Certificate(width, [(0, evaluate(width, link, first, 0)),
                                        (1, evaluate(width, [-a for a in link], second, 1))])
+        if kind == "witness":
+            first, second, link, shares = data
+            require(len(link) == 34 and all(type(a) is int for a in link), "link")
+            require(shares and all(type(w) is int and w > 0 for _, w in shares), "shares")
+            moved = sum(w for _, w in shares)
+            extra = [-ceil(sum(w*cuts(i).prices[T] for i, w in shares)/n**3) for T in range(567)]
+            charge = [n*sum(w*cuts(i).h[j] for i, w in shares) for j in range(4)]
+            rows = [(0, evaluate(width, link, first, 0, extra)), (1, evaluate(width, [-a for a in link], second, 1))]
+            require(moved <= rows[1][1][1][6], "more than the witness charge")
+            return Certificate(width, rows, moved, charge, min(cuts(i).width for i, _ in shares))
         require(kind in range(4), "stage")
         return Certificate(width, [(kind, evaluate(width, [0]*34, data[0], kind))])
 
