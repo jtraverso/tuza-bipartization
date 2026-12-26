@@ -10,9 +10,10 @@ and the threshold-three stage, together with one integer price per unlabeled
 five-vertex graph, added to the first record and subtracted from the second.
 A linked certificate may also replace part of the witness charge by bounds that
 depend on the terminal stage. A joint certificate does the same with one record
-for each of the four stages. A chain certificate is a joint one with monotone
-prices between every two consecutive stages. See LINKED-STAGES.md,
-WITNESS-CUT.md, FOUR-STAGES.md and STAGE-CHAIN.md for the proofs.
+for each of the four stages. A chain certificate adds a fifth graph, J_t with
+the terminal free graph, and monotone prices along the recolorings between the
+five graphs. See LINKED-STAGES.md, WITNESS-CUT.md, FOUR-STAGES.md and
+STAGE-CHAIN.md for the proofs.
 """
 from collections import Counter
 from fractions import Fraction
@@ -36,7 +37,9 @@ n = int(sys.argv[1])
 # Block pruning covers r <= RATE*n^2/10000. The movement signs are certified from order 37.
 LOWEST = 37
 RATE = 106 if n >= 56 else 100
-QS = (0, 3, 6, 12)
+QS = (0, 3, 6, 12, 0)
+# The recolorings S -> T of STAGE-CHAIN.md, as (earlier stage, later stage, new colors of a packed side).
+STEPS = ((1, 0, (2,)), (2, 1, (0, 2)), (3, 2, (0, 2)), (3, 4, (2,)), (4, 0, (0,)))
 N = n*n
 
 
@@ -130,6 +133,17 @@ def monotone(prices, targets):
     return prices
 
 
+def chain_prices(lists):
+    """Price of every type at each stage: a monotone list is added at the earlier stage and subtracted at the later."""
+    result = [[0]*567 for _ in range(5)]
+    for prices, (early, late, targets) in zip(lists, STEPS, strict=True):
+        monotone(prices, targets)
+        for T, a in enumerate(prices):
+            result[early][T] += a
+            result[late][T] -= a
+    return result
+
+
 @lru_cache(None)
 def images():
     """For each five-vertex type, how many of its five four-vertex subgraphs are of each colored type."""
@@ -160,6 +174,10 @@ def evaluate(width, link, record, stage, extra=None):
     prices = tuple(a+(extra[i] if extra else 0) for i, a in enumerate(typed))
     low, c, w, z, fees = packed.check_packed_at(width, prices)(record, n, QS[stage])
     require(all(type(x) is int for x in [*c, *w, *z, *fees]) and min([*c[6:], *w, *z, *fees]) >= 0, "record")
+    if stage == 4:
+        # Only prices valid for every graph with a triangle-free color: densities, squares and rooted cuts.
+        require(not any(record[1]) and not record[3] and all(0 <= flag[0] < 8 for flag in record[2]), "fifth record")
+        require(not any([*c[6:], *z, *fees]), "fifth row")
     return low, c, w, z, fees
 
 
@@ -257,7 +275,7 @@ class Grid:
         u, v, t, W, g = self.u, self.v, self.t, self.W, self.g
         zero = np.zeros_like(u)
         return ((u, u, zero, zero), (v, u, W, zero), (t, v, W+5*(u-v), g+u-v),
-                (zero, t, W+5*(u-v)+11*(v-t), g+u-t))[j]
+                (zero, t, W+5*(u-v)+11*(v-t), g+u-t), (u, t, zero, zero))[j]
 
     def drop(self, mask):
         keep = ~mask
@@ -300,20 +318,18 @@ def main():
             rows = [(0, evaluate(width, link, first, 0, extra)), (1, evaluate(width, [-a for a in link], second, 1))]
             return Certificate(width, rows, moved, charge, min(cuts(i).width for i, _ in shares))
         if kind in ("joint", "chain"):
-            *four, link, shares = data
-            require(len(four) == 4, "records")
+            *entries, link, shares = data
             if kind == "joint":
-                require(len(link) == 34 and all(type(a) is int for a in link), "link")
+                require(len(entries) == 4 and len(link) == 34 and all(type(a) is int for a in link), "link")
                 plain = (link, [-a for a in link], [0]*34, [0]*34)
             else:
-                # Stages 1 and 0 have the same graph, so only the color of a packed side changes between them.
-                a, b, c = (monotone(x, y) for x, y in zip(link, ((2,), (0, 2), (0, 2)), strict=True))
-                plain = ([-x for x in a], [x-y for x, y in zip(a, b)], [x-y for x, y in zip(b, c)], c)
+                require(len(entries) == 5, "records")
+                plain = chain_prices(link)
             require(all(type(w) is int and w > 0 for _, w in shares), "shares")
             moved = sum(w for _, w in shares)
             extra = [-ceil(sum(w*cuts(i).prices[T] for i, w in shares)/n**3) for T in range(567)]
             charge = [Fraction(n*sum(w*cuts(i).h[j] for i, w in shares)) for j in range(4)]
-            rows = [(j, evaluate(width, plain[j], four[j], j, None if j else extra)) for j in range(4)]
+            rows = [(j, evaluate(width, plain[j], record, j, None if j else extra)) for j, record in enumerate(entries)]
             return Certificate(width, rows, moved, charge, min((cuts(i).width for i, _ in shares), default=n))
         require(kind in range(4), "stage")
         return Certificate(width, [(kind, evaluate(width, [0]*34, data[0], kind))])

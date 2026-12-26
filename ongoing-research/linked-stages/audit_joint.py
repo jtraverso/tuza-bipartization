@@ -29,8 +29,12 @@ n, N = V.n, V.N
 def prices_of(kind, link):
     if kind == "joint":
         return link, [-a for a in link], [0]*34, [0]*34
-    a, b, c = link
-    return [-x for x in a], [x-y for x, y in zip(a, b)], [x-y for x, y in zip(b, c)], c
+    # The signs are written out here and compared with the ones of the verifier.
+    a, b, c, d, e = link
+    rows = ([-x-y for x, y in zip(a, e)], [x-y for x, y in zip(a, b)], [x-y for x, y in zip(b, c)],
+            [x+y for x, y in zip(c, d)], [x-y for x, y in zip(e, d)])
+    V.require(list(rows) == V.chain_prices(link), "chain signs")
+    return rows
 
 
 def nested(links, trials=6, size=9):
@@ -49,27 +53,30 @@ def nested(links, trials=6, size=9):
         graphs = [[fate[p] if time[p] <= limit else 1 for p in pairs] for limit in (6, 4, 2, 1)]
         plain = [0 if x == 0 else 1 for x in graphs[0]]
         graphs[1] = [y if x else 0 for x, y in zip(plain, graphs[1])]     # stages 1 and 0 have the same graph
-        # graphs[0] is stage 0 (latest) and graphs[3] is stage 3
+        # graphs[0] is stage 0 (latest) and graphs[3] is stage 3. The fifth graph has the pairs of
+        # stage 3 and the free color of stage 0.
+        graphs.append([2 if y == 2 else x for x, y in zip(graphs[3], graphs[0])])
         counts = [Counter(index[tuple(g[e] for e in five)] for five in fives) for g in graphs]
         for prices in links:
-            values.append(F(sum(prices[j][T]*c for j in range(4) for T, c in counts[j].items()), len(fives)))
+            values.append(F(sum(prices[j][T]*c for j in range(5) for T, c in counts[j].items()), len(fives)))
     return max(values), min(values)
 
 
 def rows_of(record, cuts):
     kind, width, *data = record
-    *four, link, shares = data
+    *parts, link, shares = data
     share = [(V.Cut(cuts[i]), w) for i, w in shares]
     extra = [-ceil(sum(w*c.prices[T] for c, w in share)/n**3) for T in range(567)]
     plain = prices_of(kind, link)
-    rows = [V.evaluate(width, plain[j], four[j], j, None if j else extra) for j in range(len(four))]
+    rows = [V.evaluate(width, plain[j], parts[j], j, None if j else extra) for j in range(len(parts))]
     return rows, share
 
 
 def exact(rows, share, r, m, t, v, u, W, g):
     """Left side minus right side of the joint inequality, multiplied by n^4."""
     # (before, through, witnesses besides W, lack)
-    stages = ((u, u, 0, 0), (v, u, 0, 0), (t, v, 5*(u-v), g+u-v), (0, t, 5*(u-v)+11*(v-t), g+u-t))
+    stages = ((u, u, 0, 0), (v, u, 0, 0), (t, v, 5*(u-v), g+u-v), (0, t, 5*(u-v)+11*(v-t), g+u-t),
+              (u, t, 0, 0))
     total, units = F(0), 0
     for j, ((low, c, w, z, fee), (y, k, more, G)) in enumerate(zip(rows, stages)):
         P, M, B = 2*(m+r-k), 2*(m-2*r+2*y), m-3*r+k-2
