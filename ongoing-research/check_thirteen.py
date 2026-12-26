@@ -83,7 +83,43 @@ assert index(saved('pairs13'),'PASS',11,1,5)==expected
 assert index(saved('light13'),'ROW',9,1,3)==[(n,i) for n in range(18,24) for i in range(82 if n<20 else 25)]
 print('PASS',len(expected),'degree-sum cases and',len(saved('light13')),'crossing cases')
 
+
+def dense_indices():
+    for f in range(51,67):
+        j=(f-51)//2
+        if f<=54:
+            ds=[6,*range(9,18)]
+        elif f<=57:
+            ds=range(7,18)
+        else:
+            ds=['all']
+        for d in ds:
+            yield (f,str(d),2+2*j,13-j)
+
+dense=saved("dense13")
+assert dense[0]=="status n free degree cap needed shapes eligible nodes leaves cover_tests"
+assert len(dense)==len(list(dense_indices()))+1
+for case,row in zip(dense_indices(),dense[1:]):
+    parts=row.split()
+    assert parts[:6]==["PASS","18",*map(str,case)]
+    shape,eligible,nodes,leaves,tested=map(int,parts[6:])
+    assert shape>=eligible>=0 and nodes>=leaves>=tested>=0
+    f,d,cap,need=case
+    if d!='all':
+        assert shape==[199010,20622,2783,516,118,39,14,7,3,2,1,1][int(d)-6]
+    else:
+        assert shape==(24106 if f<=63 else 3484)
+print('PASS',len(dense)-1,'neighborhood comparisons at order 18')
+
 if '--replay' in sys.argv:
     assert [line for n in range(18,24) for line in replay("light13",n)]==saved('light13')
     assert [line for n in orders for f in range(T(n)-25,Q(1)-5) for line in replay("pairs13",n,f,13)]==saved('pairs13')
+    for case,row in zip(dense_indices(),dense[1:]):
+        f,d,_,_=case
+        args=[18,f] if d=='all' else [18,f,int(d)]
+        header,actual=replay("dense13",*args)
+        assert header==dense[0].replace(" degree","")
+        parts=actual.split()
+        parts.insert(3,d)
+        assert " ".join(parts)==row
     print('PASS full replay')

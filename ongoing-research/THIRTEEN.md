@@ -12,7 +12,7 @@ $$
 $$
 In particular the conclusion holds for every $r\le13$ in this range. At 24 and 25 we retain the [stronger previous conclusions](TWELVE.md#7-two-further-passes-at-24-and-25) where applicable. This is a sufficient condition on the leave size. The general threshold remains 59.
 
-At orders 18 and 19 we exclude counterexamples in the new two layers when the enlarged leave defined below has a cut of cost at most five. At order 20 this exclusion holds through cost seven. At 18 the two pairs $(r,e)=(13,90),(13,91)$ remain on the [open list](order18-twelve.txt).
+At orders 18 and 19 we exclude counterexamples in the new two layers when the enlarged leave defined below has a cut of cost at most five. At order 20 this exclusion holds through cost seven. At 18, [Section 4](#the-remaining-window-at-18) leaves only maximum degrees seven and eight in the enlarged leave, with at most one opening. The two pairs $(r,e)=(13,90),(13,91)$ remain on the [open list](order18-twelve.txt).
 
 ## 1. What must a counterexample look like?
 
@@ -90,7 +90,45 @@ The [comparisons](pairs13.txt) cover every integer $T-25\le f<Q_1-5$ and every p
 
 ### The remaining window at 18
 
-Suppose $r=13$ and $e=90$ or $91$. A further necessary condition follows directly from the previous theorem. Removing any single edge must leave the packing number unchanged. Otherwise $r$ drops by one, $e-r$ stays fixed and $h$ rises by two, so the child has a cut of cost at most $2r-2$, and restoring the edge costs at most one. At $e=91$, removing any two edges must also preserve $r$. A loss of one still leaves $e-r\ge77$ and $h\ge53$, and a loss of two is even better. Thus for $e=91$ **any two prescribed edges can be avoided simultaneously** by a maximum packing, without requiring the packing to minimize degree energy.
+For $r=13$, the two edge counts give $h=51,52$. We can reduce both to the same small set of parameters. With $H,F,p$ chosen as in Section 1, any counterexample must satisfy
+$$
+ p\le 1,\qquad 6\le b(F),\qquad \Delta(F)\in\{7,8\}. \tag{3}
+$$
+These restrictions apply to every choice minimizing the degree square sum. In particular at most one of the thirteen triangles has a side with three witnesses in $H$. Neither pair is ruled out by (3).
+
+The [neighborhood check](dense13.cpp) uses [the order-18 pivot enumeration](TWELVE.md#the-high-cost-check-at-order-18) with $L,D_*$ above. The pivot has maximum degree $d\ge\lceil2f/18\rceil$ and minimizes the neighborhood cut cost among tied vertices. Enumerate the triangle-free graph on the vertices outside its closed neighborhood and its incidences with the $d$ neighbors. For a fixed subset switch, the best cost over the choices of sides for the neighbors is a sum of row contributions and a fixed term. Bounding each unfinished contribution from above can certify that all completions have a cut cheaper than six. In the final cut tests we use the actual cost plus twice the total number of monochromatic candidate triples and compare with thirteen.
+
+For $d=6$ and $f=51,52$ no triangles were opened. We may discard triples with degree sum above 17 and apply (1) to any one witness. In all cases a cover of the candidate triples by fewer than $L$ pairs excludes a packing of size $L$. If $m$ distinct other vertices occur with a fixed vertex in candidate triples, at most $\lfloor m/2\rfloor$ of these triples through that vertex can be used. The routine also tests recursively whether enough triples remain off that vertex. The final search branches on the next chosen triple and discards all that share a pair with it.
+
+At $f=55,56$ we use one more restriction if needed. Enumerate the two opened triangles as two wedges of $F$ with distinct bases and no shared pair. Each base must have at least four common neighbors in $F$, namely its original three witnesses and the apex. Delete the four spokes to recover a proposed $H$. Both bases must still have at least three witnesses, all satisfying (1). Remove every candidate sharing a pair with an opening, exceeding two witnesses on a side in $H$, or violating (1) there. Eleven pair-disjoint triples must remain possible.
+
+The [saved comparisons](dense13.txt) cover all maximum degrees at $55\le f\le66$ and all except seven and eight at $51\le f\le54$. The entry `all` sums over the whole degree range. For $f\ge67$ the dense leave result already applies. Together with the low-cost check this proves (3).
+
+A further necessary condition follows directly from the previous theorem. Removing any single edge must leave the packing number unchanged. Otherwise $r$ drops by one, $e-r$ stays fixed and $h$ rises by two, so the child has a cut of cost at most $2r-2$, and restoring the edge costs at most one. At $e=91$, removing any two edges must also preserve $r$. A loss of one still leaves $e-r\ge77$ and $h\ge53$, and a loss of two is even better. Thus for $e=91$ **any two prescribed edges can be avoided simultaneously** by a maximum packing, without requiring the packing to minimize degree energy.
+
+### Flexible openings at order 18
+
+For these two pairs there is also an obstruction to *any* attempt to release more spokes, even when the chosen base has fewer than three witnesses. Start with $F$ as above, after all $p$ heavy openings. Suppose $p<3$. Choose $3-p$ untouched triangles and a base in each. Add the corresponding spokes to $F$, obtaining $F'$. It suffices that
+
+1. $F'$ is triangle-free, and
+2. each of the ten remaining triples satisfies the two-side rule in $F'$.
+
+Indeed $b(F')\ge b(F)\ge6$. These ten triples are independent in $F'$ and were light in $H$. Their pair witness counts can have increased by at most six, one per released edge, so their cap is eight. At $f'=57,58$ the neighborhood check uses just these restrictions, the cut test and the requirement of ten pair-disjoint triples. No reconstruction of heavy bases is used at these two sizes. The cost estimate (2) holds for arbitrary choices of the three reserved sides. Thus the indicated choice is impossible in a counterexample.
+
+For $p=1$ each pair of proposed openings must fail one of these two tests. For $p=0$ we can test many choices at once. Start with all proposals that preserve triangle-freeness individually. A proposal consists of a packed triangle and a choice of base. All three choices may be included. For two proposals on distinct triangles join them in an auxiliary graph if they satisfy the following rules.
+
+* Releasing their four spokes together preserves triangle-freeness and the two-side rule on all eleven other triples.
+* No path of length two using one spoke from each proposal has both endpoints in a third packed triangle.
+
+The second rule is automatic for vertex-disjoint proposals, but also permits some intersecting proposals. This auxiliary graph is triangle-free. Indeed, take three mutually adjacent proposals. A triangle using one spoke from each would violate the second rule, and any other new triangle would already occur in a pair test. A failure of the two-side rule on an untouched triple would use two paths of length two. By the second rule each path uses spokes of at most one proposal. The failure would again occur in a pair test. This would give three admissible openings, a contradiction.
+
+In particular let $a_i$ be the number of proposals on packed triangle $i$ and let $a=\sum_i a_i$. Then at least
+$$
+ \max\left(0,\binom a2-\sum_i\binom{a_i}2-\left\lfloor a^2/4\right\rfloor\right)
+$$
+pairs on distinct triangles must fail a compatibility test, by Mantel's bound. For example, with exactly one proposal per triangle at least 36 of the 78 pairs must fail. This condition alone does not guarantee that three compatible proposals exist.
+
+A second shortcut applies for $p=0$. If opening one triangle gives a triangle-free graph of cut cost at least seven in which the other twelve triples are light and obey the two-side rule, the [earlier check at free sizes 53 and 54](TWELVE.md#the-high-cost-check-at-order-18) gives a contradiction. Indeed the check uses those twelve independent triples and a cut budget of twelve before restoring them. The twelve triples add twelve plus twice the monochromatic count, which was already charged in that budget. The single reserved side then raises the final cost to at most 25.
 
 ## 5. Reproduction
 
@@ -102,6 +140,7 @@ python -B three_reserves.py
 python -B check_thirteen.py
 g++ -O3 -std=c++20 light13.cpp -o light13
 g++ -O3 -std=c++20 pairs13.cpp -o pairs13
+g++ -O3 -std=c++20 dense13.cpp -o dense13
 python -B check_thirteen.py --replay
 ~~~
 
