@@ -88,7 +88,7 @@ def exact(rows, share, r, m, t, v, u, W, g):
     stages = ((u, u, 0, 0), (v, u, 0, 0), (t, v, 5*(u-v), g+u-v), (0, t, 5*(u-v)+11*(v-t), g+u-t),
               (u, t, 0, 0), None)
     total, units = F(0), 0
-    for j, ((low, c, w, z, fee), stage) in enumerate(zip(rows, stages)):
+    for j, ((low, c, w, z, fee, swap), stage) in enumerate(zip(rows, stages)):
         if j == 5:      # the free sides and the u-t reserved ones, with no cut
             M = 2*(m-2*r+2*u)
             P = M+2*(u-t)
@@ -100,7 +100,8 @@ def exact(rows, share, r, m, t, v, u, W, g):
         D = c[0]*N**2+c[1]*P*N+c[2]*M*N+c[3]*P*P+c[4]*P*M+c[5]*M*M+n*c[6]*more-2*n*G*c[8]
         D += B*(w[0]*(N-P-n)+w[1]*(P-M)+w[2]*M+2*z[0]*(r-k)+2*z[1]*(k-y))
         D += 2*(k-y)*(fee[0]*(N-P)+fee[1]*(P-M)+fee[2]*M)
-        total += F(low(B))*N**2-D
+        # The charge for the exchanges of SWAPS.md, with coefficients of 1, t and t^2+t.
+        total += F(low(B))*N**2-D-sum(a*b for a, b in zip(swap, (1, t, t*t+t)))
         units += c[6] if j else 0
     moved = sum(w for _, w in share)
     V.require(0 <= moved <= units, "units")

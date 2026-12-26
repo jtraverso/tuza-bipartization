@@ -13,8 +13,9 @@ depend on the terminal stage. A joint certificate does the same with one record
 for each of the four stages. A chain certificate adds a fifth graph, J_t with
 the terminal free graph, and monotone prices along the recolorings between the
 five graphs. It may add a sixth, the terminal free graph with the sides reserved
-after the first round. The record of the first stage may have three more prices,
-valid for an initial packing chosen as in SWAPS.md. See LINKED-STAGES.md, WITNESS-CUT.md, FOUR-STAGES.md and
+after the first round. The record of the first stage may have six more numbers,
+a price for the exchanges that cannot improve an initial packing chosen as in
+SWAPS.md and the matrix that bounds its charge. See LINKED-STAGES.md, WITNESS-CUT.md, FOUR-STAGES.md and
 STAGE-CHAIN.md for the proofs.
 """
 from collections import Counter
@@ -66,6 +67,7 @@ def module(name, *changes):
 import hybrid
 import three
 from check_seed_windows import module as window_module
+from check_one_root_extension import extension_counts
 from check_reserve75 import universe
 from integer_movement import witness_factory
 from triple_price import deficiency_factory
@@ -80,18 +82,18 @@ packed = module(
     ("            total-=Fraction(scale*amounts[index],n)\n",
      "            total-=Fraction(scale*amounts[index],n)\n"
      "            total+=120*scale*link[index]\n", 1),
-    ("def check_packed_at(width):", "def check_packed_at(width,link,swaps=None):", 1),
+    ("def check_packed_at(width):", "def check_packed_at(width,link,price=0):", 1),
     ("    env=at_palette(width).__globals__\n",
-     "    env=at_palette(width).__globals__\n    env=with_swaps(env,width,swaps) if swaps else env\n", 1),
+     "    env=at_palette(width).__globals__\n    env=with_swaps(env,width,price) if price else env\n", 1),
     ("contributions=contributions,", "contributions=contributions,link=link,", 1),
 )
 
 
-def with_swaps(env, width, swaps):
+def with_swaps(env, width, price):
     """The evaluator with one more credit in the test of a piece and two vertices z, w. See SWAPS.md.
 
-    The initial packing minimizes the sum of the squares of the free degrees. If z is joined by free edges to the
-    side ab of the piece abc, then d(c)-d(z)+2 >= 0. The price swaps[j] >= 0 is for the color j of cz."""
+    If z is joined by free edges to the side ab of the piece abc, then 4s-3p >= 0 for the changes 4s of the sum of the
+    squares of the free degrees and p of the number of witnesses when abz replaces abc, up to the loss of `losses`."""
     check = env["check"].__globals__
     source = Path(hybrid.__file__).read_text(encoding="utf-8")
     source = source[source.index("def audit("):source.index("def margin(")]
@@ -106,7 +108,11 @@ def with_swaps(env, width, swaps):
             for i in range(3):
                 a, b, c = abc[i], abc[(i+1) % 3], abc[(i+2) % 3]
                 if a[z] == b[z] == 2:
-                    total += swaps[c[z]]*(n*(int(c[w] == 2)-int(color == 2))+2)
+                    free = (c[w] == 2)-(color == 2)
+                    present = (c[w] > 0)-(color > 0)
+                    s = n*free+2
+                    p = n*(((a[w] == 2)+(b[w] == 2))*present+free*((a[w] > 0)+(b[w] > 0)))+2-2*(c[z] > 0)
+                    total += price*(4*s-3*p)
         return total
 
     changed = dict(check, swap_credit=swap_credit)
@@ -115,6 +121,29 @@ def with_swaps(env, width, swaps):
 
 
 packed.with_swaps = with_swaps
+
+
+@lru_cache(None)
+def losses():
+    """For each type, 120 times the averages of h^2 and of (n-1)^2 h at a vertex x of it, over the choices of two and of
+    one ordered pair (a,b). Here h counts the pairs with xa, xb free and ab packed, and those with xa packed and xb, ab free."""
+    chosen = {2+3*2+9*1: 1, 1+3*2+9*2: 1}
+    rows = []
+    for row in extension_counts(n):
+        square = sum(value for (i, j), value in row if i in chosen and j in chosen)
+        rows.append((square, sum(value for (i, j), value in row if i in chosen)))
+    return rows
+
+
+def swap_terms(prices):
+    """The matrix of SWAPS.md, twice (a, b, -q/2; b, g, d; -q/2, d, u), must be positive semidefinite. It gives a price
+    for every type and the coefficients of 1, t and t^2+t in the charge."""
+    require(len(prices) == 6 and all(type(a) is int for a in prices) and prices[0] >= 0, "swap prices")
+    q, a, b, g, d, u = prices
+    minors = (a, g, u, a*g-b*b, a*u-q*q, g*u-d*d, a*(g*u-d*d)-b*(b*u+q*d)-q*(b*d+q*g))
+    require(min(minors) >= 0, "swap matrix")
+    types = [-ceil(Fraction(3*n*(a*square+2*b*Fraction(mean, (n-1)**2)), 120*N*N)) for square, mean in losses()]
+    return types, [3*g*n, 12*d, 3*u]
 
 
 @lru_cache(None)
@@ -232,12 +261,15 @@ def evaluate(width, link, record, stage, extra=None):
     """The link has one price per unlabeled graph (34) or one per colored type (567)."""
     typed = link if len(link) == 567 else [link[j] for j in shapes()]
     prices = tuple(a+(extra[i] if extra else 0) for i, a in enumerate(typed))
-    swaps = tuple(record[0][11:])
-    if swaps:
+    price, charge = 0, []
+    if len(record[0]) > 11:
         # The packing is chosen for its own leave, which is the free graph of the first stage only.
-        require(stage == 3 and len(swaps) == 3 and all(type(a) is int and a >= 0 for a in swaps), "swap prices")
+        require(stage == 3, "swap stage")
+        types, charge = swap_terms(record[0][11:])
+        price = record[0][11]
+        prices = tuple(a+b for a, b in zip(prices, types))
         record = [record[0][:11], *record[1:]]
-    low, c, w, z, fees = packed.check_packed_at(width, prices, swaps)(record, n, QS[stage])
+    low, c, w, z, fees = packed.check_packed_at(width, prices, price)(record, n, QS[stage])
     require(all(type(x) is int for x in [*c, *w, *z, *fees]) and min([*c[6:], *w, *z, *fees]) >= 0, "record")
     if stage >= 4:
         # Only prices valid for every graph with a triangle-free color: densities, squares and rooted cuts.
@@ -245,11 +277,11 @@ def evaluate(width, link, record, stage, extra=None):
         require(not any([*c[6:], *z, *fees]), "fifth row")
         # The surplus of a cut is not known for the sixth graph: densities and squares only.
         require(stage == 4 or not any(w) and all(flag[0] in (3, 4, 5, 7) for flag in record[2]), "sixth record")
-    return low, c, w, z, fees
+    return low, c, w, z, fees, charge
 
 
 def linear(row):
-    c, w, z, fees = row[1:]
+    c, w, z, fees = row[1:5]
     return [*c[:6], n*c[6], -2*n*c[8], *w, 2*z[0], 2*z[1], *(2*f for f in fees)]
 
 
@@ -271,7 +303,9 @@ class Certificate:
         coefficients = [linear(row) for _, row in parts]
         # Every stage after the terminal one charges the witness count W with coefficient n c_6.
         require(0 <= n*moved <= sum(row[6] for stage, row in zip(self.stages, coefficients) if stage), "witness charge")
-        total = max(1, n*moved+sum(abs(a) for row in coefficients for a in row))
+        # The charge of the exchanges is linear in 1, t and t^2+t.
+        self.swap = next((row[5] for _, row in parts if row[5]), [])
+        total = max(1, n*moved+sum(abs(a) for row in [*coefficients, self.swap] for a in row))
         # Every feature is below 8 n^4 in absolute value.
         self.scale = max(1, -(-total*8*N*N//2**60))
         self.up = [[-(-a//self.scale) for a in row] for row in coefficients]
@@ -298,6 +332,9 @@ class Certificate:
                     low, high = int(x.min()), int(x.max())
                     require(max(-low, high) < 8*N*N, "feature bound")
                     cost += a*x if low >= 0 else b*x if high <= 0 else np.where(x >= 0, a*x, b*x)
+        for a, x in zip(self.swap, (np.ones_like(g.t), g.t, g.t*g.t+g.t)):
+            require(int(x.max()) < 8*N*N, "feature bound")
+            cost += -(-a//self.scale)*x
         cost -= self.saved*g.W
         allowed = True
         if self.charge:

@@ -72,7 +72,7 @@ to the two stages.
 Every order in the table has its whole density window excluded. Together with
 [order 69](../WINDOW69.md) and the earlier notes this proves
 $$
- n\ge59,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
+ n\ge58,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
 $$
 
 | Order | Profiles | Histories | Single-stage certificates | Linked certificates | Data |
@@ -87,6 +87,7 @@ $$
 | 61 | 5,060 | 208,359,290 | 128 | 116 | [archive](order61.json.gz) · [replay](order61-replay.txt) |
 | 60 | 4,938 | 189,913,330 | 196 | 143 | [archive](order60.json.gz) · [replay](order60-replay.txt) |
 | 59 | 4,878 | 176,355,905 | 97 | 297 | [archive](order59.json.gz) · [replay](order59-replay.txt) |
+| 58 | 4,646 | 157,116,298 | 79 | 89 | [archive](order58.json.gz) · [replay](order58-replay.txt) |
 
 ## The exact replay
 
@@ -108,11 +109,11 @@ From order 60 down one certificate may combine the four stages, as in
 From order 59 down such a certificate may also use a fifth graph and monotone
 prices between the stages, and from order 58 down a sixth graph, as in
 [STAGE-CHAIN.md](STAGE-CHAIN.md).
-Their first stage may also use that the initial packing is chosen to minimize the
-sum of the squares of the free degrees, as in [SWAPS.md](SWAPS.md).
+Their first stage may also use an inequality for the choice of the initial packing,
+as in [SWAPS.md](SWAPS.md).
 
 ~~~console
-python -B verify_linked.py 59 order59.json.gz
+python -B verify_linked.py 58 order58.json.gz
 ~~~
 
 These results have no complete Lean proof and no independent audit.
