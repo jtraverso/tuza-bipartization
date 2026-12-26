@@ -106,7 +106,8 @@ four-vertex statistics of the terminal stage, as in [WITNESS-CUT.md](WITNESS-CUT
 From order 60 down one certificate may combine the four stages, as in
 [FOUR-STAGES.md](FOUR-STAGES.md). The table counts it as linked.
 From order 59 down such a certificate may also use a fifth graph and monotone
-prices between the stages, as in [STAGE-CHAIN.md](STAGE-CHAIN.md).
+prices between the stages, and from order 58 down a sixth graph, as in
+[STAGE-CHAIN.md](STAGE-CHAIN.md).
 
 ~~~console
 python -B verify_linked.py 59 order59.json.gz

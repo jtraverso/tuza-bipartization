@@ -383,10 +383,42 @@ sigue es coma flotante y no prueba ningún caso.
 | 50 | (158,613;1,5,62) | −4,8 | −3,8 |
 
 La fila del orden 59 usa sólo los precios monótonos. Las de los órdenes 55 y 50
-usan las etapas 0, 1 y 4 con cortes de testigos y no habían convergido. Con esto
-el método debería detenerse cerca del orden 53. Agregar además el grafo
-\((F_v,J_t)\) casi no cambia la holgura del orden 50 (−4,95 frente a −4,92 tras
-tres rondas, sin cortes de testigos).
+usan las etapas 0, 1 y 4 con cortes de testigos y no habían convergido.
+
+**Esas dos historias no son las peores.** Con todas las etapas y el sexto grafo de
+la sección siguiente, la del orden 50 llega a 4,2, y a 5,6 con un corte de testigos.
+Pero otras con \(r\) cerca de \(0{,}068\,n^2\) y \(v\) cerca de
+\(0{,}07\,r\) quedan muy abajo. Son las que deciden dónde se detiene el método.
+
+### Sexto grafo
+
+El segundo color de \((F_u,J_t)\) mezcla los lados de las piezas intactas con los
+\(u-t\) lados reservados. El sexto grafo tiene sólo \(F_u\) y esos lados, y una
+identidad lineal lo une a las etapas 0 y 4
+([demostración](../linked-stages/STAGE-CHAIN.md#the-sixth-graph)). Holguras tras dos
+rondas, sin cortes de testigos, en coma flotante:
+
+| Orden | Historia \((r,m;t,v,u)\) | Cinco grafos | Seis grafos |
+|---:|---|---:|---:|
+| 55 | (207,743;0,14,72) | −3,71 | −1,85 |
+| 50 | (171,613;1,12,60) | −5,10 | −3,58 |
+
+Los cortes de testigos suman cerca de 1,4 aristas en una historia del orden 50, y
+cada ronda más suma algo. Con esto el método debería detenerse cerca del orden 55.
+En el orden 58 los certificados de esta zona pasan de 0,6–2 a 2–6 aristas.
+
+Medido y descartado:
+
+- *El grafo \((F_v,J_t)\).* Casi no cambia la holgura del orden 50 (−4,95 frente a
+  −4,92 tras tres rondas, sin cortes de testigos).
+- *Vecinos comunes de los lados reservados.* Cada lado reservado tiene al menos
+  tres. En la solución extrema tienen 19,6 en promedio, así que no aprieta (−4,24
+  frente a −4,23).
+- *Menos grafos o menos precisión para ahorrar tiempo.* En (231,827;2,18,81) tres
+  grafos dan −1,45 donde cinco dan 2,05, y bajar la precisión de \(10^{-6}\) a
+  \(10^{-4}\) cuesta 1,6 aristas.
+
+### Leer el certificado de la solución
 
 El certificado entero se lee ahora directamente de la solución semidefinida, sin
 un segundo programa lineal. En la historia (231,827;2,18,81) del orden 58

@@ -4,7 +4,8 @@ Keep the notation of [linked stages](LINKED-STAGES.md) and
 [four stages](FOUR-STAGES.md). The joint certificates use the four stages of an
 opening history, and the only relation between their graphs is that stages 0 and
 1 have the same edges. In fact the four colored graphs form a chain. A fifth
-graph, which keeps the sides that the terminal stage deletes, fits in it.
+graph, which keeps the sides that the terminal stage deletes, fits in it. A
+sixth graph isolates those sides.
 
 ## The five graphs
 
@@ -117,18 +118,62 @@ of the proof, and those at order 55 were still increasing.
 | 55 | (193,743;1,15,72) | 0, 1 without (1) | −2.0 |
 | 55 | (193,743;1,15,72) | 0, 1, 4 | 0.30 |
 
+## The sixth graph
+
+The packed color of stage 4 mixes two kinds of sides: those of the triangles
+that remain intact after all $u$ openings, and the $u-t$ sides reserved after
+the first round. The packed color of stage 0 has only the first kind. Let stage
+5 be the graph $F_u\cup R$, where $R=E(J_t)\setminus E(J_u)$, with $F_u$ free and
+$R$ as the second color.
+
+It has $m-2r+2u$ free edges, with no triangle, and $u-t$ edges of the second
+color. No bound for its cuts is known, so its certificates use only the two edge
+densities and squares. Their inequality is $\sum_Tg^5_Tx^5_T\le D_5$, where $D_5$
+does not depend on $B$.
+
+**Lemma 3.** The step $4\to5$ makes packed edges absent and changes nothing else.
+Let $h$ be a triangle-free graph on five vertices with one marked nonadjacent
+pair, up to isomorphism, and let $a_h(T)$ be the number of second-color pairs of
+the type $T$ which give $h$ when that pair is marked and the other second-color
+pairs are deleted. Then
+$$
+ \sum_Ta_h(T)\,x^4_T=\sum_Ta_h(T)\,x^0_T+\sum_Ta_h(T)\,x^5_T .
+ \tag{3}
+$$
+
+**Proof.** The three stages have the same free graph $F_u$. The second colors of
+stages 0 and 5 are disjoint, and their union is the second color of stage 4: an
+edge of $J_t$ outside $F_u$ is in $J_u$ or in $R$, and not in both. For fixed five
+vertices, count the pairs of each second color whose marking gives $h$. This
+depends only on the pair and on $F_u$. Average over the choices of five vertices.
+$\square$
+
+There are 37 graphs $h$. The step $4\to5$ takes a monotone function as in Lemma 1,
+and each equality (3) takes a price of any sign. With both added, Lemma 2 holds
+with a sixth minimum on the left and $D_5$ on the right, by the same proof.
+
+The programs give these slacks after two rounds, without witness cuts. They are
+floating point.
+
+| Order | History $(r,m;t,v,u)$ | Five graphs | Six graphs |
+|---:|---|---:|---:|
+| 55 | (207,743;0,14,72) | −3.71 | −1.85 |
+| 50 | (171,613;1,12,60) | −5.10 | −3.58 |
+
 ## The exact check
 
 In [`verify_linked.py`](verify_linked.py) a chain certificate has five records,
 five lists of 567 integers and the witness weights of a joint certificate. The
 verifier generates the pairs $S\to T$ from the list of types and requires that
 each list is monotone for its step. It rejects a fifth record with a price that
-uses the packing. The rest of the evaluation is the one of the joint
-certificates.
+uses the packing. A certificate with six graphs has six records and seven lists.
+The sixth list is monotone for $4\to5$ and the seventh has the 37 prices of (3),
+whose graphs the verifier also generates. It rejects a sixth record with a cut.
+The rest of the evaluation is the one of the joint certificates.
 
 [`audit_joint.py`](audit_joint.py) compares the integer exclusion with (2) in
 rational arithmetic on sampled histories. It also averages the prices
-$\delta^j$ over random chains of colored graphs with nine vertices and requires
-a sum that is not positive.
+$\delta^j$ over random chains of colored graphs with nine vertices, requires a
+sum that is not positive, and checks (3) on them.
 
 These results have no complete Lean proof and no independent audit.

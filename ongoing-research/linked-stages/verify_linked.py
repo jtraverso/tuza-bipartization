@@ -12,7 +12,8 @@ A linked certificate may also replace part of the witness charge by bounds that
 depend on the terminal stage. A joint certificate does the same with one record
 for each of the four stages. A chain certificate adds a fifth graph, J_t with
 the terminal free graph, and monotone prices along the recolorings between the
-five graphs. See LINKED-STAGES.md, WITNESS-CUT.md, FOUR-STAGES.md and
+five graphs. It may add a sixth, the terminal free graph with the sides reserved
+after the first round. See LINKED-STAGES.md, WITNESS-CUT.md, FOUR-STAGES.md and
 STAGE-CHAIN.md for the proofs.
 """
 from collections import Counter
@@ -37,9 +38,9 @@ n = int(sys.argv[1])
 # Block pruning covers r <= RATE*n^2/10000. The movement signs are certified from order 37.
 LOWEST = 37
 RATE = 106 if n >= 56 else 100
-QS = (0, 3, 6, 12, 0)
+QS = (0, 3, 6, 12, 0, 0)
 # The recolorings S -> T of STAGE-CHAIN.md, as (earlier stage, later stage, new colors of a packed side).
-STEPS = ((1, 0, (2,)), (2, 1, (0, 2)), (3, 2, (0, 2)), (3, 4, (2,)), (4, 0, (0,)))
+STEPS = ((1, 0, (2,)), (2, 1, (0, 2)), (3, 2, (0, 2)), (3, 4, (2,)), (4, 0, (0,)), (4, 5, (0,)))
 N = n*n
 
 
@@ -133,14 +134,39 @@ def monotone(prices, targets):
     return prices
 
 
-def chain_prices(lists):
-    """Price of every type at each stage: a monotone list is added at the earlier stage and subtracted at the later."""
-    result = [[0]*567 for _ in range(5)]
-    for prices, (early, late, targets) in zip(lists, STEPS, strict=True):
+@lru_cache(None)
+def marked():
+    """For each colored type, how many of its packed sides leave each marked graph: the free graph with that pair marked."""
+    colored, orders = universe()
+    rows = []
+    for word in colored:
+        row = Counter()
+        for e in range(10):
+            if word[e] == 1:
+                small = tuple(3 if z == e else 2*(a == 2) for z, a in enumerate(word))
+                row[min(tuple(small[z] for z in order) for order in orders)] += 1
+        rows.append(row)
+    names = sorted(set().union(*rows))
+    return [[row[name] for name in names] for row in rows]
+
+
+def chain_prices(lists, stages):
+    """Price of every type at each stage: a monotone list is added at the earlier stage and subtracted at the later.
+    With six stages, a last list prices the marked graphs: added at stage 4, subtracted at stages 0 and 5."""
+    require((stages, len(lists)) in ((5, 5), (6, 7)), "chain lists")
+    result = [[0]*567 for _ in range(stages)]
+    for prices, (early, late, targets) in zip(lists[:6], STEPS):
         monotone(prices, targets)
         for T, a in enumerate(prices):
             result[early][T] += a
             result[late][T] -= a
+    if stages == 6:
+        require(len(lists[6]) == len(marked()[0]) and all(type(a) is int for a in lists[6]), "marked prices")
+        for T, row in enumerate(marked()):
+            a = sum(x*y for x, y in zip(row, lists[6]))
+            result[4][T] += a
+            result[0][T] -= a
+            result[5][T] -= a
     return result
 
 
@@ -174,10 +200,12 @@ def evaluate(width, link, record, stage, extra=None):
     prices = tuple(a+(extra[i] if extra else 0) for i, a in enumerate(typed))
     low, c, w, z, fees = packed.check_packed_at(width, prices)(record, n, QS[stage])
     require(all(type(x) is int for x in [*c, *w, *z, *fees]) and min([*c[6:], *w, *z, *fees]) >= 0, "record")
-    if stage == 4:
+    if stage >= 4:
         # Only prices valid for every graph with a triangle-free color: densities, squares and rooted cuts.
         require(not any(record[1]) and not record[3] and all(0 <= flag[0] < 8 for flag in record[2]), "fifth record")
         require(not any([*c[6:], *z, *fees]), "fifth row")
+        # The surplus of a cut is not known for the sixth graph: densities and squares only.
+        require(stage == 4 or not any(w) and all(flag[0] in (3, 4, 5, 7) for flag in record[2]), "sixth record")
     return low, c, w, z, fees
 
 
@@ -240,7 +268,8 @@ class Certificate:
             cost += values[0]+values[1]*g.m+values[2]*g.r+values[3]*g.u
             allowed = int(g.width[0]) <= self.common
         # Linked stages without common prices may remove different numbers k of reserved sides.
-        ks = [g.stage(stage)[1] for stage in self.stages]
+        # The sixth graph has no cut, so its row does not depend on the surplus bound.
+        ks = [g.stage(stage)[1] if stage < 5 else g.t for stage in self.stages]
         code = np.zeros(len(g.u), np.int64)
         for k in ks:
             code = code*n*n+k
@@ -275,7 +304,9 @@ class Grid:
         u, v, t, W, g = self.u, self.v, self.t, self.W, self.g
         zero = np.zeros_like(u)
         return ((u, u, zero, zero), (v, u, W, zero), (t, v, W+5*(u-v), g+u-v),
-                (zero, t, W+5*(u-v)+11*(v-t), g+u-t), (u, t, zero, zero))[j]
+                (zero, t, W+5*(u-v)+11*(v-t), g+u-t), (u, t, zero, zero),
+                # The sixth graph has the m-2r+2u free sides and u-t others.
+                (u, 3*(self.r-u)+t, zero, zero))[j]
 
     def drop(self, mask):
         keep = ~mask
@@ -323,8 +354,7 @@ def main():
                 require(len(entries) == 4 and len(link) == 34 and all(type(a) is int for a in link), "link")
                 plain = (link, [-a for a in link], [0]*34, [0]*34)
             else:
-                require(len(entries) == 5, "records")
-                plain = chain_prices(link)
+                plain = chain_prices(link, len(entries))
             require(all(type(w) is int and w > 0 for _, w in shares), "shares")
             moved = sum(w for _, w in shares)
             extra = [-ceil(sum(w*cuts(i).prices[T] for i, w in shares)/n**3) for T in range(567)]

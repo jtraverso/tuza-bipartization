@@ -8,7 +8,7 @@
 2. A two-stage certificate written as a joint one with empty records for the
    thresholds 6 and 12 must exclude the same histories.
 3. On random nested graphs with nine vertices the chain prices are averaged over
-   the five-vertex tuples of the four graphs. Their sum must not be positive.
+   the five-vertex tuples of the graphs of the chain. Their sum must not be positive.
 """
 from collections import Counter
 from fractions import Fraction as F
@@ -30,10 +30,15 @@ def prices_of(kind, link):
     if kind == "joint":
         return link, [-a for a in link], [0]*34, [0]*34
     # The signs are written out here and compared with the ones of the verifier.
-    a, b, c, d, e = link
+    a, b, c, d, e = link[:5]
     rows = ([-x-y for x, y in zip(a, e)], [x-y for x, y in zip(a, b)], [x-y for x, y in zip(b, c)],
             [x+y for x, y in zip(c, d)], [x-y for x, y in zip(e, d)])
-    V.require(list(rows) == V.chain_prices(link), "chain signs")
+    if len(link) == 7:
+        # The side leaves the packed color at 4 -> 5. A marked side is packed at stage 4 if it is at stage 0 or 5.
+        f, h = link[5], [sum(x*y for x, y in zip(row, link[6])) for row in V.marked()]
+        rows = ([x-y for x, y in zip(rows[0], h)], *rows[1:4], [x+y+z for x, y, z in zip(rows[4], f, h)],
+                [-x-y for x, y in zip(f, h)])
+    V.require(list(rows) == V.chain_prices(link, len(rows)), "chain signs")
     return rows
 
 
@@ -56,9 +61,14 @@ def nested(links, trials=6, size=9):
         # graphs[0] is stage 0 (latest) and graphs[3] is stage 3. The fifth graph has the pairs of
         # stage 3 and the free color of stage 0.
         graphs.append([2 if y == 2 else x for x, y in zip(graphs[3], graphs[0])])
+        # The sixth graph has the free pairs of stage 0 and the pairs that stage 0 lacks and the fifth graph has.
+        graphs.append([2 if y == 2 else int(x == 1 and y == 0) for x, y in zip(graphs[4], graphs[0])])
         counts = [Counter(index[tuple(g[e] for e in five)] for five in fives) for g in graphs]
+        for name in range(len(V.marked()[0])):
+            kept, all_, reserved = (sum(V.marked()[T][name]*c for T, c in counts[j].items()) for j in (0, 4, 5))
+            V.require(all_ == kept+reserved, "marked sides")
         for prices in links:
-            values.append(F(sum(prices[j][T]*c for j in range(5) for T, c in counts[j].items()), len(fives)))
+            values.append(F(sum(prices[j][T]*c for j in range(len(prices)) for T, c in counts[j].items()), len(fives)))
     return max(values), min(values)
 
 
@@ -76,9 +86,16 @@ def exact(rows, share, r, m, t, v, u, W, g):
     """Left side minus right side of the joint inequality, multiplied by n^4."""
     # (before, through, witnesses besides W, lack)
     stages = ((u, u, 0, 0), (v, u, 0, 0), (t, v, 5*(u-v), g+u-v), (0, t, 5*(u-v)+11*(v-t), g+u-t),
-              (u, t, 0, 0))
+              (u, t, 0, 0), None)
     total, units = F(0), 0
-    for j, ((low, c, w, z, fee), (y, k, more, G)) in enumerate(zip(rows, stages)):
+    for j, ((low, c, w, z, fee), stage) in enumerate(zip(rows, stages)):
+        if j == 5:      # the free sides and the u-t reserved ones, with no cut
+            M = 2*(m-2*r+2*u)
+            P = M+2*(u-t)
+            V.require(low(0) == low(n) and not any([*c[6:], *w, *z, *fee]), "sixth row")
+            total += F(low(0))*N**2-(c[0]*N**2+c[1]*P*N+c[2]*M*N+c[3]*P*P+c[4]*P*M+c[5]*M*M)
+            continue
+        y, k, more, G = stage
         P, M, B = 2*(m+r-k), 2*(m-2*r+2*y), m-3*r+k-2
         D = c[0]*N**2+c[1]*P*N+c[2]*M*N+c[3]*P*P+c[4]*P*M+c[5]*M*M+n*c[6]*more-2*n*G*c[8]
         D += B*(w[0]*(N-P-n)+w[1]*(P-M)+w[2]*M+2*z[0]*(r-k)+2*z[1]*(k-y))
