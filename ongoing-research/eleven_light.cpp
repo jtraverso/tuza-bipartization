@@ -1,0 +1,256 @@
+// Four monochromatic light triangles. See ELEVEN.md for the coverage proof.
+#include <cstdio>
+#include <algorithm>
+#include <bit>
+#include <vector>
+#include <iostream>
+#include <array>
+#include <cstdlib>
+using namespace std;
+using M=unsigned;
+M bit(int i){return 1u<<i;}
+int pc(M s){return popcount(s);}
+int n,a,b,xmin,na,nb,va,vb,idx;
+M R[24],C[24],Ar[24],Br[24],A[4],B[4];
+vector<array<int,4>> dual[24];
+long long nodes,matrices,rich,ok;
+struct State {M pair[2]={};int count[2]={};};
+bool check(M x,M y,M z){
+    M p=x&y,q=x&z,r=y&z;
+    return pc(p)<=3&&pc(q)<=3&&pc(r)<=3&&
+    ((!!p+!!q+!!r<2)||pc(p|q|r)==1);
+}
+bool selected(int i,int j){return i<a?(Ar[i]&Ar[j]):(Br[i-a]&Br[j-a]);}
+long long complete,tests;
+M g2[24],chosen[4];
+vector<pair<int,int>> inside;
+bool admissible(M t,bool light){
+    M u=t;
+    int hits=0;
+    M seen=0;
+    for(;u;u&=u-1){
+        int x=countr_zero(u);
+        M base=t^bit(x);
+        M w=g2[countr_zero(base)]&g2[31-countl_zero(base)];
+        if(!w)continue;
+        if(light&&pc(w)>3)return false;
+        ++hits;seen|=w;
+        for(;w;w&=w-1)if(pc(g2[countr_zero(w)])>pc(g2[x])+2)return false;
+    }
+    return hits<2||pc(seen)==1;
+}
+bool extendPacking(const vector<M>& more,int cnt){
+    if(cnt<=0)return true;
+    for(int i=0;i+cnt<=int(more.size());i++){
+        vector<M> next;
+        for(int j=i+1;j<int(more.size());j++)if(pc(more[i]&more[j])<2)next.push_back(more[j]);
+        if(extendPacking(next,cnt-1))return true;
+    }
+    return false;
+}
+void inspect(){
+    ++complete;
+    for(M t:chosen)if(!admissible(t,true))return;
+    ++tests;
+    M ban[24]={};
+    for(M t:chosen)for(M v=t;v;v&=v-1)ban[countr_zero(v)]|=t;
+    vector<M> more;
+    for(int i=0;i<n;i++)for(int j=0;j<i;j++){
+        if((g2[i]|ban[i])&bit(j))continue;
+        M cand=(bit(j)-1)&~(g2[i]|g2[j]|ban[i]|ban[j]);
+        for(;cand;cand&=cand-1){
+            M t=bit(i)|bit(j)|bit(countr_zero(cand));
+            if(admissible(t,false))more.push_back(t);
+        }
+    }
+    if(!extendPacking(more,7))return;
+    cout<<"OPEN "<<a<<" "<<b<<" "<<idx<<endl;
+    for(int i=0;i<n;i++)cout<<g2[i]<<" ";
+    cout<<endl;
+    exit(1);
+}
+int required[24];
+void add(int start,int need,int room,int sum){
+    if(sum>2*room)return;
+    if(need<=0&&sum==0)inspect();
+    if(!room)return;
+    for(int k=start;k+max(1,need)<=int(inside.size());k++){
+        auto [i,j]=inside[k];
+        if(g2[i]&g2[j])continue;
+        g2[i]|=bit(j);g2[j]|=bit(i);
+        int paid=(required[i]>0)+(required[j]>0);
+        --required[i];--required[j];
+        add(k+1,need-1,room-1,sum-paid);
+        ++required[i];++required[j];
+        g2[i]^=bit(j);g2[j]^=bit(i);
+    }
+}
+void visit(int X){
+    ++matrices;
+    M g[24]={},possible[24]={};
+    for(int i=0;i<a;i++)g[i]=R[i]<<a;
+    for(int i=0;i<b;i++)g[a+i]=C[i];
+    int places=0;
+    for(int i=0;i<n;i++)for(int j=0;j<i;j++)
+        if((j<a)==(i<a)&&!selected(i,j)&&!(g[i]&g[j])){
+            possible[i]|=bit(j);possible[j]|=bit(i);places++;
+        }
+    int cap=std::min(5,n*(n-1)/4-20-X); // only new two values of h
+    int need=n*(n-1)/4-21-X;
+    if(cap<0||places<need)return;
+    ++rich;
+    int used=0;
+    for(int i=0;i<n;i++){
+        int req=0;
+        for(int j=0;j<(i<a?na:nb);j++){
+            M t=i<a?A[j]:(B[j]<<a);
+            if(!(t&bit(i)))continue;
+            t^=bit(i);
+            M w=g[countr_zero(t)]&g[31-countl_zero(t)];
+            for(;w;w&=w-1)req=max(req,pc(g[countr_zero(w)])-pc(g[i])-2);
+        }
+        if(req>pc(possible[i]))return;
+        used+=req;required[i]=req;
+    }
+    if(used>2*cap)return;
+    ++ok;
+    inside.clear();
+    for(int i=0;i<n;i++)for(M t=possible[i]&(bit(i)-1);t;t&=t-1)inside.emplace_back(i,countr_zero(t));
+    for(int i=0;i<n;i++)g2[i]=g[i];
+    add(0,need,cap,used);
+}
+int maxA(int i,int j){
+    M t=A[j]&(bit(i)-1);
+    if(!t)return b+3;
+    M x=R[countr_zero(t)];
+    if(pc(t)==1)return b+3-pc(x);
+    M y=R[31-countl_zero(t)];
+    if(x&y)return b-pc(x|y)+(pc(x&y)==1);
+    return min(b,b-pc(x|y)+min(3,max(pc(x),pc(y))));
+}
+void rec(int i,int X,State state){
+    nodes++;
+    if(i==a){if(X>=xmin)visit(X);return;}
+    int left=a-i,limit=X+b*left-xmin;
+    if(limit<0)return;
+    int deficit[4]={};
+    for(int j=0;j<na;j++){
+        int m=pc(A[j]>>i);
+        if(m)deficit[j]=max(0,m*b-maxA(i,j));
+    }
+    for(auto z:dual[i]){
+        int s=0;
+        for(int j=0;j<na;j++)s+=z[j]*deficit[j];
+        if(s>2*limit)return;
+    }
+    int lost=0;
+    for(int j=0;j<nb;j++){
+        int q=2*left-3+state.count[j];
+        if(pc(state.pair[j])==3)q=2*left;
+        lost+=max(0,q);
+        if(q>limit)return;
+    }
+    if(nb==2&&(B[0]&B[1]))lost-=left;
+    if(lost>limit)return;
+    if(i>=3){
+        int bound[24];
+        fill(bound,bound+b,a);
+        for(int j=0;j<na;j++)if(!(A[j]>>i)){
+            for(M z=A[j];z;z&=z-1){
+                int x=countr_zero(z);
+                M pair=A[j]^bit(x);
+                M wit=R[countr_zero(pair)]&R[31-countl_zero(pair)];
+                if(!wit)continue;
+                int hi=pc(R[x])+2+min(5,a-1-2*pc(Ar[x]));
+                for(;wit;wit&=wit-1){
+                    int y=countr_zero(wit);
+                    bound[y]=min(bound[y],hi);
+                }
+            }
+        }
+        int must=0;
+        for(int j=0;j<b;j++){
+            int h=bound[j]-pc(C[j]);
+            if(h<0)return;
+            must+=max(0,left-h);
+        }
+        if(must>limit)return;
+    }
+    M first[24]={};
+    for(int j=1;j<b;j++)for(int l=0;l<j;l++)
+        if(C[l]==C[j]&&Br[l]==Br[j])first[j]|=bit(l);
+    int maxdeg=b;
+    if(i&&Ar[i]==Ar[i-1])maxdeg=pc(R[i-1]);
+    for(int j=0;j<na;j++)if((Ar[i]&bit(j))&&pc(A[j]>>i)==1)
+        maxdeg=min(maxdeg,maxA(i,j));
+    auto generate=[&](auto&& self,int pos,M row,int deg)->void{
+        if(deg>maxdeg||deg+(b-pos)<b-limit)return;
+        if(pos<b){
+            self(self,pos+1,row,deg);
+            if(!(first[pos]&~row))self(self,pos+1,row|bit(pos),deg+1);
+            return;
+        }
+        for(int j=0;j<na;j++)if(Ar[i]&bit(j)){
+            M t=A[j]&(bit(i)-1);
+            if(!t)continue;
+            M x=R[countr_zero(t)];
+            if(pc(t)==1){if(pc(row&x)>3)return;}
+            else if(!check(x,R[31-countl_zero(t)],row))return;
+        }
+        State next=state;
+        for(int j=0;j<nb;j++){
+            M s=B[j]&row;
+            if(pc(s)<2)continue;
+            if(state.count[j]&&(s!=state.pair[j]||pc(s)==3))return;
+            next.pair[j]=s;
+            if(++next.count[j]>3)return;
+        }
+        R[i]=row;
+        for(M t=row;t;t&=t-1)C[countr_zero(t)]|=bit(i);
+        rec(i+1,X+deg,next);
+        for(M t=row;t;t&=t-1)C[countr_zero(t)]^=bit(i);
+    };
+    generate(generate,0,0,0);
+}
+void setup(){
+    fill(A,A+4,0);fill(B,B+4,0);
+    for(int i=0;i<va;i++)for(int j=0;j<na;j++)if(Ar[i]&bit(j))A[j]|=bit(i);
+    for(int i=0;i<vb;i++)for(int j=0;j<nb;j++)if(Br[i]&bit(j))B[j]|=bit(i);
+    for(int j=0;j<na;j++)chosen[j]=A[j];
+    for(int j=0;j<nb;j++)chosen[na+j]=B[j]<<a;
+    for(int i=0;i<a;i++){
+        dual[i].clear();
+        for(int z=1;z<81;z++){
+            array<int,4> m={z%3,z/3%3,z/9%3,z/27};bool good=true;
+            for(int j=0;j<4;j++)if(m[j]&&!(A[j]>>i))good=false;
+            for(int l=i;l<va;l++){
+                int s=0;
+                for(int j=0;j<na;j++)if(Ar[l]&bit(j))s+=m[j];
+                if(s>2)good=false;
+            }
+            if(good)dual[i].push_back(m);
+        }
+    }
+}
+int main(int argc,char** argv){
+    if(argc!=2||!freopen("four.txt","r",stdin))return 2;
+    n=atoi(argv[1]);
+    if(n<18||n>21)return 2;
+    xmin=n*(n-1)/4-26;
+    int id=0;
+    while(cin>>na>>va){
+        fill(Ar,Ar+24,0);fill(Br,Br+24,0);
+        for(int i=0;i<va;i++)cin>>Ar[i];
+        cin>>nb>>vb;
+        for(int i=0;i<vb;i++)cin>>Br[i];
+        idx=id++;
+        complete=tests=nodes=matrices=rich=ok=0;
+        for(a=va;a<=n-vb;a++){
+            b=n-a;
+            if(a*b<xmin)continue;
+            setup();rec(0,0,{});
+        }
+        cout<<"ROW "<<n<<" "<<idx<<" "<<nodes<<" "<<matrices<<" "<<rich<<" "<<ok<<" "<<complete<<" "<<tests<<endl;
+    }
+    return id==25?0:2;
+}
