@@ -1,0 +1,231 @@
+// Enumerate triangle-free enlarged leaves by a maximum degree-sum edge.
+// See TWELVE.md for the proof of the bounds on k and the cut cost.
+#include <algorithm>
+#include <bit>
+#include <cstdlib>
+#include <iostream>
+#include <vector>
+using namespace std;
+int pc(int x){return popcount((unsigned)x);}
+int n,a,b,k,m,rr[5],g,q,f,costmin;
+int A[32],B[32],types[32],x[5],y[5],na[32],loss[32],tA,tB,nn;
+long long tries,cand,valid;
+int cheap(){
+    int best=100;
+    for(int t=0;t<m;t++){
+        int c=g;
+        for(int i=0;i<k;i++)if(t>>i&1)c+=x[i]-pc(rr[i]&~t);else c+=y[i];
+        best=min(best,c);
+    }
+    return best;
+}
+
+using M=unsigned;
+M bit(int i){return 1u<<i;}
+int cap,L,lo;
+long long leaves=0,filtered=0,packing=0;
+M G[32],omit[32],avail[32];
+int req[32],suffix[32];
+bool packs(const vector<M>& T,int s){
+    if(!s)return true;
+    for(int i=0;i+s<=int(T.size());i++){
+        vector<M> keep;
+        for(int j=i+1;j<int(T.size());j++)if(pc(T[i]&T[j])<2)keep.push_back(T[j]);
+        if(packs(keep,s-1))return true;
+    }
+    return false;
+}
+// Exact degree-sum test followed by the witness and packing tests.
+void finish(){
+    ++leaves;
+    int deg[32];
+    for(int i=0;i<n;i++)deg[i]=pc(G[i]);
+    for(int i=0;i<n;i++)for(M t=G[i]&(bit(i)-1);t;t&=t-1)if(deg[i]+deg[countr_zero(t)]>q)return;
+    ++filtered;
+    M thin[32]={},zero[32]={};
+    for(int i=0;i<n;i++)for(M t=(bit(i)-1)&~G[i];t;t&=t-1){
+        int j=countr_zero(t),c=pc(G[i]&G[j]);
+        if(c<=cap)thin[i]|=bit(j);
+        if(c==0)zero[i]|=bit(j);
+    }
+    vector<M> T;
+    for(int i=0;i<n;i++)for(M v=thin[i];v;v&=v-1){
+        int j=countr_zero(v);
+        M z=G[i]&G[j],other=thin[i]&thin[j];
+        if(!z)other&=zero[i]|zero[j];
+        else if(pc(z)>1)other&=zero[i]&zero[j];
+        for(;other;other&=other-1){
+            int l=countr_zero(other);
+            if(z&&(G[l]&(G[i]|G[j])&~z))continue;
+            T.push_back(bit(i)|bit(j)|bit(l));
+        }
+    }
+    if(int(T.size())<L)return;
+    ++packing;
+    for(int t=0;t<m;t++){
+        int c=g;
+        for(int i=0;i<k;i++)if(t>>i&1)c+=x[i]-pc(rr[i]&~t);else c+=y[i];
+        if(c>lo)continue;
+        M side=(bit(a)-1)|(M(t)<<q);
+        for(M z:T)if(!(z&side)||!(z&~side))c+=2;
+        if(c<=lo)return;
+    }
+    if(!packs(T,L))return;
+    cout<<"OPEN "<<n<<" "<<f<<" "<<a<<" "<<b<<" "<<k<<endl;
+    for(int i=0;i<n;i++)cout<<G[i]<<' ';
+    cout<<endl;
+    exit(1);
+}
+// Delete remaining cross pairs in row order, preserving the two pivots.
+void fillRows(int i,int left){
+    if(left<suffix[i])return;
+    if(left==0){finish();return;}
+    if(i>=a)return;
+    int maxw=left-suffix[i+1];
+    if(i>1&&A[i]==A[i-1])maxw=min(maxw,pc(omit[i-1]));
+    if(maxw<req[i])return;
+    auto choose=[&](auto&& self,M options,M s,int w)->void{
+        if(w>=req[i]){
+            omit[i]=s;
+            G[i]^=s<<a;
+            for(M t=s;t;t&=t-1)G[a+countr_zero(t)]^=bit(i);
+            fillRows(i+1,left-w);
+            for(M t=s;t;t&=t-1)G[a+countr_zero(t)]^=bit(i);
+            G[i]^=s<<a;
+        }
+        if(w==maxw)return;
+        for(;options;options&=options-1){
+            int j=countr_zero(options);
+            if(j>1&&B[j]==B[j-1]&&!(s&bit(j-1))&&G[a+j]==G[a+j-1])continue;
+            self(self,options&(options-1),s|bit(j),w+1);
+        }
+    };
+    choose(choose,avail[i],0,0);
+}
+void reconstruct(int lossCount){
+    fill(G,G+n,0);
+    for(int i=0;i<k;i++)G[q+i]=M(rr[i])<<q;
+    for(int i=0;i<q;i++){
+        int s=i<a?A[i]:B[i-a];
+        G[i]=M(s)<<q;
+        for(int j=0;j<k;j++)if(s>>j&1)G[q+j]|=bit(i);
+    }
+    for(int i=0;i<a;i++){
+        avail[i]=0;
+        for(int j=0;j<b;j++)if(!(A[i]&B[j])){
+            G[i]|=bit(a+j);G[a+j]|=bit(i);
+            if(j)avail[i]|=bit(j);
+        }
+    }
+    suffix[a]=0;
+    for(int i=a-1;i>=1;i--){
+        int hi=b;
+        for(int j=0;j<k;j++)if(A[i]>>j&1)hi=min(hi,q-pc(G[q+j]));
+        req[i]=max(0,pc(G[i])-hi);
+        suffix[i]=suffix[i+1]+req[i];
+    }
+    fillRows(1,lossCount);
+}
+// Check the two lower bounds on missing pairs separately.
+void test(int D){
+    ++cand;
+    int d[5];
+    for(int i=0;i<k;i++){
+        d[i]=x[i]+y[i]+pc(rr[i]);
+        for(int j=0;j<i;j++)if((rr[i]>>j&1)&&d[i]+d[j]>q)return;
+    }
+    int u=0,v=0,missing=0;
+    for(int i=0;i<a;i++){
+        int ban=0,hi=b;
+        for(int j=0;j<b;j++)ban+=bool(A[i]&B[j]);
+        for(int j=0;j<k;j++)if(A[i]>>j&1)hi=min(hi,q-d[j]);
+        u+=max(ban,b+pc(A[i])-hi);
+        missing+=ban;
+    }
+    if(u>D)return;
+    for(int i=0;i<b;i++){
+        int hi=a;
+        for(int j=0;j<k;j++)if(B[i]>>j&1)hi=min(hi,q-d[j]);
+        v+=max(na[B[i]],a+pc(B[i])-hi);
+    }
+    if(v>D)return;
+    int c=cheap();
+    if(c<costmin)return;
+    reconstruct(D-missing);++valid;
+}
+// Each column uses at least loss[mask] of the remaining budget.
+void sideB(int j,int pos,int budget){
+    if(j==b){
+        if((n>=22 || a==b) && tB>tA)return;
+        test(a*b+g+tA+tB-f);return;
+    }
+    for(int u=pos;u<nn;u++){
+        int s=types[u],w=pc(s);
+        if(loss[s]>budget)continue;
+        if(tB+(b-j)*k<max(costmin-g,f-a*b-g))return;
+        B[j]=s;tB+=w;
+        for(int i=0;i<k;i++)y[i]+=s>>i&1;
+        sideB(j+1,u,budget-loss[s]);
+        for(int i=0;i<k;i++)y[i]-=s>>i&1;
+        tB-=w;
+    }
+}
+void sideA(int i,int pos){
+    if(tA+(a-i)*k<max(costmin-g,f-a*b-g))return;
+    if(i==a){
+        for(int j=0;j<k;j++)for(int l=0;l<j;l++)
+            if((rr[j]&~(1<<l))==(rr[l]&~(1<<j))&&x[j]>x[l])return;
+        ++tries;
+        for(int u=0;u<nn;u++){
+            int s=types[u];na[s]=0;
+            for(int j=0;j<a;j++)na[s]+=bool(A[j]&s);
+            loss[s]=max(0,na[s]-pc(s));
+        }
+        sideB(1,0,a*b+g+tA-f);return;
+    }
+    for(int j=pos;j<nn;j++){
+        int s=types[j];
+        A[i]=s;tA+=pc(s);
+        for(int l=0;l<k;l++)x[l]+=s>>l&1;
+        sideA(i+1,j);
+        for(int l=0;l<k;l++)x[l]-=s>>l&1;
+        tA-=pc(s);
+    }
+}
+int main(int argc,char**argv){
+ if(argc!=4 && argc!=5)return 2;
+ n=atoi(argv[1]);f=atoi(argv[2]);int r0=atoi(argv[3]);
+ if(n<19||n>31||!(r0==12 || (r0==11&&n>=22&&n<=25) || (r0==13&&n>=24&&n<=25) || (r0==14&&n==25)))return 2;
+ int first=n*(n-1)/4+1-2*r0;
+ if(f<first||f>=(n-1)*(n-1)/4-5)return 2;
+ int p=(f-first)/2;
+ L=r0-p;cap=2+2*p;lo=r0==11?L:r0;
+ costmin=(n<=21||r0>=13)?7:((r0==11&&p)?5:6);
+ int limit=min(n<=21?5:4,n-(4*f+n-1)/n);
+ for(k=n<=21?2:1;k<=limit;k++){
+    if(argc==5&&k!=atoi(argv[4]))continue;
+    q=n-k;m=1<<k;
+    for(int z=0;z<1<<(k*(k-1)/2);z++){
+        fill(rr,rr+5,0);g=pc(z);int l=0;
+        for(int i=0;i<k;i++)for(int j=0;j<i;j++)if(z>>l++&1)rr[i]|=1<<j,rr[j]|=1<<i;
+        bool ok=true;
+        for(int i=0;i<k;i++){
+            if(i&&pc(rr[i])>pc(rr[i-1]))ok=false;
+            for(int j=0;j<i;j++)if((rr[i]>>j&1)&&(rr[i]&rr[j]))ok=false;
+        }
+        if(!ok)continue;
+        nn=0;
+        for(int s=0;s<m;s++){
+            bool good=true;
+            for(int i=0;i<k;i++)if((s>>i&1)&&(s&rr[i]))good=false;
+            if(good)types[nn++]=s;
+        }
+        for(a=1;a<=(n<22?q/2:q-1);a++){
+            b=q-a;if(a*b+g+min(a-1,b-1)*k<f)continue;
+            sideA(1,0);
+        }
+    }
+    cout<<"PASS "<<r0<<" "<<n<<" "<<f<<" "<<k<<" "<<tries<<" "<<cand<<" "<<valid<<" "<<leaves<<" "<<filtered<<" "<<packing<<endl;
+    tries=cand=valid=leaves=filtered=packing=0;
+ }
+}
