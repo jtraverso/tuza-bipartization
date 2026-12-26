@@ -272,10 +272,11 @@ def evaluate(width, link, record, stage, extra=None):
     require(all(type(x) is int for x in [*c, *w, *z, *fees]) and min([*c[6:], *w, *z, *fees]) >= 0, "record")
     if stage >= 4:
         # Only prices valid for every graph with a triangle-free color: densities, squares and rooted cuts.
-        require(not any(record[1]) and not record[3] and all(0 <= flag[0] < 8 for flag in record[2]), "fifth record")
+        require(not any(record[1]) and not record[3] and all(0 <= flag[0] < 8 or flag[0] == 17 for flag in record[2]),
+                "fifth record")
         require(not any([*c[6:], *z, *fees]), "fifth row")
         # The surplus of a cut is not known for the sixth graph: densities and squares only.
-        require(stage == 4 or not any(w) and all(flag[0] in (3, 4, 5, 7) for flag in record[2]), "sixth record")
+        require(stage == 4 or not any(w) and all(flag[0] in (3, 4, 5, 7, 17) for flag in record[2]), "sixth record")
     return low, c, w, z, fees, charge
 
 

@@ -468,9 +468,34 @@ La etapa 2, una segunda ronda y un corte de testigos dejan holgura positiva en e
 | (158,565;2,11,55) | −0,83 | 1,54 |
 
 En el orden 45, con cinco grafos y una ronda, faltan entre 3 y 5 aristas. El método
-debería detenerse cerca del orden 47. Es una estimación, no un resultado.
+debería detenerse cerca del orden 47. La sección siguiente baja esa estimación.
 
-Dos cambios de cálculo hicieron falta para bajar del 58:
+### Cuadrados de un vértice en las etapas 4 y 5
+
+El verificador rechazaba en esas dos etapas los cuadrados con raíz en un vértice, y no
+hacía falta: valen para cualquier grafo coloreado
+([detalle](../linked-stages/STAGE-CHAIN.md#the-sixth-graph)). Permitirlos no encarece la
+verificación. Holguras con seis grafos, en coma flotante:
+
+| Orden | Historia \((r,m;t,v,u)\) | Medición | Sin ellos | Con ellos |
+|---:|---|---|---:|---:|
+| 48 | (158,565;2,11,55) | una ronda, sin corte | −1,77 | −1,33 |
+| 45 | (138,496;2,10,49) | dos rondas, sin corte | | −1,29 |
+| 45 | (138,496;2,10,49) | dos rondas más con un corte de testigos | | 0,67 |
+
+Con esto el método debería llegar por debajo del orden 45. Es una estimación.
+
+Medido y descartado, en la misma historia del orden 48 y con una ronda:
+
+- *Multiplicar el número exacto de aristas por los conteos de ternas.* Son igualdades
+  sobre los tipos de cinco vértices. Solas suman 0,30, casi todo en la etapa 4. Con los
+  cuadrados de un vértice sólo añaden 0,01.
+- *Restricciones de las piezas en la etapa 4*, separando los lados reservados de los de
+  las piezas intactas. No cambian la holgura (−1,35).
+
+### Cambios de cálculo
+
+Dos cambios hicieron falta para bajar del 58:
 
 - *Tope al objetivo.* Hay historias que contradicen los precios sin más, y ahí el
   programa no está acotado. Con un tope de 40 aristas se cierran en una ronda.

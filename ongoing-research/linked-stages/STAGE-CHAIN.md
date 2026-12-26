@@ -131,6 +131,13 @@ color. No bound for its cuts is known, so its certificates use only the two edge
 densities and squares. Their inequality is $\sum_Tg^5_Tx^5_T\le D_5$, where $D_5$
 does not depend on $B$.
 
+The squares at stages 4 and 5 are those rooted at none, one, two and three vertices. The
+[square rooted at one vertex](../palette-transfer/check_one_root_extension.py) is
+$\sum_x\bigl(\sum_{a,b}\phi(xa,xb,ab)\bigr)^2\ge0$, where $\phi$ is any function of the three
+colors. It holds for every colored graph, and it is an average over the five-vertex
+types. The verifier used to reject it at these two stages without need. In floating point it
+adds 0.44 edges at the history (158,565;2,11,55) of order 48, after one round.
+
 **Lemma 3.** The step $4\to5$ makes packed edges absent and changes nothing else.
 Let $h$ be a triangle-free graph on five vertices with one marked nonadjacent
 pair, up to isomorphism, and let $a_h(T)$ be the number of second-color pairs of
