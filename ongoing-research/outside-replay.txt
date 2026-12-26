@@ -1,0 +1,9 @@
+15 138 profiles
+14 164 profiles
+13 152 profiles
+PASS 18 22 107 minimum 10 matching cap 4 pair tests 4
+PASS 18 22 109 minimum 8 matching cap 2 pair tests 16
+PASS 18 22 110 minimum 8 matching cap 2 pair tests 16
+PASS 19 27 128 minimum 8 matching cap 2 pair tests 22
+PASS 19 27 128 minimum 10 matching cap 4 pair tests 14
+PASS 19 27 129 minimum 10 matching cap 4 pair tests 14

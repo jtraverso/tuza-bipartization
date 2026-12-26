@@ -1,0 +1,12 @@
+Source: jtraverso/tuza-bipartization at 668df37de47b2bfd433785c1ea7880290e867ebb
+From ongoing-research/orden17 with the parent directory on PYTHONPATH
+$ python -B check17.py 17 facts/p17
+orden 17 asertos 698 perfiles abiertos []
+
+From ongoing-research/linked-stages
+$ python -B verify_linked.py 60 order60.json.gz
+PASS 60 part 1/1 profiles 4938 histories 189913330 certificates 338 retained 0 []
+
+Scope: deduction from the archived assertions at 17 and complete single-run
+replay of the order-60 window. The underlying exhaustive graph search for
+the 698 assertions and the intermediate orders 61 to 73 were not rerun here.
