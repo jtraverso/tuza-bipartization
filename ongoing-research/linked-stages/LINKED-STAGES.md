@@ -72,7 +72,7 @@ to the two stages.
 Every order in the table has its whole density window excluded. Together with
 [order 69](../WINDOW69.md) and the earlier notes this proves
 $$
- n\ge61,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
+ n\ge60,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
 $$
 
 | Order | Profiles | Histories | Single-stage certificates | Linked certificates | Data |
@@ -85,6 +85,7 @@ $$
 | 63 | 5,599 | 262,523,724 | 139 | 85 | [archive](order63.json.gz) · [replay](order63-replay.txt) |
 | 62 | 5,374 | 236,377,414 | 132 | 94 | [archive](order62.json.gz) · [replay](order62-replay.txt) |
 | 61 | 5,060 | 208,359,290 | 128 | 116 | [archive](order61.json.gz) · [replay](order61-replay.txt) |
+| 60 | 4,938 | 189,913,330 | 196 | 143 | [archive](order60.json.gz) · [replay](order60-replay.txt) |
 
 ## The exact replay
 
@@ -101,9 +102,11 @@ saves time, because every history must still be excluded by a comparison.
 From order 62 down the verifier also uses the [sharper witness bound](MOVEMENT.md).
 From order 61 down a certificate may also bound the witness count by the
 four-vertex statistics of the terminal stage, as in [WITNESS-CUT.md](WITNESS-CUT.md).
+From order 60 down one certificate may combine the four stages, as in
+[FOUR-STAGES.md](FOUR-STAGES.md). The table counts it as linked.
 
 ~~~console
-python -B verify_linked.py 61 order61.json.gz
+python -B verify_linked.py 60 order60.json.gz
 ~~~
 
 These results have no complete Lean proof and no independent audit.

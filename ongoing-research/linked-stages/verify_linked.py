@@ -9,8 +9,9 @@ replay fail. A linked certificate is a pair of records for the terminal stage
 and the threshold-three stage, together with one integer price per unlabeled
 five-vertex graph, added to the first record and subtracted from the second.
 A linked certificate may also replace part of the witness charge by bounds that
-depend on the terminal stage. See LINKED-STAGES.md and WITNESS-CUT.md for the
-proofs.
+depend on the terminal stage. A joint certificate does the same with one record
+for each of the four stages. See LINKED-STAGES.md, WITNESS-CUT.md and
+FOUR-STAGES.md for the proofs.
 """
 from collections import Counter
 from fractions import Fraction
@@ -145,25 +146,28 @@ class Certificate:
 
     def __init__(self, width, parts, moved=0, charge=None, common=None):
         self.width, self.stages = width, [stage for stage, _ in parts]
-        # The charge, linear in (1,m,r,u), replaces moved units of the witness charge of the last stage.
+        # The charge, linear in (1,m,r,u), replaces moved units of the common witness count.
         self.charge, self.common = charge, common
         self.lows = [row[0] for _, row in parts]
         coefficients = [linear(row) for _, row in parts]
-        coefficients[-1][6] -= n*moved
-        total = max(1, sum(abs(a) for row in coefficients for a in row))
+        # Every stage after the terminal one charges the witness count W with coefficient n c_6.
+        require(0 <= n*moved <= sum(row[6] for stage, row in zip(self.stages, coefficients) if stage), "witness charge")
+        total = max(1, n*moved+sum(abs(a) for row in coefficients for a in row))
         # Every feature is below 8 n^4 in absolute value.
         self.scale = max(1, -(-total*8*N*N//2**60))
         self.up = [[-(-a//self.scale) for a in row] for row in coefficients]
         self.down = [[a//self.scale for a in row] for row in coefficients]
+        self.saved = n*moved//self.scale
         self.cache = {}
 
-    def low(self, B):
-        if B not in self.cache:
-            value = sum(Fraction(low(B)) for low in self.lows)*N*N/self.scale
+    def low(self, key):
+        """Sum of the minima of the parts, the part j at the surplus bound key[j]."""
+        if key not in self.cache:
+            value = sum(Fraction(low(B)) for low, B in zip(self.lows, key))*N*N/self.scale
             value = value.numerator//value.denominator
             require(abs(value) < 2**62, "overflow")
-            self.cache[B] = value
-        return self.cache[B]
+            self.cache[key] = value
+        return self.cache[key]
 
     def excluded(self, g):
         """Mask of the histories in the grid g that contradict the certificate."""
@@ -175,6 +179,7 @@ class Certificate:
                     low, high = int(x.min()), int(x.max())
                     require(max(-low, high) < 8*N*N, "feature bound")
                     cost += a*x if low >= 0 else b*x if high <= 0 else np.where(x >= 0, a*x, b*x)
+        cost -= self.saved*g.W
         allowed = True
         if self.charge:
             values = [-(-a.numerator//(a.denominator*self.scale)) for a in self.charge]
@@ -182,10 +187,16 @@ class Certificate:
             # m, r and u are nonnegative, so rounding every coefficient upward is against us.
             cost += values[0]+values[1]*g.m+values[2]*g.r+values[3]*g.u
             allowed = int(g.width[0]) <= self.common
-        k = g.stage(self.stages[0])[1]
-        values, where = np.unique(g.m-3*g.r+k-2, return_inverse=True)
-        low = np.array([self.low(int(B)) for B in values], np.int64)[where]
-        return (low > cost) & (g.width[k] <= self.width) & allowed
+        # Linked stages without common prices may remove different numbers k of reserved sides.
+        ks = [g.stage(stage)[1] for stage in self.stages]
+        code = np.zeros(len(g.u), np.int64)
+        for k in ks:
+            code = code*n*n+k
+        _, first, where = np.unique(code, return_index=True, return_inverse=True)
+        low = np.array([self.low(tuple(int(g.m-3*g.r+k[i]-2) for k in ks)) for i in first], np.int64)[where]
+        for k in ks:
+            allowed = allowed & (g.width[k] <= self.width)
+        return (low > cost) & allowed
 
 
 witnesses, lack = witness_factory(n), deficiency_factory(n)
@@ -253,8 +264,17 @@ def main():
             extra = [-ceil(sum(w*cuts(i).prices[T] for i, w in shares)/n**3) for T in range(567)]
             charge = [n*sum(w*cuts(i).h[j] for i, w in shares) for j in range(4)]
             rows = [(0, evaluate(width, link, first, 0, extra)), (1, evaluate(width, [-a for a in link], second, 1))]
-            require(moved <= rows[1][1][1][6], "more than the witness charge")
             return Certificate(width, rows, moved, charge, min(cuts(i).width for i, _ in shares))
+        if kind == "joint":
+            *four, link, shares = data
+            require(len(four) == 4 and len(link) == 34 and all(type(a) is int for a in link), "link")
+            require(all(type(w) is int and w > 0 for _, w in shares), "shares")
+            moved = sum(w for _, w in shares)
+            extra = [-ceil(sum(w*cuts(i).prices[T] for i, w in shares)/n**3) for T in range(567)]
+            charge = [Fraction(n*sum(w*cuts(i).h[j] for i, w in shares)) for j in range(4)]
+            plain = (link, [-a for a in link], [0]*34, [0]*34)
+            rows = [(j, evaluate(width, plain[j], four[j], j, None if j else extra)) for j in range(4)]
+            return Certificate(width, rows, moved, charge, min((cuts(i).width for i, _ in shares), default=n))
         require(kind in range(4), "stage")
         return Certificate(width, [(kind, evaluate(width, [0]*34, data[0], kind))])
 
