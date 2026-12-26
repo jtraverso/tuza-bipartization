@@ -1,0 +1,24 @@
+15 138 profiles
+14 164 profiles
+13 152 profiles
+status n r e candidate-minima complement-threshold
+PASS 17 18 87 [6, 8, 9, 10] -
+PASS 17 18 88 [6, 8, 10] -
+PASS 17 18 89 [6, 8] -
+PASS 17 18 90 [8] -
+PASS 17 18 91 [8] -
+PASS 17 18 92 [6, 8] -
+PASS 18 23 101 [8] 4
+PASS 18 23 102 [9, 10] 6
+PASS 18 23 103 [10, 11] 6
+PASS 18 23 104 [11] 8
+PASS 18 23 105 [6] -
+PASS 18 23 106 [6] -
+PASS 18 23 107 [6, 8] -
+PASS 18 23 108 [9] -
+PASS 19 28 123 [10, 12] 5
+PASS 19 28 124 [11, 12] 7
+PASS 19 28 125 [10, 12] 7
+PASS 19 28 126 [10, 12] 7
+PASS 20 34 147 [12] 4
+PASS 20 34 148 [13] 6
