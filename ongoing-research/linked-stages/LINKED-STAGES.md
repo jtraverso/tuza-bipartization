@@ -96,6 +96,8 @@ $\pm\lambda_{|T|}$ to the type totals. The comparison over the histories uses
 archive also lists which certificates to apply to each profile. This list only
 saves time, because every history must still be excluded by a comparison.
 
+From order 62 down the verifier also uses the [sharper witness bound](MOVEMENT.md).
+
 ~~~console
 python -B verify_linked.py 63 order63.json.gz
 ~~~

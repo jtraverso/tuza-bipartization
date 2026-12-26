@@ -58,6 +58,7 @@ from check_seed_windows import module as window_module
 from check_reserve75 import universe
 from integer_movement import witness_factory
 from triple_price import deficiency_factory
+from movement_lp import movement_factory
 
 classes = module("mixed_palette74", ("if n!=74:", f"if n not in ({n},74):", 1)).classes
 packed = module(
@@ -150,6 +151,9 @@ class Certificate:
 
 
 witnesses, lack = witness_factory(n), deficiency_factory(n)
+# From order 62 the witness bound also uses the four-vertex certificates of MOVEMENT.md.
+MOVEMENT = HERE/f"movement{n}.json"
+sharper = movement_factory(n, MOVEMENT) if MOVEMENT.exists() else None
 
 
 class Grid:
@@ -159,9 +163,12 @@ class Grid:
         keep = (t <= v) & (v <= u)
         self.u, self.v, self.t = (a[keep].astype(np.int64) for a in (u, v, t))
         W, g = witnesses(r, m), lack(r, m)
-        self.W = np.array([W(i) for i in range(U+1)], np.int64)[self.u]
-        self.g = np.array([g(i) for i in range(U+1)], np.int64)[self.u]
         self.width = np.array([classes(n, r+m-i, r, r+m) for i in range(U+1)])
+        bound = np.array([W(i) for i in range(U+1)], np.int64)
+        if sharper:
+            bound = np.minimum(bound, sharper(int(self.width[0]), r, m, U))
+        self.W = bound[self.u]
+        self.g = np.array([g(i) for i in range(U+1)], np.int64)[self.u]
 
     def stage(self, j):
         u, v, t, W, g = self.u, self.v, self.t, self.W, self.g
