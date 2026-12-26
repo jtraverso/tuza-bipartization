@@ -1,6 +1,6 @@
 """Audit of the joint and chain certificates of an order.
 
-    audit_joint.py N ARCHIVE
+    audit_joint.py N ARCHIVE [PART PARTS]
 
 1. On sampled histories the integer exclusion of verify_linked.py is compared
    with the inequality of FOUR-STAGES.md or STAGE-CHAIN.md written term by term
@@ -100,6 +100,8 @@ def main():
     caps = {x[:2]: x[2:5] for x in V.window()}
     seen = Counter()
     joint = [i for i, record in enumerate(records) if record[0] in ("joint", "chain")]
+    part, parts = map(int, sys.argv[3:5]) if len(sys.argv) > 4 else (0, 1)
+    joint = joint[part::parts]
     for i in joint:
         rows, share = rows_of(records[i], cuts)
         moved, width = sum(w for _, w in share), records[i][1]
@@ -128,7 +130,7 @@ def main():
         V.require(not (b & ~a).any(), "joint form excludes more")
         same += int(np.array_equal(a, b))
         tried += 1
-    chains = [prices_of("chain", record[-2]) for record in records if record[0] == "chain"]
+    chains = [prices_of("chain", record[-2]) for record in records if record[0] == "chain"][part::parts]
     if chains:
         high, low = nested(chains)
         V.require(high <= 0 and low < 0, "chain prices on nested graphs")
