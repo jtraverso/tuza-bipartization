@@ -13,7 +13,8 @@ depend on the terminal stage. A joint certificate does the same with one record
 for each of the four stages. A chain certificate adds a fifth graph, J_t with
 the terminal free graph, and monotone prices along the recolorings between the
 five graphs. It may add a sixth, the terminal free graph with the sides reserved
-after the first round. See LINKED-STAGES.md, WITNESS-CUT.md, FOUR-STAGES.md and
+after the first round. The record of the first stage may have three more prices,
+valid for an initial packing chosen as in SWAPS.md. See LINKED-STAGES.md, WITNESS-CUT.md, FOUR-STAGES.md and
 STAGE-CHAIN.md for the proofs.
 """
 from collections import Counter
@@ -62,6 +63,7 @@ def module(name, *changes):
     return made
 
 
+import hybrid
 import three
 from check_seed_windows import module as window_module
 from check_reserve75 import universe
@@ -78,9 +80,41 @@ packed = module(
     ("            total-=Fraction(scale*amounts[index],n)\n",
      "            total-=Fraction(scale*amounts[index],n)\n"
      "            total+=120*scale*link[index]\n", 1),
-    ("def check_packed_at(width):", "def check_packed_at(width,link):", 1),
+    ("def check_packed_at(width):", "def check_packed_at(width,link,swaps=None):", 1),
+    ("    env=at_palette(width).__globals__\n",
+     "    env=at_palette(width).__globals__\n    env=with_swaps(env,width,swaps) if swaps else env\n", 1),
     ("contributions=contributions,", "contributions=contributions,link=link,", 1),
 )
+
+
+def with_swaps(env, width, swaps):
+    """The evaluator with one more credit in the test of a piece and two vertices z, w. See SWAPS.md.
+
+    The initial packing minimizes the sum of the squares of the free degrees. If z is joined by free edges to the
+    side ab of the piece abc, then d(c)-d(z)+2 >= 0. The price swaps[j] >= 0 is for the color j of cz."""
+    check = env["check"].__globals__
+    source = Path(hybrid.__file__).read_text(encoding="utf-8")
+    source = source[source.index("def audit("):source.index("def margin(")]
+    old = "                    lhs=sum(fees)\n"
+    require(source.count(old) == 1, "unexpected audit")
+    source = source.replace(old, "                    credit+=swap_credit(abc,r,n)\n"+old)
+    source = source.replace("146", str(2*(width-1))).replace("73*", f"{width-1}*")
+
+    def swap_credit(abc, color, n):
+        total = 0
+        for z, w in ((0, 1), (1, 0)):
+            for i in range(3):
+                a, b, c = abc[i], abc[(i+1) % 3], abc[(i+2) % 3]
+                if a[z] == b[z] == 2:
+                    total += swaps[c[z]]*(n*(int(c[w] == 2)-int(color == 2))+2)
+        return total
+
+    changed = dict(check, swap_credit=swap_credit)
+    exec(source, changed)
+    return dict(env, check=changed["check"])
+
+
+packed.with_swaps = with_swaps
 
 
 @lru_cache(None)
@@ -198,7 +232,12 @@ def evaluate(width, link, record, stage, extra=None):
     """The link has one price per unlabeled graph (34) or one per colored type (567)."""
     typed = link if len(link) == 567 else [link[j] for j in shapes()]
     prices = tuple(a+(extra[i] if extra else 0) for i, a in enumerate(typed))
-    low, c, w, z, fees = packed.check_packed_at(width, prices)(record, n, QS[stage])
+    swaps = tuple(record[0][11:])
+    if swaps:
+        # The packing is chosen for its own leave, which is the free graph of the first stage only.
+        require(stage == 3 and len(swaps) == 3 and all(type(a) is int and a >= 0 for a in swaps), "swap prices")
+        record = [record[0][:11], *record[1:]]
+    low, c, w, z, fees = packed.check_packed_at(width, prices, swaps)(record, n, QS[stage])
     require(all(type(x) is int for x in [*c, *w, *z, *fees]) and min([*c[6:], *w, *z, *fees]) >= 0, "record")
     if stage >= 4:
         # Only prices valid for every graph with a triangle-free color: densities, squares and rooted cuts.

@@ -108,6 +108,8 @@ From order 60 down one certificate may combine the four stages, as in
 From order 59 down such a certificate may also use a fifth graph and monotone
 prices between the stages, and from order 58 down a sixth graph, as in
 [STAGE-CHAIN.md](STAGE-CHAIN.md).
+Their first stage may also use that the initial packing is chosen to minimize the
+sum of the squares of the free degrees, as in [SWAPS.md](SWAPS.md).
 
 ~~~console
 python -B verify_linked.py 59 order59.json.gz
