@@ -359,4 +359,35 @@ exacto y justificar el codegrado mínimo que se usó.
 Una cota mejor para los testigos en \(F_t\) de las piezas que se abren en la
 ronda de umbral 3, cerca de 4 por pieza en vez de 5, junto con una mejora de
 diez aristas o más en las etapas terminal y de umbral 3 para \(u\) intermedio.
-Con las cuatro etapas el método debería detenerse cerca del orden 57.
+Con las cuatro etapas el método debería detenerse cerca del orden 57. La sección
+siguiente baja esa estimación.
+
+### Precios monótonos y quinto grafo
+
+Dos argumentos nuevos, con su [demostración](../linked-stages/STAGE-CHAIN.md):
+
+- *Precios monótonos.* De una etapa a la siguiente un lado empacado sigue
+  empacado, queda libre o desaparece, y nada más cambia. Una función sobre los
+  tipos de cinco vértices que sea monótona bajo esos cambios se puede sumar en
+  una etapa y restar en la otra.
+- *Quinto grafo.* El par \((F_u,J_t)\) conserva los lados reservados que la etapa
+  terminal borra, de modo que el corte se evalúa con ellos.
+
+El orden 59 está cerrado con la verificación exacta y usa las dos ideas. Lo que
+sigue es coma flotante y no prueba ningún caso.
+
+| Orden | Historia \((r,m;t,v,u)\) | Antes | Ahora |
+|---:|---|---:|---:|
+| 59 | (220,856;0,16,84) | 0,04 | 1,37 |
+| 55 | (193,743;1,15,72) | −2,0 | 0,30 |
+| 50 | (158,613;1,5,62) | −4,8 | −3,8 |
+
+La fila del orden 59 usa sólo los precios monótonos. Las de los órdenes 55 y 50
+usan las etapas 0, 1 y 4 con cortes de testigos y no habían convergido. Con esto
+el método debería detenerse cerca del orden 53. Agregar además el grafo
+\((F_v,J_t)\) casi no cambia la holgura del orden 50 (−4,95 frente a −4,92 tras
+tres rondas, sin cortes de testigos).
+
+El certificado entero se lee ahora directamente de la solución semidefinida, sin
+un segundo programa lineal. En la historia (231,827;2,18,81) del orden 58
+conserva 1,86 de las 2,05 aristas de holgura.
