@@ -104,6 +104,8 @@ From order 61 down a certificate may also bound the witness count by the
 four-vertex statistics of the terminal stage, as in [WITNESS-CUT.md](WITNESS-CUT.md).
 From order 60 down one certificate may combine the four stages, as in
 [FOUR-STAGES.md](FOUR-STAGES.md). The table counts it as linked.
+From order 59 down such a certificate may also use monotone prices between
+consecutive stages, as in [STAGE-CHAIN.md](STAGE-CHAIN.md).
 
 ~~~console
 python -B verify_linked.py 60 order60.json.gz

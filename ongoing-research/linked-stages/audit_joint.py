@@ -1,15 +1,18 @@
-"""Audit of the joint certificates of an order.
+"""Audit of the joint and chain certificates of an order.
 
     audit_joint.py N ARCHIVE
 
 1. On sampled histories the integer exclusion of verify_linked.py is compared
-   with the inequality of FOUR-STAGES.md written term by term in rational
-   arithmetic. A history excluded in integers must violate the exact inequality.
+   with the inequality of FOUR-STAGES.md or STAGE-CHAIN.md written term by term
+   in rational arithmetic. A history excluded in integers must violate the exact inequality.
 2. A two-stage certificate written as a joint one with empty records for the
    thresholds 6 and 12 must exclude the same histories.
+3. On random nested graphs with nine vertices the chain prices are averaged over
+   the five-vertex tuples of the four graphs. Their sum must not be positive.
 """
 from collections import Counter
 from fractions import Fraction as F
+from itertools import combinations
 from math import ceil
 import gzip
 import json
@@ -23,12 +26,42 @@ import verify_linked as V
 n, N = V.n, V.N
 
 
+def prices_of(kind, link):
+    if kind == "joint":
+        return link, [-a for a in link], [0]*34, [0]*34
+    a, b, c = link
+    return [-x for x in a], [x-y for x, y in zip(a, b)], [x-y for x, y in zip(b, c)], c
+
+
+def nested(links, trials=6, size=9):
+    """Largest and smallest sum of the averages of the chain prices over random nested graphs."""
+    colored, orders = V.universe()
+    index = {tuple(word[z] for z in order): i for i, word in enumerate(colored) for order in orders}
+    pairs = list(combinations(range(size), 2))
+    where = {p: i for i, p in enumerate(pairs)}
+    fives = [[where[p] for p in combinations(five, 2)] for five in combinations(range(size), 5)]
+    values = []
+    for _ in range(trials):
+        side = [random.random() < .5 for _ in range(size)]      # bipartite free graphs have no triangle
+        time = {p: random.randrange(9) for p in pairs}
+        # every pair starts packed and becomes free or absent at a random time, or never
+        fate = {p: random.choice([0, 1, 2 if side[p[0]] != side[p[1]] else 0]) for p in pairs}
+        graphs = [[fate[p] if time[p] <= limit else 1 for p in pairs] for limit in (6, 4, 2, 1)]
+        plain = [0 if x == 0 else 1 for x in graphs[0]]
+        graphs[1] = [y if x else 0 for x, y in zip(plain, graphs[1])]     # stages 1 and 0 have the same graph
+        # graphs[0] is stage 0 (latest) and graphs[3] is stage 3
+        counts = [Counter(index[tuple(g[e] for e in five)] for five in fives) for g in graphs]
+        for prices in links:
+            values.append(F(sum(prices[j][T]*c for j in range(4) for T, c in counts[j].items()), len(fives)))
+    return max(values), min(values)
+
+
 def rows_of(record, cuts):
     kind, width, *data = record
     *four, link, shares = data
     share = [(V.Cut(cuts[i]), w) for i, w in shares]
     extra = [-ceil(sum(w*c.prices[T] for c, w in share)/n**3) for T in range(567)]
-    plain = (link, [-a for a in link], [0]*34, [0]*34)
+    plain = prices_of(kind, link)
     rows = [V.evaluate(width, plain[j], four[j], j, None if j else extra) for j in range(len(four))]
     return rows, share
 
@@ -59,7 +92,7 @@ def main():
     cuts = rest[0] if rest else []
     caps = {x[:2]: x[2:5] for x in V.window()}
     seen = Counter()
-    joint = [i for i, record in enumerate(records) if record[0] == "joint"]
+    joint = [i for i, record in enumerate(records) if record[0] in ("joint", "chain")]
     for i in joint:
         rows, share = rows_of(records[i], cuts)
         moved, width = sum(w for _, w in share), records[i][1]
@@ -73,7 +106,7 @@ def main():
                 value = exact(rows, share, r, m, int(grid.t[h]), int(grid.v[h]), int(grid.u[h]), int(grid.W[h]), int(grid.g[h]))
                 V.require(not mask[h] or value > 0, "false exclusion", i, r, m, h)
                 seen["excluded" if mask[h] else "exact only" if value > 0 else "kept"] += 1
-    same = 0
+    same = tried = 0
     empty = [[0]*11, [0]*len(records[joint[0]][2][1]), [], []] if joint else None
     for record in [x for x in records if x[0] == "witness"][:3] if joint else []:
         kind, width, first, second, link, shares = record
@@ -87,7 +120,13 @@ def main():
         # J_t may need more classes than J_u, so the joint form can only exclude fewer histories.
         V.require(not (b & ~a).any(), "joint form excludes more")
         same += int(np.array_equal(a, b))
-    print("joint certificates", len(joint), dict(seen), "two-stage certificates rewritten", 3 if joint else 0, "identical", same)
+        tried += 1
+    chains = [prices_of("chain", record[-2]) for record in records if record[0] == "chain"]
+    if chains:
+        high, low = nested(chains)
+        V.require(high <= 0 and low < 0, "chain prices on nested graphs")
+        print("chain certificates", len(chains), "nested graphs, sum of averages from", float(low), "to", float(high))
+    print("joint certificates", len(joint), dict(seen), "two-stage certificates rewritten", tried, "identical", same)
 
 
 if __name__ == "__main__":

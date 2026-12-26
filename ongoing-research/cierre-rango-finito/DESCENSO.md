@@ -298,10 +298,20 @@ enlace por grafos sin color.
 
 ### Dónde está la pared
 
+**Cuatro etapas con un solo conteo de testigos.** El método enlazado se detuvo en
+el orden 60, en ocho perfiles con \(m=886\). Con más cómputo la holgura se
+estabilizó en −0,04 y −0,20 aristas en dos historias, es decir, faltaba un
+argumento. Las etapas de umbral 3, 6 y 12 dependen del mismo número de testigos
+\(\omega\), y los cortes de testigos ahora pagan el cargo de las tres
+([demostración](../linked-stages/FOUR-STAGES.md)). En la historia
+\((234,886;1,17,88)\) la holgura pasa de −0,20 a 1,80, y los ocho perfiles
+cierran con diez certificados. En la historia del orden 55 de la tabla no cambia
+nada (−2,0) y en la del orden 50 sube a −4,8 sin haber convergido.
+
 Todo lo de esta sección es coma flotante, con cortes añadidos hasta estabilizar
 la holgura (en aristas). Sirve para decidir qué construir y no prueba ningún caso.
 
-| Orden | Historia \((r,m;t,v,u)\) | Holgura con los cortes de testigos |
+| Orden | Historia \((r,m;t,v,u)\) | Holgura enlazada con los cortes de testigos |
 |---:|---|---:|
 | 58 | (214,827;1,17,80) | 0,2 |
 | 55 | (193,743;1,15,72) | −1,9 |
@@ -349,5 +359,4 @@ exacto y justificar el codegrado mínimo que se usó.
 Una cota mejor para los testigos en \(F_t\) de las piezas que se abren en la
 ronda de umbral 3, cerca de 4 por pieza en vez de 5, junto con una mejora de
 diez aristas o más en las etapas terminal y de umbral 3 para \(u\) intermedio.
-Con las desigualdades actuales el método debería detenerse entre los órdenes
-51 y 57.
+Con las cuatro etapas el método debería detenerse cerca del orden 57.

@@ -10,8 +10,9 @@ and the threshold-three stage, together with one integer price per unlabeled
 five-vertex graph, added to the first record and subtracted from the second.
 A linked certificate may also replace part of the witness charge by bounds that
 depend on the terminal stage. A joint certificate does the same with one record
-for each of the four stages. See LINKED-STAGES.md, WITNESS-CUT.md and
-FOUR-STAGES.md for the proofs.
+for each of the four stages. A chain certificate is a joint one with monotone
+prices between every two consecutive stages. See LINKED-STAGES.md,
+WITNESS-CUT.md, FOUR-STAGES.md and STAGE-CHAIN.md for the proofs.
 """
 from collections import Counter
 from fractions import Fraction
@@ -99,6 +100,37 @@ def shapes():
 
 
 @lru_cache(None)
+def recolourings():
+    """Pairs (S, T, target): T is S after one packed side (color 1) becomes the target, free (2) or absent (0)."""
+    colored, orders = universe()
+    index = {word: i for i, word in enumerate(colored)}
+    require(all(min(tuple(word[z] for z in order) for order in orders) == word for word in colored), "canonical types")
+    pairs = {pair: i for i, pair in enumerate(combinations(range(5), 2))}
+    # The free color has no triangle in any type. The packed color does.
+    triangles = [[pairs[a, b], pairs[a, c], pairs[b, c]] for a, b, c in combinations(range(5), 3)]
+    alone = {color: any(all(word[e] == color for e in t) for word in colored for t in triangles) for color in (1, 2)}
+    require(alone == {1: True, 2: False}, "color names")
+    found = set()
+    for i, word in enumerate(colored):
+        for e in range(10):
+            if word[e] == 1:
+                for target in (0, 2):
+                    small = word[:e]+(target,)+word[e+1:]
+                    j = index.get(min(tuple(small[z] for z in order) for order in orders))
+                    require(j is not None or target == 2, "closed under deletion")
+                    if j is not None:
+                        found.add((i, j, target))
+    return sorted(found)
+
+
+def monotone(prices, targets):
+    """One integer price per colored type that does not decrease under the allowed recolourings."""
+    require(len(prices) == 567 and all(type(a) is int for a in prices), "chain prices")
+    require(all(prices[i] <= prices[j] for i, j, target in recolourings() if target in targets), "monotone prices")
+    return prices
+
+
+@lru_cache(None)
 def images():
     """For each five-vertex type, how many of its five four-vertex subgraphs are of each colored type."""
     names = {w: i for i, w in enumerate(witness_cut.types()[1])}
@@ -123,7 +155,9 @@ class Cut:
 
 
 def evaluate(width, link, record, stage, extra=None):
-    prices = tuple(link[j]+(extra[i] if extra else 0) for i, j in enumerate(shapes()))
+    """The link has one price per unlabeled graph (34) or one per colored type (567)."""
+    typed = link if len(link) == 567 else [link[j] for j in shapes()]
+    prices = tuple(a+(extra[i] if extra else 0) for i, a in enumerate(typed))
     low, c, w, z, fees = packed.check_packed_at(width, prices)(record, n, QS[stage])
     require(all(type(x) is int for x in [*c, *w, *z, *fees]) and min([*c[6:], *w, *z, *fees]) >= 0, "record")
     return low, c, w, z, fees
@@ -265,14 +299,20 @@ def main():
             charge = [n*sum(w*cuts(i).h[j] for i, w in shares) for j in range(4)]
             rows = [(0, evaluate(width, link, first, 0, extra)), (1, evaluate(width, [-a for a in link], second, 1))]
             return Certificate(width, rows, moved, charge, min(cuts(i).width for i, _ in shares))
-        if kind == "joint":
+        if kind in ("joint", "chain"):
             *four, link, shares = data
-            require(len(four) == 4 and len(link) == 34 and all(type(a) is int for a in link), "link")
+            require(len(four) == 4, "records")
+            if kind == "joint":
+                require(len(link) == 34 and all(type(a) is int for a in link), "link")
+                plain = (link, [-a for a in link], [0]*34, [0]*34)
+            else:
+                # Stages 1 and 0 have the same graph, so only the color of a packed side changes between them.
+                a, b, c = (monotone(x, y) for x, y in zip(link, ((2,), (0, 2), (0, 2)), strict=True))
+                plain = ([-x for x in a], [x-y for x, y in zip(a, b)], [x-y for x, y in zip(b, c)], c)
             require(all(type(w) is int and w > 0 for _, w in shares), "shares")
             moved = sum(w for _, w in shares)
             extra = [-ceil(sum(w*cuts(i).prices[T] for i, w in shares)/n**3) for T in range(567)]
             charge = [Fraction(n*sum(w*cuts(i).h[j] for i, w in shares)) for j in range(4)]
-            plain = (link, [-a for a in link], [0]*34, [0]*34)
             rows = [(j, evaluate(width, plain[j], four[j], j, None if j else extra)) for j in range(4)]
             return Certificate(width, rows, moved, charge, min((cuts(i).width for i, _ in shares), default=n))
         require(kind in range(4), "stage")
