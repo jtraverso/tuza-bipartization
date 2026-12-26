@@ -459,4 +459,26 @@ Lo que se aprendió:
 - *Otros potenciales de tres vértices no aportan.* Con todos los que se pueden leer en
   los grafos de cinco vértices, la holgura del orden 50 sube de 0,88 a 0,98.
 
-Con esto el método debería detenerse cerca del orden 50.
+La etapa 2, una segunda ronda y un corte de testigos dejan holgura positiva en el orden
+48, siempre en coma flotante y sólo en las historias medidas:
+
+| Historia del orden 48 | Seis grafos, sin corte | Con un corte de testigos |
+|---|---:|---:|
+| (158,565;0,11,55) | 0,62 | |
+| (158,565;2,11,55) | −0,83 | 1,54 |
+
+En el orden 45, con cinco grafos y una ronda, faltan entre 3 y 5 aristas. El método
+debería detenerse cerca del orden 47. Es una estimación, no un resultado.
+
+Dos cambios de cálculo hicieron falta para bajar del 58:
+
+- *Tope al objetivo.* Hay historias que contradicen los precios sin más, y ahí el
+  programa no está acotado. Con un tope de 40 aristas se cierran en una ronda.
+- *Precios válidos también para las historias vecinas.* Maximizar sólo la holgura de una
+  historia da precios que sirven a pocas más. El programa pide ahora 8 aristas en la
+  historia y maximiza la menor holgura de nueve vecinas. En (212,799) del orden 57 la
+  cobertura del mismo \(r\) pasó de 40 % a 62 %, y el certificado costó menos.
+
+La ventana archivada falla en el orden 56: usa el denominador de una constante que no es
+múltiplo de los demás. `verify_linked.py` usa el denominador común. Las ventanas
+coinciden con las archivadas en los demás órdenes comparados, 47, 48, 50–55 y 57–59.
