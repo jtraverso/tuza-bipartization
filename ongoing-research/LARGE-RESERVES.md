@@ -55,6 +55,6 @@ The identity $e(H)=153-e$ and the maximum degree $17-\delta$ imply
 $$
  h\le a(17-\delta)-(153-e)+p.
 $$
-At $(e,\delta)=(99,9)$ we have $h\le5$ for $a=7$, and the preceding proof closes that separator size. At $a=6$ we need $p\ge6+h$. Two three-vertex components would force $p=6,h=0$, already excluded. The only remaining shape there is one component on five vertices and seven singletons. At $a=8$ only $6\le h\le10$ remains.
+At $(e,\delta)=(99,9)$ we have $h\le5$ for $a=7$, and the preceding proof closes that separator size. At $a=6$ we need $p\ge6+h$. Two three-vertex components would force $p=6,h=0$, already excluded. The remaining shapes there are a five-vertex component with seven singletons or an even four-clique with eight singletons. The latter shape was omitted in the earlier description. Both are handled in the [subsequent proof](ORDER18-TWENTY-ONE.md). At $a=8$ only $6\le h\le10$ remains.
 
 At $(98,8)$, the same arguments leave only $h\ge6$ for $a=7,8$. If $a=6$, then $p\ge1+h$. The conditions in this section are necessary for a remaining counterexample, not existence claims.
