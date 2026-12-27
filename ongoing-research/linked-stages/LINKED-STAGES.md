@@ -72,7 +72,7 @@ to the two stages.
 Every order in the table has its whole density window excluded. Together with
 [order 69](../WINDOW69.md) and the earlier notes this proves
 $$
- n\ge51,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
+ n\ge50,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
 $$
 
 | Order | Profiles | Histories | Single-stage certificates | Linked certificates | Data |
@@ -95,6 +95,7 @@ $$
 | 53 | 3,659 | 86,387,545 | 19 | 152 | [archive](order53.json.gz) · [replay](order53-replay.txt) |
 | 52 | 3,536 | 77,366,265 | 18 | 156 | [archive](order52.json.gz) · [replay](order52-replay.txt) |
 | 51 | 3,454 | 70,394,676 | 15 | 193 | [archive](order51.json.gz) · [replay](order51-replay.txt) |
+| 50 | 3,246 | 61,125,699 | 14 | 305 | [archive](order50.json.gz) · [replay](order50-replay.txt) |
 
 ## The exact replay
 
@@ -120,7 +121,7 @@ Their first stage may also use an inequality for the choice of the initial packi
 as in [SWAPS.md](SWAPS.md).
 
 ~~~console
-python -B verify_linked.py 51 order51.json.gz
+python -B verify_linked.py 50 order50.json.gz
 ~~~
 
 These results have no complete Lean proof and no independent audit.
