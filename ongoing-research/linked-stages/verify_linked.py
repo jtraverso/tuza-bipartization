@@ -428,6 +428,13 @@ def main():
     cuts = lru_cache(None)(lambda i: Cut(rest[0][i]))
     plan = {(r, m): used for r, m, used in plan}
     rows = window()[part::parts]
+    total, short = len(rows), set()
+    if len(sys.argv) > 5:       # profiles without histories, excluded by ../short-certificates/SHORT.md
+        sys.path.insert(0, str(ROOT/"short-certificates"))
+        sys.modules["verify_linked"] = sys.modules[__name__]
+        import verify_short
+        short = verify_short.closed(n, sys.argv[5], [[x[0], x[1]] for x in rows])
+        rows = [x for x in rows if x[:2] not in short]
 
     @lru_cache(None)
     def certificate(i):
@@ -473,7 +480,7 @@ def main():
             grid.drop(certificate(i).excluded(grid))
         if len(grid.u):
             left.append((r, m, len(grid.u)))
-    print("PASS" if not left else "OPEN", n, f"part {part+1}/{parts}", "profiles", len(rows), "histories", histories,
+    print("PASS" if not left else "OPEN", n, f"part {part+1}/{parts}", "profiles", total, *(("short", len(short)) if short else ()), "histories", histories,
           "certificates", certificate.cache_info().currsize, "retained", len(left), left[:5], flush=True)
     return bool(left)
 
