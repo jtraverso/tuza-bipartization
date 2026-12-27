@@ -42,7 +42,8 @@ def load():
 
 
 def spec():
-    cuts, squares, (density, capacity, edges, by_cut, by_square), width, (r0, r1, m0, m1) = load()
+    cuts, squares, (density, capacity, edges, by_cut, by_square, *blocks), width, (r0, r1, m0, m1) = load()
+    assert not any(w for part in blocks for _, w in part), "this specification has no block cuts"
     print("profiles", (r0, r1), (m0, m1), "width", width, "cuts", len(by_cut), "squares", len(by_square), file=sys.stderr)
     ring = ("r", "m")
     r, m = Poly.var(ring, "r"), Poly.var(ring, "m")

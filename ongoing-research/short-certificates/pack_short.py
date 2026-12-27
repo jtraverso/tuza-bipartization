@@ -14,10 +14,10 @@ def main():
         with open(name, "rb") as stream:
             order, some_cuts, some_squares, done = pickle.load(stream)
         assert order == n
-        for r, m, (density, capacity, edges, by_cut, by_square) in done:
+        for r, m, (density, capacity, edges, by_cut, by_square, *blocks) in done:
             record = json.dumps([density, capacity, edges,
                                  [[cuts.setdefault(some_cuts[i], len(cuts)), w] for i, w in by_cut],
-                                 [[squares.setdefault(some_squares[i], len(squares)), w] for i, w in by_square]])
+                                 [[squares.setdefault(some_squares[i], len(squares)), w] for i, w in by_square], *blocks])
             profiles.setdefault((r, m), records.setdefault(record, len(records)))
     used = {i: j for j, i in enumerate(sorted(set(profiles.values())))}
     kept = [json.loads(record) for record, i in records.items() if i in used]

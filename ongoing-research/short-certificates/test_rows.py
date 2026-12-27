@@ -1,7 +1,7 @@
 """Compare every kind of row with a direct count on random graphs with 9 vertices."""
 import random
 from fractions import Fraction
-from itertools import combinations, permutations
+from itertools import combinations, permutations, product
 from math import comb, perm
 
 import numpy as np
@@ -31,6 +31,12 @@ for trial in range(3):
     assert mean(V.EDGES) == Fraction(e*comb(V.Q, 2), comb(n, 2))
     rows, masses = V.edge_rows(n)
     assert all(mean(row) == 2*e*mean(mass) for row, mass in zip(rows, masses))
+    best = lambda S: max(-sum(M[a][b]*x*y for (a, x), (b, y) in combinations(zip(S, (1, *z)), 2))
+                         for z in product((-1, 1), repeat=len(S)-1)) if S else 0
+    for size in (6, 7):
+        parts = [(S, [v for v in range(n) if v not in S]) for S in combinations(range(n), size)]    # one block and the rest
+        row, scale = V.block_cut_row(n, size)
+        assert mean(row) == scale*Fraction(sum(best(S)+best(T) for S, T in parts), len(parts))
     rcode = lambda R: sum(M[x][y] << i for i, (x, y) in enumerate(combinations(R, 2)))
     for _ in range(3):
         R = rng.sample(range(n), 5)

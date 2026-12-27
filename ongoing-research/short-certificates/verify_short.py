@@ -5,7 +5,7 @@ usage: verify_short.py n orderNN-short.json.gz [part parts]
 """
 from fractions import Fraction
 from functools import lru_cache
-from itertools import combinations, permutations
+from itertools import combinations, permutations, product
 from math import comb, lcm, perm
 from pathlib import Path
 import gzip
@@ -118,6 +118,26 @@ def packing_row(n):
             inside = sum(1 << bit(a, b) for a, b in combinations(part, 2))
             row += count*(scale//comb(Q, k))*np.array([packing(mask & inside) for mask in GRAPHS], np.int64)
     return row, scale
+
+
+# ---------------------------------------------------------------- cuts by blocks
+@lru_cache(None)
+def surplus(part):
+    """Greatest number of cut edges minus uncut edges inside the listed vertices of each graph."""
+    best = np.full(SIZE, -comb(Q, 2))
+    for signs in product((-1, 1), repeat=len(part)-1):
+        x = dict(zip(part, (1, *signs)))
+        best = np.maximum(best, -sum((A[:, a, b]*x[a]*x[b] for a, b in combinations(part, 2)), np.zeros(SIZE, np.int64)))
+    return best
+
+
+@lru_cache(None)
+def block_cut_row(n, size):
+    """(row, scale): split V at random into blocks of the given size and one smaller rest, cut each block in the best
+    way and flip the blocks independently. The expected surplus of the cut is the mean of row over scale."""
+    scale = comb(Q, size)*comb(Q, n % size)
+    row = sum(n//size*comb(Q, n % size)*surplus(part) for part in combinations(range(Q), size))
+    return row+sum(comb(Q, size)*surplus(part) for part in combinations(range(Q), n % size) if len(part) > 1), scale
 
 
 def codes(vertices, roots):
@@ -283,7 +303,7 @@ def colors(n, r, m):
 
 def excess(n, r, m, width, rows, record):
     """Integer combination of quantities with nonnegative mean over the seven-vertex subsets of J."""
-    density, capacity, edges, cuts, squares = record
+    density, capacity, edges, cuts, squares, *blocks = record
     total = [0]*SIZE
 
     def add(weight, row):
@@ -303,6 +323,10 @@ def excess(n, r, m, width, rows, record):
     for i, weight in squares:
         require(type(weight) is int and weight >= 0, "square weight")
         add(weight, rows["square"](i))
+    for size, weight in blocks[0] if blocks else ():
+        require(type(weight) is int and weight >= 0 and size in (6, 7), "block weight")
+        row, scale = block_cut_row(n, size)
+        add(weight, scale*(m-3*r-2)-row)
     return max(total)
 
 

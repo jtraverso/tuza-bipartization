@@ -701,3 +701,26 @@ elíptico de 45 puntos tiene 45 bloques de 7, y con un punto más da un diseño 
 - *Corte gaussiano con entradas \(\pm\frac12\).* Todos los vértices tienen la misma
   varianza y el valor se escribe con densidades exactas. Sobre el adversario de
   (49; 180, 589) da 23 aristas de exceso y hacen falta 47.
+
+**Cortes por bloques.** Los vértices se parten al azar en 7 bloques de 7, cada
+bloque se corta de la mejor forma y se gira al azar. El exceso esperado se escribe
+con las densidades de siete vértices. En (49; 190, 600) y con 25 segundos, la
+holgura pasó de \(-3,5\) a \(-0,45\). Con más tiempo se detiene cerca de
+\(-0,6\), así que no alcanza sola. Ya está en el verificador.
+
+**Medido y sin ganancia, segunda parte.**
+
+- *Bloques con una, dos o tres raíces fijas.* Igual o peor que los bloques sin
+  raíces con el mismo tiempo.
+- *Un vértice reservado que se coloca al final en su mejor lado.* Suma unas 2
+  aristas sobre los bloques de 6, pero en el programa completo no mueve el muro.
+- *Un diseño dentro del vecindario de un vértice.* En (49; 180, 589) daría unos
+  118 triángulos más los cruzados, sin superar los 180 que ya dan los bloques.
+
+**El sobreviviente.** En (49; 180, 589) el programa imita dos cliques grandes que
+comparten un núcleo. Un bloque de 7 se reparte 4 y 3, o 5 y 2, entre las cliques,
+y ahí caben pocos triángulos.
+
+**El orden de trabajo de la cadena.** Recorrer cada \(r\) con \(m\) descendente
+aprovecha los certificados del vecino. En el orden 49 cerró 381 perfiles en cuatro
+minutos. Con \(m\) ascendente cerraba cerca de cinco por hora.

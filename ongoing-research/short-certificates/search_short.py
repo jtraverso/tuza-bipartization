@@ -168,6 +168,9 @@ class Search:
         for t in range(34):
             put((self.edges[t]-2*e*self.masses[t]).astype(float), 0, 0, 0, ("edge", t))
         put(self.packed/self.scale, -1, r, 1, ("capacity",))
+        for size in (6, 7):
+            row, scale = V.block_cut_row(self.n, size)
+            put(row/scale, -1, B, 1, ("block", size))
         fixed = len(X)
         for name in self.recent:
             put_cut(*name[1:]) if name[0] == "cut" else put_square(name[1])
@@ -223,7 +226,8 @@ class Search:
         record = [-integer(weights["density",][1]), integer(weights["capacity",][1]/self.scale),
                   [-integer(weights["edge", t][1]) for t in range(34)],
                   [[name[1], integer(w/2520/(2*(width-1)))] for name, w in weights.values() if name[0] == "cut"],
-                  [[name[1], integer(w)] for name, w in weights.values() if name[0] == "square"]]
+                  [[name[1], integer(w)] for name, w in weights.values() if name[0] == "square"],
+                  [[size, integer(weights["block", size][1]/V.block_cut_row(self.n, size)[1])] for size in (6, 7)]]
         record[3:] = [[[i, w] for i, w in part if w] for part in record[3:]]
         return record if V.excess(self.n, r, m, width, self.exact, record) < 0 else None
 

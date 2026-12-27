@@ -53,6 +53,13 @@ $$
 This holds for each choice of roots, so it can be averaged over the root tuples
 with the given graph.
 
+**Cuts by blocks.** Split the vertices at random into blocks of 7 (or 6) and one
+smaller rest. Cut every block in its best way and flip the blocks independently.
+Edges between blocks contribute 0 on average. The cut edges minus the uncut ones
+then have the expected value $\sum_B E\,s(J[B])$, where $s$ is the greatest such
+difference inside a block. It is at most $m-3r-2$. This fact matters only when
+$r$ is close to its largest value.
+
 ## The certificate
 
 A certificate is a list of integer multipliers, nonnegative for the inequalities
@@ -85,8 +92,8 @@ the design matters. At order 46 the blocks of 7 cover 91% of the pairs, and at
 order 45 they cover 95%. Deleting points of the affine plane would leave 69% and
 57%.
 
-It fails for the largest packing numbers of the window, where the linked stages
-remain necessary.
+It fails for large packing numbers with few edges, where the linked stages remain
+necessary.
 
 ## An independent check
 
