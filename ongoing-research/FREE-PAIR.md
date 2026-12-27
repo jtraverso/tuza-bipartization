@@ -7,6 +7,8 @@
 
 In either setting $\nu_3(J)=21$ implies $b(J)\le42$. The proof uses no enumeration of graphs or earlier computational bounds. The key step is to allow two vertices to choose their sides after we have cut the other sixteen. In the one borderline configuration, a shortfall of four units over all balanced cuts forces an additive identity on the edge counts between pairs.
 
+**Correction.** The earlier revision overstated $g(2)$ and $g(6)$. The corrected value $6/7$ requires additional arguments below. Neither statement of the theorem changes.
+
 ## A balanced sum
 
 Choose uniformly four of eight positions. Let $\epsilon_i=1$ on the chosen positions and $-1$ elsewhere. For integers $a_i$ whose sum is congruent to $t$ modulo 8, $0\le t<8$, we have
@@ -17,22 +19,44 @@ $$
 
 Indeed, moving one unit from a largest entry to a smallest entry when they differ by at least two cannot increase the expectation. The new vector is a convex combination of the old vector and its transposition. The functional is convex and symmetric. The sum of squares decreases, so we reach a vector with entries differing by at most one. Subtracting a common integer leaves $t$ ones and $8-t$ zeros. Counting the selected ones gives the formula. In particular,
 $$
- g(0)=0,\quad g(1)=1,\quad g(2)=8/7,\quad g(3)=9/7,\quad
+ g(0)=0,\quad g(1)=1,\quad g(2)=6/7,\quad g(3)=9/7,\quad
  g(4)=36/35,\qquad g(8-t)=g(t)\quad(1\le t\le7).
 $$
 We also have $7g(t)\ge t$.
 
 ## A perfect matching
 
-Write $e=e(J)$. Free a pair $x,y$ of minimum degree sum $D$ in a perfect matching of $H$. Put four of the other eight pairs on each side, uniformly. All edges among these sixteen vertices cross with probability $4/7$. Since $xy$ is absent from $J$, we can place the two free vertices independently. For each $z=x,y$, let $a_i$ count its nonneighbors in pair $i$. Its better placement contributes
+Write $e=e(J)$. Free a pair $x,y$ of minimum degree sum $D$ in a perfect matching of $H$. Put four of the other eight pairs on each side, uniformly. Every edge among these sixteen vertices crosses with probability $4/7$. Since $xy$ is absent from $J$, optimize the two placements independently. Each free vertex $z$ contributes $d_J(z)/2$ plus half the absolute signed sum of its neighbor counts in the blocks. Set
 $$
- d_J(z)/2+\tfrac12\left|\sum_i\epsilon_i a_i\right|
+ L(d)=d-7g(d\bmod8).
 $$
-crossing edges. The two sides have eight vertices each, and the $a_i$ sum to $16-d_J(z)$. Thus with $G=g(16-d_J(x))+g(16-d_J(y))$, the expected cut size is at least
+The expected cut size is at least
 $$
- \frac{4e}{7}-\frac{D-7G}{14}. \tag{1}
+ \frac{4e}{7}-\frac{L(d_J(x))+L(d_J(y))}{14}. \tag{1}
 $$
-The nine degree sums total $2e$, so $D\le22$. Both degrees lie between 9 and 13. When $D\le21$ we have $G\ge2$, and when $D=22$ we have $G>2$ since at least one degree is between 10 and 13. Hence $D-7G<8$. Formula (1) exceeds 55 at $e=98$ and 56 at $e=99$. Cuts have integral sizes.
+For degrees $9,10,11,12,13$ the losses $L$ are $2,4,2,24/5,4$, respectively. The nine sums total $2e$, so $D\le22$. For $e=98$ even twice the largest loss is below 14, giving a cut larger than 55. For $e=99$ we need total loss below eight. If $D\le21$, only the degrees $10,10$ require more work. If $D=22$, all sums equal 22.
+
+**A general descent for cuts on blocks.** Consider $m$ blocks, with integer weights counting the edges between them. For a set of $j$ blocks write $W$ for its internal weight and $F$ for its cut size. If every extension by one block has internal weight at least $q$, averaging gives
+$$
+ W+F/(m-j)\ge q.
+$$
+For weighted degrees at most $d$ this gives $W\ge\lceil((m-j)q-jd)/(m-j-2)\rceil$ whenever $m-j>2$. The rounding at each step matters.
+
+Apply this to nine blocks of degree 22. If every cut has size at most 56, any four blocks have internal weight at least $(88-56)/2=16$. Thus triples have weight at least $\lceil(96-66)/4\rceil=8$, and pairs at least $\lceil(56-44)/5\rceil=3$. Each block would have degree at least 24.
+
+**Additive weights.** We use the following fact about eight positions. If all balanced cuts have the same weight, the weights have the form $w_{ij}=h_i+h_j$. Indeed, swapping $i,j$ on opposite sides shows that the sums of $w_{ik}-w_{jk}$ over any three of the other six positions and over their complement are equal. Comparing triples differing in one position shows that the difference is independent of $k$. Fixing position 1 gives $w_{ik}=w_{1k}+c_i$ for $i,k\ne1$ distinct. Symmetry makes $w_{1i}-c_i$ a constant $2h_1$, and we can set $h_i=c_i+h_1$. If the weights are integers, the $h_i$ are all integers or all nonintegral half-integers. This argument works with any even number of positions at least four.
+
+For $D=20$ with degrees $10,10$, bound (1) is 56. If no cut exceeds 56, equality holds throughout. Each degree-ten vertex has one neighbor per block plus an extra neighbor in a set of two blocks. Indeed, any other pattern can be balanced to one zero, three twos and four ones before reaching the minimum. Its absolute signed sum has expectation $54/35$ (condition on the zero position), strictly above $6/7$. To compute that expectation, condition on a plus at the zero. The number $j$ of plus signs among the three twos has counts $4,18,12,1$ out of 35 and the absolute value is $|2j-4|$.
+
+The optimized contribution at each vertex is six minus the indicator that its two special blocks are separated. Subtract one from each of these two block-pair weights, with multiplicity. The resulting total is $99-20-2=77$ and every balanced cut has constant weight. Hence $\sum h_i=11$. If $c_i$ counts special sets containing $i$, the original degree sum at block $i$ is $6h_i+13+2c_i$ (the adjusted degree is $6h_i+11$). It is at least 20. For integral $h_i$ this requires all $h_i\ge1$ and at least five equal to one. Each such position needs $c_i\ge1$, impossible since $\sum c_i=4$.
+
+For half-integral nonintegral $h_i$ the minimum is $1/2$ and requires $c_i=2$. There must be one or two such positions because $\sum h_i=11$. With two, one of the other six has value $5/2$ and five have value $3/2$. Place the $5/2$ block and three of the latter together, with both free vertices on their side. This is optimal given the blocks, as both special positions are opposite. At a selected $3/2$ block, the internal degree sum is $4+3+3+2=12$, above half its degree sum 22. Moving one vertex improves this maximum cut, impossible.
+
+With exactly one position $p$ of value $1/2$, the other seven have value $3/2$. At least five of these seven are outside both special sets. Fix any such block $Q$. Place it with any three of the other six heavy blocks and put both free vertices with $Q$. This always optimizes their placements, as $p$ is opposite. At $Q$ the internal degree sum is $3+3+3+2=11$, exactly half its degree sum. Neither vertex can improve the cut by moving, so both are individually balanced. Varying the three heavy companions shows that each vertex of $Q$ has a constant number of neighbors in each of the other six heavy blocks. Since each block pair has weight three, one vertex sees one neighbor in each, the other sees two. The former has degree at most $6+2+2=10$. It is even by balance and at least nine, hence ten. These degree-ten vertices from five blocks are independent, since the unique missing edge between any two of their blocks must join them. Place the five with a uniform triple of the other thirteen vertices. The expected cut is
+$$
+ 50\cdot10/13+49\cdot(3\cdot10)/\binom{13}{2}>56 .
+$$
+This finishes the perfect-matching argument.
 
 ## Eight matching edges
 
@@ -46,9 +70,28 @@ $$
 
 Suppose $U\ge22$. Among the eight matched pairs, free one of minimum degree sum $D$. We have $8D\le196-U\le174$, so $D\le21$. In the remaining eight blocks include $\{u,v\}$ as a pair. Exactly one edge is now internal to a block. Thus the lower bound in (1) becomes
 $$
- \frac{4\cdot97}{7}-\frac{D-7G}{14}. \tag{2}
+ \frac{4\cdot97}{7}-\frac{L(d_J(x))+L(d_J(y))}{14}. \tag{2}
 $$
-This exceeds 55 when $D-7G<6$. For degrees from 9 to 11 we have $7g(16-d_J(z))=d_J(z)-2$, giving $D-7G=4$. Since $D\le21$, the only remaining possibility is $d_J(x)=9$, $d_J(y)=12$.
+This exceeds 55 when the sum of losses is below six. With $D\le21$, the remaining degree pairs are $(9,10),(10,10),(10,11),(9,12)$.
+
+**Parity.** If $P$ is an even set of positions then the expected product of their signs at sizes $0,2,4,6,8$ is respectively $1,-1/7,3/35,-1/7,1$, by the coefficients of $(1-z^2)^4$ divided by the corresponding binomial coefficients. For the pair $(10,10)$ the mean deficit below 55 is at most $1/7$. The cut parity is determined by the positions of odd degree sum, since the number of crossing edges has the parity of the sum of degrees on either side. Both free degrees are even. Thus the cut is even with probability at least $3/7$, impossible under a ceiling of 55.
+
+For $(10,11)$ every optimized cut would have size 55. Equality in balancing forces the degree-eleven vertex to have one neighbor per block and an extra one in each of three positions $T$. Indeed the last pattern before balance has one zero, four twos, and three ones. Conditioning on a plus at the zero, the number of plus signs on the twos has counts $1,12,18,4$ for $0,1,2,3$, giving absolute mean $9/5$.
+Its placement is opposite the majority sign on $T$. Thus the product of the block signs on the odd-sum blocks would have to equal that majority for every choice. This is impossible. On balanced signs the majority of three is half the sum of their signs minus half their product. Its correlation with any sign product on an odd set is at most $(1+3\cdot3/35+1/7)/2<1$ by the moments above, since at most one of the three singleton terms can contribute one.
+
+**Degrees nine and ten.** Again every optimized cut would have size 55. The two vertices see one neighbor per block, with extras in a singleton $p$ and a two-set $S$, respectively. For degree ten this follows as above. For degree nine the last pattern before balance has one zero and two twos, with absolute mean $11/7$. The optimized contributions are five and six minus the indicator that $S$ is split. Subtract one from the weight of the block pair $S$. These adjusted weights total $98-19-1-1=77$ and give constant balanced cuts. As above their weights are $h_i+h_j$ with $\sum h_i=11$. Denote the exposed block by $B$. The original degree sums are
+$$
+ D_i=6h_i+13+2\mathbf1_{\{i\in S\}}+\mathbf1_{\{i=p\}}+2\mathbf1_{\{i=B\}} .
+$$
+They are at least 19 and $D_B\ge22$.
+
+If integral, all $h_i\ge1$. The three largest sum to at least six. They cannot include both members of $S$ if all three are at least two, since the restored weight would exceed four. In fact no entry exceeds two, since an entry of at least three forces all others to be at most one and each pair sum to be at most four. Put the three twos together and put both free vertices on their side. Writing $a$ for the number of members of $S$ on that side, we obtain at least
+$$
+ 3\cdot11+2\cdot6+a(2-a)+5+7-a=57 .
+$$
+Here $a\le1$.
+
+Otherwise an entry below $3/2$ must be $1/2$ at $p\in S$, and cannot be $B$. The total forces exactly this entry and seven values $3/2$. Put $B$ with any three of the other six heavy positions and both free vertices on the same side. The placements are optimal as $p$ is opposite. The internal degree sum at $B$ is $9+2+2+\mathbf1_{\{B\in S\}}$, strictly above $D_B/2=12+\mathbf1_{\{B\in S\}}$. Moving one endpoint improves the cut, a contradiction.
 
 ## Rigidity when the free degrees are 9 and 12
 
