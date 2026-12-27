@@ -1,0 +1,2 @@
+core 79 51 7 5 8 17e0 17e0 17e0 27e0 27e0 1a1f a1f a1f a1f 3dff a1f 27e0 2227 1a18
+core 80 51 7 5 8 17f0 17e0 27e0 27e0 17e1 a1f a1f a1f a1f 3dff a1f 27e0 2213 1a0c
