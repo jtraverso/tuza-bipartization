@@ -724,3 +724,21 @@ y ahí caben pocos triángulos.
 **El orden de trabajo de la cadena.** Recorrer cada \(r\) con \(m\) descendente
 aprovecha los certificados del vecino. En el orden 49 cerró 381 perfiles en cuatro
 minutos. Con \(m\) ascendente cerraba cerca de cinco por hora.
+
+### La cadena y el grafo solo, en un mismo certificado
+
+El grafo \(J_t\) de las primeras etapas es \(J\) sin los \(t\) lados reservados en la
+primera ronda, y \(t\) suele ser menor que 5. Por eso las estadísticas de cinco
+vértices de los dos métodos son casi las mismas, y un precio por cada uno de los
+34 grafos permite sumarlos. La demostración está en
+[SEVEN.md](../linked-stages/SEVEN.md).
+
+**Dónde se agota cada uno.** En el orden 42, historia (100, 431; 1, 9, 35), la
+cadena sola se estanca cerca de \(-2,3\), el grafo solo da \(-2,8\) y los dos juntos
+llegan a \(-1,0\) y siguen subiendo. En el orden 46 la cadena sola todavía cierra la
+historia equivalente. El límite de la cadena está cerca del orden 44.
+
+**Cobertura.** La mejora mayor no es la holgura en una historia, sino que el
+certificado también sirve para las vecinas. En el orden 49, el perfil (151, 589)
+tenía 116 historias abiertas después de una hora y cayó con un solo certificado.
+El perfil (153, 589) cayó con tres.

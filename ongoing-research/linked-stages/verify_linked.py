@@ -15,8 +15,9 @@ the terminal free graph, and monotone prices along the recolorings between the
 five graphs. It may add a sixth, the terminal free graph with the sides reserved
 after the first round. The record of the first stage may have six more numbers,
 a price for the exchanges that cannot improve an initial packing chosen as in
-SWAPS.md and the matrix that bounds its charge. See LINKED-STAGES.md, WITNESS-CUT.md, FOUR-STAGES.md and
-STAGE-CHAIN.md for the proofs.
+SWAPS.md and the matrix that bounds its charge. A last kind adds the seven-vertex
+densities of J. See LINKED-STAGES.md, WITNESS-CUT.md, FOUR-STAGES.md, STAGE-CHAIN.md
+and SEVEN.md for the proofs.
 """
 from collections import Counter
 from fractions import Fraction
@@ -256,6 +257,46 @@ class Cut:
         self.prices = [sum(a*b for a, b in zip(row, prices))/5 for row in images()]
 
 
+@lru_cache(None)
+def deletions():
+    """Pairs of unlabeled graphs on five vertices, in the order of shapes(), such that the second one is the first one
+    without an edge."""
+    colored, orders = universe()
+
+    def least(word):
+        return min(tuple(word[z] for z in order) for order in orders)
+    names = sorted({least([int(a != 0) for a in word]) for word in colored})
+    return names, sorted({(i, names.index(least(word[:e]+(0,)+word[e+1:])))
+                          for i, word in enumerate(names) for e in range(10) if word[e]})
+
+
+class Seven:
+    """The densities of the seven-vertex subgraphs of J, tied to the stage J_t by one price per unlabeled graph on five
+    vertices. See SEVEN.md."""
+
+    def __init__(self, short, rows, width, record, prices, unit):
+        require(len(prices) == 34 and all(type(a) is int for a in prices) and type(unit) is int and unit > 0, "seven")
+        self.width, self.unit = width, unit      # number of color classes for J, which is even
+        require(type(width) is int and width % 2 == 0, "seven width")
+        names, pairs = deletions()
+        place, orders = short.five_vertex_types(), universe()[1]
+        index = {}
+        for code in range(1024):
+            word = tuple(code >> i & 1 for i in range(10))
+            index[int(place[code])] = names.index(min(tuple(word[z] for z in order) for order in orders))
+        require(sorted(index.values()) == list(range(34)), "five-vertex names")
+        masses = short.edge_rows(n)[1]
+        require((masses.sum(0) == 21).all(), "five-vertex subsets")
+        self.price = [sum(prices[index[t]]*int(masses[t, H]) for t in range(34)) for H in range(short.SIZE)]
+        self.drop = max(0, *(prices[a]-prices[b] for a, b in pairs))
+        base, by_r, by_m = (short.combination(n, r, m, self.width, rows, record) for r, m in ((0, 0), (1, 0), (0, 1)))
+        self.affine = [(z, x-z, y-z) for z, x, y in zip(base, by_r, by_m)]
+
+    def low(self, r, m):
+        """The least value over the 1,044 graphs of the price minus the combination of quantities with nonnegative mean."""
+        return Fraction(min(p*self.unit-21*(z+x*r+y*m) for p, (z, x, y) in zip(self.price, self.affine)), 21*self.unit)
+
+
 def evaluate(width, link, record, stage, extra=None):
     """The link has one price per unlabeled graph (34) or one per colored type (567)."""
     typed = link if len(link) == 567 else [link[j] for j in shapes()]
@@ -295,10 +336,10 @@ def features(r, m, y, k, L, G):
 class Certificate:
     """The rows (record, stage) are added. All arithmetic is in int64 after rounding against us."""
 
-    def __init__(self, width, parts, moved=0, charge=None, common=None):
+    def __init__(self, width, parts, moved=0, charge=None, common=None, seven=None):
         self.width, self.stages = width, [stage for stage, _ in parts]
         # The charge, linear in (1,m,r,u), replaces moved units of the common witness count.
-        self.charge, self.common = charge, common
+        self.charge, self.common, self.seven = charge, common, seven
         self.lows = [row[0] for _, row in parts]
         coefficients = [linear(row) for _, row in parts]
         # Every stage after the terminal one charges the witness count W with coefficient n c_6.
@@ -337,12 +378,22 @@ class Certificate:
             cost += -(-a//self.scale)*x
         cost -= self.saved*g.W
         allowed = True
+        gain = 0
+        if self.seven:
+            value = self.seven.low(int(g.r), int(g.m))*N*N/self.scale
+            gain = value.numerator//value.denominator
+            # A set of five vertices contains 20 t/(n(n-1)) of the t deleted sides on average.
+            each = Fraction(20*self.seven.drop*N*N, n*(n-1)*self.scale)
+            each = -(-each.numerator//each.denominator)
+            require(max(abs(gain), each*(n*n)) < 2**61, "seven bound")
+            cost += each*g.t
+            allowed = int(g.width[0]) <= self.seven.width
         if self.charge:
             values = [-(-a.numerator//(a.denominator*self.scale)) for a in self.charge]
             require(max(map(abs, values)) < 2**60//(4*N), "charge bound")
             # m, r and u are nonnegative, so rounding every coefficient upward is against us.
             cost += values[0]+values[1]*g.m+values[2]*g.r+values[3]*g.u
-            allowed = int(g.width[0]) <= self.common
+            allowed = allowed and int(g.width[0]) <= self.common
         # Linked stages without common prices may remove different numbers k of reserved sides.
         # The sixth graph has no cut, so its row does not depend on the surplus bound.
         ks = [g.stage(stage)[1] if stage < 5 else g.t for stage in self.stages]
@@ -353,7 +404,7 @@ class Certificate:
         low = np.array([self.low(tuple(int(g.m-3*g.r+k[i]-2) for k in ks)) for i in first], np.int64)[where]
         for k in ks:
             allowed = allowed & (g.width[k] <= self.width)
-        return (low > cost) & allowed
+        return (low > cost-gain) & allowed
 
 
 witnesses, lack = witness_factory(n), deficiency_factory(n)
@@ -429,10 +480,11 @@ def main():
     plan = {(r, m): used for r, m, used in plan}
     rows = window()[part::parts]
     total, short = len(rows), set()
+    sys.path.insert(0, str(ROOT/"short-certificates"))
+    sys.modules["verify_linked"] = sys.modules[__name__]
+    import verify_short
+    sevens = verify_short.row_factory(n, *rest[1]) if len(rest) > 1 else None
     if len(sys.argv) > 5:       # profiles without histories, excluded by ../short-certificates/SHORT.md
-        sys.path.insert(0, str(ROOT/"short-certificates"))
-        sys.modules["verify_linked"] = sys.modules[__name__]
-        import verify_short
         short = verify_short.closed(n, sys.argv[5], [[x[0], x[1]] for x in rows])
         rows = [x for x in rows if x[:2] not in short]
 
@@ -453,19 +505,25 @@ def main():
             charge = [n*sum(w*cuts(i).h[j] for i, w in shares) for j in range(4)]
             rows = [(0, evaluate(width, link, first, 0, extra)), (1, evaluate(width, [-a for a in link], second, 1))]
             return Certificate(width, rows, moved, charge, min(cuts(i).width for i, _ in shares))
-        if kind in ("joint", "chain"):
+        if kind in ("joint", "chain", "seven"):
+            seven = None
+            if kind == "seven":
+                *data, (record, prices, unit, colors) = data
+                seven = Seven(verify_short, sevens, colors, record, prices, unit)
             *entries, link, shares = data
             if kind == "joint":
                 require(len(entries) == 4 and len(link) == 34 and all(type(a) is int for a in link), "link")
                 plain = (link, [-a for a in link], [0]*34, [0]*34)
             else:
                 plain = chain_prices(link, len(entries))
+            if seven:
+                plain[3] = [a-prices[j] for a, j in zip(plain[3], shapes())]
             require(all(type(w) is int and w > 0 for _, w in shares), "shares")
             moved = sum(w for _, w in shares)
             extra = [-ceil(sum(w*cuts(i).prices[T] for i, w in shares)/n**3) for T in range(567)]
             charge = [Fraction(n*sum(w*cuts(i).h[j] for i, w in shares)) for j in range(4)]
             rows = [(j, evaluate(width, plain[j], record, j, None if j else extra)) for j, record in enumerate(entries)]
-            return Certificate(width, rows, moved, charge, min((cuts(i).width for i, _ in shares), default=n))
+            return Certificate(width, rows, moved, charge, min((cuts(i).width for i, _ in shares), default=n), seven)
         require(kind in range(4), "stage")
         return Certificate(width, [(kind, evaluate(width, [0]*34, data[0], kind))])
 

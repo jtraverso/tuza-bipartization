@@ -301,8 +301,9 @@ def colors(n, r, m):
     return width+width % 2
 
 
-def excess(n, r, m, width, rows, record):
-    """Integer combination of quantities with nonnegative mean over the seven-vertex subsets of J."""
+def combination(n, r, m, width, rows, record):
+    """Integer combination of quantities with nonnegative mean over the seven-vertex subsets of J, for each graph on
+    seven vertices. For a fixed width it is affine in (r,m)."""
     density, capacity, edges, cuts, squares, *blocks = record
     total = [0]*SIZE
 
@@ -327,7 +328,17 @@ def excess(n, r, m, width, rows, record):
         require(type(weight) is int and weight >= 0 and size in (6, 7), "block weight")
         row, scale = block_cut_row(n, size)
         add(weight, scale*(m-3*r-2)-row)
-    return max(total)
+    return total
+
+
+def excess(n, r, m, width, rows, record):
+    return max(combination(n, r, m, width, rows, record))
+
+
+def row_factory(n, cuts, squares):
+    return {"packing": packing_row(n),
+            "cut": lru_cache(None)(lambda i, width: cut_row(n, width, *cuts[i])),
+            "square": lru_cache(None)(lambda i: square_row(n, *squares[i]))}
 
 
 def closed(n, path, wanted=None, part=0, parts=1):
@@ -335,9 +346,7 @@ def closed(n, path, wanted=None, part=0, parts=1):
     with gzip.open(path, "rt", encoding="utf-8") as stream:
         order, cuts, squares, records, profiles = json.load(stream)
     require(order == n and len({(r, m) for r, m, _ in profiles}) == len(profiles), "archive")
-    rows = {"packing": packing_row(n),
-            "cut": lru_cache(None)(lambda i, width: cut_row(n, width, *cuts[i])),
-            "square": lru_cache(None)(lambda i: square_row(n, *squares[i]))}
+    rows = row_factory(n, cuts, squares)
     chosen = [x for x in profiles if wanted is None or x[:2] in wanted][part::parts]
     good = {(r, m) for r, m, i in chosen if excess(n, r, m, colors(n, r, m), rows, records[i]) < 0}
     require(len(good) == len(chosen), "certificate", sorted({(r, m) for r, m, _ in chosen}-good)[:5])

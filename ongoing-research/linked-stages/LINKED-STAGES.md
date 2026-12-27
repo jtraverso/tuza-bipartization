@@ -119,6 +119,8 @@ prices between the stages, and from order 58 down a sixth graph, as in
 [STAGE-CHAIN.md](STAGE-CHAIN.md).
 Their first stage may also use an inequality for the choice of the initial packing,
 as in [SWAPS.md](SWAPS.md).
+At order 49 a certificate may also use the seven-vertex densities of the original
+graph, as in [SEVEN.md](SEVEN.md).
 
 ~~~console
 python -B verify_linked.py 50 order50.json.gz
