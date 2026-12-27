@@ -579,3 +579,91 @@ argumento que se midieron, el 5 es la que más pesa.
 ellos 0,20. Los cuadrados de esa coloración no se midieron por falta de memoria.
 Tampoco sirven los testigos de las piezas que se abren en rondas posteriores (−1,34 contra
 −1,33 en una ronda).
+
+## Lo que falta usar: cuántos triángulos tiene que haber
+
+Las cifras de esta sección son en coma flotante y no forman parte de ninguna
+demostración, salvo los dos lemas.
+
+### El superviviente no se parece a un grafo
+
+En la historia \((158,565;2,11,55)\) del orden 48 miré la distribución de tipos
+de cinco vértices que deja al programa sin contradicción. En la primera etapa
+tiene densidad de aristas 0,639 y densidad de \(K_4\) 0,136, el doble que un
+grafo aleatorio. Busqué por recocido grafos de 48 vértices con esas mismas
+estadísticas (distancia \(L_2\) de 0,005 en los 34 tipos sin colores). Admiten al
+menos 229 triángulos disjuntos por aristas, y el perfil declara \(r=158\). La
+prueba solo usa que el empaquetamiento es máximo a través de los testigos.
+Nunca exige que un grafo con tantos triángulos tenga un empaquetamiento grande.
+
+### Dos hechos que valen para todo orden
+
+**Lema de los bloques.** Sea \(\mathcal B\) una familia de subconjuntos de los
+\(n\) vértices que cubre cada par a lo más una vez. Entonces
+\(r\ge\sum_{B\in\mathcal B}\mathbb E\,\nu(J[X_B])\), donde \(X_B\) es un
+subconjunto uniforme de \(|B|\) vértices.
+
+*Demostración.* Se etiquetan los puntos con una biyección uniforme. Bloques
+distintos no comparten aristas, así que la unión de los empaquetamientos óptimos
+de cada bloque es un empaquetamiento de \(J\). Se toma la esperanza. \(\square\)
+
+**Lema de traspaso.** Si \(\sum_T\lambda_Tx_T\ge c\) vale para las proporciones de
+los 34 grafos de cinco vértices en todo grafo de \(n\) vértices, vale también en
+todo grafo con más de \(n\) vértices.
+
+*Demostración.* Las proporciones de un grafo grande son el promedio de las de sus
+subgrafos inducidos de \(n\) vértices. \(\square\)
+
+Para \(42\le n\le49\) sirve el plano afín de orden 7 sin \(49-n\) puntos de una
+recta. En el orden 48 son 48 bloques de 7 vértices y 8 de 6.
+
+### Cuánto capturan los bloques
+
+En el grafo encontrado, con \(\nu\ge229\) y la media de los bloques multiplicada
+por la razón entre los pares de vértices:
+
+| Vértices del bloque | 5 | 6 | 7 | 8 | 9 | 12 | 16 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Triángulos | 133 | 150 | 167 | 177 | 187 | 200 | 210 |
+
+Si solo se conocen los tipos de cinco vértices, el mínimo con bloques de 7 baja
+a 137. Al exigir además que las matrices de momentos de siete vértices sean
+semidefinidas, en su forma exacta para \(n=48\), sube a 163. Ese superviviente
+queda excluido.
+
+### Cuánto vale
+
+Misma historia del orden 48, con la cota de empaquetamiento por bloques agregada
+a las etapas de umbral 12 y 6. La segunda y la tercera fila suponen una cota más
+fuerte que la demostrada:
+
+| Cota de empaquetamiento | Holgura |
+|---|---:|
+| La de los bloques | 1,4 |
+| 10 % mejor | 95,8 |
+| 20 % mejor, sin converger | 86,8 |
+
+### El grafo solo, sin historias
+
+El mismo cálculo se puede hacer sin colores ni aperturas: los 1.044 grafos de
+siete vértices, las aristas, los cuadrados, los cortes con cinco raíces y
+\(b\ge2r+1\). El resultado es el menor empaquetamiento compatible:
+
+| Orden | \((r,m)\) | Menor empaquetamiento | Fracción de \(r\) |
+|---:|---|---:|---:|
+| 48 | (158, 565) | 153,6 | 97 % |
+| 43 | (126, 452) | 114,3 | 91 % |
+
+Si superara \(r\), el perfil quedaría cerrado con un solo certificado, sin
+recorrer historias. Unir este cálculo con las etapas da 1,7 aristas en la historia
+del orden 48. En el orden 43 la cota conjunta llega a 122 contra \(r=126\) y
+todavía no ayuda.
+
+### Dónde está ahora la falta
+
+Falta una cota de empaquetamiento entre un 3 % y un 10 % mejor para órdenes
+finitos. Lo que se pierde está en dos partes. Los planos con \(n<50\) puntos no
+tienen bloques de más de 7, y los triángulos que quedan entre bloques no se
+cuentan. En una cuenta heurística, esos triángulos sumarían unos 27 en el
+orden 48. El adversario que impide probarlo es una regla de bloques que deja
+siempre las mismas aristas.
