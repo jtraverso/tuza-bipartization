@@ -493,6 +493,20 @@ Medido y descartado, en la misma historia del orden 48 y con una ronda:
 - *Restricciones de las piezas en la etapa 4*, separando los lados reservados de los de
   las piezas intactas. No cambian la holgura (−1,35).
 
+*Una sola coloración para las etapas 0, 4 y 5 (vivo, caro).* Las tres salen de un mismo
+grafo con cuatro estados por par: ausente, libre, intacto y reservado. Hay 9.195 tipos de
+cinco vértices sin triángulo libre. En la misma historia del orden 48, con una ronda y los
+cuadrados de un vértice:
+
+| Relación entre las tres etapas | Holgura |
+|---|---:|
+| Precios monótonos y pares marcados (actual) | −1,33 |
+| Coloración conjunta | −1,30 |
+| Coloración conjunta y cuadrados de un vértice con doce funciones de los cuatro estados | −1,16 |
+
+Falta medir los cuadrados con más raíces y los cortes que usan los cuatro estados. El
+verificador exacto tendría que minimizar sobre los 9.195 tipos para cada par \((t,u)\).
+
 ### Cambios de cálculo
 
 Dos cambios hicieron falta para bajar del 58:
@@ -503,6 +517,12 @@ Dos cambios hicieron falta para bajar del 58:
   historia da precios que sirven a pocas más. El programa pide ahora 8 aristas en la
   historia y maximiza la menor holgura de nueve vecinas. En (212,799) del orden 57 la
   cobertura del mismo \(r\) pasó de 40 % a 62 %, y el certificado costó menos.
+
+Desde el orden 52 hay un tercer cambio, los *cortes de testigos desde el comienzo*. Antes
+sólo se pedían cuando un perfil no cerraba. En (175,664;4,14,58) del orden 52 un corte sube la
+holgura de 2,68 a 4,32 y la menor entre las vecinas de −0,1 a 1,9. Un corte vale para todos
+los órdenes con su mismo número de colores o menos, así que cada orden hereda los del
+anterior.
 
 La ventana archivada falla en el orden 56: usa el denominador de una constante que no es
 múltiplo de los demás. `verify_linked.py` usa el denominador común. Las ventanas
