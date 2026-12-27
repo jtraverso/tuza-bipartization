@@ -41,9 +41,10 @@ for line in load("order18-later-exceptions.txt","a44cb9983cfcad74501cd026640169c
     exceptions.setdefault((label,int(i)),[]).append(witness)
 assert excluded=={(14,50,5)}
 for label,n,parts,count,key in [
+    ("higher",15,16,4,"6717e2203164307e6c508041ad806096054aa541cb99482cb78f2705a32c714d"),
     ("later",14,64,25,"a09eb3d5d4dba1e3a0248d476138abceaeedbdb20cc686152d7199c6abd6a5f7"),
 ]:
-    name=f"order18-{label}.{n}"
+    name="order18-proposed.15" if n==15 else f"order18-{label}.{n}"
     rows=load(name,key)
     assert len(rows)==count
     data=(here/f"order18-{label}-replay.txt").read_text().splitlines()[1:]
@@ -69,21 +70,20 @@ for label,n,parts,count,key in [
     register(n,rows,excluded)
 assert not exceptions
 after=transfer(prior.after)
-assert after==[list(map(int,l.split())) for l in (here/"order18-later.txt").read_text().splitlines()]
+assert after==[list(map(int,l.split())) for l in (here/"order18-higher.txt").read_text().splitlines()]
+assert (len(after),sum(len(l)-2 for l in after))==(25,70)
 print("Remaining pairs",len(after),"profiles",sum(len(row)-2 for row in after),flush=True)
 
 # This optional test establishes sufficiency, never the truth of the proposed bounds.
 if os.environ.get("TUZA_CHECK_PLAN")=="1":
-    stage15=load("order18-proposed.15","6717e2203164307e6c508041ad806096054aa541cb99482cb78f2705a32c714d")
-    assert len(stage15)==4
-    register(15,stage15,set())
     open_rows=load("order18-stages.14","d99a7fb39eaeb25bbcffc79337811d577f3f0f78610e15c2a96c5bec5867f7fa")
     assert len(open_rows)==139
     assert sorted(open_rows)==sorted((here/"order18-proposed.14").read_text().splitlines())
-    for k,pairs,profiles in [(0,25,70),(42,19,43),(81,7,16),(106,3,7),(108,1,3),(139,0,0)]:
+    prev=0
+    for k,pairs,profiles in [(42,19,43),(81,7,16),(106,3,7),(108,1,3),(139,0,0)]:
         if k:register(14,open_rows[prev:k],set())
         prev=k
         candidates=transfer(after)
         assert (len(candidates),sum(len(l)-2 for l in candidates))==(pairs,profiles)
-        print("Conditional on 4 order-15 bounds and",k,"order-14 bounds:",pairs,profiles,flush=True)
+        print("Conditional on",k,"order-14 bounds:",pairs,profiles,flush=True)
     print("Conditional only: the proposed inequalities would suffice. They remain unverified.")
