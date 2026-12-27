@@ -54,3 +54,7 @@ python -B check_order18_proposed.py ./parent roots18.g6 trials14 4 14
 ~~~
 
 Keep the output separate from the established proof. Inspect any exception before drawing a conclusion. The verified reduction is computer-assisted and has no Lean or Certo certification.
+
+## Partial search record
+
+The [recorded prefix](order18-search-progress.txt) contains parts 0 through 390 of 1,024 for the joint test of all 139 order-14 inequalities. Part $i$ processes exactly the root indices congruent to $i$ modulo 1,024, starting at index zero. These 391 parts processed 4,584,084 of the 12,005,168 roots and 98,913,506,074 extensions with no exceptions. The file records integer counts in the same format as the order-14 replay above. To reproduce a line, compare its integer fields with the corresponding part of the separate search. The partial calculation establishes no additional order-18 exclusions.
