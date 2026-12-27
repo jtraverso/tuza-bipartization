@@ -527,3 +527,53 @@ anterior.
 La ventana archivada falla en el orden 56: usa el denominador de una constante que no es
 múltiplo de los demás. `verify_linked.py` usa el denominador común. Las ventanas
 coinciden con las archivadas en los demás órdenes comparados, 47, 48, 50–55 y 57–59.
+
+### Lo que se repite de un orden a otro
+
+Comparación de los certificados de los órdenes 52, 53, 55, 57 y 58 en la zona difícil,
+\(0{,}055\,n^2<r<0{,}08\,n^2\), etapas 3 y 4. Los números de esta sección son de coma
+flotante y sólo guían la búsqueda.
+
+*Los vectores de corte son los mismos.* Entre el 98 % y el 100 % del peso de los cortes de
+cada orden está en vectores que también usa cualquiera de los otros cuatro. En la etapa 3
+cien vectores llevan el 75 % del peso. Sus entradas no dependen de \(n\): casi todas son
+\(\pm1000\). Parte de la coincidencia viene de que cada orden parte de los certificados del
+anterior, así que la prueba válida es usarlos en un orden que nunca se buscó:
+
+| Historia | Sin biblioteca | Con los cortes de los órdenes 52–56 |
+|---|---:|---:|
+| Orden 48, (158,565;2,11,55), una ronda | −1,33 | −0,74 |
+| La misma, tres rondas | 0,20 | 0,63 |
+| Orden 45, (138,496;2,10,49), con un corte de testigos | 0,67 | 0,94 |
+
+Son 1.350 vectores fijos para las cinco primeras etapas. Lo que cambia con el orden son los
+pesos. En el orden 51, que ya hereda los certificados del 52, la biblioteca casi no cambia
+la holgura (1,67 y 1,82).
+
+*La pared está siempre en el mismo lugar.* Porcentaje de historias del perfil con \(m\)
+mínimo que excluyen los 60 certificados más usados del orden 52, sin sus cortes de testigos,
+llevados a otros órdenes:
+
+| \(r/n^2\) | 51 | 48 | 45 | 42 |
+|---|---:|---:|---:|---:|
+| 0,056 | 98 | 66 | 47 | 31 |
+| 0,060 | 97 | 65 | 46 | 27 |
+| 0,064 | 91 | 58 | 31 | 12 |
+| 0,068 | 95 | 57 | 20 | 1 |
+| 0,072 | 92 | 55 | 30 | 21 |
+| 0,078 | 67 | 54 | 49 | 45 |
+
+A los lados el certificado se gasta despacio. El hueco se abre alrededor de
+\(r\approx0{,}068\,n^2\), así que una condición estructural nueva sólo tiene que servir ahí.
+
+*Dónde se gana cada arista.* En la historia del orden 48, la etapa 3 lleva el 51 % del
+exceso y la etapa 4 el 46 %. Las otras cuatro suman el 3 %. Bajar en uno el coeficiente 5
+de las piezas que se abren entre \(v\) y \(u\) valdría 3,4 aristas, y bajar en uno el
+coeficiente 11 valdría 0,7. De las constantes del
+argumento que se midieron, el 5 es la que más pesa.
+
+*Descartado.* Una sola coloración para los dos grafos libres de la etapa terminal, con
+4.080 tipos y 16 raíces: con cortes sobre los cuatro estados, tres rondas dan 0,22 y sin
+ellos 0,20. Los cuadrados de esa coloración no se midieron por falta de memoria.
+Tampoco sirven los testigos de las piezas que se abren en rondas posteriores (−1,34 contra
+−1,33 en una ronda).
