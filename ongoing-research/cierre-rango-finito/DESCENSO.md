@@ -545,6 +545,7 @@ anterior, así que la prueba válida es usarlos en un orden que nunca se buscó:
 | Orden 48, (158,565;2,11,55), una ronda | −1,33 | −0,74 |
 | La misma, tres rondas | 0,20 | 0,63 |
 | Orden 45, (138,496;2,10,49), con un corte de testigos | 0,67 | 0,94 |
+| Orden 43, (126,452;2,9,45), con un corte de testigos | no medida | 0,06 |
 
 Son 1.350 vectores fijos para las cinco primeras etapas. Lo que cambia con el orden son los
 pesos. En el orden 51, que ya hereda los certificados del 52, la biblioteca casi no cambia
