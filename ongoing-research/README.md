@@ -1,10 +1,10 @@
-# Ongoing research · Bipartization from order 55
+# Ongoing research · Bipartization from order 54
 
 **Juan Pablo Traverso Gianini**
 
 For a finite simple graph $J$ on $n$ vertices let $e$ count edges, $r$ be the maximum number of edge-disjoint triangles, and $b$ the minimum number of edges whose deletion makes $J$ bipartite. The finite-range branch reports the sufficient bound
 $$
-n\ge55,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r.
+n\ge54,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r.
 $$
 
 The [published preprint](https://doi.org/10.5281/zenodo.25457087) proves this implication from order 1,153. The subsequent research uses results of [Hicks, version 1](https://hexagonmath.org/pdf/2612.03200v1), written proofs, and exact computation. Lemma 4 of the preprint gives a split-graph corollary. The [Palomar entry](https://delphi.science/r/palomar/PALOMAR-2026-12-04-000062) covers the earlier asymptotic theorem. The explicit bounds have no complete Lean proof.
@@ -44,6 +44,7 @@ Adding isolated vertices preserves $e,r,b$. Work at the largest order still sati
 | 74 | [Proof](WINDOW74.md) · [Exact comparisons](palette-transfer/orders73-75/README.md#continued-order-74-check) |
 | 73–69 | [Finite-range research branch](https://github.com/jtraverso/tuza-bipartization/blob/668df37de47b2bfd433785c1ea7880290e867ebb/ongoing-research/README.md) · [Order 73](https://github.com/jtraverso/tuza-bipartization/blob/668df37de47b2bfd433785c1ea7880290e867ebb/ongoing-research/WINDOW73.md) · [Order 69](https://github.com/jtraverso/tuza-bipartization/blob/668df37de47b2bfd433785c1ea7880290e867ebb/ongoing-research/WINDOW69.md) |
 | **68–60** | [Linked stages](https://github.com/jtraverso/tuza-bipartization/blob/668df37de47b2bfd433785c1ea7880290e867ebb/ongoing-research/linked-stages/LINKED-STAGES.md) · [Four-stage comparison](https://github.com/jtraverso/tuza-bipartization/blob/668df37de47b2bfd433785c1ea7880290e867ebb/ongoing-research/linked-stages/FOUR-STAGES.md) · [Replay at 60](https://github.com/jtraverso/tuza-bipartization/blob/668df37de47b2bfd433785c1ea7880290e867ebb/ongoing-research/linked-stages/order60-replay.txt) |
+| **54** | [Finite-range branch](https://github.com/jtraverso/tuza-bipartization/blob/0dc08163e5b387e3ebfa227e3742ab59dcb0ac41/ongoing-research/linked-stages/LINKED-STAGES.md) · [Replay](https://github.com/jtraverso/tuza-bipartization/blob/0dc08163e5b387e3ebfa227e3742ab59dcb0ac41/ongoing-research/linked-stages/order54-replay.txt). This is a separate argument from the leave-size results below. |
 | **55** | [Finite-range branch](https://github.com/jtraverso/tuza-bipartization/blob/b1556f8311d755bd4a0fbba67f6e0ad8610a16e7/ongoing-research/linked-stages/LINKED-STAGES.md) · [Replay](https://github.com/jtraverso/tuza-bipartization/blob/b1556f8311d755bd4a0fbba67f6e0ad8610a16e7/ongoing-research/linked-stages/order55-replay.txt). This is a separate argument from the leave-size results below. |
 | **57** | [Finite-range branch](https://github.com/jtraverso/tuza-bipartization/blob/7ec060ab7ed5815b8a09ca5f37b74949375efc00/ongoing-research/linked-stages/LINKED-STAGES.md) · [Replay](https://github.com/jtraverso/tuza-bipartization/blob/7ec060ab7ed5815b8a09ca5f37b74949375efc00/ongoing-research/linked-stages/verify_linked.py). This is a separate argument from the leave-size results below. |
 | **58** | [Finite-range branch](https://github.com/jtraverso/tuza-bipartization/blob/7cf5f4b8d544c0c64480db7227a57e7f0360e687/ongoing-research/linked-stages/LINKED-STAGES.md) · [Verifier at 58](https://github.com/jtraverso/tuza-bipartization/blob/7cf5f4b8d544c0c64480db7227a57e7f0360e687/ongoing-research/linked-stages/verify_linked.py). This is a separate result from the leave-size bounds below. |
@@ -79,7 +80,8 @@ The [comparison with Hicks](HICKS.md) explains how the intermediate orders enter
 - **A bound from pentagon contacts.** The [two-sided contact argument](PENTAGON-DEFICIT.md) gives a sufficient leave size of $\lfloor(n-2)^2/4\rfloor-d$ for $n\ge39$, where $d$ rises from three to nine. At 56 it covers $r\le25$ under the density hypothesis. Only [arithmetic in the order](check_pentagon_deficit.py) is needed for the new comparisons.
 - **Sixteen triangles from order 25.** Under the density hypothesis, the [shared deletion bound](SIXTEEN.md) gives $b\le 2r$ for $n\ge25$ and $e-3r\ge\lfloor n(n-1)/4\rfloor-31$. It covers all $r\le16$ in that range. See the [75 crossing cases](light16.txt), [852 degree-sum cases](pairs16.txt), and [checker](check_sixteen.py).
 - **Fifteen triangles at order 18.** [Reusing packings across neighborhoods](ORDER18-FIFTEEN.md) closes all four cases $e=92,93,94,95$ at $r=15$. See the [66 assertions](order18-fifteen.15), [32 replay records](order18-fifteen-replay.txt), and [checker](check_order18_fifteen.py). The [remaining list](order18-fifteen.txt) has **40 candidate pairs and 162 minimum-degree profiles**, starting at $(16,93)$.
-- **18–54** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. The order-77 proof and the capacity-ten lemma hold independently of H15.
+- **Seventeen triangles from order 30.** The [leave bound](SEVENTEEN.md) gives $b\le2r$ for $e-3r\ge\lfloor n(n-1)/4\rfloor-33$ under the density hypothesis, in particular for every $r\le17$ in this range. See [713 comparisons](pairs17.txt) and the [checker](check_seventeen.py).
+- **18–53** remain open in general. [Compensated induction](INDUCCION.md) and [block extensions](BLOQUES.md) give additional sufficient tests. The order-77 proof and the capacity-ten lemma hold independently of H15.
 
 [Integer witness bounds](INTEGER-MOVEMENT.md) keep whole counts of single, double, and triple pieces and preserve the monotonicity used at 86. The formula was compared with direct minimization in 990 parameter profiles.
 
