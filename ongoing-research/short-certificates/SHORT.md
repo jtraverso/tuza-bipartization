@@ -30,8 +30,16 @@ inside different blocks are edge-disjoint, so
 $$
  r\ \ge\ \sum_B\mathbb E\,\nu\bigl(J[\text{random }|B|\text{-subset}]\bigr).
 $$
-For $42\le n\le49$ the blocks are the lines of the affine plane of order 7 after
-deleting $49-n$ points of one line. They have at most seven points.
+The blocks come from one of three spaces, after deleting points:
+
+- the 49 points and 56 lines of the affine plane of order 7, with 7 points each;
+- 46 points with 45 blocks of 7 and 15 blocks of 4. The first 45 points and the
+  blocks of 7 form an elliptic semiplane, obtained by lifting the points and
+  planes of $PG(3,2)$ to $\mathbb Z_3$. Its uncovered pairs form 15 disjoint
+  triangles, and the last point joins them all;
+- the projective plane of order 5, with 31 points and lines of 6.
+
+The verifier lists the blocks and checks that they cover each pair once.
 
 **Cuts.** Choose five ordered roots inducing a given labelled graph, give them
 fixed signs, and give each other vertex a mean side in $\{-1,0,1\}$ that depends
@@ -71,7 +79,20 @@ profiles.
 
 ## Where it works
 
-The method is strongest at order 49, where every block has seven points. Each
-deleted point turns seven of those blocks into blocks of six, and the packing
-bound weakens. It also fails for the largest packing numbers of the window, where
-the linked stages remain necessary.
+The method is strongest at order 49, where every block has seven points. One
+more triangle in the packing bound is worth about seven more edges in a cut, so
+the design matters. At order 46 the blocks of 7 cover 91% of the pairs, and at
+order 45 they cover 95%. Deleting points of the affine plane would leave 69% and
+57%.
+
+It fails for the largest packing numbers of the window, where the linked stages
+remain necessary.
+
+## An independent check
+
+[certo/family.py](certo/family.py) turns one certificate into a linear program
+whose coefficients are polynomials in $(r,m)$. The command `certo parametric`
+proves with fixed multipliers, for every real $(r,m)$ in
+$[74,78]\times[596,600]$, that a counterexample of order 49 has total density at
+most 0. Those are 25 profiles at once. It uses exact weak duality and no solver,
+but it receives the rows built by the verifier.

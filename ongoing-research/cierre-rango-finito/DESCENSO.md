@@ -667,3 +667,37 @@ tienen bloques de más de 7, y los triángulos que quedan entre bloques no se
 cuentan. En una cuenta heurística, esos triángulos sumarían unos 27 en el
 orden 48. El adversario que impide probarlo es una regla de bloques que deja
 siempre las mismas aristas.
+
+### Resuelto con más precisión, el grafo solo sí cierra
+
+Los valores de la tabla anterior no habían convergido. Con un método de punto
+interior propio, cada ronda parte de la solución previa y las filas inactivas se
+retiran. Así el cálculo avanza en 20 segundos lo que antes no lograba en varios
+minutos, y supera \(r\) en gran parte de la ventana. Los multiplicadores se
+redondean a enteros y un verificador aparte los comprueba. El argumento está en
+[SHORT.md](../short-certificates/SHORT.md).
+
+En el orden 49, los 573 perfiles con \(r\le108\) que la cadena no había cerrado
+cayeron en menos de 100 segundos, con 62 certificados distintos. También cae casi
+todo el tramo \(109\le r\le156\), antes el más difícil. Con \(r\ge157\) empieza a
+fallar en los valores bajos de \(m\), y ahí siguen haciendo falta las etapas.
+
+**Qué cota conviene mejorar.** En el perfil (48; 135, 565), un triángulo más en
+la cota de empaquetamiento sube la holgura 0,87 y una arista más en los cortes,
+0,13. Con \(r=190\) en el orden 49 la relación se invierte: 0,35 contra 0,38.
+
+**Diseños mejores.** Quitar puntos del plano afín convierte bloques de 7 en
+bloques de 6 y explica buena parte de la pérdida bajo el orden 49. Un semiplano
+elíptico de 45 puntos tiene 45 bloques de 7, y con un punto más da un diseño de
+46 puntos. En (43; 115, 452) la holgura negativa pasó de \(-7,3\) a \(-3,4\).
+
+**Medido y sin ganancia clara.**
+
+- *Bloques elegidos según vértices raíz.* El límite ideal mejora la cota entre 1 %
+  y 5 %, sin contar que los diseños entre clases pequeñas no existen.
+- *Tipos de ocho vértices con seis raíces.* En (48; 135, 565) no superó al
+  programa de siete vértices en dos minutos. No convergió, así que no está
+  descartado.
+- *Corte gaussiano con entradas \(\pm\frac12\).* Todos los vértices tienen la misma
+  varianza y el valor se escribe con densidades exactas. Sobre el adversario de
+  (49; 180, 589) da 23 aristas de exceso y hacen falta 47.

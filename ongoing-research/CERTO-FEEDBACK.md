@@ -109,3 +109,27 @@ entera a trozos y no un polinomio. Harían falta variables enteras y tablas
   `pack` ya resolvía el problema, y `verify --help` menciona el `.zip`.
 - Se ensancharon los lados degenerados \([a,a]\) a \([a,a+1/1000]\). No hacía
   falta, porque `nonneg` acepta una caja con un lado de longitud cero.
+
+## Programas paramétricos con miles de datos
+
+`parametric` sirvió para comprobar por otra vía los certificados cortos de
+[SHORT.md](short-certificates/SHORT.md). El programa tiene 1.044 variables y
+unas 200 filas, con coeficientes polinomiales en \((r,m)\). certo demostró en
+unos 5 s de motor que el óptimo es 0 en toda una caja, lo que excluye 25 perfiles
+del orden 49 con los mismos multiplicadores
+([especificación](short-certificates/certo/family.py)).
+
+Es el mejor ajuste entre certo y este proyecto hasta ahora: el dual lo propone
+otra herramienta en coma flotante y certo decide. Dos mejoras ayudarían:
+
+- **Región poligonal en lugar de caja.** Los perfiles que comparte un certificado
+  no forman un rectángulo. Con una lista de vértices, un solo certificado cubriría
+  todos. El coeficiente reducido es afín en \((r,m)\), así que bastaría mirar los
+  vértices.
+- **Lectura de filas en bloque.** Construir 200.000 polinomios de grado uno desde
+  Python toma más tiempo que verificarlos. Una entrada con matrices \(A_0,A_r,A_m\)
+  lo evitaría.
+
+`farkas --nonlinear` no se usó aquí. Los productos de hipótesis que agrega son los
+de la especificación, y en este problema los cuadrados útiles son formas de
+hasta 72 variables que hay que elegir antes con valores propios.

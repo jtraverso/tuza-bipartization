@@ -63,14 +63,50 @@ def packing(mask):
     return 0
 
 
+# Each row lists a plane of PG(3,2) by its seven points, with an element of Z_3 on each incidence. Two planes meet in
+# three points, where the differences of the labels are 0, 1, 2. Lifting to 45 points gives lines meeting at most once.
+SEMIPLANE = """
+.0.0.0.0.0.0.0. 0..00..10..20.. ..02..21..10..0 000....2210.... .0..1.11.2..2.1
+0....1201....21 ..0.12.0..2.01. 0122100........ .0.2.1..0.2.1.2 0..12....22..00
+..01..0.00..22. 021........0212 .0..2.0.1.12.1. 0....21..0111.. ..0.00..12.1..2
+""".split()
+
+
+def spaces():
+    """Point sets with lines that cover each pair exactly once."""
+    affine = [frozenset(7*x+(a*x+b) % 7 for x in range(7)) for a in range(7) for b in range(7)]
+    affine += [frozenset(7*x+y for y in range(7)) for x in range(7)]
+    lifted = [frozenset(3*c+(int(v)+s) % 3 for c, v in enumerate(row) if v != ".") for row in SEMIPLANE for s in range(3)]
+    lifted += [frozenset((3*c, 3*c+1, 3*c+2, 45)) for c in range(15)]      # one more point on every missing triple
+    normals = [(1, a, b) for a in range(5) for b in range(5)]+[(0, 1, a) for a in range(5)]+[(0, 0, 1)]
+    plane = [frozenset(i for i, x in enumerate(normals) if sum(u*v for u, v in zip(x, y)) % 5 == 0) for y in normals]
+    return (49, affine), (46, lifted), (31, plane)
+
+
+# Rough worth of a pair inside a block of each size. It only guides the choice of the points to delete.
+WORTH = (0, 0, 0, 115, 118, 126, 138, 151)
+
+
+@lru_cache(None)
 def block_sizes(n):
-    """Blocks of the affine plane of order 7 after deleting 49-n points of one line. They cover each pair once."""
-    require(42 <= n <= 49, "no design for this order")
-    gone = 49-n
-    sizes = {7: 55-7*gone, 6: 7*gone}
-    sizes[7-gone] = sizes.get(7-gone, 0)+1
-    require(sum(count*k*(k-1) for k, count in sizes.items()) == n*(n-1), "pairs")
-    return sizes
+    """Number of blocks of each size of a family that covers every pair of n points once: one of the spaces above after
+    deleting points one at a time."""
+    best = None
+    for size, lines in spaces():
+        if size < n:
+            continue
+        points, value = set(range(size)), lambda some: sum(comb(len(x), 2)*WORTH[len(x)] for x in some)
+        while len(points) > n:
+            gone = max(sorted(points), key=lambda p: value([x-{p} for x in lines]))
+            points, lines = points-{gone}, [x-{gone} for x in lines]
+        if best is None or value(lines) > best[0]:
+            best = value(lines), points, lines
+    require(best is not None, "no design for this order")
+    _, points, lines = best
+    pairs = [frozenset(x) for line in lines for x in combinations(line, 2)]
+    require(len(points) == n and len(pairs) == len(set(pairs)) == comb(n, 2), "pairs")
+    require(set().union(*pairs) <= points and max(map(len, lines)) <= Q, "blocks")
+    return {k: sum(len(x) == k for x in lines) for k in range(3, Q+1) if any(len(x) == k for x in lines)}
 
 
 def packing_row(n):
