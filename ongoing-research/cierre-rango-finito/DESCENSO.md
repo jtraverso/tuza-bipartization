@@ -804,6 +804,33 @@ el primer certificado así cerró 82 perfiles; antes cada uno cerraba entre 0 y 
 programa tarda alrededor del doble. Esto solo cambia la búsqueda: la verificación con
 enteros es la misma.
 
+**Dónde aprieta el orden 47.** En \(m=541\) con \(r\) entre 140 y 147. Con el tiempo
+que tenía cada programa, la historia (3, 10, 46) de \(r=141\) quedaba en \(-0,11\). Con
+cinco rondas, sin vecinas, da \(-0,70;\ -0,38;\ -0,18;\ 0,01;\ 0,11\), y seguía subiendo.
+Parte de la falta era de cómputo, pero la holgura ya es casi nula.
+
+**Descomposiciones tripartitas.** El
+[teorema de Liu](https://github.com/thriller1982/fractional-tripartite-triangles) pide un
+grafo tripartito equilibrado en que cada vértice tenga el mismo número de vecinos en las
+otras dos partes, y al menos tres cuartos de cada una. La hipótesis \(m\ge541\) no da un
+subgrafo así: en (47; 141, 541) la densidad media es 0,63. Además la conclusión
+es fraccionaria. Como \(\nu^*\) puede llegar a \(2\nu\), un empaquetamiento fraccionario
+grande solo contradice a \(r\) si pasa de \(2r\). No excluye perfiles de este rango.
+
+**Abrir de una vez las piezas con dos testigos.** En `main` está demostrado que, desde
+el empaquetamiento máximo inicial, todas las piezas con dos testigos en un lado se
+pueden abrir a la vez, salvo una de cada par recíproco
+([teorema](https://github.com/jtraverso/tuza-bipartization/blob/fa739e5/ongoing-research/OPENING-TOGETHER.md)).
+Eso daría historias de un solo número \(a\), en vez de \((t,v,u)\). Se midió con las seis
+etapas y las densidades de siete vértices en (47; 141, 541), en coma flotante:
+
+| \(a\) | 35 | 50 | 70 | 90 |
+|---|---:|---:|---:|---:|
+| Holgura | −2,96 | −2,99 | −2,97 | −2,35 |
+
+No alcanza sola. Se pierde el grafo intermedio \(F_v\), que aporta unas 2,4 aristas de
+holgura por cada apertura. Queda por ver si sirve como etapa adicional de la cadena.
+
 ### Usar los órdenes ya demostrados
 
 El teorema vale en todos los órdenes desde 49, así que un contraejemplo \(J\) de
