@@ -792,6 +792,18 @@ con lados reservados en \(x\) y los mismos testigos, cada reemplazo gasta una ar
 distinta de \(x\) a un testigo, y hacen falta seis. Habría que probar que esa
 estrella no aparece en los intercambios que se usan. No se intentó.
 
+**Costo exacto en las historias vecinas.** Cada programa busca un certificado que
+sirva en una historia y en unas diez vecinas. El costo en las vecinas se calculaba a
+primer orden: cuando cambia la cota \(B=m-3r+k-2\) de cada etapa, los cortes por
+raíz cambian su valor en cada tipo de grafo de cinco vértices, y se usaba solo el
+promedio. El certificado parecía cubrir vecinas en las que faltaban entre 3 y 20
+aristas. Ahora el programa lleva, para cada tipo, el valor \(a_j\) y su pendiente
+\(\sigma_j\), y en cada vecina usa el mínimo exacto de \(a_j-\Delta B\,\sigma_j\). Lo
+que promete coincide con lo que da casi siempre a menos de 0,3 aristas. En el orden 47,
+el primer certificado así cerró 82 perfiles; antes cada uno cerraba entre 0 y 25. El
+programa tarda alrededor del doble. Esto solo cambia la búsqueda: la verificación con
+enteros es la misma.
+
 ### Usar los órdenes ya demostrados
 
 El teorema vale en todos los órdenes desde 49, así que un contraejemplo \(J\) de
