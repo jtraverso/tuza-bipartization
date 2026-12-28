@@ -399,7 +399,7 @@ class Certificate:
         ks = [g.stage(stage)[1] if stage < 5 else g.t for stage in self.stages]
         code = np.zeros(len(g.u), np.int64)
         for k in ks:
-            code = code*n*n+k
+            code = code*(int(k.max())+1)+k      # below 2^63, because every k is at most 2r
         _, first, where = np.unique(code, return_index=True, return_inverse=True)
         low = np.array([self.low(tuple(int(g.m-3*g.r+k[i]-2) for k in ks)) for i in first], np.int64)[where]
         for k in ks:
