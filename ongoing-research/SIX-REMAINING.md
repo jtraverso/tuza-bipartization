@@ -56,12 +56,26 @@ In either adjacent-pair case place their contact pairs as before. At most two mi
 
 ## 4. Four monochromatic triples cannot fit
 
-Use a minimum cut of $F$ of internal cost $c\le7$. If $u$ of the remaining triples are monochromatic, restoring the bases and the six triangles gives $b(J)\le c+r+2u$. Failure would require $u\ge4$. Each monochromatic triple in a part of size $a$ sees at least $a-4$ distinct vertices of that part in $H$ by Section 1. There cannot be one on each side, since $n-8>7$.
+We prove a stronger cut lemma here. Assume only $d_1\ge3$ and that each of the six remaining triples has degree sum at least $n-4$. Each has at most two missed outsiders. Indeed the common-witness exception would need a center of degree at most six by the four-vertex bound, forcing all three degrees to be at most four by the swap, whereas $n-4\ge15$. For an unopened partner with apex $x$, each of the four base endpoints has degree at least $d(x)+2$ by the repacking in the [equality proof](SINGLE-RESERVES.md#1-equality-supplies-an-opening). The partner sum is at most $n+3-2(3+2)=n-7$. Thus we have at most one extra contact.
 
-Write $A$ for the side containing four such triples, $a=|A|$, $b'=n-a$. We have $6\le a\le11$, since their twelve distinct pairs need at least six vertices and $a-4\le7$. If the internal edges in $F[A]$ have matching number at most one they form a star by triangle-freeness. Every one of the four triples must contain its center, since otherwise it sees at most one vertex in $A$. But their union then has nine vertices. None of its eight noncentral points can be a leaf of the star, since the triples are independent in $F$. Hence each such triple sees at most $a-9$ vertices in $A$, impossible.
+Use a minimum cut of $F$ of internal cost $c\le7$. If $u$ of the remaining triples are monochromatic, restoring the bases and the six triangles gives $b(J)\le c+r+2u$. Failure would require $u\ge4$. Each monochromatic triple in a part of size $a$ sees at least $a-5$ distinct vertices of that part in $H$. There cannot be one on each side, since $n-10>7$.
+
+Write $A$ for the side containing four such triples, $a=|A|$, $b'=n-a$. We have $6\le a\le12$, since their twelve distinct pairs need at least six vertices and $a-5\le7$. At $a=6$ a single internal edge in $A$ already requires $n-6$ missing cross pairs by triangle-freeness, exceeding the available $6(n-6)-T+18$ for all $n\ge19$. Thus $a\ge7$. If the internal edges in $F[A]$ have matching number at most one they form a star by triangle-freeness. Every one of the four triples must contain its center, since otherwise it sees at most one vertex in $A$. But their union then has nine vertices. None of its eight noncentral points can be a leaf of the star, since the triples are independent in $F$. Hence each such triple sees at most $a-9$ vertices in $A$, impossible.
 
 Take two disjoint internal edges in $A$. Each costs at least $b'$ missing cross pairs because its endpoints have disjoint cross neighborhoods. The budget remaining outside the four endpoints is at most
 $$
  ab'-f+c-2b'\le (a-2)(n-a)-T+18\le Q_2-T+18\le5.
 $$
-For $6\le a\le8$ the same expression is negative, since $6(n-8)-T+18<0$ from order 19. Thus $a\ge9$. Every vertex has crossing degree at least three by local optimality and minimum degree at least five. Consequently each vertex incident with an internal edge of $A$ misses at least three opposite neighbors. There can be at most one further such vertex beyond the four endpoints. But then any triple in $A$ with internal contacts sees at most four vertices in $A$, less than $a-4$. This contradiction proves the theorem. $\square$
+For $6\le a\le8$ the same expression is negative, since $6(n-8)-T+18<0$ from order 19. Thus $a\ge9$. Every vertex has crossing degree at least two by local optimality and minimum degree at least three. Consequently each vertex incident with an internal edge of $A$ misses at least two opposite neighbors. At $a=9$ the budget outside the four endpoints is at most $7(n-9)-T+18\le3$. At $a\ge10$ it is at most five. The number of nonisolated vertices of $F[A]$ is therefore at most five or six, respectively, in either case at most $a-4$.
+
+A triple seeing $a-5$ distinct neighbors would need exactly one nonisolated point of its own, adjacent to all other nonisolated points. By triangle-freeness this gives a star, contradicting the two disjoint edges. This proves the cut lemma, and completes the theorem since Section 2 gives the stronger degree sum $n-3$ when $t=6$. $\square$
+
+## 5. A second degree criterion
+
+Still assume $n\ge19$, $r\ge14$, $e(J)-r>T$, and $h>2n-7$. The following three conditions also suffice:
+$
+ d_1\ge3,\qquad d_1+d_5+d_6\ge n-2,\qquad d_1+d_2+d_5\ge n-4.
+$
+Each remaining triple uses two of the four lowest vertices, so there are at most six. If there are exactly six, each uses exactly two of the four, since the six pairs are exhausted. Each therefore has degree sum at least $n-4$, and Section 4 applies.
+
+At order 19 this includes, for example, the pattern $d_1=4$, $d_2\ge5$, $d_5\ge6$, $d_6\ge7$ for both edge counts.
