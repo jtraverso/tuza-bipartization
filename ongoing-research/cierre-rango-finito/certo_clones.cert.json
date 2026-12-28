@@ -1,0 +1,695 @@
+{
+  "schema": 5,
+  "kind": "farkas",
+  "solver_free": true,
+  "note_key": "cert.note.farkas",
+  "note_args": {},
+  "note": "Non-negative rational multipliers whose combination cancels every monomial and closes the system. Verified by multiplying and adding in Fraction: no solver, no search. This is what linarith emits; with nonlinear=true the extra rows are products and squares of the hypotheses, which is what nlinarith adds.",
+  "provenance": {
+    "certo_version": "0.40.0",
+    "created": "2026-12-28T07:55:48+00:00",
+    "spec_path": "certo_clones.py",
+    "spec_sha256": "3eb8cc09e7bc817c5caf80948720ef507b6641dadcc62920413350b2b3b9f39b"
+  },
+  "payload": {
+    "rows": [
+      {
+        "name": "order",
+        "poly": {
+          "n": "-1",
+          "1": "18"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "clones",
+        "poly": {
+          "k": "-1",
+          "1": "2"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "window",
+        "poly": {
+          "m": "-4",
+          "n n": "1",
+          "n": "-1",
+          "1": "2"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "window_k2",
+        "poly": {
+          "k k m": "-4",
+          "k k n n": "1",
+          "k k n": "-1",
+          "k k": "2"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "order_clones_k",
+        "poly": {
+          "k k n": "-1",
+          "k n": "2",
+          "k k": "18",
+          "k": "-36"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "__goal__",
+        "poly": {
+          "k k m": "4",
+          "k k n": "2",
+          "k n": "-1",
+          "k k": "-2",
+          "1": "2",
+          "k k n n": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "order*clones",
+        "poly": {
+          "k n": "-1",
+          "n": "2",
+          "k": "18",
+          "1": "-36"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "order*window",
+        "poly": {
+          "m n": "-4",
+          "n n n": "1",
+          "n n": "-19",
+          "n": "20",
+          "m": "72",
+          "1": "-36"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "order*window_k2",
+        "poly": {
+          "k k m n": "-4",
+          "k k n n n": "1",
+          "k k n n": "-19",
+          "k k n": "20",
+          "k k m": "72",
+          "k k": "-36"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "order*order_clones_k",
+        "poly": {
+          "k k n n": "-1",
+          "k n n": "2",
+          "k k n": "36",
+          "k n": "-72",
+          "k k": "-324",
+          "k": "648"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "order*__goal__",
+        "poly": {
+          "k k m n": "4",
+          "k k n n": "20",
+          "k n n": "-1",
+          "k k n": "-38",
+          "n": "2",
+          "k k n n n": "-1",
+          "k k m": "-72",
+          "k n": "18",
+          "k k": "36",
+          "1": "-36"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "clones*window",
+        "poly": {
+          "k m": "-4",
+          "k n n": "1",
+          "k n": "-1",
+          "k": "2",
+          "m": "8",
+          "n n": "-2",
+          "n": "2",
+          "1": "-4"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "clones*window_k2",
+        "poly": {
+          "k k k m": "-4",
+          "k k k n n": "1",
+          "k k k n": "-1",
+          "k k k": "2",
+          "k k m": "8",
+          "k k n n": "-2",
+          "k k n": "2",
+          "k k": "-4"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "clones*order_clones_k",
+        "poly": {
+          "k k k n": "-1",
+          "k k n": "4",
+          "k k k": "18",
+          "k k": "-72",
+          "k n": "-4",
+          "k": "72"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "clones*__goal__",
+        "poly": {
+          "k k k m": "4",
+          "k k k n": "2",
+          "k k n": "-5",
+          "k k k": "-2",
+          "k": "2",
+          "k k k n n": "-1",
+          "k k m": "-8",
+          "k n": "2",
+          "k k": "4",
+          "1": "-4",
+          "k k n n": "2"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "window*window_k2",
+        "poly": {
+          "k k m m": "-16",
+          "k k m n n": "8",
+          "k k m n": "-8",
+          "k k m": "16",
+          "k k n n n n": "-1",
+          "k k n n n": "2",
+          "k k n n": "-5",
+          "k k n": "4",
+          "k k": "-4"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "window*order_clones_k",
+        "poly": {
+          "k k m n": "-4",
+          "k m n": "8",
+          "k k m": "72",
+          "k m": "-144",
+          "k k n n n": "1",
+          "k n n n": "-2",
+          "k k n n": "-19",
+          "k n n": "38",
+          "k k n": "20",
+          "k n": "-40",
+          "k k": "-36",
+          "k": "72"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "window*__goal__",
+        "poly": {
+          "k k m m": "16",
+          "k k m n": "12",
+          "k m n": "-4",
+          "k k m": "-16",
+          "m": "8",
+          "k k m n n": "-8",
+          "k k n n n": "-3",
+          "k n n n": "1",
+          "k k n n": "6",
+          "n n": "-2",
+          "k k n n n n": "1",
+          "k n n": "-1",
+          "k k n": "-6",
+          "n": "2",
+          "k n": "2",
+          "k k": "4",
+          "1": "-4"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "window_k2*order_clones_k",
+        "poly": {
+          "k k k k m n": "-4",
+          "k k k m n": "8",
+          "k k k k m": "72",
+          "k k k m": "-144",
+          "k k k k n n n": "1",
+          "k k k n n n": "-2",
+          "k k k k n n": "-19",
+          "k k k n n": "38",
+          "k k k k n": "20",
+          "k k k n": "-40",
+          "k k k k": "-36",
+          "k k k": "72"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "window_k2*__goal__",
+        "poly": {
+          "k k k k m m": "16",
+          "k k k k m n": "12",
+          "k k k m n": "-4",
+          "k k k k m": "-16",
+          "k k m": "8",
+          "k k k k m n n": "-8",
+          "k k k k n n n": "-3",
+          "k k k n n n": "1",
+          "k k k k n n": "6",
+          "k k n n": "-2",
+          "k k k k n n n n": "1",
+          "k k k n n": "-1",
+          "k k k k n": "-6",
+          "k k n": "2",
+          "k k k n": "2",
+          "k k k k": "4",
+          "k k": "-4"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "order_clones_k*__goal__",
+        "poly": {
+          "k k k k m n": "4",
+          "k k k k n n": "20",
+          "k k k n n": "-41",
+          "k k k k n": "-38",
+          "k k n": "-34",
+          "k k k k n n n": "-1",
+          "k k k m n": "-8",
+          "k k n n": "2",
+          "k k k n": "94",
+          "k n": "-4",
+          "k k k n n n": "2",
+          "k k k k m": "-72",
+          "k k k k": "36",
+          "k k": "-36",
+          "k k k m": "144",
+          "k k k": "-72",
+          "k": "72"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "order^2",
+        "poly": {
+          "n n": "-1",
+          "n": "36",
+          "1": "-324"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "clones^2",
+        "poly": {
+          "k k": "-1",
+          "k": "4",
+          "1": "-4"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "window^2",
+        "poly": {
+          "m m": "-16",
+          "m n n": "8",
+          "m n": "-8",
+          "m": "16",
+          "n n n n": "-1",
+          "n n n": "2",
+          "n n": "-5",
+          "n": "4",
+          "1": "-4"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "window_k2^2",
+        "poly": {
+          "k k k k m m": "-16",
+          "k k k k m n n": "8",
+          "k k k k m n": "-8",
+          "k k k k m": "16",
+          "k k k k n n n n": "-1",
+          "k k k k n n n": "2",
+          "k k k k n n": "-5",
+          "k k k k n": "4",
+          "k k k k": "-4"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "order_clones_k^2",
+        "poly": {
+          "k k k k n n": "-1",
+          "k k k n n": "4",
+          "k k k k n": "36",
+          "k k k n": "-144",
+          "k k n n": "-4",
+          "k k n": "144",
+          "k k k k": "-324",
+          "k k k": "1296",
+          "k k": "-1296"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "__goal__^2",
+        "poly": {
+          "k k k k m m": "-16",
+          "k k k k m n": "-16",
+          "k k k m n": "8",
+          "k k k k m": "16",
+          "k k m": "-16",
+          "k k k k m n n": "8",
+          "k k k k n n": "-8",
+          "k k k n n": "4",
+          "k k k k n": "8",
+          "k k n": "-8",
+          "k k k k n n n": "4",
+          "k k n n": "3",
+          "k k k n": "-4",
+          "k n": "4",
+          "k k k n n n": "-2",
+          "k k k k": "-4",
+          "k k": "8",
+          "1": "-4",
+          "k k k k n n n n": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_k",
+        "poly": {
+          "k k": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_m",
+        "poly": {
+          "m m": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_n",
+        "poly": {
+          "n n": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_k_m",
+        "poly": {
+          "k k": "-1",
+          "k m": "2",
+          "m m": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_k_n",
+        "poly": {
+          "k k": "-1",
+          "k n": "2",
+          "n n": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_m_n",
+        "poly": {
+          "m m": "-1",
+          "m n": "2",
+          "n n": "-1"
+        },
+        "rel": "<="
+      }
+    ],
+    "multipliers": [
+      "1/19",
+      "27/19",
+      "0",
+      "1/38",
+      "1/38",
+      "1/38",
+      "1/38",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "9/19",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "constant": "1",
+    "strict": false,
+    "nonlinear": true,
+    "base_rows": 6,
+    "sorts": {
+      "k": "Real",
+      "m": "Real",
+      "n": "Real"
+    },
+    "vacuous": false,
+    "derived": {
+      "order*clones": {
+        "kind": "product",
+        "of": [
+          "order",
+          "clones"
+        ]
+      },
+      "order*window": {
+        "kind": "product",
+        "of": [
+          "order",
+          "window"
+        ]
+      },
+      "order*window_k2": {
+        "kind": "product",
+        "of": [
+          "order",
+          "window_k2"
+        ]
+      },
+      "order*order_clones_k": {
+        "kind": "product",
+        "of": [
+          "order",
+          "order_clones_k"
+        ]
+      },
+      "order*__goal__": {
+        "kind": "product",
+        "of": [
+          "order",
+          "__goal__"
+        ]
+      },
+      "clones*window": {
+        "kind": "product",
+        "of": [
+          "clones",
+          "window"
+        ]
+      },
+      "clones*window_k2": {
+        "kind": "product",
+        "of": [
+          "clones",
+          "window_k2"
+        ]
+      },
+      "clones*order_clones_k": {
+        "kind": "product",
+        "of": [
+          "clones",
+          "order_clones_k"
+        ]
+      },
+      "clones*__goal__": {
+        "kind": "product",
+        "of": [
+          "clones",
+          "__goal__"
+        ]
+      },
+      "window*window_k2": {
+        "kind": "product",
+        "of": [
+          "window",
+          "window_k2"
+        ]
+      },
+      "window*order_clones_k": {
+        "kind": "product",
+        "of": [
+          "window",
+          "order_clones_k"
+        ]
+      },
+      "window*__goal__": {
+        "kind": "product",
+        "of": [
+          "window",
+          "__goal__"
+        ]
+      },
+      "window_k2*order_clones_k": {
+        "kind": "product",
+        "of": [
+          "window_k2",
+          "order_clones_k"
+        ]
+      },
+      "window_k2*__goal__": {
+        "kind": "product",
+        "of": [
+          "window_k2",
+          "__goal__"
+        ]
+      },
+      "order_clones_k*__goal__": {
+        "kind": "product",
+        "of": [
+          "order_clones_k",
+          "__goal__"
+        ]
+      },
+      "order^2": {
+        "kind": "square",
+        "of": {
+          "n": "-1",
+          "1": "18"
+        }
+      },
+      "clones^2": {
+        "kind": "square",
+        "of": {
+          "k": "-1",
+          "1": "2"
+        }
+      },
+      "window^2": {
+        "kind": "square",
+        "of": {
+          "m": "-4",
+          "n n": "1",
+          "n": "-1",
+          "1": "2"
+        }
+      },
+      "window_k2^2": {
+        "kind": "square",
+        "of": {
+          "k k m": "-4",
+          "k k n n": "1",
+          "k k n": "-1",
+          "k k": "2"
+        }
+      },
+      "order_clones_k^2": {
+        "kind": "square",
+        "of": {
+          "k k n": "-1",
+          "k n": "2",
+          "k k": "18",
+          "k": "-36"
+        }
+      },
+      "__goal__^2": {
+        "kind": "square",
+        "of": {
+          "k k m": "4",
+          "k k n": "2",
+          "k n": "-1",
+          "k k": "-2",
+          "1": "2",
+          "k k n n": "-1"
+        }
+      },
+      "sq_k": {
+        "kind": "square",
+        "of": {
+          "k": "1"
+        }
+      },
+      "sq_m": {
+        "kind": "square",
+        "of": {
+          "m": "1"
+        }
+      },
+      "sq_n": {
+        "kind": "square",
+        "of": {
+          "n": "1"
+        }
+      },
+      "sq_k_m": {
+        "kind": "square",
+        "of": {
+          "k": "1",
+          "m": "-1"
+        }
+      },
+      "sq_k_n": {
+        "kind": "square",
+        "of": {
+          "k": "1",
+          "n": "-1"
+        }
+      },
+      "sq_m_n": {
+        "kind": "square",
+        "of": {
+          "m": "1",
+          "n": "-1"
+        }
+      }
+    },
+    "spec_path": "certo_clones.py"
+  }
+}

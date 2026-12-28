@@ -776,9 +776,24 @@ conserve \(b>2\nu\). De ahí salen dos condiciones.
   \(m\ge n^2/4-n/8+1/2\), el teorema en el orden \(2n\) obliga a que
   \(\nu(J[2])\ge4r+2\). En particular \(\nu^*(J)\ge r+1/2\): el empaquetamiento
   fraccionario tiene que ser mejor que el entero.
+- *Clones unidos.* La condición anterior pide \(m\) un poco mayor que el mínimo. Si
+  los \(k\) clones de cada vértice se unen entre sí, vale en toda la ventana. Sea
+  \(J_k\) ese grafo, con \(18\le n\le48\) y \(kn\ge49\). Al elegir un clon al azar de
+  cada vértice, un corte de \(J_k\) da uno de \(J\), así que \(b(J_k)\ge k^2(2r+1)\). Si
+  fuera \(\nu(J_k)\le k^2r+(k^2-1)/2\), la hipótesis de densidad valdría en el orden
+  \(kn\) y el teorema daría \(b(J_k)\le k^2(2r+1)-1\). Por lo tanto
+  \(\nu(J_k)\ge k^2r+k^2/2\). La desigualdad de densidad, para todo \(n\ge18\) y todo
+  \(k\ge2\), la demuestra certo con `farkas --nonlinear`
+  ([especificación](certo_clones.py), [certificado](certo_clones.cert.json)).
 
 Ninguna cierra perfiles por ahora. La primera solo aprieta cuando \(m\) está cerca
 del tope de la ventana o \(r\) es muy chico, y los perfiles difíciles tienen el \(m\)
 más bajo. Para (49; 160, 589), donde haría falta el orden 50, da \(\alpha\le23\), y eso
-exige solo unos 5 triángulos por vértice. La segunda acota \(\nu^*\) por abajo, y
+exige solo unos 5 triángulos por vértice. Las otras acotan empaquetamientos por abajo, y
 el programa necesita cotas de \(r\) por abajo.
+
+Tampoco sirve agregar un vértice unido a todos los demás. La hipótesis se cumple en
+el orden \(n+1\), porque se ganan \(n\) aristas y a lo más \(n/2\) triángulos. Pero el
+teorema solo da que los triángulos ganados superan la mitad del lado menor de algún
+corte. Basta un emparejamiento de unas \(n/4\) aristas en el sobrante, así que no se ve
+una contradicción por ese lado.

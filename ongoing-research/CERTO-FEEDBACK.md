@@ -130,6 +130,21 @@ otra herramienta en coma flotante y certo decide. Dos mejoras ayudarían:
   Python toma más tiempo que verificarlos. Una entrada con matrices \(A_0,A_r,A_m\)
   lo evitaría.
 
-`farkas --nonlinear` no se usó aquí. Los productos de hipótesis que agrega son los
-de la especificación, y en este problema los cuadrados útiles son formas de
-hasta 72 variables que hay que elegir antes con valores propios.
+En los certificados de esta sección no se usó `farkas --nonlinear`. Los productos de
+hipótesis que agrega son los de la especificación, y aquí los cuadrados útiles son
+formas de hasta 72 variables que hay que elegir antes con valores propios.
+
+## `farkas --nonlinear` con tres variables
+
+Sí sirvió para una desigualdad de grado cuatro en \((n,k,m)\), válida para todo
+\(n\ge18\) y \(k\ge2\) ([especificación](cierre-rango-finito/certo_clones.py)). Con las
+tres hipótesis naturales respondió `INCONCLUSIVE`. Al agregar a mano dos productos de
+ellas por \(k\) y \(k^2\) encontró el certificado en 0,6 s.
+
+- **Lo útil.** Entrega los multiplicadores racionales y la línea de Lean,
+  `nlinarith [order, clones, ...]`.
+- **Lo que faltó.** Las conclusiones de grado cuatro necesitan productos de tres
+  hipótesis. Un argumento como `--degree 3`, o una sugerencia de qué monomios de la
+  conclusión no aparecen en ningún producto, habría evitado buscarlos a mano.
+- **El mensaje.** Dice «no degree-2 certificate exists» y después «the solver gave
+  up». Lo primero afirma más que lo segundo.
