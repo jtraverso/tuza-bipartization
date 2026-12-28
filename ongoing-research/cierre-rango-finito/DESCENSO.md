@@ -782,6 +782,16 @@ programa actual da 0,83 aristas.
 - *Testigos de los lados reservados.* Cada uno tiene en \(F_u\) al menos 4 vecinos
   libres comunes, y al menos 7 si se abrió en la segunda ronda. Da 0,86.
 
+**Bajar los umbrales.** Los factores 5 y 11 vienen de los umbrales 6 y 12: un
+triángulo que no se abrió en una ronda tiene a lo más un testigo menos que el
+umbral. Cambiar el 6 por un 5 subiría la holgura unas 0,6 aristas. El obstáculo está
+en las [solicitudes](../DESCENSO128.md#1-requests). Antes de la última ronda se
+usa que seis aristas cualesquiera se pueden liberar a la vez. Con umbral 5 eso
+falla en general: si las seis salen de un vértice \(x\) y pertenecen a seis triángulos
+con lados reservados en \(x\) y los mismos testigos, cada reemplazo gasta una arista
+distinta de \(x\) a un testigo, y hacen falta seis. Habría que probar que esa
+estrella no aparece en los intercambios que se usan. No se intentó.
+
 ### Usar los órdenes ya demostrados
 
 El teorema vale en todos los órdenes desde 49, así que un contraejemplo \(J\) de
