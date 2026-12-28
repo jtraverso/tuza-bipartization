@@ -748,6 +748,19 @@ El perfil (153, 589) cayó con tres.
 vértices. En el orden 48, los primeros certificados unidos con \(m=565\) tienen
 entre 11 y 13 aristas de holgura.
 
+**Un certificado para muchos perfiles.** El programa maximizaba la holgura en una
+historia y en nueve vecinas muy cercanas, cortada en 8 aristas. Sin ese corte, un
+mismo certificado de (48; 89, 565) da más de 36 aristas en las diez. Ahora se
+maximiza la suma de las holguras, cada una cortada en 6, sobre 24 historias que
+siguen abiertas en perfiles separados hasta 30 en \(r\) y 12 en \(m\). Los tres
+primeros certificados bajaron el orden 48 de 374 a 174 perfiles abiertos.
+
+Cada proceso guarda las historias abiertas de todos los perfiles y prueba en todas
+cada certificado nuevo. Dos rondas de cortes por certificado rinden más que una.
+
+**Dónde aprieta el orden 48.** En \(m=565\) con \(r\) entre 135 y 160, e historias
+como (2, 12, 50), la holgura queda entre 0,5 y 2 aristas.
+
 ### Usar los órdenes ya demostrados
 
 El teorema vale en todos los órdenes desde 49, así que un contraejemplo \(J\) de
