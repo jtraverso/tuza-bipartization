@@ -742,3 +742,30 @@ historia equivalente. El límite de la cadena está cerca del orden 44.
 certificado también sirve para las vecinas. En el orden 49, el perfil (151, 589)
 tenía 116 historias abiertas después de una hora y cayó con un solo certificado.
 El perfil (153, 589) cayó con tres.
+
+**El orden 49 completo.** De los 2.996 perfiles, 1.556 caen con el grafo solo y
+1.440 con 258 certificados de la cadena, 39 de ellos con las densidades de siete
+vértices. En el orden 48, los primeros certificados unidos con \(m=565\) tienen
+entre 11 y 13 aristas de holgura.
+
+### Usar los órdenes ya demostrados
+
+El teorema vale en todos los órdenes desde 49, así que un contraejemplo \(J\) de
+orden menor no puede extenderse a un grafo grande que cumpla la hipótesis y
+conserve \(b>2\nu\). De ahí salen dos condiciones.
+
+- *Conjuntos independientes.* Sea \(n=48\), y agréguese un vértice unido a un
+  conjunto independiente \(S\). No se crean triángulos, así que \(\nu\) no cambia, \(b\) no
+  baja y \(m\) sube en \(|S|\). Por lo tanto \(\alpha(J)\le\lfloor n(n+1)/4\rfloor-m\). Lo
+  mismo vale en cada \(n\) cuando ya está demostrado el orden \(n+1\).
+- *Copias dobles.* Sea \(J[2]\) el grafo con cada vértice duplicado, con
+  \(25\le n\le48\). Entonces \(b(J[2])=4b\) y \(\nu(J[2])\ge4r\). Si \(b\ge2r+1\) y
+  \(m\ge n^2/4-n/8+1/2\), el teorema en el orden \(2n\) obliga a que
+  \(\nu(J[2])\ge4r+2\). En particular \(\nu^*(J)\ge r+1/2\): el empaquetamiento
+  fraccionario tiene que ser mejor que el entero.
+
+Ninguna cierra perfiles por ahora. La primera solo aprieta cuando \(m\) está cerca
+del tope de la ventana o \(r\) es muy chico, y los perfiles difíciles tienen el \(m\)
+más bajo. Para (49; 160, 589), donde haría falta el orden 50, da \(\alpha\le23\), y eso
+exige solo unos 5 triángulos por vértice. La segunda acota \(\nu^*\) por abajo, y
+el programa necesita cotas de \(r\) por abajo.
