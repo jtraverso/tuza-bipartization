@@ -1,0 +1,314 @@
+'use strict'
+const fs=require('node:fs'), path=require('node:path')
+const root=path.resolve(process.argv[2])
+const hash=require('node:crypto').createHash('sha256')
+function read(file,dir=root){
+  const text=fs.readFileSync(path.join(dir,file),'utf8').replace(/\r\n/g,'\n')
+  hash.update(file+'\n'+text)
+  return text
+}
+function rows(file,dir){return read(file,dir).trim().split(/\r?\n/).map(l=>l.split(/\s+/).map(Number))}
+const prof=rows('orden17/prof11.txt')
+const facts=[]
+const pattern=/for\(int b=(\d+);b<=105;b\+\+\)need\[N\]\[d\]\[(\d+)\]\[b\]=(\d+);/g
+for(let [,b,e,s] of read('reserve13.c').matchAll(pattern))facts.push([13,+e,s-1,-1,b-1])
+if(facts.length!==152)throw Error('Boundary at 13')
+for(let n=13;n<=16;n++)for(let [e,s,b,d] of rows('orden17/facts/p17.'+n))facts.push([n,e,s,d,b])
+for(let f of ['o18.15','order18-fifteen.15','order18-core.14','order18-57.15','order18-60.15','order18-later.14','order18-proposed.15']){
+  for(let [e,s,b,d] of rows(f,__dirname)){
+    if(d===5&&((e===50&&f==='order18-later.14')||(e===51&&f==='order18-core.14')))continue
+    facts.push([+f.slice(-2),e,s,d,b])
+  }
+}
+if(facts.length!==1160||prof.length!==945) throw Error('Unexpected input sizes')
+const digest=hash.digest('hex')
+// Integer bounds on degrees, matching sizes and a single common child.
+// No graph generation. All masks use at most 22 bits.
+function run(input, orders, depth=17) {
+  const C = n => n*(n-1)/2, T = n => C(n)>>1
+  const U = (k,m) => Math.min(C(k), Math.max(C(2*m+1), C(m)+m*(k-m)))
+  const min = mask => 31-Math.clz32(mask&-mask), max = mask => 31-Math.clz32(mask)
+  const all = n => (1<<n)-1
+  const base = [], facts = new Map(), cache = new Map(), shapes = new Map()
+  for(let e=0;e<=55;e++) base[e]=Array(19).fill(-1)
+  for(let [e,r,b] of input.prof)for(let s=r;s<=18;s++)base[e][s]=Math.max(base[e][s],b)
+  const index = (n,e,s,d) => ((n*256+e)*80+s)*24+d+1
+  for (const [n,e,s,d,b] of input.facts) for(let r=0;r<=s;r++) {
+    let id = index(n,e,r,d)
+    facts.set(id, Math.min(b, facts.get(id)??999))
+  }
+
+  // Tutte--Berge. Merge the even components into one odd component.
+  function barriers(k,m,h) {
+    let id = (k*12+m)*24+h
+    if (shapes.has(id)) return shapes.get(id)
+    let out=[]
+    for (let a=0; a<=m; a++) {
+      function add(parts) {
+        let costs=[]
+        for (let p of parts) for(let t=0;t<p;t++) costs.push(t)
+        costs.sort((x,y)=>x-y)
+        while(costs.length<k) costs.push(costs.length)
+        let z=0
+        out.push(costs.map(x=>z+=x))
+      }
+      // Generate the parts in increasing order.
+      function visit(left,count,first,parts) {
+        if (!count) return left ? undefined : add(parts)
+        for(let j=first; j*count<=left; j+=2)
+          if(j+a-1>=h) visit(left-j,count-1,j,[...parts,j])
+      }
+      visit(k-a,k-2*m+a,1,[])
+    }
+    shapes.set(id,out)
+    return out
+  }
+
+  // Any t vertices in a graph with maximum cut K must span at least this many edges.
+  function need(n,e,d,K,t) {
+    let R=n-t, b=Math.max(0, Math.ceil((t*d-K)/2),e-K-C(R))
+    for(let j=1;2*j<R;j++) {
+      let x=(R-j)*(R-1-2*j), y=2*j*(R-j), h=K*R*(R-1)
+      b=Math.max(b,Math.ceil((x*t*d+y*e-h)/(2*x+y)),
+                  Math.ceil((y*e-h)/y))
+    }
+    return b
+  }
+
+  function solve(n,e,s,B,d) {
+    if(e<0||s<0||2*e<n*d||e>C(n)||d>=n) return 0
+    s=Math.min(s,Math.floor(e/3))
+    if (B<0) B=-1
+    if (B>=Math.floor(e*(C(n)-Math.floor(n*n/4))/C(n))) return 0
+    if (e-s>T(n) && B>=2*s && (n<=18||e-3*s>=T(n)-(n==21?27:23))) return 0
+    if (n===11) return base[e][s]<=B ? 0 : all(n)&~all(d)
+    if (n>=16) {
+      let diff=e-3*s-(((n-1)**2)>>2)
+      if(diff>=1 && B>=s+ +(diff===1)) return 0
+    }
+    if (e>Math.floor(n*n/4)+2*s) return 0
+    let key=index(n,e,s,d)
+    if ((facts.get(key)??999)<=B || (facts.get(key-d-1)??999)<=B) return 0
+    let id=key*128+B+1
+    if(cache.has(id)) return cache.get(id)
+    let K=e-B-1, req=[0], candidates=0, edges=0, triangles=0, options=[]
+    for(let k=d; k<n; k++) {
+      let h=Math.max(0,k+d-n), g=Math.min(k>>1,h)
+      for(let t=req.length;t<=k;t++) req[t]=need(n,e,d,K,t)
+      while(g<(k>>1) && !barriers(k,g,h).some(z=>z.every((x,i)=>x>=req[i+1]))) g++
+      let steps=[], ce=k>>1, ct=ce
+      for(let j=0;j<=Math.min(s,k>>1);j++) {
+        let E=e-k-j, b=B-(k>>1)-j+ +(2*j===k&&j%2===1)
+        let hi=Math.min(k>d?d:n-2,Math.floor(2*E/(n-1)))
+        let group=[],lowest=n
+        for(let u=Math.max(0,d-1- +(j>0));u<=hi;u++){
+          let c=solve(n-1,E,s-j,b,u)
+          if(c){group.push(c);lowest=Math.min(lowest,u)}
+        }
+        if(!group.length) break
+        if(lowest>=d) ce=Math.min(ce,j-1)
+        if(j&&lowest>d-2) ct=Math.min(ct,j-1)
+        steps.push(group)
+      }
+      if(g<steps.length){
+        candidates|=1<<k
+        if(g<=ce) edges|=1<<k
+        if(g<=Math.min(ce,ct)) triangles|=1<<k
+        options[k]={g,steps}
+      } else if(k===d) break
+    }
+    function possible(k){
+      let {g,steps}=options[k], L=n-1-k
+      function test(j,c,full=false){
+        let f=candidates&c
+        let u=candidates&(c<<1)&(k===d?edges:-1)
+        let v=candidates&(c<<2)&(k===d?triangles:-1)
+        let a=k-2*j,b=2*j
+        if(L&&!f||a&&!u||b&&!v) return false
+        if(k>d && !(((L?f:0)|(a?u:0)|(b?v:0)) & (1<<d))) return false
+        let low=a*min(u)+b*min(v), high=a*max(u)+b*max(v)
+        let S=2*e-k
+        if(low+L*min(f)>S || high+L*max(f)<S) return false
+        if(full && Math.max(low,S-L*max(f))>K+2*U(k,j))return false
+        return true
+      }
+      for(let j=0;j<=g;j++) if(!steps[j].some(c=>test(j,c))) return false
+      for(let j=g;j<steps.length;j++) if(steps[j].some(c=>test(j,c,true))) return true
+      return false
+    }
+    let old
+    do {
+      old=candidates
+      for(let k=d;k<n;k++) if((candidates>>k)&1 && !possible(k)) {
+         candidates^=1<<k
+         if(k===d)break
+      }
+    }while(candidates!==old && ((candidates>>d)&1))
+    let result=(candidates>>d)&1?candidates:0
+    cache.set(id,result)
+    return result
+  }
+  const pairs=new Map()
+  function refine(n,e,s,B,d) {
+    let mask=solve(n,e,s,B,d)
+    if (!mask) return null
+    s=Math.min(s,Math.floor(e/3))
+    B=Math.max(-1,B)
+    let key=index(n,e,s,d)*128+B+1
+    if(pairs.has(key))return pairs.get(key)
+    let rec={lo:Array(n).fill(99),hi:Array(n).fill(-1)}
+    let K=e-B-1, req=[0], D=[],info=[]
+    for(let k=d;k<n;k++) if(mask&(1<<k)){
+      D.push(k)
+      if (n<depth){
+        rec.lo[k]=0;rec.hi[k]=k>>1
+        continue
+      }
+      let h=Math.max(0,k+d-n),g=Math.min(k>>1,h)
+      for(let t=req.length;t<=k;t++)req[t]=need(n,e,d,K,t)
+      while(g<(k>>1) && !barriers(k,g,h).some(z=>z.every((x,i)=>x>=req[i+1]))) g++
+      let st=[]
+      for(let j=0;j<=Math.min(s,k>>1);j++){
+        let E=e-k-j, b=B-(k>>1)-j+ +(2*j===k&&j%2===1)
+        let hi=Math.min(k>d?d:n-2,Math.floor(2*E/(n-1)))
+        let ar=[]
+        for(let u=Math.max(0,d-1- +(j>0));u<=hi;u++){
+          let child=refine(n-1,E,s-j,b,u)
+          if(child)ar.push(child)
+        }
+        if(!ar.length)break
+        st.push(ar)
+      }
+      if(k==d&&st.length<=g){pairs.set(key,null);return null}
+      info.push([k,g,st])
+    }
+    if(n<depth){pairs.set(key,rec);return rec}
+    let {lo,hi}=rec
+
+    // A role is relative to a fixed maximum matching in the link of v.
+    // The four bits mean outside, isolated, exposed but not isolated, covered.
+    const types=[]
+    for(const [k,g,steps] of info) {
+      for(let m=g; m<steps.length; m++) {
+        if(U(k,m)+C(n-k-1)>B)
+          types.push({k,m,steps,id:types.length,live:true,ar:[]})
+      }
+    }
+
+    function fits(child,l,M,loss) {
+      return child.lo[l]<=M && child.hi[l]>=M-loss
+    }
+    function allows(v,w,role) {
+      const {m,steps}=v, {k:l,m:M}=w
+      for(let j=0;j<=m;j++) {
+        const children=steps[j]
+        if(role===8 && j && !children.some(c=>fits(c,l-2,M,j+1)))return false
+        if(role!==8 || j<m) {
+          const loss=role===2 ? 0 : j+ +(role>=4)
+          if(!children.some(c=>fits(c,l- +(role>1),M,loss)))return false
+        }
+      }
+      return true
+    }
+
+    for(const v of types) {
+      const {k,m}=v, Y=n-1-k, f=C(Y)+U(k,m)-B-1
+      for(const w of types) {
+        const {k:l,m:M}=w, t=l-1
+        const high=Math.min(k-1,l-1,U(k,m)-m+1,U(l,M)-M+1)
+        let bits=0
+        if(Y && l<n-1 && allows(v,w,1))bits|=1
+        if(k>2*m && l+k<=n && C(t)-U(t,M)<=f && allows(v,w,2))bits|=2
+        if(m && M && high>=Math.max(1,l+k-n) &&
+            C(t-high)-U(t-high,M-1)<=f && allows(v,w,8)) {
+          bits|=8
+          if(k>2*m && allows(v,w,4))bits|=4
+        }
+        v.ar.push(bits)
+      }
+    }
+    for(const v of types)for(const w of types) {
+      const reverse=w.ar[v.id]
+      v.ar[w.id]&=(reverse&3) | (reverse&8 ? 12 : 0)
+    }
+
+    function possiblePair(v) {
+      const {k,m,steps}=v, Y=n-1-k
+      const partners=types.filter(w=>w.live&&v.ar[w.id])
+      for(let j=m;j>=0;j--) {
+        const count=[Y,k-2*m,2*(m-j),2*j]
+        if(!steps[j].some(child=>{
+          let lower=0,upper=0,hasMin=k===d,near=0,far=0
+          for(let a=0;a<4;a++)if(count[a]) {
+            let low=n,high=-1
+            for(const w of partners) {
+              const bits=v.ar[w.id], l=w.k
+              if(!(bits&[1,6,8,8][a]))continue
+              const loss=a===1 && !(bits&4) ? 0 : j+ +(a>0)
+              if(!fits(child,l-[0,1,1,2][a],w.m,loss))continue
+              low=Math.min(low,l)
+              high=Math.max(high,l)
+            }
+            if(high===-1)return false
+            lower+=count[a]*low
+            upper+=count[a]*high
+            if(a)near+=count[a]*low
+            else far+=count[a]*high
+            if(low===d)hasMin=true
+          }
+          return hasMin && lower<=2*e-k && upper>=2*e-k &&
+                 Math.max(near,2*e-k-far)<=K+2*U(k,m)
+        }))return false
+      }
+      return true
+    }
+    let changed=true
+    while(changed && types.some(v=>v.live && v.k===d)) {
+      changed=false
+      for(const v of types)if(v.live && !possiblePair(v)) {
+        v.live=false
+        changed=true
+      }
+    }
+    rec.live=types.some(v=>v.live && v.k===d)
+    if(rec.live)for(const {k,m,live} of types)if(live) {
+      lo[k]=Math.min(lo[k],m)
+      hi[k]=Math.max(hi[k],m)
+    }
+    let result=rec.live?rec:null
+    pairs.set(key,result)
+    return result
+  }
+  const first=[],last=[]
+  for(const [n,start,end,from] of orders) {
+    for(let s=end;s>=start;s--)for(let e=Math.max(3*s,T(n)+s+1);e<=C(n);e++){
+      const deg=[], survivors=[]
+      for(let d=0;n*d<=2*e;d++)if(solve(n,e,s,2*s,d)) {
+        deg.push(d)
+        if(s<from || refine(n,e,s,2*s,d))survivors.push(d)
+      }
+      if(deg.length)first.push([n,s,e,...deg])
+      if(survivors.length)last.push([n,s,e,...survivors])
+    }
+  }
+  return {first,last}
+}
+const schedule=[[19,13,26,23],[20,13,32,29],[21,15,50,33]]
+const {first,last}=run({prof,facts},schedule)
+const remaining=last.map(([n,r,e,...ds])=>[n,r,e,...ds.filter(d=>
+    !(n===19 && d===10 && ((r===26 && e===116) || (r===25 && e>=112 && e<=115))))])
+  .filter(row=>row.length>3)
+const results=remaining.map(x=>x.join(" ")).join("\n")+"\n"
+console.log("Normalized inputs",digest)
+for(const [n] of schedule)for(const stage of [first,last,remaining]){
+  const data=stage.filter(x=>x[0]===n)
+  console.log(n,stage===first?"degree":stage===last?"matching":"after proof",data.length,data.reduce((a,x)=>a+x.length-3,0))
+  console.log(data.slice(0,2).map(x=>x.join(" ")))
+}
+if(digest!=='8ace1c963f0f5409c2fda4bdb62965b77434c4a2cd86593f4ce85249a37fe173')
+  throw Error("Unexpected inputs")
+for(const [n,r] of [[19,26],[20,30],[21,34]])
+  if(remaining.some(x=>x[0]===n && x[1]>=r))throw Error("Upper range not covered")
+if(process.argv[3]==="--write")fs.writeFileSync(path.join(__dirname,'intervals19-21.txt'),results)
+if(results!==fs.readFileSync(path.join(__dirname,'intervals19-21.txt'),'utf8').replace(/\r\n/g,'\n'))throw Error("Profile list mismatch")
+console.log("PASS: data for the two written proofs and remaining lists")
