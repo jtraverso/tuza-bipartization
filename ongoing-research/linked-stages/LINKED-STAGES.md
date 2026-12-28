@@ -72,7 +72,7 @@ to the two stages.
 Every order in the table has its whole density window excluded. Together with
 [order 69](../WINDOW69.md) and the earlier notes this proves
 $$
- n\ge49,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
+ n\ge48,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
 $$
 
 | Order | Profiles | Histories | Single-stage certificates | Linked certificates | Data |
@@ -97,6 +97,7 @@ $$
 | 51 | 3,454 | 70,394,676 | 15 | 193 | [archive](order51.json.gz) · [replay](order51-replay.txt) |
 | 50 | 3,246 | 61,125,699 | 14 | 305 | [archive](order50.json.gz) · [replay](order50-replay.txt) |
 | 49 | 2,996 | 31,174,574 | 12 | 246 | [archive](order49.json.gz) · [1,556 profiles without histories](../short-certificates/order49-short.json.gz) · [replay](order49-replay.txt) |
+| 48 | 2,887 | 29,481,009 | 7 | 259 | [archive](order48.json.gz) · [1,899 profiles without histories](../short-certificates/order48-short.json.gz) · [replay](order48-replay.txt) |
 
 ## The exact replay
 
@@ -124,7 +125,7 @@ At order 49 a certificate may also use the seven-vertex densities of the origina
 graph, as in [SEVEN.md](SEVEN.md).
 
 ~~~console
-python -B verify_linked.py 49 order49.json.gz
+python -B verify_linked.py 48 order48.json.gz
 ~~~
 
 These results have no complete Lean proof and no independent audit.
