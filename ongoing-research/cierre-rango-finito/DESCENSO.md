@@ -831,6 +831,16 @@ etapas y las densidades de siete vértices en (47; 141, 541), en coma flotante:
 No alcanza sola. Se pierde el grafo intermedio \(F_v\), que aporta unas 2,4 aristas de
 holgura por cada apertura. Queda por ver si sirve como etapa adicional de la cadena.
 
+**La ventana finita de `main`.** Se cruzaron los 293 perfiles abiertos del orden 47 con las
+dos columnas de su tabla `finite-window.tsv` (commit `fa739e5`). Los 293 están en ambas, así
+que ninguno de esos filtros quita trabajo aquí.
+
+**Densidades de siete vértices también en \(J_u\).** Con ese bloque adicional, la historia
+(3, 12, 51) de (47; 141, 541) da \(-0,59;\ -0,37;\ -0,19;\ -0,10;\ 0,05\) en cinco rondas,
+en coma flotante. No se midió la misma historia sin el bloque, así que no se sabe cuánto
+aporta. La holgura final es tan chica como la de la historia (3, 10, 46) sin él, y cada
+programa ocupa unos 3,5 GB. No se adopta.
+
 ### Usar los órdenes ya demostrados
 
 El teorema vale en todos los órdenes desde 49, así que un contraejemplo \(J\) de
