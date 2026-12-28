@@ -1,0 +1,74 @@
+# The finite window for the residual implication
+
+We seek $b(J)\le2r$ whenever $e-r>T=\lfloor n(n-1)/4\rfloor$, for **arbitrary simple graphs**. Here $r$ is the maximum number of edge-disjoint triangles. The research archive covers the lower end through 18 and the upper end starting at 50. The outstanding orders are **19 through 49**. The published preprint and its formal scope are unchanged.
+
+[All numerical intervals by order and packing size](finite-window.tsv) · [Reproduce the table](remaining_window.py) · [Two layers at order 19](TWO-LAYERS-19.md) · [A direct proof for whole families](OPENING-TOGETHER.md)
+
+Each count below concerns pairs $(r,e)$, not individual graphs, degree profiles or proof obligations that must be addressed one at a time. The two columns have different purposes.
+
+* **Direct.** At 19–21 use the [previous degree transfer](after-reservations.txt) and delete the newly excluded leave size 61 at 19. Apply the [same degree transfer](ORDERS19-21.md) again in increasing order to obtain the [updated minimum degrees](after-two-layers.txt). Each line gives the order, packing number, edge count and all retained minimum degrees. At 22–49 these are deliberately conservative numerical envelopes. Further tests on degrees, local structure or the existence of a packing can exclude more.
+* **Largest.** To prove the whole interval, it is enough to exclude a counterexample of largest order. Only this column uses the one-vertex extension below. It cannot by itself prove an isolated order without the upper induction hypothesis.
+
+The TSV gives both columns at 19–21. From 22 onward it lists every packing size with a nonempty largest-order interval and the corresponding direct interval. For all other packing sizes the direct formula below applies. All endpoints are inclusive. A dash denotes the empty set.
+
+| Order | Direct $r$ range | Direct pairs | Largest $r$ range | Largest pairs |
+|---:|---:|---:|---:|---:|
+| 19 | 13-25 | 86 | 13-25 | 78 |
+| 20 | 14-29 | 163 | 14-29 | 112 |
+| 21 | 15-33 | 240 | 15-33 | 131 |
+| 22 | 15-54 | 996 | 15-38 | 185 |
+| 23 | 16-60 | 1243 | 16-42 | 232 |
+| 24 | 16-65 | 1602 | 16-45 | 269 |
+| 25 | 17-71 | 1944 | 17-49 | 299 |
+| 26 | 17-77 | 2408 | 17-53 | 370 |
+| 27 | 17-84 | 2976 | 17-58 | 456 |
+| 28 | 17-90 | 3604 | 17-63 | 508 |
+| 29 | 17-97 | 4338 | 17-67 | 564 |
+| 30 | 18-104 | 4995 | 18-72 | 654 |
+| 31 | 18-112 | 5916 | 18-77 | 773 |
+| 32 | 18-119 | 6919 | 18-82 | 846 |
+| 33 | 18-127 | 8062 | 18-88 | 921 |
+| 34 | 18-135 | 9284 | 18-93 | 1061 |
+| 35 | 18-144 | 10685 | 18-99 | 1221 |
+| 36 | 18-152 | 12191 | 18-105 | 1313 |
+| 37 | 18-161 | 13880 | 18-111 | 1409 |
+| 38 | 18-170 | 15673 | 18-117 | 1595 |
+| 39 | 18-180 | 17691 | 18-124 | 1802 |
+| 40 | 18-189 | 19838 | 18-130 | 1917 |
+| 41 | 18-199 | 22216 | 18-137 | 2037 |
+| 42 | 18-209 | 24586 | 18-144 | 2261 |
+| 43 | 19-220 | 27218 | 19-151 | 2508 |
+| 44 | 20-230 | 29845 | 20-158 | 2632 |
+| 45 | 20-241 | 32883 | 20-165 | 2768 |
+| 46 | 21-252 | 36064 | 21-173 | 3043 |
+| 47 | 21-264 | 39562 | 21-181 | 3344 |
+| 48 | 22-275 | 43235 | 22-189 | 3503 |
+| 49 | 22-287 | 47230 | 22-197 | 3668 |
+
+## Why the intervals suffice
+
+Put $q=\binom n2$, $Q_i=\lfloor(n-i)^2/4\rfloor$. For $n\ge22$ let $H_n$ be the first leave size guaranteed by the bounds below, taking the minimum when two apply.
+
+| Orders | Sufficient leave size |
+|---|---|
+| 22 | [$T-27$](FOURTEEN.md) |
+| 23–24 | [$T-29$](FIFTEEN.md) |
+| 25–29 | [$T-31$](SIXTEEN.md) |
+| 30–49 | [$T-33$](SEVENTEEN.md) |
+| 39–41, 42–43, 44–45, 46–49 | [$Q_2-d$ with $d=3,4,5,6$ respectively](PENTAGON-DEFICIT.md) |
+
+A uniform balanced cut leaves $e(q-Q_0)/q$ internal edges in expectation. Thus a counterexample must satisfy
+$$
+ \max\left\{3r,T+1+r,\left\lceil\frac{(2r+1)q}{q-Q_0}\right\rceil\right\}
+ \le e\le\min\{q,H_n+3r-1\}.
+$$
+
+For a largest counterexample, join a new vertex to a maximum independent set. This creates no triangle and cannot decrease the minimum internal cost. Hence $\alpha(J)\le a=\lfloor n(n+1)/4\rfloor-e+r$. We must have $a\ge1$. If $n=ak+s$ with $0\le s<a$, then $e\ge a\binom{k}{2}+sk$ by the balanced Turán bound applied to the complement. This is the additional filter in the last column.
+
+Run `python -B remaining_window.py` to regenerate the counts in memory and compare the full interval list with the saved file. This calculation uses only integer arithmetic. The list records necessary conditions and is not evidence of any counterexample.
+
+## What remains for an all-order manuscript
+
+1. Settle the surviving families by a uniform argument or a descending chain covering every remaining interval. A separate lower-end proof may meet that chain at any order.
+2. Check the interfaces of the lower and upper arguments, including the base at 50 and the exact endpoint inequalities. Reproduce the computational dependencies from a clean checkout and retain the proof of coverage, not only the counters.
+3. State the resulting theorem at the scope supported by that audit. Keep the written proofs, finite checks and actual Lean declarations distinct.
