@@ -761,6 +761,27 @@ cada certificado nuevo. Dos rondas de cortes por certificado rinden más que una
 **Dónde aprieta el orden 48.** En \(m=565\) con \(r\) entre 135 y 160, e historias
 como (2, 12, 50), la holgura queda entre 0,5 y 2 aristas.
 
+**Qué constantes cuestan más.** Se midió el certificado de la historia (3, 13, 52)
+de (48; 154, 565), que tiene 0,85 aristas de holgura. Son números en coma flotante.
+
+| Cambio | Holgura |
+|---|---:|
+| Un triángulo más en \(r\) | −2,3 |
+| Una apertura final más, \(u+1\) | −1,4 |
+| Una apertura inicial más, \(t+1\) | −0,1 |
+| Los testigos \(5(u-v)+11(v-t)\) de las etapas 2 y 3 | unas −4 en total |
+
+El 71 % de la masa de los cortes está en la etapa de umbral 3, que da por no
+cortados los \(u\) lados reservados.
+
+**Medido y sin ganancia, tercera parte.** En esa historia, tras una ronda, el
+programa actual da 0,83 aristas.
+
+- *La etapa 4 con \(J\) completo en lugar de \(J_t\).* Quita el cargo \(t\) de sus cortes
+  y permite enlazar ahí las densidades de siete vértices sin costo. Da 0,81.
+- *Testigos de los lados reservados.* Cada uno tiene en \(F_u\) al menos 4 vecinos
+  libres comunes, y al menos 7 si se abrió en la segunda ronda. Da 0,86.
+
 ### Usar los órdenes ya demostrados
 
 El teorema vale en todos los órdenes desde 49, así que un contraejemplo \(J\) de
