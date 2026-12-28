@@ -73,9 +73,9 @@ A triple seeing $a-5$ distinct neighbors would need exactly one nonisolated poin
 ## 5. A second degree criterion
 
 Still assume $n\ge19$, $r\ge14$, $e(J)-r>T$, and $h>2n-7$. The following three conditions also suffice:
-$
+$$
  d_1\ge3,\qquad d_1+d_5+d_6\ge n-2,\qquad d_1+d_2+d_5\ge n-4.
-$
+$$
 Each remaining triple uses two of the four lowest vertices, so there are at most six. If there are exactly six, each uses exactly two of the four, since the six pairs are exhausted. Each therefore has degree sum at least $n-4$, and Section 4 applies.
 
 At order 19 this includes, for example, the pattern $d_1=4$, $d_2\ge5$, $d_5\ge6$, $d_6\ge7$ for both edge counts.
