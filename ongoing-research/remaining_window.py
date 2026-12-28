@@ -24,7 +24,7 @@ def transfer():
     for n in (19, 20, 21):
         current = {}
         for v, r, e, *degrees in old:
-            if v != n or (v == 19 and e-3*r >= 61):
+            if v != n or (v == 19 and e-3*r >= 60):
                 continue
             keep = [d for d in degrees if possible(n, r, e, d, previous)]
             if keep:

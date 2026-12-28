@@ -6,15 +6,15 @@ We seek $b(J)\le2r$ whenever $e-r>T=\lfloor n(n-1)/4\rfloor$, for **arbitrary si
 
 Each count below concerns pairs $(r,e)$, not individual graphs, degree profiles or proof obligations that must be addressed one at a time. The two columns have different purposes.
 
-* **Direct.** At 19–21 use the [previous degree transfer](after-reservations.txt) and delete the newly excluded leave size 61 at 19. Apply the [same degree transfer](ORDERS19-21.md) again in increasing order to obtain the [updated minimum degrees](after-two-layers.txt). Each line gives the order, packing number, edge count and all retained minimum degrees. At 22–49 these are deliberately conservative numerical envelopes. Further tests on degrees, local structure or the existence of a packing can exclude more.
+* **Direct.** At 19–21 use the [previous degree transfer](after-reservations.txt) and delete the two newly excluded leave sizes at 19. Apply the [same degree transfer](ORDERS19-21.md) again in increasing order to obtain the [updated minimum degrees](after-two-layers.txt). Each line gives the order, packing number, edge count and all retained minimum degrees. At 22–49 these are deliberately conservative numerical envelopes. Further tests on degrees, local structure or the existence of a packing can exclude more.
 * **Largest.** To prove the whole interval, it is enough to exclude a counterexample of largest order. Only this column uses the one-vertex extension below. It cannot by itself prove an isolated order without the upper induction hypothesis.
 
 The TSV gives both columns at 19–21. From 22 onward it lists every packing size with a nonempty largest-order interval and the corresponding direct interval. For all other packing sizes the direct formula below applies. All endpoints are inclusive. A dash denotes the empty set.
 
 | Order | Direct $r$ range | Direct pairs | Largest $r$ range | Largest pairs |
 |---:|---:|---:|---:|---:|
-| 19 | 13-25 | 86 | 13-25 | 78 |
-| 20 | 14-29 | 163 | 14-29 | 112 |
+| 19 | 14-25 | 80 | 14-25 | 74 |
+| 20 | 14-29 | 162 | 14-29 | 112 |
 | 21 | 15-33 | 240 | 15-33 | 131 |
 | 22 | 15-54 | 996 | 15-38 | 185 |
 | 23 | 16-60 | 1243 | 16-42 | 232 |
@@ -44,6 +44,12 @@ The TSV gives both columns at 19–21. From 22 onward it lists every packing siz
 | 47 | 21-264 | 39562 | 21-181 | 3344 |
 | 48 | 22-275 | 43235 | 22-189 | 3503 |
 | 49 | 22-287 | 47230 | 22-197 | 3668 |
+
+### Effect of the two leave sizes
+
+At order 19 the eleven deleted pairs are $(r,3r+60)$ for $13\le r\le18$ and $(r,3r+61)$ for $13\le r\le17$. At 20 the degree transfer also deletes $(23,131)$ and $(24,133)$. The numbers of triples $(n,r,e)$ at each order change from 91, 164, 240 to 80, 162, 240. Including minimum degree, the numbers change from 532, 1,250, 2,160 to 464, 1,230, 2,151. Thus the transfer also has an effect at 21 even though it removes no whole pair there.
+
+The next two direct cases are $(19,14,100)$ and $(19,14,101)$, with $h=58,59$. The simultaneous opening theorem covers both for $t\le4$. Indeed $f\ge78$ and $D\le4$ in the nonbipartite case. A remaining counterexample requires $t\ge5$ and $d_1+d_4+d_5\le17$ in every square-sum maximizing leave.
 
 ## Why the intervals suffice
 

@@ -2,7 +2,7 @@
 
 Let $r$ be the maximum number of edge-disjoint triangles in a simple graph $J$, let $b(J)$ count internal edges in a best bipartition and put $h=e(J)-3r$. We use $n=19$ throughout.
 
-**Result.** For $r\ge13$ and $h=61$ we have $b(J)\le 2r$. This includes $(r,e)=(13,100)$. At $h=60$, including $(13,99)$, only the high-cost case remains. The proof is computer-assisted. The [general simultaneous opening theorem](OPENING-TOGETHER.md) needs no enumeration. Its stronger supply of openings is used for separate families only, since we need the witness rule on untouched triangles here.
+**Result.** For $r\ge13$ and $h\in\{60,61\}$ we have $b(J)\le 2r$. In particular this excludes both $(r,e)=(13,99),(13,100)$. The proof is computer-assisted. The [general simultaneous opening theorem](OPENING-TOGETHER.md) needs no enumeration. Its stronger supply of openings is used for separate families only, since we need the witness rule on untouched triangles here.
 
 ## 1. What is checked
 
@@ -14,7 +14,7 @@ $$
 $$
 in a counterexample. [The earlier comparison](THIRTEEN.md#3-the-low-cost-cases) excludes $c\le5$.
 
-For $c\ge8$, the [five-vertex remainder proof](FIVE-REMAINDER.md) excludes $62\le f\le75$. Hence $p=0$. The [paired-base argument](PAIRED-BASES.md) even excludes a side with two witnesses. For the calculation one can retain the weaker cap of two. The maximum degree-sum edge has endpoint degree sum at least fourteen by the same remainder proof. Its two neighborhoods are independent and disjoint, with at most five vertices left over. Zero is impossible since $c>0$. The [five comparisons for 61](high19-61.txt) pass. The corresponding check for 60 is pending. The program uses 13 as the minimum packing size. A cut of cost $c'$ in $H$ with at most $u'$ available monochromatic triples already works if $c'+2u'\le13\le r$. Thus these tests transfer to larger $r$ in the same layers.
+For $c\ge8$, the [five-vertex remainder proof](FIVE-REMAINDER.md) excludes $62\le f\le75$. Hence $p=0$. The [paired-base argument](PAIRED-BASES.md) even excludes a side with two witnesses. For the calculation one can retain the weaker cap of two. The maximum degree-sum edge has endpoint degree sum at least fourteen by the same remainder proof. Its two neighborhoods are independent and disjoint, with at most five vertices left over. Zero is impossible since $c>0$. The five comparisons for each size are recorded in [60](high19-60.txt) and [61](high19-61.txt). The program uses 13 as the minimum packing size. A cut of cost $c'$ in $H$ with at most $u'$ available monochromatic triples already works if $c'+2u'\le13\le r$. Thus these tests transfer to larger $r$ in the same layers.
 
 For $c=6,7$, we must have $u\ge4$, while $H$ has at least $h-c\ge53$ crossing edges. Mark four monochromatic untouched triangles. We use the [25 incidence patterns](four.txt) and the necessary conditions of [the low-cost verification](PAIRED-BASES.md). Each survivor would require another nine edge-disjoint triangles obeying the original witness and degree conditions. The [complete output](low19.txt) excludes all patterns. Its first 16 lines use [the original program](light19.cpp). The final ten use [the accelerated program](mixed19.cpp), with two lines for index 24.
 
@@ -36,7 +36,7 @@ The right side is $36+(a-5)(b-5)$, at most 50 for $a\le7$, and 54 and 56 for $a=
 
 Once all selected rows are written, each remaining row can have $b-3$ ones plus any excesses it spends. A column triple already hit in all three positions has spent two units. For $l$ remaining rows with $s$ units already spent, at least $\max(0,3l-4+s)$ zeros must occur in the first five columns. Zeros elsewhere are charged separately. The two lines for pattern 24 are in order $a=8,9$.
 
-As a cross-check, removing the special symmetry and capacity tests for pattern 24 and running both orientations gave 54,904,621 crossing matrices, of which 53,754,969 had enough internal positions. After the preliminary degree bounds 19,338,816 remained. None had a completion passing the vertex cut test. These counters are for the larger search and do not enter the proof.
+The [full original check](low19-original.txt) also passes independently of the extra pruning. The two programs share the mathematical tests. At pattern 24 the original program, without the special symmetry and capacity tests and with both orientations, gave 54,904,621 crossing matrices, of which 53,754,969 had enough internal positions. After the preliminary degree bounds 19,338,816 remained. None had a completion passing the vertex cut test. These counters are for the larger search and do not enter the proof.
 
 ## 3. Reproduction
 
@@ -50,12 +50,12 @@ done
 for i in $(seq 0 15); do ./light19 "$i" < four.txt; done > low.replay
 ./mixed19 < four.txt >> low.replay
 diff -u low19.txt low.replay
-for h in 61; do
+./light19 < four.txt > original.replay
+diff -u low19-original.txt original.replay
+for h in 60 61; do
     ./pairs1920 19 "$h" 13 > "high-$h.replay"
     diff -u "high19-$h.txt" "high-$h.replay"
 done
-# The following is the outstanding calculation.
-./pairs1920 19 60 13
 python -B remaining_window.py
 ~~~
 
