@@ -472,21 +472,21 @@ def window():
     return sorted(rows)
 
 
-def main():
-    part, parts = map(int, sys.argv[3:5]) if len(sys.argv) > 4 else (0, 1)
-    with gzip.open(sys.argv[2], "rt", encoding="utf-8") as stream:
-        records, plan, *rest = json.load(stream)
-    cuts = lru_cache(None)(lambda i: Cut(rest[0][i]))
-    plan = {(r, m): used for r, m, used in plan}
-    rows = window()[part::parts]
-    total, short = len(rows), set()
+def short_module():
     sys.path.insert(0, str(ROOT/"short-certificates"))
     sys.modules["verify_linked"] = sys.modules[__name__]
     import verify_short
+    return verify_short
+
+
+def reader(path):
+    """The function that builds the certificates of an archive, and its plan."""
+    with gzip.open(path, "rt", encoding="utf-8") as stream:
+        records, plan, *rest = json.load(stream)
+    cuts = lru_cache(None)(lambda i: Cut(rest[0][i]))
+    plan = {(r, m): used for r, m, used in plan}
+    verify_short = short_module()
     sevens = verify_short.row_factory(n, *rest[1]) if len(rest) > 1 else None
-    if len(sys.argv) > 5:       # profiles without histories, excluded by ../short-certificates/SHORT.md
-        short = verify_short.closed(n, sys.argv[5], [[x[0], x[1]] for x in rows])
-        rows = [x for x in rows if x[:2] not in short]
 
     @lru_cache(None)
     def certificate(i):
@@ -527,6 +527,17 @@ def main():
         require(kind in range(4), "stage")
         return Certificate(width, [(kind, evaluate(width, [0]*34, data[0], kind))])
 
+    return certificate, plan
+
+
+def main():
+    part, parts = map(int, sys.argv[3:5]) if len(sys.argv) > 4 else (0, 1)
+    certificate, plan = reader(sys.argv[2])
+    rows = window()[part::parts]
+    total, short = len(rows), set()
+    if len(sys.argv) > 5:       # profiles without histories, excluded by ../short-certificates/SHORT.md
+        short = short_module().closed(n, sys.argv[5], [[x[0], x[1]] for x in rows])
+        rows = [x for x in rows if x[:2] not in short]
     histories = 0
     left = []
     for r, m, U, V, T, *_ in rows:
