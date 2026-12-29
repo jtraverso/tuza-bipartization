@@ -841,6 +841,32 @@ en coma flotante. No se midió la misma historia sin el bloque, así que no se s
 aporta. La holgura final es tan chica como la de la historia (3, 10, 46) sin él, y cada
 programa ocupa unos 3,5 GB. No se adopta.
 
+**Otros criterios para elegir el empaquetamiento.** Sean \(D=\sum_xd(x)d_J(x)\) y \(T\) el
+número de triángulos de \(J\) con exactamente un lado libre. Al cambiar \(abc\) por \(abz\),
+los cambios de \(\sum d^2\), \(C\), \(D\) y \(T\) son promedios sobre un vértice más. Las
+cuatro fórmulas coinciden con el conteo directo en 38.577 grafos al azar. Holguras de la
+primera ronda en la historia (3, 10, 48) de (47; 141, 541), en coma flotante:
+
+| Se minimiza | Sin cobrar los lados reservados | Cobrándolos |
+|---|---:|---:|
+| \(\sum d^2-3C\) (actual) | −0,35 | −0,92 |
+| \(\sum d^2-1,2\,C-0,6\,D+0,6\,T\) | 0,26 | −0,82 |
+| Precio distinto según el color de \(cz\) | −0,36 | |
+
+La fila 2 lleva además el precio por color de \(cz\). Lo que más pesa es el cargo por los
+\(t\) lados reservados en la primera ronda: entre 0,6 y 1,1 aristas con \(t=3\). El
+criterio nuevo gana una décima después de pagarlo. No se adopta.
+
+**Los grafos libres con siete vértices.** \(F_0,F_t,F_v,F_u\) no tienen triángulos, y hay
+solo 107 grafos así de siete vértices. Se tomó la solución del programa que impide
+excluir esa historia. Las proporciones de cinco vértices de los cuatro grafos libres se
+extienden a siete con distancia 0, después de 25 rondas de cuadrados. Un grafo real da 0
+y uno alterado a propósito da 0,07. Por separado, los grafos libres no aportan nada.
+
+**Error corregido en la búsqueda.** Si un programa no alcanzaba la holgura, el siguiente
+empezaba sin los cortes de siete vértices que el anterior había agregado. Por eso tres
+intentos seguidos daban casi el mismo número. Los certificados ya obtenidos no cambian.
+
 ### Usar los órdenes ya demostrados
 
 El teorema vale en todos los órdenes desde 49, así que un contraejemplo \(J\) de
