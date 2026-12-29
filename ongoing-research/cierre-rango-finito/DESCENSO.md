@@ -902,7 +902,8 @@ actual da −0,922.
   la hipótesis y no es contraejemplo. Entonces \(b(J)\le b(J+xy)\le2\nu(J+xy)\le2r+2\): existe
   una partición con \(2r+1\) o \(2r+2\) aristas sin cortar. Con \(2r+1\), las
   proporciones de la primera etapa admiten esa partición sin ninguna distancia adicional en
-  nueve rondas. No excluye al adversario.
+  nueve rondas. No convergió: al final quedaban cortes que se pasaban por 30 aristas. Hasta
+  ahí no excluye al adversario.
 
 ### Usar los órdenes ya demostrados
 
