@@ -1,0 +1,8 @@
+ROW u=3 l=0 configs=3420,283 core=528 holes=0 complete=0 tests=0
+ROW u=3 l=1 configs=1580,181 core=0 holes=0 complete=0 tests=0
+ROW u=3 l=2 configs=490,79 core=0 holes=0 complete=0 tests=0
+ROW u=4 l=0 configs=3356,1156 core=450494 holes=7859 complete=0 tests=0
+ROW u=4 l=1 configs=2688,1054 core=29248 holes=4457 complete=0 tests=0
+ROW u=4 l=2 configs=1780,778 core=771 holes=8172 complete=0 tests=0
+ROW u=4 l=3 configs=885,445 core=0 holes=0 complete=0 tests=0
+ROW u=4 l=4 configs=562,162 core=0 holes=0 complete=0 tests=0
