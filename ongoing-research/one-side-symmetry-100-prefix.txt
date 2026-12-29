@@ -1,0 +1,69 @@
+PASS e=100 idx=0
+PASS e=100 idx=1
+PASS e=100 idx=2
+ROW e=100 idx=3 side=10 support=0 rect=0 complete=0 tests=0
+ROW e=100 idx=3 side=11 support=3315 rect=80 complete=0 tests=0
+ROW e=100 idx=3 side=12 support=27209 rect=25 complete=0 tests=0
+ROW e=100 idx=3 side=13 support=1666 rect=0 complete=0 tests=0
+ROW e=100 idx=3 side=14 support=0 rect=0 complete=0 tests=0
+PASS e=100 idx=3
+PASS e=100 idx=4
+PASS e=100 idx=5
+ROW e=100 idx=6 side=10 support=154 rect=0 complete=0 tests=0
+ROW e=100 idx=6 side=11 support=2983160 rect=7633 complete=0 tests=0
+ROW e=100 idx=6 side=12 support=8119317 rect=58180 complete=1 tests=1
+ROW e=100 idx=6 side=13 support=371117 rect=712 complete=0 tests=0
+ROW e=100 idx=6 side=14 support=1 rect=0 complete=0 tests=0
+PASS e=100 idx=6
+ROW e=100 idx=7 side=10 support=0 rect=0 complete=0 tests=0
+ROW e=100 idx=7 side=11 support=27108 rect=258 complete=0 tests=0
+ROW e=100 idx=7 side=12 support=282709 rect=4699 complete=0 tests=0
+ROW e=100 idx=7 side=13 support=9822 rect=46 complete=0 tests=0
+ROW e=100 idx=7 side=14 support=0 rect=0 complete=0 tests=0
+PASS e=100 idx=7
+ROW e=100 idx=8 side=8 support=0 rect=0 complete=0 tests=0
+ROW e=100 idx=8 side=9 support=2557 rect=53 complete=0 tests=0
+ROW e=100 idx=8 side=10 support=2814323 rect=2057801 complete=176141 tests=150230
+ROW e=100 idx=8 side=11 support=22473641 rect=137035002 complete=1295799 tests=981741
+ROW e=100 idx=8 side=12 support=11671781 rect=127131565 complete=225227 tests=162509
+ROW e=100 idx=8 side=13 support=1302340 rect=658867 complete=0 tests=0
+ROW e=100 idx=8 side=14 support=2532 rect=0 complete=0 tests=0
+ROW e=100 idx=8 side=15 support=0 rect=0 complete=0 tests=0
+PASS e=100 idx=8
+PASS e=100 idx=9
+ROW e=100 idx=10 side=8 support=0 rect=0 complete=0 tests=0
+ROW e=100 idx=10 side=9 support=401 rect=25 complete=0 tests=0
+ROW e=100 idx=10 side=10 support=831423 rect=489926 complete=133500 tests=124357
+ROW e=100 idx=10 side=11 support=16683600 rect=32674474 complete=970020 tests=827606
+ROW e=100 idx=10 side=12 support=14491130 rect=32839369 complete=179049 tests=154876
+ROW e=100 idx=10 side=13 support=769273 rect=176429 complete=20 tests=20
+ROW e=100 idx=10 side=14 support=401 rect=0 complete=0 tests=0
+ROW e=100 idx=10 side=15 support=0 rect=0 complete=0 tests=0
+PASS e=100 idx=10
+ROW e=100 idx=11 side=8 support=0 rect=0 complete=0 tests=0
+ROW e=100 idx=11 side=9 support=24218 rect=3822 complete=0 tests=0
+ROW e=100 idx=11 side=10 support=410127 rect=23677451 complete=137444 tests=111851
+ROW e=100 idx=11 side=11 support=286270 rect=599588493 complete=804562 tests=574104
+ROW e=100 idx=11 side=12 support=108423 rect=407248305 complete=181293 tests=132291
+ROW e=100 idx=11 side=13 support=31994 rect=3892119 complete=0 tests=0
+ROW e=100 idx=11 side=14 support=2012 rect=0 complete=0 tests=0
+ROW e=100 idx=11 side=15 support=0 rect=0 complete=0 tests=0
+PASS e=100 idx=11
+ROW e=100 idx=12 side=10 support=0 rect=0 complete=0 tests=0
+ROW e=100 idx=12 side=11 support=777022 rect=0 complete=0 tests=0
+ROW e=100 idx=12 side=12 support=3309741 rect=77215 complete=0 tests=0
+ROW e=100 idx=12 side=13 support=94912 rect=0 complete=0 tests=0
+ROW e=100 idx=12 side=14 support=0 rect=0 complete=0 tests=0
+PASS e=100 idx=12
+ROW e=100 idx=13 side=8 support=0 rect=0 complete=0 tests=0
+ROW e=100 idx=13 side=9 support=11868 rect=32 complete=0 tests=0
+ROW e=100 idx=13 side=10 support=20415308 rect=10047771 complete=313151 tests=286659
+ROW e=100 idx=13 side=11 support=216247780 rect=854623510 complete=2826787 tests=2312210
+ROW e=100 idx=13 side=12 support=114566153 rect=769161129 complete=390528 tests=314355
+ROW e=100 idx=13 side=13 support=5942787 rect=4491086 complete=29 tests=29
+ROW e=100 idx=13 side=14 support=4449 rect=0 complete=0 tests=0
+ROW e=100 idx=13 side=15 support=0 rect=0 complete=0 tests=0
+PASS e=100 idx=13
+ROW e=100 idx=14 side=8 support=0 rect=0 complete=0 tests=0
+ROW e=100 idx=14 side=9 support=287734 rect=806 complete=0 tests=0
+ROW e=100 idx=14 side=10 support=31218609 rect=178377395 complete=508118 tests=244222

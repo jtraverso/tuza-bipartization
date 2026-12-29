@@ -21,3 +21,5 @@ python3 check_five_mono19.py
 c++ -std=c++20 -O3 -mpopcnt one-side-symmetry.cpp -o one-side-symmetry
 ./one-side-symmetry 101 < four.txt
 ```
+
+For 100 edges the [replay prefix](one-side-symmetry-100-prefix.txt) covers indices 0 through 13 and side sizes through ten at index 14. The [switching analysis](ORDER19-100-SWITCH.md) reduces the unresolved part of index 14.

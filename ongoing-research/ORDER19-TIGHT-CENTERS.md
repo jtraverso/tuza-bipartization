@@ -96,3 +96,5 @@ $$
 (2,2,1),\qquad (2,1,1,1),\qquad (1,1,1,1,1).
 $$
 All have deficit five, maximum degree seven, and seven vertices of degree seven.
+
+The [two-pair extension](ORDER19-SIX-REMAINDER.md) excludes all three of these degree types.
