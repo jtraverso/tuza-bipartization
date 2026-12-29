@@ -1,6 +1,9 @@
 'use strict'
 const fs=require('node:fs'), path=require('node:path')
 const root=path.resolve(process.argv[2])
+const order19=process.argv[3]==="--order19"
+const parity19=process.argv[3]==="--order19-parity"
+const extended=order19||parity19
 const hash=require('node:crypto').createHash('sha256')
 function read(file,dir=root){
   const text=fs.readFileSync(path.join(dir,file),'utf8').replace(/\r\n/g,'\n')
@@ -22,6 +25,8 @@ for(let f of ['o18.15','order18-fifteen.15','order18-core.14','order18-57.15','o
 }
 if(facts.length!==1160||prof.length!==945) throw Error('Unexpected input sizes')
 const digest=hash.digest('hex')
+if(digest!=='8ace1c963f0f5409c2fda4bdb62965b77434c4a2cd86593f4ce85249a37fe173')
+  throw Error("Unexpected inputs")
 // Integer bounds on degrees, matching sizes and a single common child.
 // No graph generation. All masks use at most 22 bits.
 function run(input, orders, depth=17) {
@@ -65,11 +70,12 @@ function run(input, orders, depth=17) {
   }
 
   // Any t vertices in a graph with maximum cut K must span at least this many edges.
-  function need(n,e,d,K,t) {
-    let R=n-t, b=Math.max(0, Math.ceil((t*d-K)/2),e-K-C(R))
+  function need(n,e,d,K,t,D=n-1) {
+    const degreeSum=Math.max(t*d,2*e-(n-t)*D)
+    let R=n-t, b=Math.max(0, Math.ceil((degreeSum-K)/2),e-K-C(R))
     for(let j=1;2*j<R;j++) {
       let x=(R-j)*(R-1-2*j), y=2*j*(R-j), h=K*R*(R-1)
-      b=Math.max(b,Math.ceil((x*t*d+y*e-h)/(2*x+y)),
+      b=Math.max(b,Math.ceil((x*degreeSum+y*e-h)/(2*x+y)),
                   Math.ceil((y*e-h)/y))
     }
     return b
@@ -156,7 +162,7 @@ function run(input, orders, depth=17) {
     B=Math.max(-1,B)
     let key=index(n,e,s,d)*128+B+1
     if(pairs.has(key))return pairs.get(key)
-    let rec={lo:Array(n).fill(99),hi:Array(n).fill(-1)}
+    let rec={minimum:d,lo:Array(n).fill(99),hi:Array(n).fill(-1)}
     let K=e-B-1, req=[0], D=[],info=[]
     for(let k=d;k<n;k++) if(mask&(1<<k)){
       D.push(k)
@@ -232,20 +238,31 @@ function run(input, orders, depth=17) {
       v.ar[w.id]&=(reverse&3) | (reverse&8 ? 12 : 0)
     }
 
-    function possiblePair(v) {
+    function possiblePair(v,D=n-1,alpha=n) {
       const {k,m,steps}=v, Y=n-1-k
-      const partners=types.filter(w=>w.live&&v.ar[w.id])
+      const partners=types.filter(w=>w.live&&w.k<=D&&v.ar[w.id])
+      const limits = Array.from({length:k},(_,i)=>{
+        const t=i+1, q=Math.floor(t/alpha), rem=t%alpha
+        return Math.max(need(n,e,d,K,t,D),alpha*C(q)+rem*q)
+      })
+      const caps = !extended ? [U(k,m)] : m===(k>>1) ? [C(k)] :
+          barriers(k,m,Math.max(0,k+d-n))
+            .filter(z=>z.every((a,i)=>a>=limits[i])).map(z=>z[k-1])
+      if (!caps.length) return false
+      const edgeCap=Math.max(...caps)
       for(let j=m;j>=0;j--) {
         const count=[Y,k-2*m,2*(m-j),2*j]
         if(!steps[j].some(child=>{
-          let lower=0,upper=0,hasMin=k===d,near=0,far=0
+          let lower=0,upper=0,hasMin=k===d,childHasMin=false,near=0,far=0
           for(let a=0;a<4;a++)if(count[a]) {
             let low=n,high=-1
             for(const w of partners) {
               const bits=v.ar[w.id], l=w.k
               if(!(bits&[1,6,8,8][a]))continue
               const loss=a===1 && !(bits&4) ? 0 : j+ +(a>0)
-              if(!fits(child,l-[0,1,1,2][a],w.m,loss))continue
+              const childDegree=l-[0,1,1,2][a]
+              if(!fits(child,childDegree,w.m,loss))continue
+              if(childDegree===child.minimum)childHasMin=true
               low=Math.min(low,l)
               high=Math.max(high,l)
             }
@@ -256,8 +273,8 @@ function run(input, orders, depth=17) {
             else far+=count[a]*high
             if(low===d)hasMin=true
           }
-          return hasMin && lower<=2*e-k && upper>=2*e-k &&
-                 Math.max(near,2*e-k-far)<=K+2*U(k,m)
+          return hasMin && (!order19 || childHasMin) && lower<=2*e-k && upper>=2*e-k &&
+                 Math.max(near,2*e-k-far)<=K+2*edgeCap
         }))return false
       }
       return true
@@ -270,6 +287,33 @@ function run(input, orders, depth=17) {
         changed=true
       }
     }
+    if(extended&&n===19) {
+      function convex(items,total,fn){
+        const q=Math.floor(total/items),rem=total%items
+        return (items-rem)*fn(q)+rem*fn(q+1)
+      }
+      let alpha=8
+      if(d<=10)for(let z=B+1;z<=45;z++){
+        const D=z+90-e, slack=z-B-1
+        if(D<0||D>9*(10-d))continue
+        const gain=convex(9,D,t=>t*(t-1))+convex(10,D,m=>m*Math.max(0,m-slack))
+        if(18*(e-90)+gain<=18*s)alpha=9
+      }
+      const saved=types.map(v=>v.live), retained=new Set()
+      for (let D=Math.ceil(2*e/n);D<n;D++) {
+        if(!types.some(v=>saved[v.id]&&v.k===D)) continue
+        for(const v of types)v.live=saved[v.id]&&v.k<=D
+        let changed
+        do {
+          changed=false
+          for(const v of types)if(v.live&&!possiblePair(v,D,alpha)){v.live=false;changed=true}
+        }while(changed && types.some(v=>v.live&&v.k===d) && types.some(v=>v.live&&v.k===D))
+        if(types.some(v=>v.live&&v.k===d)&&types.some(v=>v.live&&v.k===D)){
+          for(const v of types)if(v.live)retained.add(v.id)
+        }
+      }
+      for(const v of types)v.live=retained.has(v.id)
+    }
     rec.live=types.some(v=>v.live && v.k===d)
     if(rec.live)for(const {k,m,live} of types)if(live) {
       lo[k]=Math.min(lo[k],m)
@@ -279,11 +323,32 @@ function run(input, orders, depth=17) {
     pairs.set(key,result)
     return result
   }
+  if(parity19) {
+    const parent=refine(19,111,25,50,10)
+    const types=Array.from({length:19},(_,k)=>[k,parent?.lo[k],parent?.hi[k]])
+                    .filter(([,lo,hi])=>lo<=hi)
+    const required=[[10,5,5],[12,6,6],[14,7,7],[16,8,8],[18,9,9]]
+    if(JSON.stringify(types)!==JSON.stringify(required))throw Error("Parity parent types")
+    const minima=[8,9,10].filter(d=>refine(18,96,20,41,d))
+    if(JSON.stringify(minima)!=="[9]")throw Error("Parity child minima")
+    console.log("PASS: even parent degrees, perfect matching, only odd child minimum")
+    return null
+  }
   const first=[],last=[]
-  for(const [n,start,end,from] of orders) {
+  let priorRows=[]
+  if(order19){
+    const historical=fs.readFileSync(path.join(__dirname,"after-two-layers.txt"),"utf8").replace(/\r\n/g,"\n")
+    const windowHash=require("node:crypto").createHash("sha256").update(historical).digest("hex")
+    if(windowHash!=="50cd6d985ba1fafc3b5ae7e7938ce705695becfa1991803f8f35d31c4b1a2f80")throw Error("Unexpected order 19 input list")
+    priorRows=historical.trim().split("\n").map(row=>row.split(/\s+/).map(Number))
+                        .filter(row=>row[0]===19)
+  }
+  const priorProfiles=new Set(priorRows.flatMap(([n,r,e,...ds])=>ds.map(d=>[r,e,d].join(","))))
+  for(const [n,start,end,from] of orders){
+
     for(let s=end;s>=start;s--)for(let e=Math.max(3*s,T(n)+s+1);e<=C(n);e++){
       const deg=[], survivors=[]
-      for(let d=0;n*d<=2*e;d++)if(solve(n,e,s,2*s,d)) {
+      for(let d=0;n*d<=2*e;d++)if((!order19||priorProfiles.has([s,e,d].join(",")))&&solve(n,e,s,2*s,d)) {
         deg.push(d)
         if(s<from || refine(n,e,s,2*s,d))survivors.push(d)
       }
@@ -293,8 +358,10 @@ function run(input, orders, depth=17) {
   }
   return {first,last}
 }
-const schedule=[[19,13,26,23],[20,13,32,29],[21,15,50,33]]
-const {first,last}=run({prof,facts},schedule)
+const schedule=extended?[[19,14,25,14]]:[[19,13,26,23],[20,13,32,29],[21,15,50,33]]
+const result=run({prof,facts},schedule)
+if(parity19) return
+const {first,last}=result
 const remaining=last.map(([n,r,e,...ds])=>[n,r,e,...ds.filter(d=>
     !(n===19 && d===10 && ((r===26 && e===116) || (r===25 && e>=112 && e<=115))))])
   .filter(row=>row.length>3)
@@ -305,8 +372,14 @@ for(const [n] of schedule)for(const stage of [first,last,remaining]){
   console.log(n,stage===first?"degree":stage===last?"matching":"after proof",data.length,data.reduce((a,x)=>a+x.length-3,0))
   console.log(data.slice(0,2).map(x=>x.join(" ")))
 }
-if(digest!=='8ace1c963f0f5409c2fda4bdb62965b77434c4a2cd86593f4ce85249a37fe173')
-  throw Error("Unexpected inputs")
+
+if(order19){
+  if(process.argv[4]==="--write")fs.writeFileSync(path.join(__dirname,"order19-current.txt"),results)
+  if(results!==fs.readFileSync(path.join(__dirname,"order19-current.txt"),"utf8").replace(/\r\n/g,"\n"))throw Error("Order 19 profile list mismatch")
+  if(remaining.some(row=>row[1]===25&&row[2]===111))throw Error("Parity profile survived")
+  console.log("PASS: order 19 profile list")
+  return
+}
 for(const [n,r] of [[19,26],[20,30],[21,34]])
   if(remaining.some(x=>x[0]===n && x[1]>=r))throw Error("Upper range not covered")
 if(process.argv[3]==="--write")fs.writeFileSync(path.join(__dirname,'intervals19-21.txt'),results)

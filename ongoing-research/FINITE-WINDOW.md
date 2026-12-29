@@ -4,6 +4,8 @@ We seek $b(J)\le2r$ whenever $e-r>T=\lfloor n(n-1)/4\rfloor$, for **arbitrary si
 
 [All numerical intervals by order and packing size](finite-window.tsv) · [Reproduce the table](remaining_window.py) · [Two layers at order 19](TWO-LAYERS-19.md) · [A direct proof for whole families](OPENING-TOGETHER.md)
 
+The [updated order-19 list](ORDER19-REFINED.md) supersedes the order-19 row below. It has 63 direct pairs and 305 minimum-degree profiles. The table below records the earlier window used as input.
+
 Each count below concerns pairs $(r,e)$, not individual graphs, degree profiles or proof obligations that must be addressed one at a time. The two columns have different purposes.
 
 * **Direct.** At 19–21 use the [previous degree transfer](after-reservations.txt) and delete the two newly excluded leave sizes at 19. Apply the [same degree transfer](ORDERS19-21.md) again in increasing order to obtain the [updated minimum degrees](after-two-layers.txt). Each line gives the order, packing number, edge count and all retained minimum degrees. At 22–49 these are deliberately conservative numerical envelopes. Further tests on degrees, local structure or the existence of a packing can exclude more.
