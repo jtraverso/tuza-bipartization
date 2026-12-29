@@ -71,7 +71,7 @@ function run(input, orders, depth=17) {
 
   // Any t vertices in a graph with maximum cut K must span at least this many edges.
   function need(n,e,d,K,t,D=n-1) {
-    const degreeSum=Math.max(t*d,2*e-(n-t)*D)
+    const degreeSum=extended ? Math.max(t*d,2*e-(n-t)*D) : t*d
     let R=n-t, b=Math.max(0, Math.ceil((degreeSum-K)/2),e-K-C(R))
     for(let j=1;2*j<R;j++) {
       let x=(R-j)*(R-1-2*j), y=2*j*(R-j), h=K*R*(R-1)
