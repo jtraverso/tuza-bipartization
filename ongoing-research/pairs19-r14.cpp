@@ -48,6 +48,18 @@ bool packs(const vector<M>& T,int s){
     return false;
 }
 // Exact degree-sum test followed by the witness and packing tests.
+bool fitsCut(M side, const vector<M>& T){
+    int c=0;
+    for(int i=0;i<n;i++){
+        M own=(side&bit(i))?side:~side;
+        c+=pc(G[i]&own&(bit(i)-1));
+        if(c>lo)return true;
+    }
+    vector<M> mono;
+    for(int i=0;i<T.size();i++){ M tri=T[i]; if(!(tri&side)||!(tri&~side))mono.push_back(tri); }
+    return packs(mono,(lo-c)/2+1);
+}
+
 void finish(){
     ++leaves;
     int deg[32];
@@ -83,6 +95,11 @@ void finish(){
         if(c<=lo)return;
     }
     if(!packs(T,L))return;
+    for(int t=0;t<m;t++){
+        M side=(bit(a)-1)|(M(t)<<q);
+        if(!fitsCut(side,T))return;
+        for(int i=0;i<q;i++)if(!fitsCut(side^bit(i),T))return;
+    }
     printf("OPEN %d %d %d %d %d\n",n,f,a,b,k);
     for(int i=0;i<n;i++)printf("%u ",G[i]);
     printf("\n");
@@ -213,8 +230,8 @@ int main(int argc,char**argv){
  int p=(f-first)/2;
  L=r0-p;cap=2+2*p;lo=r0;
  costmin=8;
- if(f<62)return 2;
- int limit=n-(4*f+n-1)/n;
+ if(f<61)return 2;
+ int limit=min(5,n-(4*f+n-1)/n);
  for(k=1;k<=limit;k++){
     if(argc==5&&k!=atoi(argv[4]))continue;
     q=n-k;m=1<<k;
