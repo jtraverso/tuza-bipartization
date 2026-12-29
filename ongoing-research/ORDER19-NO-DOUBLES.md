@@ -42,3 +42,26 @@ For $s=0$ the left side is at least 22 and the right side is at most 10. For $s=
 ## Use with a degree-sum edge
 
 If $b(H)\ge8$ under the no-double assumption, the maximum edge degree sum is therefore at least 14. For an edge attaining that sum its two neighborhoods are disjoint and independent by triangle-freeness. Their complement has at most five vertices. This restriction concerns only the 59-edge leave with no doubles. The proof used domination by the light triangles of degree sum 17 to count missing edges across two disjoint groups of vertices.
+
+## The 58-edge companion
+
+The same method restricts the 58-edge case. Suppose $J$ has order 19 and a maximum packing of fourteen triangles, each of whose sides has at most one witness in the triangle-free leave $H$. Suppose $e(H)=58$, $b(H)\ge8$, and all edge degree sums are at most 13. Then $H$ has maximum degree seven, has six or seven vertices of degree seven, and has total degree deficit $D=\sum_x(6-d_H(x))_+\in\{4,5\}$. That deficit must be spread across at least two vertices.
+
+First, $\sum_x(d_H(x)-6)^2\le46$. A vertex of degree at least nine contributes at least nine, and nine of its neighbors contribute at least 36. The remaining nine vertices have total degree deviation at least 17: the whole deviation is two, while the degree deviation at the vertex of degree $d$ plus those of its nine neighbors is at most $(d-6)+9(7-d)\le-15$. The remaining square sum then exceeds one. This contradiction bounds the maximum degree by eight.
+
+Use $j,ell$ as before. This time $2j+ell=D+2$ and $8j+7ell\le50$. If $j\ge1$, then $D\ge8$ as before. Therefore $4\le j\le6$. Let $L$ be the vertices of degree at most five, and $M$ those of degree six.
+
+* If $j=4$, the bounds force $ell=2$ and $D=8$. Thus $L$ has eight vertices of degree five and $M$ has five vertices. Write $z$ for the edges from the vertices of degree at least seven to $M$. Only vertices of degree seven can supply them, so $z\le10$. Those vertices and the vertices of degree eight send $46-z$ edges to $L$. The edges from $L$ to $M$ are at most $40-(46-z)$. Mantel's theorem on $M$ shows that its degree sum is at most $12+z+(z-6)\le26$, contradicting 30.
+* If $j=5$ and $ell=0$, then $D=8$. The five vertices of degree eight saturate every vertex of $L$, leaving the six vertices of $M$ with no neighbors outside $M$. Their degrees cannot be six.
+* If $j=5$ and $ell=1$, then $D=9$. The five vertices of degree eight need 40 incidences to $L$. With just eight low vertices their degree sum would be only 39. Thus there are nine low vertices of degree five and four vertices of $M$. Now $z\le4$, and the degree sum on $M$ is at most $8+z+45-(47-z)\le14$, contradicting 24.
+* If $j=6$, then $ell=0$ and $D=10$. The 48 incidences from the vertices of degree eight force at least ten low vertices, since nine vertices have degree sum at most 45. Thus $L$ has ten vertices of degree five and $M$ has three vertices. Only two incidences remain at $L$ for edges to $M$. Even with a triangle inside $M$, its degree sum would be at most eight, contradicting 18.
+
+We now have $j=0$, $ell\le7$, and $D\le5$. If $D\le3$, the packing argument above again forces three low vertices of degree five. Here $|M|=11$. Let $p_x,p,s$ be as above. Then $p\ge11+s$, $p_x\le5$ and $e_H(L,M)\le33-2p$. For distinct nonadjacent $x,y\in L$, domination gives $d_H(y,M)\ge p_x$. Also $d_H(y,M)+2p_y\le11$, by counting the edges from $y$ to $M$ in the leave and in the selected triangles.
+
+* If $s=0$, summing the domination bounds over both choices of $x$ for each $y$ gives $e_H(L,M)\ge p$. With $p\ge11$ and $e_H(L,M)\le33-2p$, both bounds must be equalities and $p=11$. Equality forces $d_H(y,M)=p_x$ for both $x\ne y$, so all three $p_x$ are equal. Their sum cannot be 11.
+* If $s=1$, let $xy$ be the edge and $z$ the remaining low vertex. We have $2p_x+p_z\le11$ and $2p_y+p_z\le11$, hence $p\le11$. This contradicts $p\ge12$.
+* If $s=2$, let $x,y$ be the endpoints of the two-edge path and $z$ its center. The endpoints have at most four neighbors in $M$ each. From their nonadjacency and domination we get $p_x,p_y\le4$. With $p_z\le5$ and $p\ge13$, equality holds. In that case $e_H(L,M)\ge p_x+p_y=8$, while $e_H(L,M)\le33-2p\le7$.
+
+Thus $D=4$ or 5. If the entire deficit lies at one vertex, it has degree two or one. No packed triangle avoiding that vertex can have a common witness of degree less than four, since the only low vertex has fewer than three neighbors. Thus every packed triangle must contain that vertex, which can support at most eight. This excludes the last single-vertex deficit patterns.
+
+The maximum degree-sum edge still needs to be handled when it has sum 13 and the deficit is distributed in one of these remaining ways. For larger degree sums the remainder has at most five vertices.
