@@ -1,0 +1,6 @@
+ROW X=52 u=3 l=0 configs=1580,181 core=0 holes=0 complete=0 tests=0
+ROW X=52 u=3 l=1 configs=490,79 core=0 holes=0 complete=0 tests=0
+ROW X=52 u=4 l=0 configs=2688,1054 core=28736 holes=0 complete=0 tests=0
+ROW X=52 u=4 l=1 configs=1780,778 core=728 holes=0 complete=0 tests=0
+ROW X=52 u=4 l=2 configs=885,445 core=0 holes=0 complete=0 tests=0
+ROW X=52 u=4 l=3 configs=298,162 core=0 holes=0 complete=0 tests=0
