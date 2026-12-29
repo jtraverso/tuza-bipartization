@@ -4,7 +4,7 @@ We seek $b(J)\le2r$ whenever $e-r>T=\lfloor n(n-1)/4\rfloor$, for **arbitrary si
 
 [All numerical intervals by order and packing size](finite-window.tsv) · [Reproduce the table](remaining_window.py) · [Two layers at order 19](TWO-LAYERS-19.md) · [A direct proof for whole families](OPENING-TOGETHER.md)
 
-The [updated order-19 list](ORDER19-REFINED.md) supersedes the order-19 row below. It has 63 direct pairs and 305 minimum-degree profiles. The [joint degree-sum test](ORDER19-SPECTRUM.md) reduces that list to 56 direct pairs and 282 minimum-degree profiles. The [next reduction](ORDER19-JOINT.md) leaves 52 direct pairs and 256 minimum-degree profiles. The table below records the earlier window used as input.
+The [updated order-19 list](ORDER19-REFINED.md) supersedes the order-19 row below. It has 63 direct pairs and 305 minimum-degree profiles. The [joint degree-sum test](ORDER19-SPECTRUM.md) reduces that list to 56 direct pairs and 282 minimum-degree profiles. The [next reduction](ORDER19-JOINT.md) leaves 52 direct pairs and 256 minimum-degree profiles. The [two-pivot reduction](ORDER19-TWO-PIVOTS.md) reduces the profile count to 251. At packing size 14 the [contact verifier](ORDER19-THREE-TO-ONE.md) closes the low-cost three-to-one branch at both edge counts. The two pairs remain in the list. The table below records the earlier window used as input.
 
 Each count below concerns pairs $(r,e)$, not individual graphs, degree profiles or proof obligations that must be addressed one at a time. The two columns have different purposes.
 

@@ -4,10 +4,11 @@ const root=path.resolve(process.argv[2])
 const mode=process.argv[3]
 const childHigh=mode==="--order19-child-high"
 const childLow=mode==="--order19-child-low"
+const twoPivots=mode==="--order19-two-pivot"
 const deep19=childHigh||childLow
 const joint19=mode==="--order19-joint"||deep19
 const color19=joint19
-const spectrum19=mode==="--order19-spectrum"||joint19
+const spectrum19=mode==="--order19-spectrum"||joint19||twoPivots
 const order19=mode==="--order19"||spectrum19
 const parity19=mode==="--order19-parity"
 const extended=order19||parity19
@@ -164,6 +165,20 @@ function run(input, orders, depth=17) {
     cache.set(id,result)
     return result
   }
+  const lifts=new Map()
+  function twoVertexLift(a,b,t,adj,p,q){
+    const key=[a,b,t,+adj,p,q].join(',')
+    if(lifts.has(key))return lifts.get(key)
+    let result=0
+    for(let c=0;c<=t;c++)for(let i=c;i<=c+a-t;i++)for(let j=c;j<=c+b-t;j++){
+      const crossingA=Math.max(0,p-(i>>1)-((a-i)>>1))
+      const crossingB=Math.max(0,q-(j>>1)-((b-j)>>1))
+      const place=Math.min(i+j+Number(adj),i+b-j,a-i+j,a-i+b-j+Number(adj))
+      result=Math.max(result,place+p+q-crossingA-crossingB)
+    }
+    lifts.set(key,result)
+    return result
+  }
   const pairs=new Map()
   const colorCaps=new Map()
   const convexSum=(count,sum,fn)=>{
@@ -290,6 +305,52 @@ function run(input, orders, depth=17) {
       return true
     }
 
+    const pivotCache=new Map()
+    function twoVertexCompatible(v,w,t,adj){
+      const first=v.id<=w.id?v:w, second=v.id<=w.id?w:v
+      const key=[first.id,second.id,t,+adj].join(',')
+      if(pivotCache.has(key))return pivotCache.get(key)
+      const a=v.k-Number(adj),b=w.k-Number(adj)
+      const outsideCost=v.k+w.k-Number(adj)
+      const bothAbove=v.k>d&&w.k>d
+      function children(p,q,commonTriangle){
+        const E=e-outsideCost-p-q
+        const upper=s-p-q-commonTriangle
+        if(upper<0)return false
+        const loss=(t>0?2:1)+(t>0?Number(p>0)+Number(q>0):Number(p+q>0))
+        const low=Math.max(0,d-loss)
+        const hi=Math.min(bothAbove?d:n-3,Math.floor(2*E/(n-2)))
+        const budget=B-twoVertexLift(a,b,t,adj,p,q)
+        for(let u=low;u<=hi;u++)if(solve(n-2,E,upper,budget,u))return true
+        return false
+      }
+      function scan(m,M,z){
+        m=Math.max(0,m)
+        M=Math.max(0,M)
+        for(let p=m;p>=0;p--){
+          const second=Math.max(0,M-Math.min(p,(t-z)>>1))
+          for(let q=second;q>=0;q--)if(!children(p,q,z))return false
+        }
+        return true
+      }
+      // Run both orders, even after reserving a triangle on the two centers.
+      const loss=Number(adj&&t>0)
+      let ok=scan(v.m-loss,w.m-loss,0)
+      if(ok){
+        // With y processed first, y's retained bases may use common vertices.
+        for(let q=Math.max(0,w.m-loss);ok&&q>=0;q--)
+          for(let p=Math.max(0,v.m-loss-Math.min(q,t>>1));ok&&p>=0;p--)
+            ok=children(p,q,0)
+      }
+      if(ok&&adj&&t>0){
+        ok=scan(v.m-1,w.m-2,1)
+        for(let q=Math.max(0,w.m-1);ok&&q>=0;q--)
+          for(let p=Math.max(0,v.m-2-Math.min(q,(t-1)>>1));ok&&p>=0;p--)
+            ok=children(p,q,1)
+      }
+      pivotCache.set(key,ok)
+      return ok
+    }
     for(const v of types) {
       const {k,m}=v, Y=n-1-k, f=C(Y)+U(k,m)-B-1
       for(const w of types) {
@@ -302,6 +363,21 @@ function run(input, orders, depth=17) {
             C(t-high)-U(t-high,M-1)<=f && allows(v,w,8)) {
           bits|=8
           if(k>2*m && allows(v,w,4))bits|=4
+        }
+        if(twoPivots&&n===19&&bits){
+          if(bits&1){
+            let ok=false
+            for(let t=Math.max(0,k+l-(n-2));t<=Math.min(k,l)&&!ok;t++)
+              ok=twoVertexCompatible(v,w,t,false)
+            if(!ok)bits&=~1
+          }
+          if(bits&2&&!twoVertexCompatible(v,w,0,true))bits&=~2
+          if(bits&12){
+            let ok=false
+            for(let t=Math.max(1,k+l-n);t<=high&&!ok;t++)
+              ok=twoVertexCompatible(v,w,t,true)
+            if(!ok)bits&=~12
+          }
         }
         v.ar.push(bits)
       }
@@ -527,9 +603,10 @@ function run(input, orders, depth=17) {
   const first=[],last=[]
   let priorRows=[]
   if(order19){
-    const historical=fs.readFileSync(path.join(__dirname,"after-two-layers.txt"),"utf8").replace(/\r\n/g,"\n")
+    const historical=fs.readFileSync(path.join(__dirname,twoPivots?"order19-next.txt":"after-two-layers.txt"),"utf8").replace(/\r\n/g,"\n")
     const windowHash=require("node:crypto").createHash("sha256").update(historical).digest("hex")
-    if(windowHash!=="50cd6d985ba1fafc3b5ae7e7938ce705695becfa1991803f8f35d31c4b1a2f80")throw Error("Unexpected order 19 input list")
+    if(twoPivots&&windowHash!=="019cf30566f4e9c242cefbc160162a2ded9a8c87ce2d9ad5a074cf19e0286f5d")throw Error("Unexpected two-pivot input list")
+    if(!twoPivots&&windowHash!=="50cd6d985ba1fafc3b5ae7e7938ce705695becfa1991803f8f35d31c4b1a2f80")throw Error("Unexpected order 19 input list")
     priorRows=historical.trim().split("\n").map(row=>row.split(/\s+/).map(Number))
                         .filter(row=>row[0]===19)
   }
@@ -567,7 +644,7 @@ for(const [n] of schedule)for(const stage of [first,last,remaining]){
 
 if(order19){
   const filename=childHigh?"order19-child-high.txt":childLow?"order19-child-low.txt":
-    joint19?"order19-joint.txt":spectrum19?"order19-spectrum.txt":"order19-current.txt"
+    joint19?"order19-joint.txt":twoPivots?"order19-two-pivots.txt":spectrum19?"order19-spectrum.txt":"order19-current.txt"
   if(process.argv[4]==="--write")fs.writeFileSync(path.join(__dirname,filename),results)
   if(results!==fs.readFileSync(path.join(__dirname,filename),"utf8").replace(/\r\n/g,"\n"))throw Error("Order 19 profile list mismatch")
   if(remaining.some(row=>row[1]===25&&row[2]===111))throw Error("Parity profile survived")
