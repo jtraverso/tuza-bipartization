@@ -37,3 +37,23 @@ If $(u,v)$ is not $(3,6)$ or $(4,5)$, the only possibilities with $\delta\le2$ a
 The opposite triple receives exactly $u+9$ crossing contacts, so every vertex of $A\cup U$ sees it. Each of its vertices meets each triangle in $A$ at most once, since a full witness is already present in $V$. Counting the center three times bounds the contacts between the selected sets by seven. Therefore the opposite triple receives exactly $u+2$ contacts from $U$. As the outside rectangle is complete, these must be supplied by one full witness. That witness sees the whole second side, which is also independent in $H$. This contradicts the required internal edges.
 
 It follows that any remaining two-sided cut in the 61-edge transfer has one monochromatic triangle opposite a choice of three whose pairwise intersections are all distinct.
+
+## Three distinct pairwise intersections opposite one triangle
+
+Write $A$ for the six-point union of the three selected triples, and $B$ for the opposite triple. Write $U,V$ for the other vertices on their respective sides, so $u+v=10$. Call the three pairwise intersection vertices in $A$ its centers. If a vertex of $V$ has $k>3$ contacts in $A$, it sees at least $k-3$ centers. Count each contact with a center twice. Across the three triples, the sum of contacts in excess of one per triple is then at least $2(k-3)$. Each triple has at most two extras in total, so $e_H(A,V)\le3v+3$.
+
+Every vertex of $A\cup U$ can have one contact to $B$ before using its budget of two extras. Thus $e_H(B,A\cup U)\le u+8$. Together the bounds give
+$$
+X\le uv+3v+3+u+8=57-(u-4)^2 .
+$$
+At $X=52$ or 53, only $2\le u\le6$ is possible. The three deficits in the rectangle $U\times V$, in $A\times V$, and into $B$ are nonnegative integers summing to $57-X-(u-4)^2$.
+
+The [contact verifier](transfer61-three-one.cpp) runs through every such tuple, using the two-witness bound and the common-neighbor condition from the transfer. It completes the two contact rectangles and then the remaining internal edges using the exact edge count of $H$, triangle-freeness, and the necessary local constraints from the minimum cut and minimum squared-degree packing. The final check uses edge-disjoint extensions of the prescribed packing and explicit cuts or augmentations of the reconstructed graph. The logs cover all [57 tuples at 52](transfer61-three-one-52.txt) and all [37 tuples at 53](transfer61-three-one-53.txt). None produced an open case.
+
+```sh
+c++ -std=c++20 -O3 -mpopcnt transfer61-three-one.cpp -o transfer61-three-one
+./transfer61-three-one 52
+./transfer61-three-one 53
+```
+
+This finishes the two-sided cuts in the transfer. The [inverse-opening verifier](ORDER19-61-REPLAY.md) separately excludes the entire high-cost 61-edge enlargement, including transferred cuts with all monochromatic untouched triangles on one side.

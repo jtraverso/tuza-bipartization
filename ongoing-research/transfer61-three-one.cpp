@@ -1,0 +1,372 @@
+// The three-to-one cut at 19 vertices, 100 edges, and packing number 14.
+// See ORDER19-THREE-TO-ONE.md for the finite search and its hypotheses.
+#include <algorithm>
+#include <bit>
+#include <cstdio>
+#include <cstdlib>
+#include <vector>
+
+using std::max;
+using std::min;
+using std::vector;
+using std::countr_zero;
+using std::countl_zero;
+using std::popcount;
+
+struct Pair{int x,y;};
+using M=unsigned;
+M bit(int i){return 1u<<i;}
+int pc(M s){return popcount(s);}
+int n,a,b,na,nb,idx,crossingTarget;
+M R[24],C[24],Ar[24],Br[24],A[5],B[5];
+long long matrices;
+bool selected(int i,int j){return i<a?(Ar[i]&Ar[j]):(Br[i-a]&Br[j-a]);}
+long long complete,tests;
+M g2[24],chosen[5];
+vector<Pair> inside;
+bool admissible(M t,bool light){
+    M u=t;
+    int hits=0;
+    M seen=0;
+    for(;u;u&=u-1){
+        int x=countr_zero(u);
+        M base=t^bit(x);
+        if(!base)abort();
+        M w=g2[countr_zero(base)]&g2[31-countl_zero(base)];
+        if(!w)continue;
+        if(light&&pc(w)>2)return false;
+        ++hits;seen|=w;
+        for(;w;w&=w-1)if(pc(g2[countr_zero(w)])>pc(g2[x])+2)return false;
+    }
+    return hits<2||pc(seen)==1;
+}
+
+bool augmentTwo(M t,M u){
+    M meet=t&u;
+    if(pc(meet)!=1)return false;
+    const int x=countr_zero(meet);
+    for(M a=t^meet;a;a&=a-1){
+        int v=countr_zero(a);
+        for(M b=(u^meet)&g2[v];b;b&=b-1){
+            int w=countr_zero(b);
+            M g[24];
+            for(int i=0;i<n;i++)
+                g[i]=g2[i]|((t&bit(i))?(t^bit(i)):0)|((u&bit(i))?(u^bit(i)):0);
+            g[x]&=~(bit(v)|bit(w)); g[v]&=~(bit(x)|bit(w)); g[w]&=~(bit(x)|bit(v));
+            vector<M> other;
+            for(int group=0;group<2;group++){
+                M z=group?u:t;
+                for(M p=z;p;p&=p-1){
+                    int r=countr_zero(p);
+                    for(M q=(p&(p-1))&g[r];q;q&=q-1){
+                        int h=countr_zero(q);
+                        for(M a=g[r]&g[h];a;a&=a-1){
+                            M triangle=bit(r)|bit(h)|(a&-a);
+                            for(M old:other)if(pc(triangle&old)<2)return true;
+                            other.push_back(triangle);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return false;
+}
+
+M selectedPack[14];
+bool cheapJ(){
+    M g[24];
+    for(int i=0;i<n;i++)g[i]=g2[i];
+    for(M triangle:selectedPack)
+        for(M t=triangle;t;t&=t-1){int i=countr_zero(t);g[i]|=triangle^bit(i);}
+    M orig=bit(a)-1;
+    auto bad=[&](M side){
+        int s=0;
+        for(int i=0;i<n;i++)
+            s+=pc(g[i]&((side&bit(i))?side:~side));
+        return s<=56;
+    };
+    if(bad(orig))return true;
+    for(int i=0;i<n;i++){
+        if(bad(orig^bit(i)))return true;
+        for(int j=0;j<i;j++)if(bad(orig^bit(i)^bit(j)))return true;
+    }
+    // Try different greedy triangle packings. A successful one supplies
+    // a concrete certificate that the proposed fourteen triangles are not maximum.
+    for(unsigned seed=1;seed<=24;seed++){
+        M g1[24];
+        for(int i=0;i<n;i++)g1[i]=g[i];
+        for(int step=0;step<15;step++){
+            unsigned value=~0u;
+            int s=-1,t=-1,u=-1;
+            for(int i=0;i<n;i++)for(M l=g1[i]&(bit(i)-1);l;l&=l-1){
+                int j=countr_zero(l);
+                for(M t0=g1[i]&g1[j]&(bit(j)-1);t0;t0&=t0-1){
+                    int k=countr_zero(t0);
+                    unsigned hash=seed*1234567u+step*59483u+i*274177u+j*186815u+k*408471u;
+                    hash^=hash>>13; hash*=0x7feb352du;hash^=hash>>16;
+                    unsigned cost=(pc(g1[i]&g1[j])+pc(g1[j]&g1[k])+pc(g1[k]&g1[i]))*256+(hash&2047u);
+                    if(cost<value){value=cost; s=i;t=j;u=k;}
+                }
+            }
+            if(s<0)break;
+            if(step==14)return true;
+            g1[s]&=~(bit(t)|bit(u));g1[t]&=~(bit(s)|bit(u));g1[u]&=~(bit(s)|bit(t));
+        }
+    }
+    return false;
+}
+bool extendPacking(const vector<M>& more,int cnt){
+    if(cnt<=0)return !cheapJ();
+    for(int i=0;i+cnt<=int(more.size());i++){
+        vector<M> next;
+        for(int j=i+1;j<int(more.size());j++)
+            if(pc(more[i]&more[j])<2&&!augmentTwo(more[i],more[j]))next.push_back(more[j]);
+        selectedPack[14-cnt]=more[i];
+        if(extendPacking(next,cnt-1))return true;
+    }
+    return false;
+}
+void inspect(){
+    {
+    // In a minimum F cut every internal H neighbor forbids its opposite contacts.
+    for(int i=0;i<n;i++){
+        M side=i<a?bit(a)-1:((bit(n)-1)^(bit(a)-1));
+        M opp=(bit(n)-1)^side, same=g2[i]&side;
+        M avail=opp;
+        for(M t=same;t;t&=t-1)avail&=~g2[countr_zero(t)];
+        if(pc(same)>pc(avail))return;
+    }
+    }
+    ++complete;
+    for(int i=0;i<na+nb;i++){
+        if(!admissible(chosen[i],true))return;
+        for(int j=0;j<i;j++)if(augmentTwo(chosen[i],chosen[j]))return;
+        selectedPack[i]=chosen[i];
+    }
+    ++tests;
+    M ban[24]={};
+    for(int i=0;i<na+nb;i++)for(M v=chosen[i];v;v&=v-1)ban[countr_zero(v)]|=chosen[i];
+    vector<M> more;
+    for(int i=0;i<n;i++)for(int j=0;j<i;j++){
+        if((g2[i]|ban[i])&bit(j))continue;
+        M cand=(bit(j)-1)&~(g2[i]|g2[j]|ban[i]|ban[j]);
+        for(;cand;cand&=cand-1){
+            M t=bit(i)|bit(j)|bit(countr_zero(cand));
+            if(!admissible(t,false))continue;
+            bool ok=true;
+            for(int d=0;d<na+nb;d++)if(augmentTwo(t,chosen[d]))ok=false;
+            if(ok)more.push_back(t);
+        }
+    }
+    if(!extendPacking(more,14-na-nb))return;
+    printf("OPEN %d %d %d\n",a,b,idx);
+    for(int i=0;i<n;i++)printf("%u ",g2[i]);
+    printf("\n");
+    exit(1);
+}
+int required[24];
+void add(int start,int need,int room,int sum){
+    if(sum>2*room)return;
+    if(need<=0&&sum==0)inspect();
+    if(!room)return;
+    for(int k=start;k+max(1,need)<=int(inside.size());k++){
+        auto [i,j]=inside[k];
+        if(g2[i]&g2[j])continue;
+        g2[i]|=bit(j);g2[j]|=bit(i);
+        int paid=(required[i]>0)+(required[j]>0);
+        --required[i];--required[j];
+        add(k+1,need-1,room-1,sum-paid);
+        ++required[i];++required[j];
+        g2[i]^=bit(j);g2[j]^=bit(i);
+    }
+}
+void visit(int X){
+    if(X!=crossingTarget)return;
+    ++matrices;
+    M g[24]={},possible[24]={};
+    for(int i=0;i<a;i++)g[i]=R[i]<<a;
+    for(int i=0;i<b;i++)g[a+i]=C[i];
+    int places=0;
+    for(int i=0;i<n;i++)for(int j=0;j<i;j++)
+        if((j<a)==(i<a)&&!selected(i,j)&&!(g[i]&g[j])){
+            possible[i]|=bit(j);possible[j]|=bit(i);places++;
+        }
+    const int need=59-crossingTarget;
+    if(places<need)return;
+    int used=0;
+    for(int i=0;i<n;i++){
+        int req=0;
+        for(int j=0;j<(i<a?na:nb);j++){
+            M t=i<a?A[j]:(B[j]<<a);
+            if(!(t&bit(i)))continue;
+            t^=bit(i);
+            if(!t)abort();
+            M w=g[countr_zero(t)]&g[31-countl_zero(t)];
+            for(;w;w&=w-1)req=max(req,pc(g[countr_zero(w)])-pc(g[i])-2);
+        }
+        if(req>pc(possible[i]))return;
+        used+=req;required[i]=req;
+    }
+    if(used>2*need)return;
+    inside.clear();
+    for(int i=0;i<n;i++)for(M t=possible[i]&(bit(i)-1);t;t&=t-1)inside.push_back({i,countr_zero(t)});
+    for(int i=0;i<n;i++)g2[i]=g[i];
+    add(0,need,need,used);
+}
+// Columns on the six triangle positions. A witness may be duplicated only
+// on the same pair, and its two columns then have disjoint U-neighborhoods.
+int u,v;
+int capBudget;
+long long columnForms=0,rowForms=0;
+M eligibleA[24],eligibleB[3];
+int possibleA,possibleV,needDegree[24],potentialIn[24];
+struct Wits{M pair[3]={};int hits[3]={};};
+bool insertWitness(Wits& state,M mask){
+    for(int k=0;k<3;k++){
+        M h=mask&A[k];
+        if(pc(h)<2)continue;
+        if(state.hits[k]&&(state.hits[k]==2||pc(h)==3||state.pair[k]!=h))return false;
+        state.pair[k]=h;
+        state.hits[k]++;
+    }
+    return true;
+}
+bool witnessColumns(){
+    M allcols[12]={};
+    for(int j=0;j<b;j++)allcols[j]=C[j]&63u;
+    Wits all;
+    for(int j=0;j<b;j++)if(!insertWitness(all,allcols[j]))return false;
+    for(int k=0;k<3;k++)if(all.hits[k]==2){
+        M common=(1u<<a)-1;
+        for(int j=0;j<b;j++)if(pc(allcols[j]&A[k])>=2)common&=C[j];
+        if(common!=all.pair[k])return false;
+    }
+    return true;
+}
+void chooseB(int row,int left,int usedExtra,M firstBase,M usedColors,int needLeft){
+    if(needLeft>2*(59-crossingTarget))return;
+    if(left<0||left>a-row+2-usedExtra)return;
+    if(possibleA+possibleV+pc(eligibleB[0])+pc(eligibleB[1])+pc(eligibleB[2])<59-crossingTarget)return;
+    if(row==a){
+        if(left||!witnessColumns())return;
+        for(int i=0;i<a;i++)if(pc(R[i]&7u)>1)
+            for(int j=0;j<i;j++)if(pc(R[j]&7u)>1&&(R[i]&R[j])!=firstBase)return;
+        visit(crossingTarget);
+        return;
+    }
+    for(M z=0;z<8;z++){
+        int k=pc(z);
+        if(k>=2&&usedExtra&&(usedExtra!=1||z!=firstBase))continue;
+        if(row>6&&(R[row]>>3)==(R[row-1]>>3)&&z<(R[row-1]&7u))continue;
+        if(k>left)continue;
+        M nextColors=usedColors|z;
+        if(nextColors!=bit(pc(nextColors))-1)continue;
+        int need=max(0,needDegree[row]-pc(R[row]>>3)-k);
+        if(need>potentialIn[row])continue;
+        M prior[3]={eligibleB[0],eligibleB[1],eligibleB[2]};
+        M blocked=0;
+        for(int j=0;j<3;j++)if(z&bit(j)){
+            blocked|=C[j]&eligibleA[row];
+            C[j]|=bit(row);
+            eligibleB[j]&=~(R[row]>>3);
+        }
+        possibleA-=pc(blocked);
+        R[row]|=z;
+        bool legal=true;
+        Wits tmp;
+        for(int j=0;j<b;j++)if(!insertWitness(tmp,C[j]&63u)){legal=false;break;}
+        if(legal)chooseB(row+1,left-k,usedExtra+max(0,k-1),k>=2?z:firstBase,nextColors,needLeft+need);
+        for(int j=0;j<3;j++){
+            if(z&bit(j))C[j]^=bit(row);
+            eligibleB[j]=prior[j];
+        }
+        possibleA+=pc(blocked);
+        R[row]^=z;
+    }
+}
+void chooseU(int row,unsigned first,int left,int g){
+    if(left<0||left>(a-row)*v)return;
+    if(row==a){
+        if(left)return;
+        if(!witnessColumns())return;
+        ++rowForms;
+        possibleA=possibleV=0;
+        for(int i=0;i<a;i++)potentialIn[i]=needDegree[i]=0;
+        for(int i=0;i<a;i++){
+            eligibleA[i]=0;
+            for(int j=0;j<i;j++)if(!selected(i,j)&&!(R[i]&R[j]))eligibleA[i]|=bit(j);
+            possibleA+=pc(eligibleA[i]);
+            potentialIn[i]+=pc(eligibleA[i]);
+            for(M bits=eligibleA[i];bits;bits&=bits-1)potentialIn[countr_zero(bits)]++;
+            for(int k=0;k<3;k++)if(A[k]&bit(i)){
+                const M pair=A[k]^bit(i);
+                for(int j=3;j<b;j++)if((C[j]&pair)==pair)
+                    needDegree[i]=max(needDegree[i],pc(C[j])-2);
+            }
+        }
+        for(int i=3;i<b;i++)for(int j=3;j<i;j++)if(!(C[i]&C[j]))++possibleV;
+        for(int j=0;j<3;j++)eligibleB[j]=bit(v)-1;
+        chooseB(0,u+8-g,0,0,0,0);return;
+    }
+    for(M miss=first;miss<bit(v);miss++){
+        int d=pc(miss);
+        if(d>left)continue;
+        M contacts=(bit(v)-1)^miss;
+        R[row]=contacts<<3;
+        for(M q=contacts;q;q&=q-1)C[3+countr_zero(q)]|=bit(row);
+        chooseU(row+1,miss,left-d,g);
+        for(M q=contacts;q;q&=q-1)C[3+countr_zero(q)]^=bit(row);
+        R[row]=0;
+    }
+}
+void chooseV(int col,M first,Wits state,int contact,int ell,int g){
+    const int remaining=v-col;
+    if(remaining==0){
+        if(contact)return;
+        ++columnForms;
+        chooseU(6,0,ell,g);return;
+    }
+    int spent=0;
+    for(int j=0;j<3;j++)spent+=state.hits[j]+(state.pair[j]==A[j]);
+    if(contact<0||contact>3*remaining+(6-spent)/2)return;
+    for(M mask=first;mask<64;mask++){
+        int d=pc(mask);
+        if(d>contact)continue;
+        Wits next=state;
+        if(!insertWitness(next,mask))continue;
+        if(ell<u&&(next.hits[0]+next.hits[1]+next.hits[2]>3||
+                  next.hits[0]==2||next.hits[1]==2||next.hits[2]==2))continue;
+        C[col+3]=mask;
+        for(M q=mask;q;q&=q-1)R[countr_zero(q)]|=bit(col+3);
+        chooseV(col+1,mask,next,contact-d,ell,g);
+        for(M q=mask;q;q&=q-1)R[countr_zero(q)]^=bit(col+3);
+        C[col+3]=0;
+    }
+}
+int main(int argc,char** argv){
+    if(argc!=2)return 2;
+    crossingTarget=atoi(argv[1]);
+    if(crossingTarget<52||crossingTarget>53)return 2;
+    n=19;idx=19;na=3;nb=1;
+    Ar[0]=3;Ar[1]=5;Ar[2]=6;Ar[3]=1;Ar[4]=2;Ar[5]=4;
+    Br[0]=Br[1]=Br[2]=1;
+    A[0]=bit(0)|bit(1)|bit(3);
+    A[1]=bit(0)|bit(2)|bit(4);
+    A[2]=bit(1)|bit(2)|bit(5);
+    B[0]=7;
+    for(u=2;u<=6;u++){
+        a=u+6;b=19-a;v=b-3;
+        for(int j=0;j<3;j++)chosen[j]=A[j];
+        chosen[3]=B[0]<<a;
+        capBudget=57-crossingTarget-(u-4)*(u-4);
+        for(int ell=0;ell<=capBudget;ell++)for(int g=0;g<=capBudget-ell;g++){
+            int d=capBudget-ell-g;
+            chooseV(0,0,{},3*v+3-d,ell,g);
+            printf("ROW u=%d l=%d g=%d d=%d columns=%lld rectangles=%lld matrices=%lld complete=%lld tests=%lld\n",
+                   u,ell,g,d,columnForms,rowForms,matrices,complete,tests);
+            fflush(nullptr);
+            columnForms=rowForms=matrices=complete=tests=0;
+        }
+    }
+}

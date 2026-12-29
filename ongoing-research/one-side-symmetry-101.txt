@@ -1,0 +1,75 @@
+PASS e=101 idx=0
+PASS e=101 idx=1
+PASS e=101 idx=2
+ROW e=101 idx=3 side=10 support=0 rect=0 complete=0 tests=0
+ROW e=101 idx=3 side=11 support=292 rect=0 complete=0 tests=0
+ROW e=101 idx=3 side=12 support=2418 rect=0 complete=0 tests=0
+ROW e=101 idx=3 side=13 support=160 rect=0 complete=0 tests=0
+ROW e=101 idx=3 side=14 support=0 rect=0 complete=0 tests=0
+PASS e=101 idx=3
+PASS e=101 idx=4
+PASS e=101 idx=5
+ROW e=101 idx=6 side=10 support=0 rect=0 complete=0 tests=0
+ROW e=101 idx=6 side=11 support=219427 rect=0 complete=0 tests=0
+ROW e=101 idx=6 side=12 support=1132292 rect=3128 complete=0 tests=0
+ROW e=101 idx=6 side=13 support=29721 rect=0 complete=0 tests=0
+ROW e=101 idx=6 side=14 support=0 rect=0 complete=0 tests=0
+PASS e=101 idx=6
+ROW e=101 idx=7 side=10 support=0 rect=0 complete=0 tests=0
+ROW e=101 idx=7 side=11 support=906 rect=0 complete=0 tests=0
+ROW e=101 idx=7 side=12 support=16975 rect=169 complete=0 tests=0
+ROW e=101 idx=7 side=13 support=388 rect=0 complete=0 tests=0
+ROW e=101 idx=7 side=14 support=0 rect=0 complete=0 tests=0
+PASS e=101 idx=7
+ROW e=101 idx=8 side=8 support=0 rect=0 complete=0 tests=0
+ROW e=101 idx=8 side=9 support=216 rect=1 complete=0 tests=0
+ROW e=101 idx=8 side=10 support=661243 rect=196224 complete=32309 tests=29233
+ROW e=101 idx=8 side=11 support=8836215 rect=16733016 complete=211323 tests=180948
+ROW e=101 idx=8 side=12 support=5830409 rect=13583608 complete=41328 tests=36922
+ROW e=101 idx=8 side=13 support=475299 rect=33687 complete=0 tests=0
+ROW e=101 idx=8 side=14 support=216 rect=0 complete=0 tests=0
+ROW e=101 idx=8 side=15 support=0 rect=0 complete=0 tests=0
+PASS e=101 idx=8
+PASS e=101 idx=9
+ROW e=101 idx=10 side=8 support=0 rect=0 complete=0 tests=0
+ROW e=101 idx=10 side=9 support=46 rect=1 complete=0 tests=0
+ROW e=101 idx=10 side=10 support=154914 rect=55380 complete=32292 tests=30256
+ROW e=101 idx=10 side=11 support=3958258 rect=4298316 complete=164105 tests=151774
+ROW e=101 idx=10 side=12 support=3798853 rect=3588115 complete=41095 tests=38825
+ROW e=101 idx=10 side=13 support=153801 rect=12392 complete=0 tests=0
+ROW e=101 idx=10 side=14 support=46 rect=0 complete=0 tests=0
+ROW e=101 idx=10 side=15 support=0 rect=0 complete=0 tests=0
+PASS e=101 idx=10
+ROW e=101 idx=11 side=8 support=0 rect=0 complete=0 tests=0
+ROW e=101 idx=11 side=9 support=4831 rect=9 complete=0 tests=0
+ROW e=101 idx=11 side=10 support=259983 rect=3354222 complete=32304 tests=28224
+ROW e=101 idx=11 side=11 support=255475 rect=110484881 complete=166819 tests=138951
+ROW e=101 idx=11 side=12 support=101686 rect=65800847 complete=41481 tests=36316
+ROW e=101 idx=11 side=13 support=26903 rect=324123 complete=0 tests=0
+ROW e=101 idx=11 side=14 support=574 rect=0 complete=0 tests=0
+ROW e=101 idx=11 side=15 support=0 rect=0 complete=0 tests=0
+PASS e=101 idx=11
+ROW e=101 idx=12 side=10 support=0 rect=0 complete=0 tests=0
+ROW e=101 idx=12 side=11 support=30931 rect=0 complete=0 tests=0
+ROW e=101 idx=12 side=12 support=290116 rect=0 complete=0 tests=0
+ROW e=101 idx=12 side=13 support=4771 rect=0 complete=0 tests=0
+ROW e=101 idx=12 side=14 support=0 rect=0 complete=0 tests=0
+PASS e=101 idx=12
+ROW e=101 idx=13 side=8 support=0 rect=0 complete=0 tests=0
+ROW e=101 idx=13 side=9 support=1036 rect=0 complete=0 tests=0
+ROW e=101 idx=13 side=10 support=4057943 rect=1033155 complete=33551 tests=31312
+ROW e=101 idx=13 side=11 support=62852742 rect=117213086 complete=367996 tests=330426
+ROW e=101 idx=13 side=12 support=38386860 rect=95954726 complete=43368 tests=39696
+ROW e=101 idx=13 side=13 support=1538825 rect=295039 complete=1 tests=1
+ROW e=101 idx=13 side=14 support=450 rect=0 complete=0 tests=0
+ROW e=101 idx=13 side=15 support=0 rect=0 complete=0 tests=0
+PASS e=101 idx=13
+ROW e=101 idx=14 side=8 support=0 rect=0 complete=0 tests=0
+ROW e=101 idx=14 side=9 support=37397 rect=0 complete=0 tests=0
+ROW e=101 idx=14 side=10 support=11941341 rect=17992000 complete=68185 tests=30326
+ROW e=101 idx=14 side=11 support=30504075 rect=1126168839 complete=575306 tests=276835
+ROW e=101 idx=14 side=12 support=11141658 rect=650846976 complete=83404 tests=36121
+ROW e=101 idx=14 side=13 support=1046507 rect=2654642 complete=0 tests=0
+ROW e=101 idx=14 side=14 support=2462 rect=0 complete=0 tests=0
+ROW e=101 idx=14 side=15 support=0 rect=0 complete=0 tests=0
+PASS e=101 idx=14
