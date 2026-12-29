@@ -1,9 +1,15 @@
 'use strict'
 const fs=require('node:fs'), path=require('node:path')
 const root=path.resolve(process.argv[2])
-const order19=["--order19","--order19-spectrum"].includes(process.argv[3])
-const spectrum19=process.argv[3]==='--order19-spectrum'
-const parity19=process.argv[3]==="--order19-parity"
+const mode=process.argv[3]
+const childHigh=mode==="--order19-child-high"
+const childLow=mode==="--order19-child-low"
+const deep19=childHigh||childLow
+const joint19=mode==="--order19-joint"||deep19
+const color19=joint19
+const spectrum19=mode==="--order19-spectrum"||joint19
+const order19=mode==="--order19"||spectrum19
+const parity19=mode==="--order19-parity"
 const extended=order19||parity19
 const hash=require('node:crypto').createHash('sha256')
 function read(file,dir=root){
@@ -159,6 +165,69 @@ function run(input, orders, depth=17) {
     return result
   }
   const pairs=new Map()
+  const colorCaps=new Map()
+  const convexSum=(count,sum,fn)=>{
+    const q=Math.floor(sum/count), rem=sum%count
+    return (count-rem)*fn(q)+rem*fn(q+1)
+  }
+  const egp=(count,edges)=>Math.max(0,Math.ceil((edges-Math.floor(count*count/4))/2))
+  function splitPacking(n,k,z,y,missing,slack,hasCompleteAnchor){
+    const b=n-k
+    if(!k)return egp(b-Number(hasCompleteAnchor),y)
+    if(k-(k%2===0?1:0)>b)return egp(k,z)+egp(b-Number(hasCompleteAnchor),y)
+    const columns=b-Number(hasCompleteAnchor)
+    if(columns===0)return egp(k,z)
+    const q=k-1-b-slack
+    const losses=2*(k-1)*missing-convexSum(columns,missing,t=>t*(t-1))
+                   -convexSum(k,missing,m=>m*Math.max(0,m+q))
+    const pack=Math.max(0,Math.ceil((2*b*z-losses)/(2*b)))
+    return pack+egp(b-Number(hasCompleteAnchor),y)+egp(k,z-pack)
+  }
+  function reservedColorPacking(first,second,z,y,missing,slack,m){
+    // first contains the bases of the triangles already reserved at the pivot.
+    const xBound=egp(first,z-m), yBound=egp(second,y)
+    if(first<2)return m+xBound+yBound
+    const fromFirst=second ? Math.max(0,Math.ceil((
+      2*second*(z-m)-2*(first-1)*missing
+      +convexSum(second,missing,t=>t*(t-1))
+      +convexSum(first,missing,q=>q*Math.max(0,q+first-second-2-slack))
+      +Math.max(0,missing-(first-2*m)*second)
+    )/(2*Math.max(second,first-1-Number(first%2===0))))) : 0
+    let result=m+fromFirst+egp(first,z-m-fromFirst)+yBound
+    if(second>=2&&first>0){
+      const fromSecond=Math.max(0,Math.ceil((
+        2*first*y-2*(second-1)*missing
+        +convexSum(first,missing,t=>t*(t-1))
+        +convexSum(second,missing,q=>q*Math.max(0,q+second-first-1-slack))
+      )/(2*Math.max(first,second-Number(second%2===0)))))
+      result=Math.max(result,m+fromSecond+egp(second,y-fromSecond)+xBound)
+    }
+    return result
+  }
+  function capViaColors(n,e,s,B,k,m){
+    if(!color19||!(n===19||deep19&&n===18))return U(k,m)
+    const key=[n,e,s,B,k,m].join(',')
+    if(colorCaps.has(key))return colorCaps.get(key)
+    const b=n-k, yCap=C(b-1)
+    let cap=-1
+    for(let z=U(k,m);z>=Math.max(m,B+1-yCap);z--){
+      for(let y=Math.max(0,B+1-z);y<=yCap;y++){
+        const missing=k*b-(e-z-y)
+        if(missing<0||missing>k*(b-1)||e-z-y<k)continue
+        const slack=z+y-B-1
+        if(splitPacking(n,k,z,y,missing,slack,true)>s)continue
+        // In the reverse orientation the pivot is isolated on its side.
+        // Its zero internal degree can only make the generic bound weaker.
+        if(splitPacking(n,b,y,z,missing,slack,false)>s)continue
+        if(reservedColorPacking(k,b-1,z,y,missing,slack,m)>s)continue
+        cap=z
+        break
+      }
+      if(cap>=0)break
+    }
+    colorCaps.set(key,cap)
+    return cap
+  }
   function refine(n,e,s,B,d) {
     let mask=solve(n,e,s,B,d)
     if (!mask) return null
@@ -200,7 +269,7 @@ function run(input, orders, depth=17) {
     const types=[]
     for(const [k,g,steps] of info) {
       for(let m=g; m<steps.length; m++) {
-        if(U(k,m)+C(n-k-1)>B)
+        if(capViaColors(n,e,s,B,k,m)>=0&&capViaColors(n,e,s,B,k,m)+C(n-k-1)>B)
           types.push({k,m,steps,id:types.length,live:true,ar:[]})
       }
     }
@@ -253,6 +322,18 @@ function run(input, orders, depth=17) {
       return spectrum
     }
 
+    function degreeSumCap(t,z) {
+      const R=n-t
+      let upper=K+2*z
+      for(let j=1;2*j<R;j++){
+        const A=(R-j)*(R-1-2*j), D=2*j*(R-j)
+        const rhs=K*R*(R-1)-D*e+(2*A+D)*z
+        if(!A){if(rhs<0)return -1;continue}
+        upper=Math.min(upper,Math.floor(rhs/A))
+      }
+      return upper
+    }
+
     function groupSpectrum(roles, count, cap, exactTotal, flags, linkOptions=null) {
       const nTotal=BigInt(exactTotal), mask=(1n<<(nTotal+1n))-1n
       let near=[0n,0n,0n,0n]
@@ -263,8 +344,13 @@ function run(input, orders, depth=17) {
         for(const {parts,separator,groupTypes} of linkOptions){
           let dp=Array.from({length:count[1]+1},()=>[0n,0n,0n,0n])
           dp[0][flags]=1n
-          dp[0]=extendSpectrum(dp[0],roles[3],separator)
+          let size=0,edges=0
           for(const p of parts){
+            size+=p
+            edges+=C(p)
+            const prefixCap=joint19 ? Math.min(degreeSumCap(size,edges),exactTotal) : exactTotal
+            if(prefixCap<0){ dp=[]; break }
+            const prefixMask=(1n<<BigInt(prefixCap+1))-1n
             const [exposed,covered]=groupTypes.get(p)
             const old=dp
             dp=Array.from({length:count[1]+1},()=>[0n,0n,0n,0n])
@@ -272,18 +358,38 @@ function run(input, orders, depth=17) {
               let full=extendSpectrum(old[a],covered,p)
               let partial=a<count[1] ? extendSpectrum(extendSpectrum(old[a],covered,p-1),exposed,1) : null
               for(let f=0;f<4;f++){
-                dp[a][f]|=full[f]&mask
-                if(partial)dp[a+1][f]|=partial[f]&mask
+                dp[a][f]|=full[f]&prefixMask
+                if(partial)dp[a+1][f]|=partial[f]&prefixMask
               }
             }
           }
-          for(let f=0;f<4;f++)near[f]|=dp[count[1]][f]
+                    if(dp.length){
+            const withSeparator=extendSpectrum(dp[count[1]],roles[3],separator)
+            for(let f=0;f<4;f++)near[f]|=withSeparator[f]
+          }
         }
       }
       const limitMask=(1n<<BigInt(1+Math.min(cap,exactTotal)))-1n
       near=near.map(x=>x&limitMask)
-      const all=extendSpectrum(near,roles[0],count[0])
-      return (all[3]>>nTotal)&1n
+      if(!joint19){
+        const all=extendSpectrum(near,roles[0],count[0])
+        return (all[3]>>nTotal)&1n
+      }
+      const far=extendSpectrum([1n,0n,0n,0n],roles[0],count[0])
+      const mirrored=far.map(row=>{
+        let value=0n
+        let src=row&mask
+        // Reverse the meaningful range 0,...,exactTotal.
+        for(let i=0;i<=exactTotal;i++){
+          value=(value<<1n)|(src&1n)
+          src>>=1n
+        }
+        return value
+      })
+      let support=0n
+      for(let f=0;f<4;f++)for(let g=0;g<4;g++)
+        if((f|g)===3)support|=near[f]&mirrored[g]
+      return support
     }
 
     function possiblePair(v,D=n-1,alpha=n) {
@@ -293,16 +399,18 @@ function run(input, orders, depth=17) {
         const t=i+1, q=Math.floor(t/alpha), rem=t%alpha
         return Math.max(need(n,e,d,K,t,D),alpha*C(q)+rem*q)
       })
-      const exactSpectrum=spectrum19&&n===19
+      const exactSpectrum=spectrum19&&(n===19||deep19&&n===18)
       const oddGroups=m===(k>>1) ? null :
         barriers(k,m,Math.max(0,k+d-n)).filter(z=>z.every((a,i)=>a>=limits[i]))
       const caps = !extended ? [U(k,m)] : oddGroups===null ? [C(k)] :
           oddGroups.map(z=>z[k-1])
       if (!caps.length) return false
-      const edgeCap=Math.max(...caps)
+      const colorCap=capViaColors(n,e,s,B,k,m)
+      const edgeCap=Math.min(colorCap,Math.max(...caps))
+      let common=(1n<<BigInt(2*e-k+1))-1n
       for(let j=m;j>=0;j--) {
         const count=[Y,k-2*m,2*(m-j),2*j]
-        if(!steps[j].some(child=>{
+        const accepts=child=>{
           let lower=0,upper=0,hasMin=k===d,childHasMin=false,near=0,far=0
           const roleTypes=[[],[],[],[]]
           for(let a=0;a<4;a++)if(count[a]) {
@@ -331,9 +439,10 @@ function run(input, orders, depth=17) {
           const roles=roleTypes.map(role=>role.map(([degree,flags])=>[degree,flags]))
           const flags=+(k===d), total=2*e-k
           if(j!==m||oddGroups===null)
-            return !!groupSpectrum(roles,count,K+2*edgeCap,total,flags)
+            return groupSpectrum(roles,count,K+2*edgeCap,total,flags)
+          let support=0n
           for(const shape of oddGroups){
-            const cap=shape[k-1], a=shape.separator, missing=C(Y)+cap-B-1
+            const cap=Math.min(colorCap,shape[k-1]), a=shape.separator, missing=C(Y)+cap-B-1
             const groupTypes=new Map()
             for(const p of new Set(shape.parts)){
               const maxInside=a+p-1
@@ -346,10 +455,17 @@ function run(input, orders, depth=17) {
               }).map(([degree,flags])=>[degree,flags])
               groupTypes.set(p,[compatible(roleTypes[1]),compatible(roleTypes[3])])
             }
-            if(groupSpectrum(roles,count,K+2*cap,total,flags,[{parts:shape.parts,separator:a,groupTypes}]))return true
+            support|=groupSpectrum(roles,count,K+2*cap,total,flags,[{parts:shape.parts,separator:a,groupTypes}])
+            if(support&&!joint19)return true
           }
-          return false
-        }))return false
+          return support
+        }
+        if(exactSpectrum&&joint19){
+          let supported=0n
+          for(const child of steps[j])supported|=BigInt(accepts(child))
+          common&=supported
+          if(!common)return false
+        }else if(!steps[j].some(accepts))return false
       }
       return true
     }
@@ -421,6 +537,8 @@ function run(input, orders, depth=17) {
   for(const [n,start,end,from] of orders){
 
     for(let s=end;s>=start;s--)for(let e=Math.max(3*s,T(n)+s+1);e<=C(n);e++){
+      if(childHigh&&(s!==25||e<112||e>113))continue
+      if(childLow&&(s!==14||e<100||e>101))continue
       const deg=[], survivors=[]
       for(let d=0;n*d<=2*e;d++)if((!order19||priorProfiles.has([s,e,d].join(",")))&&solve(n,e,s,2*s,d)) {
         deg.push(d)
@@ -448,8 +566,10 @@ for(const [n] of schedule)for(const stage of [first,last,remaining]){
 }
 
 if(order19){
-  if(process.argv[4]==="--write")fs.writeFileSync(path.join(__dirname,spectrum19?"order19-spectrum.txt":"order19-current.txt"),results)
-  if(results!==fs.readFileSync(path.join(__dirname,spectrum19?"order19-spectrum.txt":"order19-current.txt"),"utf8").replace(/\r\n/g,"\n"))throw Error("Order 19 profile list mismatch")
+  const filename=childHigh?"order19-child-high.txt":childLow?"order19-child-low.txt":
+    joint19?"order19-joint.txt":spectrum19?"order19-spectrum.txt":"order19-current.txt"
+  if(process.argv[4]==="--write")fs.writeFileSync(path.join(__dirname,filename),results)
+  if(results!==fs.readFileSync(path.join(__dirname,filename),"utf8").replace(/\r\n/g,"\n"))throw Error("Order 19 profile list mismatch")
   if(remaining.some(row=>row[1]===25&&row[2]===111))throw Error("Parity profile survived")
   console.log("PASS: order 19 profile list")
   return
