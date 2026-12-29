@@ -1,0 +1,12 @@
+ROW u=3 l=0 g=0 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
+ROW u=3 l=0 g=1 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=3 l=1 g=0 d=0 columns=1 rectangles=7 matrices=0 complete=0 tests=0
+ROW u=4 l=0 g=0 d=2 columns=105 rectangles=105 matrices=0 complete=0 tests=0
+ROW u=4 l=0 g=1 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
+ROW u=4 l=0 g=2 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=4 l=1 g=0 d=1 columns=12 rectangles=72 matrices=0 complete=0 tests=0
+ROW u=4 l=1 g=1 d=0 columns=1 rectangles=6 matrices=0 complete=0 tests=0
+ROW u=4 l=2 g=0 d=0 columns=1 rectangles=36 matrices=0 complete=0 tests=0
+ROW u=5 l=0 g=0 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
+ROW u=5 l=0 g=1 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=5 l=1 g=0 d=0 columns=1 rectangles=5 matrices=0 complete=0 tests=0

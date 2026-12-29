@@ -120,3 +120,5 @@ $$
 which gives $k_x+k_y\le6$. There are at most five untouched triangles through $c$ and at most one exceptional triangle avoiding $c,x,y$. Again there are fewer than thirteen.
 
 Thus at least one spoke deletion has maximum edge degree sum at least 14. The verified transfer gives a cut of cost at most seven in that deletion. Any counterexample with a 61-edge enlargement from one double therefore has $b(F)=8$, and some minimum cut of $F$ places one of the released spokes internally. The corresponding cut of $H$ costs at most seven and has at least 52 crossing edges. These conclusions apply whether the opened base is strong or has exactly two witnesses.
+
+The [compatible-opening proof](ORDER19-OPENING-BRIDGE.md) closes the 101-edge case when a minimum-square packing contains a double and at most two exceptional bases. It also reduces the 60-edge degree-sum-13 case to the sequence with one degree-five vertex.

@@ -347,7 +347,7 @@ void chooseV(int col,M first,Wits state,int contact,int ell,int g){
 int main(int argc,char** argv){
     if(argc!=2)return 2;
     crossingTarget=atoi(argv[1]);
-    if(crossingTarget<52||crossingTarget>53)return 2;
+    if(crossingTarget<52||crossingTarget>57)return 2;
     n=19;idx=19;na=3;nb=1;
     Ar[0]=3;Ar[1]=5;Ar[2]=6;Ar[3]=1;Ar[4]=2;Ar[5]=4;
     Br[0]=Br[1]=Br[2]=1;
