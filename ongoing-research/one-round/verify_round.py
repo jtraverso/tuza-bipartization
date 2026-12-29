@@ -2,13 +2,11 @@
 
     verify_round.py N ARCHIVE ROUND [PART PARTS [SHORT]]
 
-ARCHIVE is read by ../linked-stages/verify_linked.py. ROUND holds, for some profiles, a number T with certificates for one
-round of openings from the initial leave at threshold six. For these profiles ARCHIVE only has to exclude the histories with t >= T, where t is
-the number of pieces with at least twelve witnesses in the initial leave, and ROUND excludes those with t < T.
+ARCHIVE is read by ../linked-stages/verify_linked.py. For some profiles its certificates leave histories (t,v,u) of the
+previous scheme open. ROUND has the certificates for the openings at six and three from the initial leave. They have to exclude
+every case (t,v,u,d) of the new scheme that is compatible with an open history of the same profile.
 """
 from pathlib import Path
-import gzip
-import json
 import sys
 
 import numpy as np
@@ -36,78 +34,60 @@ def scheme(new):
     V.evaluate, V.QS, V.STEPS = (evaluate, QS, STEPS) if new else OLD
 
 
-def cap(r, m):
-    """Largest final number u of open pieces: F_u has no triangle, and 2u is at most the movement bound."""
-    from fractions import Fraction as F
-    return min((n*n//4-m+2*r)//2,
-               *(((m-r-1)/(4*mu)+mu*n*n/4-m+2*r)//2 for mu in (F(rate, 1000) for rate in range(400, 461, 5))))
-
-
 class Round(V.Grid):
-    """The numbers (t,v,u) with t < T of pieces with at least 12 and 3 witnesses in F_0 and of all opened pieces.
-    The d pieces with three to five witnesses in F_0 are opened in the last round."""
-    d = 0
+    """The cases of the new scheme. There are t and v pieces with at least 12 and 3 witnesses in F_0, u opened pieces, and
+    d pieces with three to five witnesses in F_0. The previous scheme opens in its second and third rounds at least the v-d
+    pieces and the u pieces opened here. So a case needs an open history (t,v',u') with v' >= v-d and u' >= u."""
+
+    def __init__(self, before):
+        U, T = int(before.u.max()), int(before.t.max())
+        V.Grid.__init__(self, before.r, before.m, U, U, T)
+        most = np.full((T+1, U+1), -1, np.int64)        # largest v' for t and u' >= u
+        np.maximum.at(most, (before.t, before.u), before.v)
+        most = np.maximum.accumulate(most[:, ::-1], 1)[:, ::-1][self.t, self.u]
+        least = np.maximum(0, self.v-most)
+        number = np.where(most < 0, 0, np.maximum(0, self.v-self.t-least+1))
+        rows = np.repeat(np.arange(len(number)), number)
+        self.d = least[rows]+np.arange(len(rows))-np.repeat(np.cumsum(number)-number, number)
+        self.u, self.v, self.t, self.W, self.g = (a[rows] for a in (self.u, self.v, self.t, self.W, self.g))
 
     def stage(self, j):
-        u, v, t, W, g = self.u, self.v, self.t, self.W, self.g
+        u, v, t, d, W, g = self.u, self.v, self.t, self.d, self.W, self.g
         zero = np.zeros_like(u)
-        return ((u, u, zero, zero), (v-self.d, u, W, zero), (zero, v, W+2*(u-v), g+u-v),
-                (zero, t, W+2*(u-v)+11*(v-t)-6*self.d, g+u-t), (u, t, zero, zero), (u, 3*(self.r-u)+t, zero, zero))[j]
+        return ((u, u, zero, zero), (v-d, u, W, zero), (zero, v, W+2*(u-v), g+u-v),
+                (zero, t, W+2*(u-v)+11*(v-t)-6*d, g+u-t), (u, t, zero, zero), (u, 3*(self.r-u)+t, zero, zero))[j]
 
-    def part(self, keep, d):
-        """The histories in the mask, with this value of d."""
-        some = object.__new__(Round)
-        some.r, some.m, some.width, some.d = self.r, self.m, self.width, d
-        some.u, some.v, some.t, some.W, some.g = (a[keep] for a in (self.u, self.v, self.t, self.W, self.g))
-        return some
-
-    def excluded(self, certificate):
-        """Mask of the histories excluded for every d from 0 to v-t."""
-        good = np.ones(len(self.u), bool)
-        d = 0
-        while True:
-            keep = good & (self.v-self.t >= d)
-            if not keep.any():
-                return good
-            good[keep] = certificate.excluded(self.part(keep, d))
-            d += 1
+    def drop(self, mask):
+        V.Grid.drop(self, mask)
+        self.d = self.d[~mask]
 
 
 def main():
     part, parts = map(int, sys.argv[4:6]) if len(sys.argv) > 5 else (0, 1)
-    before, plan = V.reader(sys.argv[2])
-    after, new = V.reader(sys.argv[3])
-    with gzip.open(sys.argv[3], "rt", encoding="utf-8") as stream:
-        limits = {(r, m): T for r, m, T in json.load(stream)[-1]}
-    V.require(set(limits) == set(new) and all(type(T) is int and T >= 1 for T in limits.values()), "limits")
+    readers = [V.reader(path) for path in sys.argv[2:4]]
     rows = V.window()[part::parts]
     total, short = len(rows), set()
     if len(sys.argv) > 6:
         short = V.short_module().closed(n, sys.argv[6], [[x[0], x[1]] for x in rows])
         rows = [x for x in rows if x[:2] not in short]
-    count, left = [0, 0], []
-    for kind in (0, 1):
-        scheme(kind)            # certificates are evaluated when they are first used
-        for r, m, U, W, T, *_ in rows:
-            limit = limits.get((r, m), 0)
-            if kind:
-                if not limit:
-                    continue
-                U = int(cap(r, m))
-                grid = Round(r, m, U, U, min(U, limit-1))
-            else:
-                grid = V.Grid(r, m, U, W, T)
-                grid.drop(grid.t < limit)
-            count[kind] += len(grid.u)
-            for i in (new if kind else plan).get((r, m), []):
+    count, second, left = [0, 0], 0, []
+    for r, m, *caps in rows:
+        for new, (certificate, plan) in enumerate(readers):
+            grid = Round(grid) if new else V.Grid(r, m, *caps[:3])
+            second += new
+            count[new] += len(grid.u)
+            scheme(new)         # certificates are evaluated when they are first used
+            for i in plan.get((r, m), []):
                 if not len(grid.u):
                     break
-                grid.drop(grid.excluded(after(i)) if kind else before(i).excluded(grid))
-            if len(grid.u):
-                left.append((r, m, kind, len(grid.u)))
+                grid.drop(certificate(i).excluded(grid))
+            if not len(grid.u):
+                break
+        else:
+            left.append((r, m, len(grid.u)))
     print("PASS" if not left else "OPEN", n, f"part {part+1}/{parts}", "profiles", total, "short", len(short),
-          "with one round", sum(x[:2] in limits for x in rows), "histories", *count, "certificates",
-          before.cache_info().currsize, after.cache_info().currsize, "retained", len(left), left[:5], flush=True)
+          "with the second scheme", second, "histories", count[0], "cases", count[1], "certificates",
+          *(certificate.cache_info().currsize for certificate, _ in readers), "retained", len(left), left[:5], flush=True)
     return bool(left)
 
 

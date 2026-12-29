@@ -78,13 +78,24 @@ each $d$ from 0 to $v-t$. Different values of $d$ may use different certificates
 
 ## Using both schemes
 
-The initial packing and the number $t$ are the same in both schemes. So a profile $(r,m)$ is excluded if for some $T$
+The initial packing and the number $t$ are the same in both schemes. Write $(t,v',u')$ for the history of
+the previous scheme, whose rounds are at thresholds 12, 6 and 3. Write $F_t\subseteq F_{v'}\subseteq F_{u'}$ for its free graphs.
 
-- the previous scheme excludes all its histories with $t\ge T$, and
-- the new one excludes all its histories with $t<T$.
+**Lemma.** $v-d\le v'$ and $u\le u'$.
 
-In the new scheme $u$ is bounded by $m-2r+2u\le n^2/4$, since $F_u$ has no triangle, and by
-the [integer movement bound](../INTEGER-MOVEMENT.md), whose left side is nonnegative.
+**Proof.** Free edges are never removed, so witnesses are never lost. A piece with at least six witnesses in
+$F_0$ has at least twelve there, and it is opened in the first round of the previous scheme, or it still has at least six in
+$F_t$, and it is opened in the second round at the latest. So the first round of the new scheme only opens pieces that are open in $F_{v'}$, and
+$F'\subseteq F_{v'}$. In the same way, a piece with at least three witnesses in $F'$ has them in $F_{v'}$, and the last round of the
+previous scheme opens it if it was still closed. $\square$
+
+Hence a case $(t,v,u,d)$ of the new scheme needs a history $(t,v',u')$ of the previous scheme with
+$v'\ge v-d$ and $u'\ge u$ that its certificates did not exclude. If the new certificates exclude all the cases that remain, the
+profile is excluded. In particular every bound proved for $u'$ also holds for $u$.
+
+This is what makes the new scheme practical. At order 47 the previous scheme leaves 126 profiles with 20,818 histories. By themselves
+they would give 124,201,754 cases $(t,v,u,d)$, with values of $u$ up to 126, and some of the cases with $u$ near 70 have slack around zero. After the lemma
+7,654,604 cases remain, all with $u\le65$.
 
 ## What it gives
 
@@ -100,5 +111,5 @@ values and not part of any proof.
 
 The previous scheme gives $-0.05$ at its history $(3,10,48)$ of the same profile. One order costs about 1.2.
 
-[`verify_round.py`](verify_round.py) replays an order with both schemes in integer arithmetic. No order has been closed with the new scheme yet.
+[`verify_round.py`](verify_round.py) replays an order with both schemes in integer arithmetic. It computes the open histories of the previous scheme from its certificates. No order has been closed with the new scheme yet.
 These results have no complete Lean proof and no independent audit.
