@@ -65,3 +65,5 @@ We now have $j=0$, $ell\le7$, and $D\le5$. If $D\le3$, the packing argument abov
 Thus $D=4$ or 5. If the entire deficit lies at one vertex, it has degree two or one. No packed triangle avoiding that vertex can have a common witness of degree less than four, since the only low vertex has fewer than three neighbors. Thus every packed triangle must contain that vertex, which can support at most eight. This excludes the last single-vertex deficit patterns.
 
 The maximum degree-sum edge still needs to be handled when it has sum 13 and the deficit is distributed in one of these remaining ways. For larger degree sums the remainder has at most five vertices.
+
+The [dominating-pair argument](ORDER19-TIGHT-CENTERS.md) now reduces the edge-degree-sum-13 branch to three degree types, all of total deficit five.
