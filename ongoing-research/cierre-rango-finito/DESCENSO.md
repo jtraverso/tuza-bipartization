@@ -867,6 +867,43 @@ y uno alterado a propósito da 0,07. Por separado, los grafos libres no aportan 
 empezaba sin los cortes de siete vértices que el anterior había agregado. Por eso tres
 intentos seguidos daban casi el mismo número. Los certificados ya obtenidos no cambian.
 
+**Órdenes 46 y 45 con el programa actual.** Tres rondas en la historia equivalente, en
+coma flotante, partiendo de los cortes del orden 47:
+
+| Orden | Historia | Holguras |
+|---|---|---|
+| 46 | (135, 518; 3, 10, 46) | −1,99; −1,75; −1,61 |
+| 45 | (129, 496; 3, 9, 44) | −1,17; −0,96; −0,80 |
+
+El orden 45 queda mejor que el 46 porque su diseño tiene más bloques de 7. Con estos
+números, el programa actual no alcanza para el orden 46.
+
+**Medido y sin ganancia, cuarta parte.** Todo en la historia (3, 10, 48) de
+(47; 141, 541), salvo que se indique, y en coma flotante. La primera ronda del programa
+actual da −0,922.
+
+- *Dos diseños de bloques a la vez.* Con el grafo solo en (47; 120, 541) da −0,682, contra
+  −0,685 con uno.
+- *Seis vértices.* Los tipos coloreados de la etapa final que sobreviven no se extienden a
+  seis vértices: la distancia \(L_1\) mínima encontrada es cerca de 0,014. Cada falla da una
+  desigualdad en los tipos de cinco vértices. Al agregarlas para las dos etapas finales, en
+  dos vueltas, la holgura queda en −0,913 y −0,920. El adversario se mueve un 1 % y las
+  esquiva. No convergió.
+- *Dos etapas como un solo grafo.* Los pares (1,0), (3,4) y (4,0) con cuatro colores y el
+  número exacto de pares en cada estado dan −0,903. No se agregaron los cuadrados de esos
+  tipos.
+- *Triángulos entre tres bloques.* Si tres rectas se cortan en \(x,y,z\) y cada una puede
+  evitar su par sin perder triángulos, \(xyz\) se agrega gratis. La cota de la unión da, por
+  terna, \(P(K_3)-\sum P(\text{el par se usa})\). Con las densidades que sobreviven y su peor
+  extensión a ocho vértices, eso es 0,281 menos 0,278 en rectas de 7 puntos. La suma sobre
+  todas las rectas es cerca de 0,1 triángulos.
+- *Un corte casi óptimo.* Sea \(J\) un contraejemplo de orden \(n\) con el mayor número de
+  aristas. Al agregar una arista que falta, \(e-\nu\) no baja, así que el grafo nuevo cumple
+  la hipótesis y no es contraejemplo. Entonces \(b(J)\le b(J+xy)\le2\nu(J+xy)\le2r+2\): existe
+  una partición con \(2r+1\) o \(2r+2\) aristas sin cortar. Con \(2r+1\), las
+  proporciones de la primera etapa admiten esa partición sin ninguna distancia adicional en
+  nueve rondas. No excluye al adversario.
+
 ### Usar los órdenes ya demostrados
 
 El teorema vale en todos los órdenes desde 49, así que un contraejemplo \(J\) de
