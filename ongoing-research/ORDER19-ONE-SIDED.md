@@ -22,4 +22,4 @@ c++ -std=c++20 -O3 -mpopcnt one-side-symmetry.cpp -o one-side-symmetry
 ./one-side-symmetry 101 < four.txt
 ```
 
-For 100 edges the [replay prefix](one-side-symmetry-100-prefix.txt) covers indices 0 through 13 and side sizes through ten at index 14. The [switching analysis](ORDER19-100-SWITCH.md) reduces the unresolved part of index 14.
+For 100 edges the [replay prefix](one-side-symmetry-100-prefix.txt) covers indices 0 through 13 and side sizes through ten at index 14. The [switching analysis](ORDER19-100-SWITCH.md) reduces the remaining part of index 14. The [renewable-base argument](ORDER19-100-RENEWABLE-BASES.md) closes the last 100-edge unilateral pattern.

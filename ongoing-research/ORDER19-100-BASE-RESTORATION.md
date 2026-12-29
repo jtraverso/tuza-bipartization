@@ -121,3 +121,5 @@ The verifier fixes $q$, orders the centers with a supplying triangle at $q$ firs
 The [completed replay](verify-one-omission-column.txt) certifies a switch in all 2,745,695 tested incidence profiles. The count can include different orderings of the same availability pattern. Run `python3 verify-one-omission-column.py` from this directory to reproduce it. Three omissions are therefore excluded at opposite-side size eight.
 
 The remaining ranges of the unilateral pattern are $b=7,\ell\ge8$ and $b=8,\ell\ge4$. In both ranges $d\le3$ and $2d+\ell\le11$ still apply.
+
+The [renewable-base argument](ORDER19-100-RENEWABLE-BASES.md) closes the remaining seven- and eight-vertex sides.
