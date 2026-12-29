@@ -1,7 +1,8 @@
 'use strict'
 const fs=require('node:fs'), path=require('node:path')
 const root=path.resolve(process.argv[2])
-const order19=process.argv[3]==="--order19"
+const order19=["--order19","--order19-spectrum"].includes(process.argv[3])
+const spectrum19=process.argv[3]==='--order19-spectrum'
 const parity19=process.argv[3]==="--order19-parity"
 const extended=order19||parity19
 const hash=require('node:crypto').createHash('sha256')
@@ -55,7 +56,10 @@ function run(input, orders, depth=17) {
         costs.sort((x,y)=>x-y)
         while(costs.length<k) costs.push(costs.length)
         let z=0
-        out.push(costs.map(x=>z+=x))
+        const bound=costs.map(x=>z+=x)
+        bound.parts=parts
+        bound.separator=a
+        out.push(bound)
       }
       // Generate the parts in increasing order.
       function visit(left,count,first,parts) {
@@ -238,6 +242,50 @@ function run(input, orders, depth=17) {
       v.ar[w.id]&=(reverse&3) | (reverse&8 ? 12 : 0)
     }
 
+    // Spectra record exact totals with separate flags for the two minima.
+    function extendSpectrum(spectrum, candidates, multiplicity) {
+      for(let j=0;j<multiplicity;j++){
+        const next=[0n,0n,0n,0n]
+        for(const [degree,flags] of candidates)for(let f=0;f<4;f++)
+          next[f|flags]|=spectrum[f]<<BigInt(degree)
+        spectrum=next
+      }
+      return spectrum
+    }
+
+    function groupSpectrum(roles, count, cap, exactTotal, flags, linkOptions=null) {
+      const nTotal=BigInt(exactTotal), mask=(1n<<(nTotal+1n))-1n
+      let near=[0n,0n,0n,0n]
+      if(linkOptions===null){
+        near[flags]=1n
+        for(let a=1;a<4;a++)near=extendSpectrum(near,roles[a],count[a])
+      }else{
+        for(const {parts,separator,groupTypes} of linkOptions){
+          let dp=Array.from({length:count[1]+1},()=>[0n,0n,0n,0n])
+          dp[0][flags]=1n
+          dp[0]=extendSpectrum(dp[0],roles[3],separator)
+          for(const p of parts){
+            const [exposed,covered]=groupTypes.get(p)
+            const old=dp
+            dp=Array.from({length:count[1]+1},()=>[0n,0n,0n,0n])
+            for(let a=0;a<=count[1];a++)if(old[a].some(x=>x!==0n)){
+              let full=extendSpectrum(old[a],covered,p)
+              let partial=a<count[1] ? extendSpectrum(extendSpectrum(old[a],covered,p-1),exposed,1) : null
+              for(let f=0;f<4;f++){
+                dp[a][f]|=full[f]&mask
+                if(partial)dp[a+1][f]|=partial[f]&mask
+              }
+            }
+          }
+          for(let f=0;f<4;f++)near[f]|=dp[count[1]][f]
+        }
+      }
+      const limitMask=(1n<<BigInt(1+Math.min(cap,exactTotal)))-1n
+      near=near.map(x=>x&limitMask)
+      const all=extendSpectrum(near,roles[0],count[0])
+      return (all[3]>>nTotal)&1n
+    }
+
     function possiblePair(v,D=n-1,alpha=n) {
       const {k,m,steps}=v, Y=n-1-k
       const partners=types.filter(w=>w.live&&w.k<=D&&v.ar[w.id])
@@ -245,15 +293,18 @@ function run(input, orders, depth=17) {
         const t=i+1, q=Math.floor(t/alpha), rem=t%alpha
         return Math.max(need(n,e,d,K,t,D),alpha*C(q)+rem*q)
       })
-      const caps = !extended ? [U(k,m)] : m===(k>>1) ? [C(k)] :
-          barriers(k,m,Math.max(0,k+d-n))
-            .filter(z=>z.every((a,i)=>a>=limits[i])).map(z=>z[k-1])
+      const exactSpectrum=spectrum19&&n===19
+      const oddGroups=m===(k>>1) ? null :
+        barriers(k,m,Math.max(0,k+d-n)).filter(z=>z.every((a,i)=>a>=limits[i]))
+      const caps = !extended ? [U(k,m)] : oddGroups===null ? [C(k)] :
+          oddGroups.map(z=>z[k-1])
       if (!caps.length) return false
       const edgeCap=Math.max(...caps)
       for(let j=m;j>=0;j--) {
         const count=[Y,k-2*m,2*(m-j),2*j]
         if(!steps[j].some(child=>{
           let lower=0,upper=0,hasMin=k===d,childHasMin=false,near=0,far=0
+          const roleTypes=[[],[],[],[]]
           for(let a=0;a<4;a++)if(count[a]) {
             let low=n,high=-1
             for(const w of partners) {
@@ -263,6 +314,7 @@ function run(input, orders, depth=17) {
               const childDegree=l-[0,1,1,2][a]
               if(!fits(child,childDegree,w.m,loss))continue
               if(childDegree===child.minimum)childHasMin=true
+              if(exactSpectrum)roleTypes[a].push([l,+(l===d)+2*+(childDegree===child.minimum),w.m])
               low=Math.min(low,l)
               high=Math.max(high,l)
             }
@@ -273,8 +325,30 @@ function run(input, orders, depth=17) {
             else far+=count[a]*high
             if(low===d)hasMin=true
           }
-          return hasMin && (!order19 || childHasMin) && lower<=2*e-k && upper>=2*e-k &&
-                 Math.max(near,2*e-k-far)<=K+2*edgeCap
+          if(!(hasMin && (!order19 || childHasMin) && lower<=2*e-k && upper>=2*e-k &&
+                 Math.max(near,2*e-k-far)<=K+2*edgeCap))return false
+          if(!exactSpectrum)return true
+          const roles=roleTypes.map(role=>role.map(([degree,flags])=>[degree,flags]))
+          const flags=+(k===d), total=2*e-k
+          if(j!==m||oddGroups===null)
+            return !!groupSpectrum(roles,count,K+2*edgeCap,total,flags)
+          for(const shape of oddGroups){
+            const cap=shape[k-1], a=shape.separator, missing=C(Y)+cap-B-1
+            const groupTypes=new Map()
+            for(const p of new Set(shape.parts)){
+              const maxInside=a+p-1
+              const compatible=role=>role.filter(([degree,,matching])=>{
+                const outside=Math.max(0,degree-1-maxInside)
+                if(outside>Y)return false
+                // If degree-1>Y, there is a neighbor in the link, usable with the pivot.
+                const reserve=+(degree-1>Y)
+                return matching>=reserve && C(outside)-U(outside,matching-reserve)<=missing
+              }).map(([degree,flags])=>[degree,flags])
+              groupTypes.set(p,[compatible(roleTypes[1]),compatible(roleTypes[3])])
+            }
+            if(groupSpectrum(roles,count,K+2*cap,total,flags,[{parts:shape.parts,separator:a,groupTypes}]))return true
+          }
+          return false
         }))return false
       }
       return true
@@ -374,8 +448,8 @@ for(const [n] of schedule)for(const stage of [first,last,remaining]){
 }
 
 if(order19){
-  if(process.argv[4]==="--write")fs.writeFileSync(path.join(__dirname,"order19-current.txt"),results)
-  if(results!==fs.readFileSync(path.join(__dirname,"order19-current.txt"),"utf8").replace(/\r\n/g,"\n"))throw Error("Order 19 profile list mismatch")
+  if(process.argv[4]==="--write")fs.writeFileSync(path.join(__dirname,spectrum19?"order19-spectrum.txt":"order19-current.txt"),results)
+  if(results!==fs.readFileSync(path.join(__dirname,spectrum19?"order19-spectrum.txt":"order19-current.txt"),"utf8").replace(/\r\n/g,"\n"))throw Error("Order 19 profile list mismatch")
   if(remaining.some(row=>row[1]===25&&row[2]===111))throw Error("Parity profile survived")
   console.log("PASS: order 19 profile list")
   return
