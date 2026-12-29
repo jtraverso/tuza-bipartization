@@ -92,3 +92,5 @@ Choose two available spokes at $x$ to $D$, with endpoints $a_1,a_2$, and two to 
 Replace $y_1y_2y_3,xy_1z_1,xy_2z_2$ by $y_1y_2a,xy_1a_1,xy_2a_2,xz_1b_1,xz_2b_2$, releasing the B-triangles supplying the used spokes. This releases at most five B-bases, three at $x$ and two at the $y_i$. The four vertices of $U$ see all of $B$, so all but at most one base can be restored. The packing grows.
 
 The remaining cases lie at $b=7$, $d\le3$, $\ell\ge4$, and at $b=8$, $d\le3$, $\ell\ge2$. Opposite-side size six is closed.
+
+The [base-restoration refinement](ORDER19-100-BASE-RESTORATION.md) gives the current smaller ranges.
