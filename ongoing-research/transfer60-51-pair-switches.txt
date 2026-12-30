@@ -6,6 +6,8 @@ ROW u=4 l=0 g=4 d=2 columns=105 rectangles=105 matrices=14910 complete=0 tests=0
 ROW u=4 l=0 g=5 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
 ROW u=4 l=0 g=6 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
 ROW u=4 l=1 g=0 d=5 columns=10911 rectangles=65466 matrices=2082445 complete=679982 tests=125232
+ROW u=4 l=1 g=1 d=4 columns=2910 rectangles=17460 matrices=5045766 complete=554110 tests=134696
+ROW u=4 l=1 g=2 d=3 columns=635 rectangles=3810 matrices=3544093 complete=233806 tests=60600
 ROW u=5 l=0 g=0 d=5 columns=10659 rectangles=10659 matrices=282844 complete=97360 tests=14250
 ROW u=5 l=0 g=1 d=4 columns=2910 rectangles=2910 matrices=623498 complete=480 tests=336
 ROW u=5 l=0 g=2 d=3 columns=635 rectangles=635 matrices=390085 complete=0 tests=0

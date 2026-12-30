@@ -5,6 +5,7 @@ extern "C" int atoi(const char*);
 extern "C" void abort();
 extern "C" void exit(int);
 extern "C" int fflush(void*);
+extern "C" int strcmp(const char*,const char*);
 int min(int a,int b){return a<b?a:b;}
 int max(int a,int b){return a>b?a:b;}
 #define countr_zero __builtin_ctz
@@ -16,8 +17,8 @@ template<class T>struct vector{
     void clear(){count=0;}
     void push_back(T x){if(count==1000)exit(5);data[count++]=x;}
     T operator[](int i)const{return data[i];}
-    T* begin(){return data;}
-    T* end(){return data+count;}
+    const T* begin()const{return data;}
+    const T* end()const{return data+count;}
 };
 
 struct Pair{int x,y;};
@@ -25,7 +26,7 @@ using M=unsigned;
 M bit(int i){return 1u<<i;}
 int pc(M s){return popcount(s);}
 int n,a,b,na,nb,idx,crossingTarget;
-bool testPairSwitches;
+bool testPairSwitches,reserveOpener;
 M R[24],C[24],Ar[24],Br[24],A[5],B[5];
 long long matrices;
 bool selected(int i,int j){return i<a?(Ar[i]&Ar[j]):(Br[i-a]&Br[j-a]);}
@@ -135,7 +136,9 @@ bool extendPacking(const vector<M>& more,int cnt){
     }
     return false;
 }
+vector<M> openers;
 bool oneOpeningSuppliesDeficits(){
+    openers.clear();
     const M whole=bit(n)-1, sideA=bit(a)-1, sideB=whole^sideA;
     int gain[24];
     M deficient=0, requiresApex=0;
@@ -162,7 +165,7 @@ bool oneOpeningSuppliesDeficits(){
             else requiresApex&=apexPair;
         }
     }
-    if(!deficient&&!improvements.size())return true;
+    if(!reserveOpener&&!deficient&&!improvements.size())return true;
     for(int z=0;z<n;z++){
         const M own=z<a?sideA:sideB, other=whole^own;
         if((deficient&own&~bit(z))||(requiresApex&&!(requiresApex&bit(z))))continue;
@@ -184,12 +187,46 @@ bool oneOpeningSuppliesDeficits(){
                     const int added=pc(vertices&(bit(x)|bit(y)));
                     if(((vertices&bit(z))?2-added:added)<move.gain){legal=false;break;}
                 }
-                if(legal)return true;
+                if(legal){
+                    if(!reserveOpener)return true;
+                    if(admissible(moved,false))openers.push_back(moved);
+                }
             }
         }
     }
+    return openers.size()>0;
+}
+
+bool preservesWitnessRule(M t,const M* freeGraph){
+    M witnesses=0;
+    int witnessedSides=0;
+    for(M a=t;a;a&=a-1){
+        const M side=t^(a&-a);
+        const M w=freeGraph[countr_zero(side)]&freeGraph[31-countl_zero(side)];
+        if(w){witnesses|=w;++witnessedSides;}
+    }
+    return witnessedSides<2||pc(witnesses)==1;
+}
+bool extendWithOpener(const vector<M>& more){
+    for(M opener:openers){
+        bool legal=true;
+        for(int i=0;i<na+nb;i++)if(pc(opener&chosen[i])>1||augmentTwo(opener,chosen[i])){legal=false;break;}
+        if(!legal)continue;
+        M enlarged[24];
+        for(int i=0;i<n;i++)enlarged[i]=g2[i];
+        const M first=opener&(bit(a)-1),second=opener^first;
+        for(M t=first;t;t&=t-1)enlarged[countr_zero(t)]|=second;
+        for(M t=second;t;t&=t-1)enlarged[countr_zero(t)]|=first;
+        for(int i=0;i<na+nb;i++)if(!preservesWitnessRule(chosen[i],enlarged)){legal=false;break;}
+        if(!legal)continue;
+        vector<M> remaining;
+        for(M t:more)if(pc(opener&t)<2&&!augmentTwo(opener,t)&&preservesWitnessRule(t,enlarged))remaining.push_back(t);
+        selectedPack[na+nb]=opener;
+        if(extendPacking(remaining,13-na-nb))return true;
+    }
     return false;
 }
+
 void inspect(){
     if(crossingTarget==51&&!oneOpeningSuppliesDeficits())return;
     {
@@ -223,7 +260,7 @@ void inspect(){
             if(ok)more.push_back(t);
         }
     }
-    if(!extendPacking(more,14-na-nb))return;
+    if(reserveOpener?!extendWithOpener(more):!extendPacking(more,14-na-nb))return;
     printf("OPEN %d %d %d\n",a,b,idx);
     for(int i=0;i<n;i++)printf("%u ",g2[i]);
     printf("\n");
@@ -409,7 +446,10 @@ void chooseV(int col,M first,Wits state,int contact,int ell,int g){
     }
 }
 int main(int argc,char** argv){
-    if(argc>=3&&argv[argc-1][0]=='-'){
+    if(argc>=3&&!strcmp(argv[argc-1],"--reserve-opener")){
+        reserveOpener=testPairSwitches=true;
+        --argc;
+    }else if(argc>=3&&!strcmp(argv[argc-1],"--two-vertex")){
         testPairSwitches=true;
         --argc;
     }

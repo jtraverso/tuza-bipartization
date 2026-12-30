@@ -152,3 +152,7 @@ The [four comparison rows](pentagon-quotient-8.txt) exclude both values of the l
 
     c++ -std=c++20 -O3 -mpopcnt pentagon-quotient.cpp -o pentagon-quotient
     ./pentagon-quotient 8
+
+The same argument and verifier exclude nine cross contacts. If such a pentagon exists, a maximally labelled pentagon with the fewest cross contacts has exactly nine, since the smaller counts have already been excluded. The [four rows at nine contacts](pentagon-quotient-9.txt) test 3,644,249 omission patterns and give no surviving assignment. The required number of cross contacts is therefore at least ten.
+
+    ./pentagon-quotient 9

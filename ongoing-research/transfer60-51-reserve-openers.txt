@@ -1,0 +1,16 @@
+ROW u=4 l=1 g=3 d=2 columns=105 rectangles=630 matrices=269082 complete=0 tests=0
+ROW u=4 l=1 g=4 d=1 columns=12 rectangles=72 matrices=0 complete=0 tests=0
+ROW u=4 l=1 g=5 d=0 columns=1 rectangles=6 matrices=0 complete=0 tests=0
+ROW u=4 l=2 g=0 d=4 columns=2910 rectangles=104760 matrices=5260637 complete=196952 tests=46492
+ROW u=4 l=2 g=2 d=2 columns=105 rectangles=3780 matrices=1305558 complete=126 tests=0
+ROW u=4 l=2 g=3 d=1 columns=12 rectangles=432 matrices=0 complete=0 tests=0
+ROW u=4 l=2 g=4 d=0 columns=1 rectangles=36 matrices=0 complete=0 tests=0
+ROW u=4 l=3 g=1 d=2 columns=105 rectangles=17430 matrices=1603027 complete=1995 tests=0
+ROW u=4 l=3 g=2 d=1 columns=12 rectangles=1992 matrices=24709 complete=0 tests=0
+ROW u=4 l=3 g=3 d=0 columns=1 rectangles=166 matrices=223 complete=0 tests=0
+ROW u=4 l=4 g=0 d=2 columns=222 rectangles=73245 matrices=420081 complete=0 tests=0
+ROW u=4 l=4 g=1 d=1 columns=18 rectangles=8352 matrices=40017 complete=165 tests=0
+ROW u=4 l=4 g=2 d=0 columns=1 rectangles=696 matrices=2901 complete=0 tests=0
+ROW u=4 l=5 g=0 d=1 columns=18 rectangles=28512 matrices=2367 complete=120 tests=0
+ROW u=4 l=5 g=1 d=0 columns=1 rectangles=2376 matrices=3810 complete=0 tests=0
+ROW u=4 l=6 g=0 d=0 columns=1 rectangles=6907 matrices=0 complete=0 tests=0

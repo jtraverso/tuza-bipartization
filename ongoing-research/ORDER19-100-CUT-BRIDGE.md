@@ -52,7 +52,9 @@ The cut then has seven internal edges in $H$ and at most seven in $F$. Both adde
 
 A further necessary condition comes from switching two vertices $v,w$. Before opening, the saving is $s_v+s_w+2$ when $vw$ crosses in $H$, $s_v+s_w-2$ when it is internal in $H$, and $s_v+s_w$ when $vw$ is absent. Each added spoke cancels one unit of this saving if exactly one of its endpoints switches sides. No saving greater than two is possible. In particular, if a crossing edge offers a saving of two, the center must be one of its endpoints and neither leaf can switch. Two vertex-disjoint crossing edges with this property therefore rule out the configuration, independently of the other packed triangles.
 
-The [specialized verifier](transfer60-51.cpp) uses the single-vertex condition and can also test the two-vertex condition. It orders equal rows and columns of the contact rectangles, then considers every compatible contact pattern and internal-edge placement at each omission budget. It checks the selected triangles against the witness and minimum-square constraints and searches for an extension to a packing of fourteen. An extension is rejected if it gives an explicit cut of cost at most 28 or an explicit packing of fifteen. The [single-vertex comparisons](transfer60-51-prefix.txt) cover all 27 budgets with $u=2,3$ and two budgets at $u=4$. The [two-vertex comparisons](transfer60-51-pair-switches.txt) cover all 27 budgets with $u=5,6$ and eight at $u=4$: every row with $\ell=0$ and the row $(\ell,g,d)=(1,0,5)$. The two records together cover 62 of the 82 budgets satisfying $\ell+g+d=6-(u-4)^2$. The 20 remaining budgets all have $u=4$.
+The [specialized verifier](transfer60-51.cpp) uses the single-vertex condition and can also test the two-vertex condition. It orders equal rows and columns of the contact rectangles, then considers every compatible contact pattern and internal-edge placement at each omission budget. It checks the selected triangles against the witness and minimum-square constraints and searches for an extension to a packing of fourteen. An extension is rejected if it gives an explicit cut of cost at most 28 or an explicit packing of fifteen. The [single-vertex comparisons](transfer60-51-prefix.txt) cover all 27 budgets with $u=2,3$ and two budgets at $u=4$. The [two-vertex comparisons](transfer60-51-pair-switches.txt) cover all 27 budgets with $u=5,6$ and ten at $u=4$, namely every row with $\ell=0$ and the three rows with $\ell=1$ and $0\le g\le2$.
+
+The [reserved-opening comparisons](transfer60-51-reserve-openers.txt) require the tested opening to occur in the packing being extended. Try each possible triangle $zxy$ that releases two crossing spokes satisfying the single- and two-vertex tests. Its edges must be disjoint from the prescribed untouched triangles. After adding its two spokes, test the two-side witness rule in the enlargement for the prescribed triangles and for every remaining candidate in the extension. These conditions are necessary for a compatible single opening. This covers 16 additional budgets at $u=4$. The three records together cover 80 of the 82 budgets satisfying $\ell+g+d=6-(u-4)^2$. The remaining budgets both have $u=4$ and $d=3$. Their pairs $(\ell,g)$ are $(2,1)$ and $(3,0)$.
 
 To reproduce the recorded comparisons, compile the two transfer sources with a C++20 compiler supporting bit-count builtins. The second argument gives the leave size.
 
@@ -69,9 +71,11 @@ To reproduce the recorded comparisons, compile the two transfer sources with a C
     done
     for g in 0 1; do ./transfer60-51 51 4 0 "$g" || exit 1; done
     for g in $(seq 0 6); do ./transfer60-51 51 4 0 "$g" --two-vertex || exit 1; done
-    ./transfer60-51 51 4 1 0 --two-vertex
+    for g in 0 1 2; do ./transfer60-51 51 4 1 "$g" --two-vertex || exit 1; done
     ./transfer60-51 51 5 --two-vertex
     ./transfer60-51 51 6 --two-vertex
+    sed -n 's/^ROW u=\([0-9]*\) l=\([0-9]*\) g=\([0-9]*\) .*/\1 \2 \3/p' transfer60-51-reserve-openers.txt |
+        while read -r u l g; do ./transfer60-51 51 "$u" "$l" "$g" --reserve-opener || exit 1; done
 
 ## Four pairwise intersecting triangles opposite one triangle
 
@@ -91,3 +95,21 @@ The [replay](four-to-one-contacts.txt) records all ten rows. The argument applie
     ./four-to-one-contacts 58 51
     ./four-to-one-contacts 58 52
     ./four-to-one-contacts 59 52
+
+### Disjoint pairs and concurrent triples without a bound on the number of openings
+
+The same contact count excludes a disjoint pair opposite one triangle. In this case the first two triangles still occupy six points, and each has at most $v+2$ contacts into $V$. The bound $X\le (u+2)(v+1)+10$ and the three omission budgets are unchanged. The verifier uses two disjoint masks for the selected triangles instead of four overlapping masks. The [disjoint-pair check](disjoint-to-one-contacts.txt) closes the ten rows.
+
+For three triangles through one vertex, the union on that side has seven points and $u+v=9$. The sum of contacts from the three triangles into $V$ bounds $e_H(A,V)$ by $3v+6$, as it counts each contact with their common center three times. The opposite triple gives $e_H(B,A\cup U)\le u+9$. Thus
+$$
+h-7\le X\le (u+3)(v+1)+12\le54.
+$$
+Only $2\le u\le5$ survives, and the three deficits sum to $(u+3)(v+1)+12-X$. The [concurrent-triple check](concurrent-to-one-contacts.txt) closes all 70 rows.
+
+In both extensions the verifier uses the minimum-square choice of packing. If a crossing witness $w$ sees a packed side opposite $v$, the ordinary triangle exchange gives $d_H(v)\ge d_H(w)-2$. The already assigned crossing degree of $w$ gives a lower bound on the right-hand side. This requires some additional internal edges at $v$ if its crossing degree is too small. The verifier compares the required degree at each vertex with its available internal pairs, and their sum with $2(h-X)$. The bound on the total number of possible internal edges is retained. No row requires generating the internal graphs.
+
+    for k in 2 3; do
+        for h in 58 59; do
+            for x in $(seq "$((h-7))" 54); do ./four-to-one-contacts "$h" "$x" "$k" || exit 1; done
+        done
+    done
