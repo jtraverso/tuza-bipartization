@@ -186,3 +186,5 @@ The [budget-grid checker](check-transfer60-budget-grid.py) compares the replay r
     python3 check-transfer60-budget-grid.py
 
 This completes the low-cost multiple-opening branch at $(r,e)=(14,100)$. The previously established high-cost checks apply when the compatible collection opens at least two triangles and the enlarged leave has at least 62 edges.
+
+The [second-opening argument](ORDER19-SECOND-OPENING.md) completes the high-cost compatible single-opening case as well. Thus all cases with a compatible opening are covered at 100 edges.
