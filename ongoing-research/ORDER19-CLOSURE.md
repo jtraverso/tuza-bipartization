@@ -1,6 +1,6 @@
 # What remains at order 19
 
-The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [refined two-pivot list](order19-deeper-pivots.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **52 edge-count and packing pairs and 245 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
+The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [combined list](order19-combined.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **51 edge-count and packing pairs and 241 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
 
 ## 1. Packing number 14
 
@@ -22,24 +22,24 @@ For the no-double replay, take an edge maximizing the sum of its endpoint degree
 
 ## 2. Packing numbers 15 through 24
 
-The table lists all remaining pairs, also displaying the two packing-number-14 pairs so that the totals can be checked. For exact minimum degrees at each pair use the refined two-pivot list. An interval in the table includes both endpoints.
+The table lists all remaining pairs, also displaying the two packing-number-14 pairs so that the totals can be checked. For exact minimum degrees at each pair use the combined list. An interval in the table includes both endpoints.
 
 | $r$ | $e(J)$ | Pairs | Minimum-degree profiles |
 |---:|---|---:|---:|
 | 14 | 100, 101 | 2 | 17 |
 | 15 | 101–104 | 4 | 31 |
 | 16 | 102–107 | 6 | 44 |
-| 17 | 103–110 | 8 | 47 |
+| 17 | 103–110 | 8 | 45 |
 | 18 | 104–112 | 9 | 35 |
-| 19 | 105, 106, 108–113 | 8 | 20 |
-| 20 | 106, 107, 113, 114 | 4 | 9 |
+| 19 | 105, 106, 109–113 | 7 | 19 |
+| 20 | 106, 107, 113, 114 | 4 | 8 |
 | 21 | 107, 108 | 2 | 8 |
 | 22 | 108–110 | 3 | 11 |
 | 23 | 109–111 | 3 | 11 |
 | 24 | 110–112 | 3 | 12 |
-| **Total** | | **52** | **245** |
+| **Total** | | **51** | **241** |
 
-The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 50 pairs have 228 profiles. They still require a common structural exclusion, more individual certificates, or a combination. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) applies to 17 of these profiles and to eight of the packing-number-14 profiles. It supplies restrictions on remaining graphs without removing the profiles by itself.
+The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 49 pairs have 224 profiles. They still require a common structural exclusion, more individual certificates, or a combination. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) applies to 16 of these profiles and to eight of the packing-number-14 profiles. It supplies restrictions on remaining graphs without removing the profiles by itself.
 
 ### Refining the two-pivot child
 
@@ -54,9 +54,21 @@ The [verifier](check_19_21.cjs) checks the hash of the 251-profile input and com
 
     node check_19_21.cjs "$BASE" --order19-deeper-pivots
 
+### Combining the two-pivot and joint neighborhood tests
+
+The two-pivot test eliminates a relation between degree and link-matching types when none of the admissible overlaps can support the required smaller graphs. The [joint neighborhood test](ORDER19-JOINT.md) then uses these reduced type relations in its degree-sum calculation. Fix a pivot $v$ and the size $j$ of a chosen subset of its maximum link matching. A necessary child profile gives a set of possible degree sums on $N_J(v)$, computed with the coloring bound on the link and the two minimum-degree flags. Taking the union over possible children is valid for that $j$. The graph $J$ and its neighborhood of $v$ are fixed across $j$, so the sets must have a common degree sum. This intersection is recomputed as types are eliminated. Both tests are necessary for the same graph. Their combination removes the following profiles from the 245-profile list.
+
+$$
+(17,103,4),\quad(17,110,6),\quad(19,108,10),\quad(20,113,8).
+$$
+
+The third profile was the only one still available at $(r,e)=(19,108)$, closing that pair. The verifier checks the hash of the 245-profile input and the exact 241-profile output. Use the same pinned small-order input.
+
+    node check_19_21.cjs "$BASE" --order19-combined
+
 ## 3. Assembly
 
-For a complete order-19 proof, account for every line of the two-pivot list with a proved exclusion. At packing number 14 also show that the chosen enlargement always belongs to a covered case, so that the conclusions about cuts of different costs apply to one choice of packing and opening. Then replay the finite checks, verify their inputs and hashes, and assemble the statement for all $e-r\ge86$. The threshold of 50 for the full problem stays in force while the orders from 19 through 49 remain open.
+For a complete order-19 proof, account for every line of the combined list with a proved exclusion. At packing number 14 also show that the chosen enlargement always belongs to a covered case, so that the conclusions about cuts of different costs apply to one choice of packing and opening. Then replay the finite checks, verify their inputs and hashes, and assemble the statement for all $e-r\ge86$. The threshold of 50 for the full problem stays in force while the orders from 19 through 49 remain open.
 
 The small-remainder checks can be reproduced with a C++20 compiler supporting the popcount builtins.
 
