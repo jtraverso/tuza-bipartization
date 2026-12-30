@@ -2,6 +2,8 @@
 
 The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-anchored.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **43 edge-count and packing pairs and 195 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
 
+The [four-vertex restriction](ORDER19-FOUR-BLOCK-FREE.md) shows that any counterexample contains an induced four-vertex path, four-cycle, or claw. It uses only component-size signatures in the class excluded by this test.
+
 ## 1. Packing number 14
 
 These two pairs have an additional case analysis. The 17 degree profiles for them are still counted in the numerical list.
