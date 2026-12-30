@@ -97,6 +97,116 @@ This is what makes the new scheme practical. At order 47 the previous scheme lea
 they would give 124,201,754 cases $(t,v,u,d)$, with values of $u$ up to 126, and some of the cases with $u$ near 70 have slack around zero. After the lemma
 7,654,604 cases remain, all with $u\le65$.
 
+## A smaller charge at stage 3 of the previous scheme
+
+The comparison also gives information in the opposite direction. Let $(t,v,u,d)$ and $(t,v',u')$ be the numbers of the same packing in
+the two schemes. Let $\omega'$ be the number of witnesses, before the last round of the previous scheme, of the $r-u'$ pieces that it never opens. Count in $F_0$
+the witnesses of the other pieces that keep their sides in $J_t$. All of them are among the $u'$ pieces opened by the previous scheme. The $v-t$ pieces
+with at least three witnesses in $F_0$ have at most $11(v-t)-6d$, and each of the other $u'-v$ has at most two. Hence stage 3 of the
+previous scheme satisfies the sharper bound
+$$
+ \omega'+2(u'-v)+11(v-t)-6d
+ \tag{2}
+$$
+in place of $\omega'+5(u'-v')+11(v'-t)$. The archived certificates can be evaluated again with (2). For each $(t,v,d)$ they exclude many
+of the histories $(t,v',u')$, and a case only remains if some history with $v'\ge v-d$, $u'\ge u$ does. No new
+certificate is needed. At order 47 the 7,654,604 cases become 289,979.
+
+## The pieces with three or four witnesses
+
+Let $x$ be the number of pieces whose largest number of witnesses on a side in $F_0$ is three or four. So $d-x$ pieces have exactly five. We
+use different rounds for $x\ge X$ and for $x<X$. The packing, $t$, $v$ and $d$ are the same in both, so $X$ may depend on them. We take $X=\min(11,\max(4,v-33))$.
+
+**Large $x$.** The $x$ pieces have at most four witnesses, not five. If $x\ge X$, the bounds (1) and (2) can be lowered by $X$. Nothing else changes.
+
+**Small $x$.** If $x<X$ open first the pieces with at least five witnesses on a side in $F_0$, and let $F''$ be the new free
+graph. Then open every other piece with at least three witnesses in $F''$. Now $x$ of the $v$ pieces wait for the last round. The stages
+are those of the table above with these changes.
+
+- At stage 1 the free graph is $F''$, with $v-x$ openings, and the witnesses are bounded by Lemma 3 below.
+- At stage 3 the bound is $\omega+2(u-v)+11(v-t)-6d-x$.
+
+The number $u$ of this round is not bounded by $u'$, since a piece with exactly five witnesses may wait until the last round of the previous scheme.
+So all the $u\ge v$ allowed by the witness bounds are considered. There are few cases, because $d$ only enters in stage 3, where a smaller $d$ is worse. It is enough to take, for each $(t,v)$,
+the least $d$ among the cases $(t,v,u,d)$ that the certificates leave open for the round at threshold six without the condition on $x$.
+
+### What can be avoided at threshold five
+
+**Lemma 1.** Every set of at most five edges of $F''$ can be avoided by a maximum packing that keeps the pieces not opened in the first
+round. Let $R\subseteq F''$ consist of three edge-disjoint paths with two edges (*wedges*). If $R$ cannot be avoided, one of these holds.
+
+- (a) All the edges of $R$ meet at a vertex $w$. The opened pieces with an arm in $R$ are $wq_ip_i$ with $wp_i\in R$, $1\le i\le h$, $h\ge2$. Their
+  locks $wq_i$ have the same set $L$ of exactly five witnesses, and the other $6-h$ edges of $R$ join $w$ to $L$.
+- (b) Only one opened piece $abz$, with lock $ab$, has an arm in $R$. It has exactly five witnesses. Each edge of $R$ meets $a$ or
+  $b$, and the ends of the edges of $R$ outside $\{a,b\}$ are the five witnesses and $z$.
+
+**Proof.** This is [Hicks, Lemma 4.2](https://hexagonmath.org/pdf/2612.03200v1#page=11) and its proof in Section 4.12, with $s=5$. $\square$
+
+In particular three wedges with different centers can be avoided: in (a) all the centers are $w$ and in (b) they are $a$ or $b$.
+
+**Lemma 2.** $F''$ and $F_u$ have no triangle, and in $F''$ a piece not opened in the first round with two witnesses on one side has no witness on another side.
+
+**Proof.** For $F''$ use three and four requests. Suppose that $F_u$ has a triangle. Request its edges in $F''$ and a wedge for each of its $k$ edges that are arms of the last round. These arms belong to different
+pieces, and each lock has at least three witnesses in $F''$, so different witnesses can be chosen, with disjoint wedges that miss the requested edges, by the
+[full lists of Hicks, Section 6.2](https://hexagonmath.org/pdf/2612.03200v1#page=35). For $k\le2$ there are at most five requests. For $k=3$ there are three wedges with different centers. $\square$
+
+### The witnesses
+
+The auxiliary graph $D$ of [MOVEMENT.md](../linked-stages/MOVEMENT.md) has $F_u$, the three sides of the pieces counted by $A$ and the two arms of those counted by $B$. Its properties come
+from exchanges with at most six requests in the free graph before the last round. At threshold five one of them can fail. Put $K=\lfloor(n-6)/2\rfloor$,
+$$
+ \varphi=\frac{\binom{\lfloor K/2\rfloor}3+\binom{\lceil K/2\rceil}3}{\binom K3},
+$$
+and let $W(u)$ and $g(u)$ be the previous bounds for the number of witnesses and for the number of never opened pieces that are not counted by $A$.
+
+**Lemma 3.** There are numbers $R,M\ge0$ with $(1-\varphi)M\le\varphi R$ such that the never opened pieces have at most $W(u)+R+3M$ witnesses in $F''$ and
+at most $W(u)$ in $F_0$. At least $g(u)$ of them have no triple witness in $F_0$. The numbers $A',B,S$ of the other pieces with witnesses satisfy, with $R$, the inequality (3) of MOVEMENT.md written for $(A',B+R,S)$.
+
+**Proof.** The proof of [Hicks, (52) and (53)](https://hexagonmath.org/pdf/2612.03200v1#page=45) selects for each exchange a set of edges of $F''$ and disjoint
+wedges. With at most five requests Lemma 1 applies. Six requests occur when three sides of a triangle, or two arms and the wedge of the single witness, need a wedge each.
+Suppose that they cannot be avoided. Their six ends are different by Lemma 1.
+
+*A triangle $x_1x_2x_3$ of $D$ with sides in three pieces* $N_j=x_ix_kc_j$. Each wedge joins the ends of a side of $N_j$ other than
+$x_ix_k$, so the ends of the wedges are $E=\{x_1,x_2,x_3,c_1,c_2,c_3\}$ and $N_j\subseteq E$.
+
+In case (b), $E$ is formed by the five witnesses of $ab$ and $z$. Some $N_j$ does not contain $z$. Its vertices are joined to $a$ and to $b$ by edges of $F_0$, which
+contradicts that the packing is maximum.
+
+In case (a), $w$ is joined to all of $E$ by edges of $F''$, so it is a witness of every side of each $N_j$. Let $Y=E\cap L$. If two vertices $y,y'\in Y$ are
+in the same $N_j=yy'c$, avoid the four edges $q_1y,q_1y',wy,wc$ and replace $N_j$ by $yy'q_1$ and $ycw$. The packing grows. So every $N_j$ has at most one vertex in $Y$.
+
+If $Y\ne\emptyset$, take $y\in Y$. There are two ways of choosing in every $N_j$ a side other than $x_ix_k$ such that the three
+sides are disjoint. In at least one of them $y$ is in a side $yp$ of some $N_j$ which is neither chosen nor equal to $x_ix_k$. Indeed, if
+$y=c_j$ both ways have one, and if $y=x_i$ exactly one of its two sides $x_ic_j$ is chosen each time.
+Since $p\notin Y$, we may write $p=p_h$. The set $L\setminus Y$ has $5-(6-h)=h-1$ elements
+$\ell_1,\dots,\ell_{h-1}$. Remove from the packing the pieces $N_1,N_2,N_3$ and $wq_ip_i$, $1\le i\le h$. Add
+$x_1x_2x_3$, the three triangles formed by $w$ and the chosen sides, the triangles $wq_i\ell_i$ for $1\le i\le h-1$, and
+$q_hp_hy$. The last one uses an arm of $wq_hp_h$, the side $p_hy$ and the edge $q_hy$ of $F_0$. They are
+edge-disjoint and the packing grows by one.
+
+So $Y=\emptyset$, $h=6$ and $E=\{p_1,\dots,p_6\}$. This case can happen, and it is the only one.
+
+*An arm $ac$ of a piece $abc$ whose single witness is $p$, on the side $ab$, and a common neighbor $s\ne p$ of $a,c$ in $D$.* The requests are
+$ap,bp$ and wedges on a side of the piece $asu$ and a side of the piece $scv$. The six ends are different, so these sides are $su$ and $cv$. In
+case (a), $w=p$ is joined to $c$ in $F''$, and $abc$ has a witness on $ac$. In case (b)
+the six ends $a,b,s,u,c,v$ are the five witnesses of a lock and $z$. One of the pieces
+$abc$, $asu$, $scv$ does not contain $z$, since no vertex is in the three. Both are contradictions, and the arm $bc$ is symmetric.
+
+*The exceptional case.* Fix $w$ and a set $L$ of five vertices. Let $P$ be the set of all $p$ such that $wqp$ is a piece opened in the first round with lock $wq$
+and with $L$ as its set of witnesses, and let $k=|P|$. The $k$ vertices $p$, the $k$ vertices $q$ and the five of $L$ are different neighbors of $w$, so $k\le K$. The three pieces $N_j$ are contained in one of
+these sets $P$, and $w$ is their only witness. In particular the pieces contained in $P$ and counted by $A$ belong to only one such set.
+
+Split each $P$ into two parts whose sizes differ by at most one. For a random splitting the expected proportion of triples of $P$ contained in one part is at most $\varphi$, since this proportion does not decrease with $k$. So there
+is a splitting for which the number of the pieces counted by $A$ in $P$ that are contained in one part is at most the proportion $\varphi$ of them. Let $M$ be the total number of these pieces, and let $R$ be the number of the
+other pieces counted by $A$ contained in the sets $P$. Then $M\le\varphi(R+M)$. Delete from $D$ the three sides of each of the $M$ pieces and, from each of the $R$ pieces, the
+side contained in one part. The new graph has no triangle of the exceptional case, because its sides would be three edges between the two parts of $P$. A piece counted by $A$ is in four triangles of $D$: itself and, for each side,
+the one with the common witness. For each of the $R$ pieces only two of them are left. So the new graph has at most $4A'+2(B+R)$ triangles and $m-2r+2u+3A'+2(B+R)$ edges, where $A'=A-R-M$, and the second property of the arms also holds in it. These are the facts used for (3)
+in MOVEMENT.md, with $B+R$ in place of $B$. Hence $3A'+2(B+R)+S\le W(u)$ and at least $g(u)$ of the pieces are not among the $A'$. The number of witnesses in $F''$ is $3A'+2B+S+3R+3M\le W(u)+R+3M$. The only witness $w$ of the $R+M$ pieces is
+joined to them by arms, so it is not a witness in $F_0$, and these pieces have none there. $\square$
+
+The inequality (3) of MOVEMENT.md gives $p_BR\le g(m,r)-g_uu$ for each of its certificates with $p_B>0$. With the largest integer $R$ allowed and $M=\lfloor\varphi R/(1-\varphi)\rfloor$, the charge of stage 1 is
+$W(u)+R+3M$. The stages 2 and 3 keep $\omega\le W(u)$ and $g(u)$. The witness cuts of the certificates bound $3A'+2(B+R)+S$, which is common to the three stages, so they are used as before.
+
 ## What it gives
 
 Slack in edges of the semidefinite programs at order 47, with $(r,m)=(146,541)$. A positive value excludes the history. These are floating point
