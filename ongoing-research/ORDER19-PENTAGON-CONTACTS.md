@@ -43,3 +43,62 @@ $$
 Thus $a=f=2$. The product $(a+c)(b+f)$ is at least 41 and is at most 42. Since its factors sum to 13, it equals 42, and $b,c$ are 4 and 5 in some order. So $\Theta=38$ and $Q\le1$. Among the outside labelled neighbors of $z$, at most one pair is consecutive. Removing one vertex if needed makes their labels an independent set in the four-class path, whose greatest independent weight for class weights $2,4,5,2$ is seven. There are at most eight outside labelled neighbors, and $z$ has at most one pentagon neighbor. This gives $d\le9$. Yet the link from the zero class to a class with two outside vertices has size product three, requiring $d\ge10$.
 
 If every $s_i\ge1$, put $u_i=s_i-1$, so $\sum_i u_i=8$. Then $\Theta=21+\sum_i u_i u_{i+1}\le37$ by Mantel's bound on the complete consecutive-label graph of the eight increments. Equality holds and $Q=0$. The increment graph is $K_{4,4}$ by Mantel's equality case. Since the pentagon has no four-cycle, at least one side of this $K_{4,4}$ has all its vertices in one class. The occupied increment classes thus form either an edge or a three-class path. Two consecutive increment classes are empty, giving a size product of four for the corresponding label classes in $H$. The outside labelled neighbors of $z$ occupy at most two independent labels since $Q=0$, and their increments lie wholly on one side of the $K_{4,4}$. There are at most $4+2=6$ such neighbors. Adding at most one pentagon neighbor gives $d\le7$, whereas the size product four requires $d\ge8$. This completes the proof.
+
+## Two unlabelled vertices with few incident edges
+
+**Proposition.** Retain the hypotheses at order 19, and assume every packed side has at most one witness. If a pentagon has exactly two unlabelled vertices, at least four edges of $H$ meet those two vertices.
+
+Suppose at most three edges meet the two unlabelled vertices. Write $g$ for the number of edges joining them to the labelled vertices and $\eta$ for the indicator of the edge between them. In a cut that crosses all links of the pentagon except $i,i+1$, place the two unlabelled vertices on opposite sides. The two choices have average $g/2$ internal edges incident with them. Hence their extra contribution is at most $\lfloor g/2\rfloor\le1$. Since $b(H)\ge8$, writing $a_i=1+s_i$ for the class sizes gives $a_i a_{i+1}\ge7$ everywhere. Their sum is 17, and counting the edges gives
+$$
+ h=29+\Theta-M+g+\eta.
+$$
+
+No class has size one. Its two neighbors would each have size at least seven, leaving only two vertices for the remaining two classes, whose size product would be one. Suppose a class has size two. In cyclic order the outside class sizes then have the form $(1,3+x,1+z,1+w,3+y)$, where $x,y,z,w$ are nonnegative and sum to three. Put $u=z+w$. Expanding the consecutive products and using $x+y=3-u$ yields
+$$
+ \Theta=19+2u+xz+zw+wy
+ \le 19+2u+u(3-u)+\lfloor u^2/4\rfloor\le27.
+$$
+Thus $M\le1$. Otherwise all $a_i\ge3$, and writing $a_i=3+t_i$ gives $\sum t_i=2$ and $\Theta=28+\sum_i t_i t_{i+1}\le29$. In this case $M\le3$ and each class size is at most five.
+
+Call a pair of labelled vertices eligible if it is absent from $H$ and has at most one common neighbor in $H$. The labelled sides of $P$ must be eligible. Same-class pairs are ineligible. With a class of size two and at most one missing pair, same-class vertices share at least four labelled neighbors before omissions and lose at most one. When all classes have size at least three they share at least six before omissions and lose at most three. The number of eligible consecutive-label pairs is at most $M$.
+
+For an eligible pair with nonconsecutive labels, at most one common neighbor can remain in the middle class. If $M\le1$, this needs a middle class of size two and requires the unique missing pair to lie on one of its incident links. Both ends of that link cannot have class size two. Hence the middle class and one outer vertex are determined by the missing pair, leaving at most nine choices in the other outer class. There are at most ten eligible labelled pairs altogether in this case.
+
+When all classes have size at least three, at least two omissions incident with the middle class are needed for an eligible nonconsecutive pair. There are at most three omissions, with the following possibilities.
+
+- If they all lie on one link, at each end of that link at most one vertex is incident with two omissions. The two classes beyond the ends of the link have total size at most eight, giving at most eight eligible nonconsecutive pairs.
+- If two lie on one link and one lies on a nonadjacent link, an outer vertex must meet both omissions on the first link. At most one vertex does, giving at most five eligible pairs. If the links are adjacent, their common class is also a possible middle class. When the two omissions share a vertex in that common class, each of the two outer endpoints can be paired only with the outer endpoint of the single omission. The other end of the double link can be the middle class for at most five more pairs. When the two omissions do not share a vertex in the common class, the other end of the double link cannot be the middle class of an eligible pair. In the common class there are at most five eligible pairs if the two omissions share an outer endpoint, and at most two otherwise.
+- If each occupied link has just one omission, a middle class needs omissions on both incident links. At most two classes can do so, and their outer endpoints are fixed by those omissions.
+
+These bounds give at most eight eligible nonconsecutive pairs, hence at most eleven eligible labelled pairs including the consecutive ones. Every packed triangle either uses an eligible labelled pair or contains both unlabelled vertices. The latter can happen at most once since those triangles would share the same edge. Thus at most twelve packed triangles are possible, contradicting $|P|=14$. This proves the proposition.
+
+## A finite bound for up to seven cross contacts
+
+With the notation just used, the [exact checker](pentagon-two-partial.cpp) excludes $g\le7$ for both values of $h$ and $\eta$ when $P$ minimizes the sum of squared leave degrees among maximum packings. It first tests the pattern on the labelled vertices and completes the contacts of the two unlabelled vertices only on the surviving patterns.
+
+Fix $h,g,\eta$. Enumerate the cyclic tuples of five positive class sizes summing to 17, up to rotations and reflections. Between consecutive classes all pairs meeting a pentagon vertex are present. Enumerate the remaining omissions, with total $M=29+\Theta+g+\eta-h$. On link $i,i+1$, the cut placing only that link internally and placing the two unlabelled vertices opposite each other gives
+$$
+ M_i\le a_i a_{i+1}+\lfloor g/2\rfloor-8,
+$$
+where $M_i$ counts the omissions on that link. This bounds omissions independently of the actual neighborhoods of the two unlabelled vertices.
+
+Form the graph $L$ on the labelled vertices whose edges are absent pairs with at most one common **labelled** neighbor. Every labelled side of a packed triangle belongs to $L$. Enumerate edge-disjoint triangles of $L$ for the fully labelled triangles of the packing. Their number $q$ is at most $\lfloor M/2\rfloor$, since each such triangle uses two missing consecutive pairs. Delete their sides from $L$ before testing the remaining triangles.
+
+If no packed triangle uses both unlabelled vertices, its $14-q$ remaining labelled bases must split into two matchings in $L$. The two matchings may meet at vertices, but they must use different edges. If a packed triangle uses both unlabelled vertices, then $\eta=0$, and its labelled vertex must be avoided by both matchings. In that case try every choice of such a vertex and ask for $13-q$ bases. The checker tests the possible sizes of the first matching, removes each chosen edge from the resources of the second, and searches for the required size of the second matching. It allows every vertex as an anchor without using any information about the contact edges incident to the two unlabelled vertices. Thus it is an upper bound on the actual packing. Each hypothetical packing of 14 triangles supplies one of the choices tested.
+
+In the second step, each unlabelled vertex is assigned an independent neighborhood in the labelled part, containing at most one cycle vertex. If $\eta=1$, the two neighborhoods must be disjoint, since $H$ is triangle-free. Their total size is $g$. Interchanging the two unlabelled vertices allows their sizes to be tested in nondecreasing order. For each assignment the checker tests all placements of the two unlabelled vertices in each of the five cuts defined by the label classes. If any placement costs at most seven in $H$, the configuration is excluded.
+
+For the remaining assignments the checker constructs the two link graphs for triangles through one unlabelled vertex and the list of triangles through both. A candidate triangle has no edge in $H$. Each side may have at most one witness, all the witnesses must coincide when more than one side has a witness, and each witness $w$ on the side opposite $v$ must satisfy $d_H(w)\le d_H(v)+2$. The last condition follows by replacing the triangle by the one using that side and $w$, and comparing the sums of squared leave degrees. The same tests apply to the fully labelled triangles. After choosing their edge-disjoint packing, the checker searches for simultaneous matchings of the required size in the two remaining link graphs, with distinct physical bases. If a triangle through both unlabelled vertices is used, its labelled endpoint is forbidden in both matchings. These tests are necessary for the original packing of size 14.
+
+The [replay](pentagon-two-partial-replay.txt) closes all 32 parameter rows, encompassing 82,634,600 omission patterns. A row records $h,g,\eta$, the number of size tuples, the number of omission patterns, the number passing the first eligible-edge count, the number passing the labelled packing test, the number of contact assignments passing the cut test, and the number passing the final packing test. The last number is zero in every row.
+
+    c++ -std=c++20 -O3 -mpopcnt pentagon-two-partial.cpp -o pentagon-two-partial
+    ./pentagon-two-partial
+
+## Opening fully labelled triangles
+
+The label structure also permits some openings at a base with just one witness. From the all-labelled packed triangles, choose any collection whose vertices occur in no packed triangle meeting an unlabelled vertex. In each chosen triangle retain the side joining nonconsecutive labels as its base and release the other two sides. The resulting leave is triangle-free and preserves the two-side witness rule on the untouched triangles.
+
+Indeed a released side lies between consecutive labels. It originally has no witness. The nonconsecutive side has the middle pentagon vertex as a witness, and that vertex does not see the apex in its own label class. A triangle using just one released side would contradict this. One using at least two would have all vertices labelled, with every edge joining consecutive labels, which is impossible. For an untouched all-labelled triangle, a consecutive side still cannot have a labelled witness, and no unlabelled vertex gained an incident edge. Thus only its nonconsecutive side can have witnesses. For an untouched triangle meeting an unlabelled vertex, none of its vertices is incident to a released side, so its witness sets are unchanged.
+
+In the high-cost order-19 branch with 58 or 59 unused edges, two such openings would give 62 or 63 edges. Every side of an untouched triangle gains at most four witnesses, so the [existing high-cost checks](ORDER19-ODD-CYCLE.md#a-four--or-five-vertex-remainder-at-62-edges) apply. A counterexample can therefore contain at most one all-labelled packed triangle that is disjoint from every packed triangle meeting an unlabelled vertex.
