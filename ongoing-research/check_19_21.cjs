@@ -4,7 +4,8 @@ const root=path.resolve(process.argv[2])
 const mode=process.argv[3]
 const childHigh=mode==="--order19-child-high"
 const childLow=mode==="--order19-child-low"
-const combined=mode==="--order19-combined"
+const refinedChildren=mode==="--order19-refined-children"
+const combined=refinedChildren||mode==="--order19-combined"
 const deeperPivots=combined||mode==="--order19-deeper-pivots"
 const twoPivots=mode==="--order19-two-pivot"||deeperPivots
 const deep19=childHigh||childLow
@@ -39,7 +40,7 @@ if(digest!=='8ace1c963f0f5409c2fda4bdb62965b77434c4a2cd86593f4ce85249a37fe173')
   throw Error("Unexpected inputs")
 // Integer bounds on degrees, matching sizes and a single common child.
 // No graph generation. All masks use at most 22 bits.
-function run(input, orders, depth=17) {
+function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
   const C = n => n*(n-1)/2, T = n => C(n)>>1
   const U = (k,m) => Math.min(C(k), Math.max(C(2*m+1), C(m)+m*(k-m)))
   const min = mask => 31-Math.clz32(mask&-mask), max = mask => 31-Math.clz32(mask)
@@ -222,7 +223,7 @@ function run(input, orders, depth=17) {
     return result
   }
   function capViaColors(n,e,s,B,k,m){
-    if(!color19||!(n===19||deep19&&n===18))return U(k,m)
+    if(!color19||!(n===19||exactChildren&&n===18))return U(k,m)
     const key=[n,e,s,B,k,m].join(',')
     if(colorCaps.has(key))return colorCaps.get(key)
     const b=n-k, yCap=C(b-1)
@@ -307,6 +308,18 @@ function run(input, orders, depth=17) {
       return true
     }
 
+    const linkFloors=new Map()
+    function linkFloor(k,removed){
+      if(!robustLinks||k<2)return 0
+      const id=k*16+removed
+      if(linkFloors.has(id))return linkFloors.get(id)
+      const h=Math.max(0,k+d-n-Number(removed>0))
+      const req=Array.from({length:k},(_,i)=>need(n,e,d,K,i+1)-Math.min(removed,(i+1)>>1))
+      let result=Math.min(k>>1,h)
+      while(result<(k>>1)&&!barriers(k,result,h).some(z=>z.every((x,i)=>x>=req[i])))result++
+      linkFloors.set(id,result)
+      return result
+    }
     const pivotCache=new Map()
     function twoVertexCompatible(v,w,t,adj){
       const first=v.id<=w.id?v:w, second=v.id<=w.id?w:v
@@ -328,29 +341,21 @@ function run(input, orders, depth=17) {
         }
         return false
       }
-      function scan(m,M,z){
-        m=Math.max(0,m)
+      function scan(m,M,aa,bb,z,reverse){
+        m=Math.max(0,m,linkFloor(aa-z,0))
         M=Math.max(0,M)
         for(let p=m;p>=0;p--){
-          const second=Math.max(0,M-Math.min(p,(t-z)>>1))
-          for(let q=second;q>=0;q--)if(!children(p,q,z))return false
+          const lost=Math.min(p,(t-z)>>1)
+          const second=Math.max(0,M-lost,linkFloor(bb-z,lost))
+          for(let q=second;q>=0;q--)if(!children(reverse?q:p,reverse?p:q,z))return false
         }
         return true
       }
-      // Run both orders, even after reserving a triangle on the two centers.
+      // The last parameter records which pivot's matching is reserved first.
       const loss=Number(adj&&t>0)
-      let ok=scan(v.m-loss,w.m-loss,0)
-      if(ok){
-        // With y processed first, y's retained bases may use common vertices.
-        for(let q=Math.max(0,w.m-loss);ok&&q>=0;q--)
-          for(let p=Math.max(0,v.m-loss-Math.min(q,t>>1));ok&&p>=0;p--)
-            ok=children(p,q,0)
-      }
+      let ok=scan(v.m-loss,w.m-loss,a,b,0,false)&&scan(w.m-loss,v.m-loss,b,a,0,true)
       if(ok&&adj&&t>0){
-        ok=scan(v.m-1,w.m-2,1)
-        for(let q=Math.max(0,w.m-1);ok&&q>=0;q--)
-          for(let p=Math.max(0,v.m-2-Math.min(q,(t-1)>>1));ok&&p>=0;p--)
-            ok=children(p,q,1)
+        ok=scan(v.m-1,w.m-2,a,b,1,false)&&scan(w.m-1,v.m-2,b,a,1,true)
       }
       pivotCache.set(key,ok)
       return ok
@@ -479,7 +484,7 @@ function run(input, orders, depth=17) {
         const t=i+1, q=Math.floor(t/alpha), rem=t%alpha
         return Math.max(need(n,e,d,K,t,D),alpha*C(q)+rem*q)
       })
-      const exactSpectrum=spectrum19&&(n===19||deep19&&n===18)
+      const exactSpectrum=spectrum19&&(n===19||exactChildren&&n===18)
       const oddGroups=m===(k>>1) ? null :
         barriers(k,m,Math.max(0,k+d-n)).filter(z=>z.every((a,i)=>a>=limits[i]))
       const caps = !extended ? [U(k,m)] : oddGroups===null ? [C(k)] :
@@ -607,10 +612,11 @@ function run(input, orders, depth=17) {
   const first=[],last=[]
   let priorRows=[]
   if(order19){
-    const inputList=combined?"order19-deeper-pivots.txt":deeperPivots?"order19-two-pivots.txt":twoPivots?"order19-next.txt":"after-two-layers.txt"
+    const inputList=refinedChildren?"order19-combined.txt":combined?"order19-deeper-pivots.txt":deeperPivots?"order19-two-pivots.txt":twoPivots?"order19-next.txt":"after-two-layers.txt"
     const historical=fs.readFileSync(path.join(__dirname,inputList),"utf8").replace(/\r\n/g,"\n")
     const windowHash=require("node:crypto").createHash("sha256").update(historical).digest("hex")
-    if(combined&&windowHash!=="4c754333beb6b706f73ec3dc9c46edebed9c1c6b5e4daf79371a452e2b1a4f56")throw Error("Unexpected combined input list")
+    if(refinedChildren&&windowHash!=="5c7bf7fccdf3d82bac2e75c2d98b01f09aecee97a49fb60ce26ed4fcb85f5016")throw Error("Unexpected refined-child input list")
+    if(combined&&!refinedChildren&&windowHash!=="4c754333beb6b706f73ec3dc9c46edebed9c1c6b5e4daf79371a452e2b1a4f56")throw Error("Unexpected combined input list")
     if(deeperPivots&&!combined&&windowHash!=="2691346fb926acc16438239dd074f0c29aed0f4559841881c2f35692ffc90b06")throw Error("Unexpected deeper two-pivot input list")
     if(twoPivots&&!deeperPivots&&windowHash!=="019cf30566f4e9c242cefbc160162a2ded9a8c87ce2d9ad5a074cf19e0286f5d")throw Error("Unexpected two-pivot input list")
     if(!twoPivots&&windowHash!=="50cd6d985ba1fafc3b5ae7e7938ce705695becfa1991803f8f35d31c4b1a2f80")throw Error("Unexpected order 19 input list")
@@ -635,7 +641,15 @@ function run(input, orders, depth=17) {
   return {first,last}
 }
 const schedule=extended?[[19,14,25,14]]:[[19,13,26,23],[20,13,32,29],[21,15,50,33]]
-const result=run({prof,facts},schedule)
+function solveRefinedChildren(input){
+  const upper=run(input,[[19,21,24,21]],17,true,false)
+  const middle=run(input,[[19,16,20,16]],17,false,true)
+  const carried=fs.readFileSync(path.join(__dirname,"order19-combined.txt"),"utf8")
+                  .trim().split(/\r?\n/).map(row=>row.split(/\s+/).map(Number))
+                  .filter(row=>row[0]===19&&row[1]<=15)
+  return {first:[...upper.first,...middle.first,...carried],last:[...upper.last,...middle.last,...carried]}
+}
+const result=refinedChildren?solveRefinedChildren({prof,facts}):run({prof,facts},schedule)
 if(parity19) return
 const {first,last}=result
 const remaining=last.map(([n,r,e,...ds])=>[n,r,e,...ds.filter(d=>
@@ -650,7 +664,7 @@ for(const [n] of schedule)for(const stage of [first,last,remaining]){
 }
 
 if(order19){
-  const filename=combined?"order19-combined.txt":childHigh?"order19-child-high.txt":childLow?"order19-child-low.txt":
+  const filename=refinedChildren?"order19-refined-children.txt":combined?"order19-combined.txt":childHigh?"order19-child-high.txt":childLow?"order19-child-low.txt":
     joint19?"order19-joint.txt":deeperPivots?"order19-deeper-pivots.txt":twoPivots?"order19-two-pivots.txt":
     spectrum19?"order19-spectrum.txt":"order19-current.txt"
   if(process.argv[4]==="--write")fs.writeFileSync(path.join(__dirname,filename),results)

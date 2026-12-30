@@ -41,6 +41,21 @@ $$
 $$
 The 17 profiles at packing size 14 all survive this particular test. Run the [verifier](check_19_21.cjs) with the [same pinned base](https://github.com/jtraverso/tuza-bipartization/tree/668df37de47b2bfd433785c1ea7880290e867ebb/ongoing-research) and the option `--order19-two-pivot` to reproduce the list.
 
+## Matching guarantees after reserving bases
+
+At the second pivot, let $W$ be the remaining neighborhood after excluding the first pivot and, if a triangle through both pivots was reserved, that triangle's third vertex. Put $k=|W|$. The first reservation forbids a matching $D$ of at most $s$ physical edges of $J[W]$. Set $L=J[W]-D$.
+
+Let $a(t)$ be a lower bound on the number of edges induced by each $t$-vertex subset of $J$. The existing cut calculation `need` supplies this bound from $n,e,d$ and the maximum-cut upper bound $K$. For every $U\subseteq W$,
+$$
+e_L(U)\ge a(|U|)-\min(s,\lfloor |U|/2\rfloor),\qquad
+\delta(L)\ge\max\{0,d+k-n-\boldsymbol{1}_{s>0}\}.
+$$
+The first inequality uses that deleting a matching destroys at most one edge per two vertices. The second uses that at most $n-k$ neighbors lie outside $W$ and at most one lost edge is incident to any given vertex.
+
+Apply the same Tutte–Berge barrier test used for the original link, with these two bounds. For a proposed matching number $m<\lfloor k/2\rfloor$, a barrier has a separator of size $j$ and $k-2m+j$ odd components. Making the separator complete and universal, and making each component complete, only adds edges. Any even components may be merged into one odd component, also adding edges. Each component must have size at least $\delta(L)-j+1$. If the least possible induced edge count of a $t$-subset in this enlarged graph is below the displayed lower bound, the barrier is impossible. Test all barrier shapes and take the first matching number admitting one, or $\lfloor k/2\rfloor$ if none do. The result is a lower bound valid for every first reservation with the indicated limit on the number of forbidden edges.
+
+Use the larger of this bound and the guarantee obtained by subtracting $s$ from the matching number before deleting the reserved bases. At the first pivot the same argument applies with $s=0$. This can guarantee additional reservation sizes. The child edge count, its packing upper bound, and the cost of extending its cut are unchanged. The [order-19 closure list](ORDER19-CLOSURE.md) records the resulting exclusions.
+
 ## A high-cost cut restriction at packing size 14
 
 At either edge count 100 or 101, choose the minimum-square leave and open the strong bases as in [the five-vertex remainder argument](FIVE-REMAINDER.md). Write $p$ for the number opened, $h=e-42$ and $f=h+2p$ for the size of the enlarged triangle-free graph $F$. A counterexample with $b(F)\ge8$ must now have
