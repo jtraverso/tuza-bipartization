@@ -148,12 +148,12 @@ For each completion of $H$ and its packing, the verifier now chooses a whole col
 
 The optional preliminary test takes the union of the possible crossing spokes before extending the packing. Candidates must use disjoint resources from the designated triangles, have two or more witnesses on the base in $H$, and satisfy the minimum-square and two-triangle exchange conditions. The union includes every spoke of a valid collection. Its induced upper bound $s^+(v)$ on the slack of $v$ uses the fixed internal degrees of $H$. A negative upper bound contradicts the single-vertex cut test. On an existing crossing edge $vw$ of $H$, an upper bound zero for $w$ gives an actual slack zero in $F$, and upper bound one gives an actual slack at most one. Thus the necessary star inequality applies with these upper bounds and can reject the candidate before searching for its packing.
 
-The [collection checks](transfer60-collections.txt) and the [checks with the preliminary test](transfer60-collections-slack.txt) settle 56 of the 70 budgets. The remaining 14 budgets are listed below.
+The [collection checks](transfer60-collections.txt) and the [checks with the preliminary test](transfer60-collections-slack.txt) settle 60 of the 70 budgets. The remaining ten budgets are listed below.
 
 | $u$ | Remaining $(\ell,g,d)$ |
 |---:|---|
 | 4 | $(0,0,6)$, $(0,1,5)$, $(0,2,4)$, $(1,0,5)$, $(1,1,4)$, $(1,2,3)$, $(2,0,4)$, $(2,1,3)$, $(3,0,3)$ |
-| 5 | $(1,1,3)$, $(1,2,2)$, $(1,3,1)$, $(1,4,0)$, $(2,0,3)$ |
+| 5 | $(1,1,3)$ |
 
     ./transfer60-51 51 u l g --multiple-openings
     ./transfer60-51 51 u l g --multiple-openings-slack

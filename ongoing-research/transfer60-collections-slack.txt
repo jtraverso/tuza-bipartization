@@ -26,3 +26,7 @@ ROW u=5 l=3 g=0 d=2 columns=105 rectangles=9975 matrices=126833 complete=0 tests
 ROW u=5 l=2 g=3 d=0 columns=1 rectangles=25 matrices=0 complete=0 tests=0
 ROW u=5 l=2 g=2 d=1 columns=12 rectangles=300 matrices=0 complete=0 tests=0
 ROW u=5 l=2 g=1 d=2 columns=105 rectangles=2625 matrices=364600 complete=0 tests=0
+ROW u=5 l=1 g=2 d=2 columns=105 rectangles=525 matrices=207407 complete=0 tests=0
+ROW u=5 l=1 g=3 d=1 columns=12 rectangles=60 matrices=0 complete=0 tests=0
+ROW u=5 l=1 g=4 d=0 columns=1 rectangles=5 matrices=0 complete=0 tests=0
+ROW u=5 l=2 g=0 d=3 columns=635 rectangles=15875 matrices=1856450 complete=0 tests=0
