@@ -44,11 +44,11 @@ For $p=0$, there is one excess at each arm and equality gives $X=51,\ell=0$. Eve
 
 ## Three distinct intersections opposite one triangle
 
-The [contact inequality and verifier](ORDER19-61-CUTS.md#three-distinct-pairwise-intersections-opposite-one-triangle) apply with $H$ of size 58, $51\le X\le57$, and at most one side with two witnesses. The same omission budgets and minimum-cut checks are necessary. The only changes in the replay are the leave size, crossing range and the extra cap of one repeated witness pair among the chosen arms. The [completed comparisons](transfer60-three-one.txt) cover $53\le X\le57$. The cases $X=51,52$ still require a completed check.
+The [contact inequality and verifier](ORDER19-61-CUTS.md#three-distinct-pairwise-intersections-opposite-one-triangle) apply with $H$ of size 58, $51\le X\le57$, and at most one side with two witnesses. The same omission budgets and minimum-cut checks are necessary. The only changes in the replay are the leave size, crossing range and the extra cap of one repeated witness pair among the chosen arms. The [completed comparisons](transfer60-three-one.txt) cover $52\le X\le57$. At $X=52$ there are 57 triples of nonnegative deficits over the five possible sizes $u=2,3,4,5,6$. These are precisely the rows satisfying $\ell+g+d=5-(u-4)^2$. Only $X=51$ still requires a completed check.
 
 To reproduce the recorded comparisons, compile the two transfer sources with a C++20 compiler supporting bit-count builtins. The second argument gives the leave size.
 
     c++ -std=c++20 -O3 -mpopcnt transfer61-two-two.cpp -o transfer61-two-two
     c++ -std=c++20 -O3 -mpopcnt transfer61-three-one.cpp -o transfer61-three-one
     for x in 51 52 53; do ./transfer61-two-two "$x" 58 || exit 1; done
-    for x in 53 54 55 56 57; do ./transfer61-three-one "$x" 58 || exit 1; done
+    for x in 52 53 54 55 56 57; do ./transfer61-three-one "$x" 58 || exit 1; done

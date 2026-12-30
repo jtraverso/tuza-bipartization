@@ -1,6 +1,6 @@
 # What remains at order 19
 
-The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [refined list](order19-refined-children.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **46 edge-count and packing pairs and 222 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
+The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-refined-19.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **45 edge-count and packing pairs and 219 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
 
 ## 1. Packing number 14
 
@@ -10,7 +10,7 @@ These two pairs have an additional case analysis. The 17 degree profiles for the
 | --- | --- | --- |
 | $(14,100)$, 58 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most two for larger sums | Exclude high-cost leaves with three, four, or five vertices outside the two pivot neighborhoods. Every pentagon has at least two outside vertices with at most one neighbor on it |
 | $(14,100)$, 60 edges after a compatible single opening | Maximum edge degree sum at most 13 for the refined packing choice, every high-cost leaf obeying the two-witness cap in $F$, and the inverse-opening rows with remainder sizes at most three | With maximum degree sum at least 14 and a side with three witnesses in $F$, exclude the inverse-opening cases with remainder sizes four and five |
-| $(14,100)$, choice of opening | All standard low-cost cuts and all high-cost compatible enlargements with at least 62 edges. All exceptional doubles can be opened together, with the dense leave argument settling nine or more. With a compatible single opening, the [cut analysis](ORDER19-100-CUT-BRIDGE.md) closes the unilateral cuts, the two-to-two cuts, the disjoint and concurrent selections, and three distinct intersections at crossing counts at least 53 | Finish crossing counts 51 and 52 for three distinct intersections opposite one triangle under the compatible single opening. For larger collections, connect the available enlargements with the low-cost hypotheses or extend the low-cost proof |
+| $(14,100)$, choice of opening | All standard low-cost cuts and all high-cost compatible enlargements with at least 62 edges. All exceptional doubles can be opened together, with the dense leave argument settling nine or more. With a compatible single opening, the [cut analysis](ORDER19-100-CUT-BRIDGE.md) closes the unilateral cuts, the two-to-two cuts, the disjoint and concurrent selections, and three distinct intersections at crossing counts at least 52 | Finish crossing count 51 for three distinct intersections opposite one triangle under the compatible single opening. For larger collections, connect the available enlargements with the low-cost hypotheses or extend the low-cost proof |
 | $(14,101)$, 59 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most three for larger sums | Exclude high-cost leaves with four or five vertices outside the two pivot neighborhoods. Every pentagon has at least two outside vertices with at most one neighbor on it |
 | $(14,101)$, at least one double | Closed for the maximum packing minimizing the squared degrees in the leave. Use the one- or two-opening proof for at most two exceptional doubles and the simultaneous opening lemma otherwise | — |
 
@@ -31,15 +31,15 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | 16 | 102–107 | 6 | 44 |
 | 17 | 103–110 | 8 | 45 |
 | 18 | 104–112 | 9 | 33 |
-| 19 | 105, 106, 109–113 | 7 | 18 |
+| 19 | 105, 106, 110–113 | 6 | 15 |
 | 20 | 106, 107, 113 | 3 | 7 |
 | 21 | 107 | 1 | 5 |
 | 22 | 108, 109 | 2 | 6 |
 | 23 | 109, 110 | 2 | 7 |
 | 24 | 110, 111 | 2 | 9 |
-| **Total** | | **46** | **222** |
+| **Total** | | **45** | **219** |
 
-The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 44 pairs have 205 profiles. They still require a common structural exclusion, more individual certificates, or a combination. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) applies to 16 of these profiles and to eight of the packing-number-14 profiles. It supplies restrictions on remaining graphs without removing the profiles by itself.
+The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 43 pairs have 202 profiles. They still require a common structural exclusion, more individual certificates, or a combination. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) applies to 16 of these profiles and to eight of the packing-number-14 profiles. It supplies restrictions on remaining graphs without removing the profiles by itself.
 
 ### Refining the two-pivot child
 
@@ -85,6 +85,12 @@ The two tests exclude 19 minimum-degree profiles.
 Consequently the five pairs $(20,114)$, $(21,108)$, $(22,110)$, $(23,111)$, and $(24,112)$ have no remaining profile.
 
     node check_19_21.cjs "$BASE" --order19-refined-children
+
+### Further exclusions at packing number 19
+
+Apply the order-18 joint neighborhood test also at packing number 19 and edge counts 109 through 111. It excludes $(r,e,d)=(19,109,8)$, $(19,110,6)$, and $(19,111,7)$. The first was the only profile at 109 edges. At 110 edges only minimum degree eight remains, since the preceding matching bound excluded degree ten. The verifier takes the 222-profile list as its input and preserves every other pair.
+
+    node check_19_21.cjs "$BASE" --order19-refined-19
 
 ## 3. Assembly
 
