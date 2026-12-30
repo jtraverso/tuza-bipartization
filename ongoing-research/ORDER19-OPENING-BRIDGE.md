@@ -81,3 +81,5 @@ $$
 Thus $s=1$ and the intersection has size five. In $F$, the two nonadjacent vertices $x,y$ have identical neighborhoods (their five $H$-neighbors together with $c$). An untouched triangle through one of $x,y$ then has no contact to the other. This contradicts domination, since $k_x+k_y=6$.
 
 Only the sequence with a degree-five vertex survives in this degree-sum-13 branch. Its degree-five vertex cannot be the opening apex. Otherwise each witness of $xy$ has $F$-degree at most $d_H(c)+2=d_F(c)=5$ by the same exchange, and at least two distinct witnesses would require two vertices of degree at most five outside the apex. The other high-cost 60-edge cases and the global selection of a compatible enlargement remain separate obligations.
+
+The [refined packing choice](ORDER19-60-DEGREE-13.md) now excludes this last sequence and completes the degree-sum-13 branch.
