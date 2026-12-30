@@ -50,7 +50,7 @@ For $s=1$, let $z$ be the separator, $U$ the three singletons, and $W$ the group
 
 If $z$ is absent from the seven neighbors, match the three unused vertices to $U$ to complete the link matching. The same completion works if $z$ has a neighbor in $U$. If $z$ is one of the seven neighbors and has no neighbor in $U$, its at least ten neighbors in $W$ meet the six neighbors of $v$ in $W$. Thus $z$ has a neighbor among the seven link vertices. A matching of size two there can be chosen to cover $z$, by replacing the matching edge at one of its neighbors if needed. Match the three unused vertices, all in $W$, to $U$. This gives the forbidden perfect link matching.
 
-No vertex of $W$ has degree ten, and no vertex in $U$ can have degree ten. Thus $d_J(z)=10$. Now $e(J[W])=111-48-10=43$, and the degree sum on $W$ is at most $86+45+10=141$. This contradicts the required $15\cdot11=165$.
+No vertex of $W$ has degree ten, and no vertex in $U$ can have degree ten. Thus $d_J(z)=10$. Now $e(J[W])=111-48-10=53$, and the degree sum on $W$ is at most $106+45+10=161$. This contradicts the required $15\cdot11=165$.
 
 ### Eleven clique vertices
 

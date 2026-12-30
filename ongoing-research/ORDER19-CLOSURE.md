@@ -152,6 +152,10 @@ The [111-edge proof](ORDER19-111-EDGES.md) excludes the remaining degree-ten pro
 
     python verify-order19-111-edges.py
 
+### The remaining 110-edge pair at packing number 24
+
+The [110-edge restrictions](ORDER19-110-EDGES.md) force a counterexample of minimum degree nine to have an eleven-vertex clique whose outside eight vertices induce 17 to 20 edges. At minimum degree ten only two complement partitions remain possible, and adding any missing edge must raise the packing number to 25. These restrictions retain the three numerical profiles at this pair.
+
 ## 3. Assembly
 
 For a complete order-19 proof, account for every line of the refined list with a proved exclusion. At packing number 14 also show that the chosen enlargement always belongs to a covered case, so that the conclusions about cuts of different costs apply to one choice of packing and opening. Then replay the finite checks, verify their inputs and hashes, and assemble the statement for all $e-r\ge86$. The threshold of 50 for the full problem stays in force while the orders from 19 through 49 remain open.

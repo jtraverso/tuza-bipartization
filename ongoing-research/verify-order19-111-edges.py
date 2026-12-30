@@ -190,5 +190,7 @@ verify_independence_bound()
 verify_barriers()
 verify_class_weights()
 verify_clique_packings()
+assert 111 - 48 - 10 == 53
+assert 2 * 53 + 45 + 10 == 161 < 15 * 11
 verify_inventory()
 print("PASS: (24,111) is closed. 42 pairs and 192 minimum-degree profiles remain.")
