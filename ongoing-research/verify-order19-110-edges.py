@@ -62,6 +62,25 @@ def verify_universal_cases():
     assert all(10*(75+t)+5*24 > 21*40 for t in (1, 2))
 
 
+def verify_degree_eight_reductions():
+    retained = []
+    for s, parts, size, sums in odd_groups(17):
+        cut = max(x * (size - x) + max(18, 2 * max(x, size - x) + s) for x in sums)
+        if 2 * cut + 6 * s - comb(s, 2) <= 122 and edge_bound(s, parts, 10) >= 61:
+            retained.append((s, parts))
+    assert retained == [(0, (1, 1, 15)), (6, (1,) * 8 + (3,)), (7, (1,) * 10)]
+    assert 15 * (75 - 7) > 28 * (40 - 4)
+    assert 56 * 37 - 30 * 69 == 2
+    assert 21 * 37 - 10 * 69 - 5 * 18 < 0 and 8 * 17 < 138
+    assert 14 - 8 >= 6 and 34 - 3 * 9 > 0
+    assert 14 * 40 + 8 * 43 - 33 > 14 * 61
+    assert 7 * 41 + 4 * (54 - 17) > 7 * 61
+    assert 49 * (37 + 6) + 27 * 33 > 49 * 61
+    assert 35 + 29 > 61 and 28 < 29 and 5 + 5 + 5 * 3 < 29
+    assert 10 * 63 + 6 - 4 * 5 > 10 * 61
+    assert 110 - (comb(13, 2) - 6) == 38 and 48 - 38 > 9
+
+
 def path_branches(a, b, cap):
     yield min(a, cap, 3) * b, ()
     for d in range(4, min(a, cap) + 1):
@@ -124,13 +143,20 @@ assert list(barriers(10)) == common + [(8, (1,) * 11)]
 assert list(barriers(9)) == common + [
     (2, (1, 1, 1, 1, 13)), (7, (1,) * 9 + (3,)), (8, (1,) * 11),
 ]
+assert list(barriers(8)) == common + [
+    (2, (1, 1, 1, 1, 13)), (6, (1,) * 8 + (5,)), (6, (1,) * 7 + (3, 3)),
+    (7, (1,) * 9 + (3,)), (8, (1,) * 11),
+]
 assert [(value, row) for value, row in path_branches(11, 8, 11) if value >= 32] == [
     (32, (7, 1, 0, 18)), (32, (7, 1, 1, 18)), (34, (8, 1, 0, 18)),
 ]
+assert [k + path_bound(11, 8 - k, 11) for k in range(9)] == [34, 32, 30, 28, 26, 25, 28, 18, 8]
+assert [(value, row) for value, row in path_branches(11, 7, 11) if value >= 31] == [(31, (8, 1, 0, 15))]
 assert 41 * 7 + 4 * (53 - 13) > 61 * 7
 assert 45 * 10 + 5 * 25 + 6 * (32 - 25) == 617
 verify_small_packings()
 verify_universal_cases()
+verify_degree_eight_reductions()
 folder = Path(__file__).resolve().parent
 previous = (folder / "order19-current.txt").read_text(encoding="utf-8")
 target = "19 24 110 8 9 10\n"

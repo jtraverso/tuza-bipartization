@@ -156,11 +156,21 @@ The [111-edge proof](ORDER19-111-EDGES.md) excludes the remaining degree-ten pro
 
 ### The remaining 110-edge pair at packing number 24
 
-The [110-edge proof](ORDER19-110-EDGES.md) excludes minimum degree nine. The eleven-vertex clique case reduces to four eight-vertex checks, using the degree allocation on the outside vertices, cut imbalance on the clique, and near-perfect link reservations. The [weighted color-cut comparison](ORDER19-110-DEGREE10.md) excludes the two remaining partitions at minimum degree ten. Only minimum degree eight remains at this pair.
+The [110-edge proof](ORDER19-110-EDGES.md) excludes minimum degree nine. The eleven-vertex clique case reduces to four eight-vertex checks, using the degree allocation on the outside vertices, cut imbalance on the clique, and near-perfect link reservations. The [weighted color-cut comparison](ORDER19-110-DEGREE10.md) excludes the two remaining partitions at minimum degree ten. At minimum degree eight, the [clique packings and complement cut arguments](ORDER19-110-DEGREE8.md) restrict the separator to sizes seven and eight and narrow their edge counts.
 
 ## 3. Assembly
 
-For a complete order-19 proof, account for every line of the refined list with a proved exclusion. At packing number 14 also show that the chosen enlargement always belongs to a covered case, so that the conclusions about cuts of different costs apply to one choice of packing and opening. Then replay the finite checks, verify their inputs and hashes, and assemble the statement for all $e-r\ge86$. The threshold of 50 for the full problem stays in force while the orders from 19 through 49 remain open.
+The following proof obligations remain.
+
+1. At $(r,e)=(14,100)$, exclude the remaining high-cost no-double leaves with 58 edges and four vertices outside the pivot neighborhoods.
+2. At the same pair, exclude the corresponding leaves with five outside vertices.
+3. At $(14,101)$, exclude the corresponding 59-edge leaves with four outside vertices.
+4. At the same pair, exclude the corresponding leaves with five outside vertices.
+5. For packing numbers 15 through 23, exclude the remaining profiles in the table. Each exclusion must cover every graph represented by the corresponding line of the refined list.
+6. At $(24,110)$, close the degree-eight partition of separator size seven with at most 17 separator edges and at most two edges in the three-vertex group, and the one of separator size eight with 9 to 19 separator edges.
+7. Assemble the maximum-packing and opening choices at packing number 14, check coverage of the full profile list, and replay the finite checks with their pinned inputs and hashes. This proves the statement for all $e-r\ge86$ at order 19.
+
+The threshold of 50 for the full problem stays in force while the orders from 19 through 49 remain open.
 
 The small-remainder checks can be reproduced with a C++20 compiler supporting the popcount builtins.
 
