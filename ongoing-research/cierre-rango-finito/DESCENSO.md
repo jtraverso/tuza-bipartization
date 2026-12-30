@@ -932,6 +932,36 @@ vale cerca de 0,12 aristas.
   (sirve desde \(v\approx43\) y da −6 en \(v=38\)). Lo que funciona es cobrar los testigos de más solo en la etapa 1.
 - *Piezas sin testigo triple en la etapa 1.* Agregar esa cota da 0,097 en vez de 0,092. No se usa.
 
+### El núcleo que queda en el orden 47
+
+Mediciones en punto flotante, en aristas, con una ronda del programa. No son parte de una demostración. \(\delta\) es lo que baja la
+cota de testigos de la etapa 3 del esquema anterior por la comparación (2) de [ONE-ROUND.md](../one-round/ONE-ROUND.md).
+
+- *Certificados del esquema anterior optimizados con \(\delta\).* Hasta ahora (2) solo servía para volver a evaluar los archivados.
+  Si se busca el certificado ya con esa cota, cada uno cierra miles de historias en vez de cientos:
+
+  | \((r,m;t,v',u')\) | \(\delta\) | Holgura |
+  |---|---:|---:|
+  | \((143,541;4,15,51)\) | 34 | 6,3 |
+  | \((147,541;4,13,48)\) | 28 | 3,3 |
+  | \((146,541;4,13,49)\) | 28 | 1,8 |
+
+- *El caso más apretado.* Es \((144,541;3,11,50)\), con \(v'=v-d\) y \(u'=u\), donde los dos esquemas abren lo mismo:
+
+  | \(\delta\) | Esquema anterior | Con la etapa \((F_0,J_v)\) agregada |
+  |---:|---:|---:|
+  | 9 | −0,58 | −0,35 |
+  | 11 | −0,33 | −0,22 |
+  | 17 | 0,03 | 0,10 |
+  | 20 | 0,17 | 0,24 |
+  | 41 | 2,01 | |
+
+  La séptima etapa aporta menos de 0,25, así que no se usa. Lo que decide es \(\delta\).
+- *Separar \(x\) sin el tope 11.* Con \(X=\max(4,v-33)\) para todo \(v\), \(\delta\) llega a 17 en \(v=50\). Con los certificados
+  que ya había, abrir desde cinco testigos deja 13.646 casos en 17 perfiles. Con \(v-30\) deja 68.794 y con \(v-27\), 232.379.
+- *Otro umbral en la etapa 3.* Con umbral 9 en \((144,541;\cdot,50,50)\) la holgura es 1,4, 0,3 y −0,5 cuando hay 3, 4 y 5 piezas con
+  nueve testigos o más. Serviría solo si son pocas, y agrega otro número a cada historia. No se usa.
+
 ### Usar los órdenes ya demostrados
 
 El teorema vale en todos los órdenes desde 49, así que un contraejemplo \(J\) de
