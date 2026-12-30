@@ -905,6 +905,33 @@ actual da −0,922.
   nueve rondas. No convergió: al final quedaban cortes que se pasaban por 30 aristas. Hasta
   ahí no excluye al adversario.
 
+### Otro umbral para abrir: tres, cuatro y cinco testigos
+
+Todo es del orden 47, en coma flotante, con una ronda de cortes salvo que se indique.
+
+El esquema de [una sola ronda](../one-round/ONE-ROUND.md) abre primero las piezas con seis testigos o más. Donde aprieta es en
+\((r,m;t,v,u)=(146,541;4,39,49)\) con 28 piezas en espera: ahí queda entre −0,2 y 0,1. Cada testigo menos en la etapa 3
+vale cerca de 0,12 aristas.
+
+- *Separar por la cantidad \(x\) de piezas con tres o cuatro testigos.* Si \(x\) es grande, la etapa 3 baja en \(x\). Si es
+  chica, se abre desde cinco testigos y solo esas \(x\) piezas esperan. Con \(m=541\):
+
+  | \((r;t,v,u)\) | \(x\) | Testigos de más en la etapa 1 | Holgura |
+  |---|---:|---:|---:|
+  | \((146;4,38,90)\) | 4 | 0 | 26,1 |
+  | \((146;4,38,90)\) | 4 | 12 | 15,2 |
+  | \((146;4,38,90)\) | 4 | 39 | −1,2 |
+  | \((146;5,38,88)\) | 6 | 34 | −3,1 |
+  | \((146;5,41,88)\) | 8 | 34 | 0,8 |
+  | \((146;5,45,88)\) | 10 | 34 | 9,9 |
+
+  Por eso el corte depende de \(v\): \(x<\min(11,\max(4,v-33))\). Subirlo para \(v>41\) quita menos del 2 % de los
+  casos con seis testigos y multiplica los de cinco.
+- *Las seis piezas iguales en un vértice.* Abrir desde cinco testigos solo falla ahí. Se comparó dejar algunas de esas piezas en espera
+  (cuesta cerca de 6 aristas por pieza), abrirles un solo brazo (−1,7) y usar la cota trivial de tres testigos por pieza
+  (sirve desde \(v\approx43\) y da −6 en \(v=38\)). Lo que funciona es cobrar los testigos de más solo en la etapa 1.
+- *Piezas sin testigo triple en la etapa 1.* Agregar esa cota da 0,097 en vez de 0,092. No se usa.
+
 ### Usar los órdenes ya demostrados
 
 El teorema vale en todos los órdenes desde 49, así que un contraejemplo \(J\) de
