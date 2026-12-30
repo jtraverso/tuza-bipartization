@@ -1,6 +1,6 @@
 # What remains at order 19
 
-The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-complement.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **43 edge-count and packing pairs and 193 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
+The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-current.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **42 edge-count and packing pairs and 192 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
 
 The [four-vertex restriction](ORDER19-FOUR-BLOCK-FREE.md) shows that any counterexample contains an induced four-vertex path, four-cycle, or claw. It uses only component-size signatures in the class excluded by this test.
 
@@ -42,12 +42,12 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | 21 | 107 | 1 | 4 |
 | 22 | 108, 109 | 2 | 4 |
 | 23 | 109, 110 | 2 | 5 |
-| 24 | 110, 111 | 2 | 4 |
-| **Total** | | **43** | **193** |
+| 24 | 110 | 1 | 3 |
+| **Total** | | **42** | **192** |
 
-The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 41 pairs have 176 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
+The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 40 pairs have 175 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
 
-The [independent-set cut bound](ORDER19-INDEPENDENCE.md) gives an independence bound below eight for 68 of the profiles. In all four surviving profiles with $r=24$, it gives $\alpha(J)\le4$.
+The [independent-set cut bound](ORDER19-INDEPENDENCE.md) gives an independence bound below eight for 68 of the profiles. In all three surviving profiles with $r=24$, it gives $\alpha(J)\le4$.
 
 ### Refining the two-pivot child
 
@@ -145,6 +145,12 @@ Thus no profile remains at $(r,e)=(19,106)$ or $(r,e)=(20,113)$.
 The [complement matching proof](ORDER19-COMPLEMENT-RESERVES.md) excludes minimum degree 11 at both $(r,e)=(24,110)$ and $(24,111)$. A Tutte–Berge partition guarantees nine pairs in the complement. At 111 edges, parity and the two conditional cut means force a unique degree pattern, which yields a cut of size 64. The 195-profile input is the output of the fixed-pivot check above.
 
     python verify-order19-complement.py
+
+### Closing the 111-edge pair at packing number 24
+
+The [111-edge proof](ORDER19-111-EDGES.md) excludes the remaining degree-ten profile. A nine-edge matching in the complement would produce one of three weighted color quotients, each ruled out by a single-vertex cut switch. With a smaller matching, the five possible Tutte–Berge partitions are excluded by explicit cuts, a perfect link matching, or a 25-triangle packing. This closes the pair $(r,e)=(24,111)$.
+
+    python verify-order19-111-edges.py
 
 ## 3. Assembly
 
