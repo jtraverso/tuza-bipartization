@@ -52,7 +52,7 @@ The cut then has seven internal edges in $H$ and at most seven in $F$. Both adde
 
 A further necessary condition comes from switching two vertices $v,w$. Before opening, the saving is $s_v+s_w+2$ when $vw$ crosses in $H$, $s_v+s_w-2$ when it is internal in $H$, and $s_v+s_w$ when $vw$ is absent. Each added spoke cancels one unit of this saving if exactly one of its endpoints switches sides. No saving greater than two is possible. In particular, if a crossing edge offers a saving of two, the center must be one of its endpoints and neither leaf can switch. Two vertex-disjoint crossing edges with this property therefore rule out the configuration, independently of the other packed triangles.
 
-The [specialized verifier](transfer60-51.cpp) uses the single-vertex condition and can also test the two-vertex condition. It orders equal rows and columns of the contact rectangles, then considers every compatible contact pattern and internal-edge placement at each omission budget. It checks the selected triangles against the witness and minimum-square constraints and searches for an extension to a packing of fourteen. An extension is rejected if it gives an explicit cut of cost at most 28 or an explicit packing of fifteen. The [single-vertex comparisons](transfer60-51-prefix.txt) cover all 27 budgets with $u=2,3$ and two budgets at $u=4$, namely $(\ell,g,d)=(0,0,6),(0,1,5)$. The [two-vertex comparisons](transfer60-51-pair-switches.txt) independently check those two $u=4$ budgets and add $(u,\ell,g,d)=(5,0,0,5)$ and all six budgets with $u=6$. Of the 82 budgets satisfying $\ell+g+d=6-(u-4)^2$, 46 remain, all with $u=4$ or $5$.
+The [specialized verifier](transfer60-51.cpp) uses the single-vertex condition and can also test the two-vertex condition. It orders equal rows and columns of the contact rectangles, then considers every compatible contact pattern and internal-edge placement at each omission budget. It checks the selected triangles against the witness and minimum-square constraints and searches for an extension to a packing of fourteen. An extension is rejected if it gives an explicit cut of cost at most 28 or an explicit packing of fifteen. The [single-vertex comparisons](transfer60-51-prefix.txt) cover all 27 budgets with $u=2,3$ and two budgets at $u=4$. The [two-vertex comparisons](transfer60-51-pair-switches.txt) cover all 27 budgets with $u=5,6$ and eight at $u=4$: every row with $\ell=0$ and the row $(\ell,g,d)=(1,0,5)$. The two records together cover 62 of the 82 budgets satisfying $\ell+g+d=6-(u-4)^2$. The 20 remaining budgets all have $u=4$.
 
 To reproduce the recorded comparisons, compile the two transfer sources with a C++20 compiler supporting bit-count builtins. The second argument gives the leave size.
 
@@ -68,6 +68,26 @@ To reproduce the recorded comparisons, compile the two transfer sources with a C
         done
     done
     for g in 0 1; do ./transfer60-51 51 4 0 "$g" || exit 1; done
-    for g in 0 1; do ./transfer60-51 51 4 0 "$g" --two-vertex || exit 1; done
-    ./transfer60-51 51 5 0 0 --two-vertex
+    for g in $(seq 0 6); do ./transfer60-51 51 4 0 "$g" --two-vertex || exit 1; done
+    ./transfer60-51 51 4 1 0 --two-vertex
+    ./transfer60-51 51 5 --two-vertex
     ./transfer60-51 51 6 --two-vertex
+
+## Four pairwise intersecting triangles opposite one triangle
+
+Let $h\in\{58,59\}$. Suppose a cut has at most seven internal edges in an enlargement of $H$. On one side choose four pairwise intersecting packed triangles, with no three having a common vertex. On the other side choose one packed triangle. Assume the five triangles are untouched and every side of one of them has at most two witnesses in $H$. If it has two, those witnesses have only the endpoints of the side as common neighbors in $H$. The two-side witness rule also holds in $H$, as it does for any maximum packing. This configuration is impossible for either value of $h$.
+
+Write $A$ for the six vertices of the four triangles and $B$ for the opposite triple. The six vertices of $A$ are the six distinct pairwise intersections. They can be indexed by the pairs of four triangle labels, so each vertex of $A$ belongs to exactly two of the triangles. Write $U,V$ for the other vertices on those respective sides and put $u=|U|$, $v=|V|$. Each of the four triangles sends at most $v+2$ edges to $V$. Counting each contact twice gives $e_H(A,V)\le 2v+4$. The opposite triangle gives $e_H(B,A\cup U)\le u+8$. Thus the crossing count satisfies
+$$
+h-7\le X\le uv+2v+4+u+8=(u+2)(v+1)+10.
+$$
+Since $u+v=10$ and $X\ge51$, this leaves $u=4,5$ and $X=51,52$. In either size split the sum of the three deficits in these rectangles is $52-X$. In particular at most one pair is missing in $U\times V$. Two vertices of $V$ share a neighbor in $U$, so they cannot both witness the same side of any of the four triangles. If they were to witness different sides of one of the triangles, the two-side rule would fail.
+
+The [contact verifier](four-to-one-contacts.cpp) enumerates these three rectangles only. In $A\times V$ it orders column masks and tests the witness restrictions. In $U\times V$ it orders rows by their missing pairs. For the last rectangle it orders tied $U$ rows by their masks into $B$ and introduces the labels of $B$ in order of first appearance. Both conventions can be attained by minimizing the sequence of masks into $B$ among all such relabelings. It tests every pair of opposite-side witnesses known at a given step against the restrictions in the first paragraph. In each side an unused edge must avoid the prescribed packed triangles and cannot join vertices with a common crossing neighbor. As more crossing contacts are assigned, the number of possible internal unused edges only decreases. In every case the upper bound falls below $h-X$, the required number of internal edges of $H$.
+
+The [replay](four-to-one-contacts.txt) records all ten rows. The argument applies for any number of opened triangles with the stated witness properties. It uses neither minimum-square degree exchanges nor a search over the internal graphs.
+
+    c++ -std=c++20 -O3 -mpopcnt four-to-one-contacts.cpp -o four-to-one-contacts
+    ./four-to-one-contacts 58 51
+    ./four-to-one-contacts 58 52
+    ./four-to-one-contacts 59 52

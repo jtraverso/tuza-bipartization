@@ -1,0 +1,10 @@
+ROW h=58 x=51 u=4 l=0 g=0 d=1 columns=646 rectangles=646 unresolved=0
+ROW h=58 x=51 u=4 l=0 g=1 d=0 columns=27 rectangles=27 unresolved=0
+ROW h=58 x=51 u=4 l=1 g=0 d=0 columns=27 rectangles=162 unresolved=0
+ROW h=58 x=51 u=5 l=0 g=0 d=1 columns=408 rectangles=408 unresolved=0
+ROW h=58 x=51 u=5 l=0 g=1 d=0 columns=18 rectangles=18 unresolved=0
+ROW h=58 x=51 u=5 l=1 g=0 d=0 columns=18 rectangles=90 unresolved=0
+ROW h=58 x=52 u=4 l=0 g=0 d=0 columns=27 rectangles=27 unresolved=0
+ROW h=58 x=52 u=5 l=0 g=0 d=0 columns=18 rectangles=18 unresolved=0
+ROW h=59 x=52 u=4 l=0 g=0 d=0 columns=27 rectangles=27 unresolved=0
+ROW h=59 x=52 u=5 l=0 g=0 d=0 columns=18 rectangles=18 unresolved=0

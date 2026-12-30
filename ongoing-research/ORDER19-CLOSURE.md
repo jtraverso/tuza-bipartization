@@ -1,6 +1,6 @@
 # What remains at order 19
 
-The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-refined-16.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **45 edge-count and packing pairs and 215 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
+The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-refined-later.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **45 edge-count and packing pairs and 211 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
 
 ## 1. Packing number 14
 
@@ -10,7 +10,7 @@ These two pairs have an additional case analysis. The 17 degree profiles for the
 | --- | --- | --- |
 | $(14,100)$, 58 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most three for larger sums | Exclude high-cost leaves with four or five vertices outside the two pivot neighborhoods. Every pentagon has at least two outside vertices with at most one neighbor on it |
 | $(14,100)$, 60 edges after a compatible single opening | Maximum edge degree sum at most 13 for the refined packing choice, every high-cost leaf obeying the two-witness cap in $F$, and the inverse-opening rows with remainder sizes at most three | With maximum degree sum at least 14 and a side with three witnesses in $F$, exclude the inverse-opening cases with remainder sizes four and five |
-| $(14,100)$, choice of opening | All standard low-cost cuts and all high-cost compatible enlargements with at least 62 edges. All exceptional doubles can be opened together, with the dense leave argument settling nine or more. With a compatible single opening, the [cut analysis](ORDER19-100-CUT-BRIDGE.md) closes the unilateral cuts, the two-to-two cuts, the disjoint and concurrent selections, three distinct intersections at crossing counts at least 52, and 36 omission budgets at crossing count 51 | Close the 46 remaining budgets at crossing count 51 for three distinct intersections opposite one triangle. For larger collections, connect the available enlargements with the low-cost hypotheses or extend the low-cost proof |
+| $(14,100)$, choice of opening | All standard low-cost cuts and all high-cost compatible enlargements with at least 62 edges. All exceptional doubles can be opened together, with the dense leave argument settling nine or more. The [cut analysis](ORDER19-100-CUT-BRIDGE.md) closes the unilateral cuts, the two-to-two cuts, the disjoint and concurrent selections for a compatible single opening, and three distinct intersections at crossing counts at least 52 and at 62 of the omission budgets at crossing count 51. Its four-to-one exclusion holds for any number of openings with the stated witness properties | Close the 20 remaining budgets at crossing count 51, all at $u=4$. For larger collections, connect the available enlargements with the remaining low-cost hypotheses or extend their proofs |
 | $(14,101)$, 59 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most three for larger sums | Exclude high-cost leaves with four or five vertices outside the two pivot neighborhoods. Every pentagon has at least two outside vertices with at most one neighbor on it |
 | $(14,101)$, at least one double | Closed for the maximum packing minimizing the squared degrees in the leave. Use the one- or two-opening proof for at most two exceptional doubles and the simultaneous opening lemma otherwise | — |
 
@@ -20,7 +20,7 @@ At 101 edges the [simultaneous opening lemma](ORDER19-EXCEPTIONAL-OPENINGS.md) c
 
 For the no-double replay, take an edge maximizing the sum of its endpoint degrees in the triangle-free leave. Its neighborhoods are disjoint independent sets. The source enumerates the triangle-free graph on their remainder, the independent sets of contacts into it, and missing pairs between the neighborhoods. It tests the high-cost condition on actual cuts and tests the necessary packing and witness conditions in the resulting leave. For these rows the number of candidates reaching the packing test is zero. The arbitrary original side with two witnesses is the definition of a double here. The same source cannot be used for that branch without changing its witness cap.
 
-If a pentagon has exactly two unlabelled outside vertices, they must send at least eight edges to the labelled part in the minimum-square leave. The [matching proof and replay](ORDER19-PENTAGON-CONTACTS.md#a-finite-bound-for-up-to-seven-cross-contacts) establish this restriction for every remainder size. Choosing a [pentagon that maximizes the number of labels](ORDER19-PENTAGON-CONTACTS.md#choosing-the-pentagon) confines every unlabelled vertex's intact neighbors to one class and bounds the number of fully labelled packed triangles. The [labelled-triangle opening argument](ORDER19-PENTAGON-CONTACTS.md#opening-fully-labelled-triangles) also forbids two fully labelled packed triangles that avoid every packed triangle meeting an unlabelled vertex.
+If a pentagon has exactly two unlabelled outside vertices, they must send at least nine edges to the labelled part in the minimum-square leave. The [eight-contact exclusion](ORDER19-PENTAGON-CONTACTS.md#eight-cross-contacts) establishes this restriction for every remainder size. Choosing a [pentagon that maximizes the number of labels](ORDER19-PENTAGON-CONTACTS.md#choosing-the-pentagon) confines every unlabelled vertex's intact neighbors to one class and bounds the number of fully labelled packed triangles. The [labelled-triangle opening argument](ORDER19-PENTAGON-CONTACTS.md#opening-fully-labelled-triangles) gives two ways to identify simultaneously openable triangles.
 
 ## 2. Packing numbers 15 through 24
 
@@ -29,8 +29,8 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | $r$ | $e(J)$ | Pairs | Minimum-degree profiles |
 |---:|---|---:|---:|
 | 14 | 100, 101 | 2 | 17 |
-| 15 | 101–104 | 4 | 31 |
-| 16 | 102–107 | 6 | 42 |
+| 15 | 101–104 | 4 | 29 |
+| 16 | 102–107 | 6 | 40 |
 | 17 | 103–110 | 8 | 44 |
 | 18 | 104–112 | 9 | 32 |
 | 19 | 105, 106, 110–113 | 6 | 15 |
@@ -39,9 +39,9 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | 22 | 108, 109 | 2 | 6 |
 | 23 | 109, 110 | 2 | 7 |
 | 24 | 110, 111 | 2 | 9 |
-| **Total** | | **45** | **215** |
+| **Total** | | **45** | **211** |
 
-The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 43 pairs have 198 profiles. They still require a common structural exclusion, more individual certificates, or a combination. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
+The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 43 pairs have 194 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
 
 ### Refining the two-pivot child
 
@@ -111,6 +111,12 @@ The same order-18 test excludes $(r,e,d)=(17,106,4)$. The input is the verified 
 Check the two profiles $(r,e,d)=(16,102,2)$ and $(16,103,3)$ with the same order-18 child refinement. Both fail. The verifier checks that each was present in the 217-profile input and carries all other profiles forward.
 
     node check_19_21.cjs "$BASE" --order19-refined-16
+
+### Four more exclusions at packing numbers 15 and 16
+
+The order-18 child refinement excludes $(16,106,4)$, $(16,107,5)$, $(15,101,2)$, and $(15,102,3)$ from the 215-profile input. The verifier carries every other profile forward.
+
+    node check_19_21.cjs "$BASE" --order19-refined-later
 
 ## 3. Assembly
 
