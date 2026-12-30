@@ -18,7 +18,7 @@ struct Pair{int x,y;};
 using M=unsigned;
 M bit(int i){return 1u<<i;}
 int pc(M s){return popcount(s);}
-int n,a,b,xmin,na,nb,va,vb,idx,crossingTarget;
+int n,a,b,xmin,na,nb,va,vb,idx,crossingTarget,leaveSize=59;
 M R[24],C[24],Ar[24],Br[24],A[5],B[5];
 vector<array<int,5>> dual[24];
 long long nodes,matrices,rich,ok;
@@ -200,8 +200,8 @@ void visit(int X){
         if((j<a)==(i<a)&&!selected(i,j)&&!(g[i]&g[j])){
             possible[i]|=bit(j);possible[j]|=bit(i);places++;
         }
-    int cap=min(7,59-X); // only new two values of h
-    int need=59-X;
+    int need=leaveSize-X;
+    int cap=min(7,need);
     if(cap<0||places<need)return;
     ++rich;
     int used=0;
@@ -315,7 +315,7 @@ bool potentialInside() {
         }
         for(int g=0;g<=ell;g++)dp[g]=next[g];
     }
-    return base+dp[ell]+(ell>=u?v-1:0)>=59-crossingTarget;
+    return base+dp[ell]+(ell>=u?v-1:0)>=leaveSize-crossingTarget;
 }
 bool noThirdWitness(const M* across,int cols) {
     for(M triangle:triples){
@@ -390,9 +390,10 @@ void core(int row,int left,Witnesses rightWitness){
     }
 }
 int main(int argc,char** argv){
-    if(argc!=2)return 2;
+    if(argc<2||argc>3)return 2;
     crossingTarget=atoi(argv[1]);
-    if(crossingTarget<52||crossingTarget>53)return 2;
+    if(argc==3)leaveSize=atoi(argv[2]);
+    if((leaveSize!=58&&leaveSize!=59)||crossingTarget<leaveSize-7||crossingTarget>53)return 2;
     n=19;na=nb=2;idx=24;
     Ar[0]=Br[0]=3;
     Ar[1]=Ar[2]=Br[1]=Br[2]=1;

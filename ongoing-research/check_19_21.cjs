@@ -4,7 +4,8 @@ const root=path.resolve(process.argv[2])
 const mode=process.argv[3]
 const childHigh=mode==="--order19-child-high"
 const childLow=mode==="--order19-child-low"
-const twoPivots=mode==="--order19-two-pivot"
+const deeperPivots=mode==="--order19-deeper-pivots"
+const twoPivots=mode==="--order19-two-pivot"||deeperPivots
 const deep19=childHigh||childLow
 const joint19=mode==="--order19-joint"||deep19
 const color19=joint19
@@ -321,7 +322,9 @@ function run(input, orders, depth=17) {
         const low=Math.max(0,d-loss)
         const hi=Math.min(bothAbove?d:n-3,Math.floor(2*E/(n-2)))
         const budget=B-twoVertexLift(a,b,t,adj,p,q)
-        for(let u=low;u<=hi;u++)if(solve(n-2,E,upper,budget,u))return true
+        for(let u=low;u<=hi;u++){
+          if(deeperPivots ? refine(n-2,E,upper,budget,u) : solve(n-2,E,upper,budget,u))return true
+        }
         return false
       }
       function scan(m,M,z){
@@ -603,9 +606,11 @@ function run(input, orders, depth=17) {
   const first=[],last=[]
   let priorRows=[]
   if(order19){
-    const historical=fs.readFileSync(path.join(__dirname,twoPivots?"order19-next.txt":"after-two-layers.txt"),"utf8").replace(/\r\n/g,"\n")
+    const inputList=deeperPivots?"order19-two-pivots.txt":twoPivots?"order19-next.txt":"after-two-layers.txt"
+    const historical=fs.readFileSync(path.join(__dirname,inputList),"utf8").replace(/\r\n/g,"\n")
     const windowHash=require("node:crypto").createHash("sha256").update(historical).digest("hex")
-    if(twoPivots&&windowHash!=="019cf30566f4e9c242cefbc160162a2ded9a8c87ce2d9ad5a074cf19e0286f5d")throw Error("Unexpected two-pivot input list")
+    if(deeperPivots&&windowHash!=="2691346fb926acc16438239dd074f0c29aed0f4559841881c2f35692ffc90b06")throw Error("Unexpected deeper two-pivot input list")
+    if(twoPivots&&!deeperPivots&&windowHash!=="019cf30566f4e9c242cefbc160162a2ded9a8c87ce2d9ad5a074cf19e0286f5d")throw Error("Unexpected two-pivot input list")
     if(!twoPivots&&windowHash!=="50cd6d985ba1fafc3b5ae7e7938ce705695becfa1991803f8f35d31c4b1a2f80")throw Error("Unexpected order 19 input list")
     priorRows=historical.trim().split("\n").map(row=>row.split(/\s+/).map(Number))
                         .filter(row=>row[0]===19)
@@ -644,7 +649,8 @@ for(const [n] of schedule)for(const stage of [first,last,remaining]){
 
 if(order19){
   const filename=childHigh?"order19-child-high.txt":childLow?"order19-child-low.txt":
-    joint19?"order19-joint.txt":twoPivots?"order19-two-pivots.txt":spectrum19?"order19-spectrum.txt":"order19-current.txt"
+    joint19?"order19-joint.txt":deeperPivots?"order19-deeper-pivots.txt":twoPivots?"order19-two-pivots.txt":
+    spectrum19?"order19-spectrum.txt":"order19-current.txt"
   if(process.argv[4]==="--write")fs.writeFileSync(path.join(__dirname,filename),results)
   if(results!==fs.readFileSync(path.join(__dirname,filename),"utf8").replace(/\r\n/g,"\n"))throw Error("Order 19 profile list mismatch")
   if(remaining.some(row=>row[1]===25&&row[2]===111))throw Error("Parity profile survived")

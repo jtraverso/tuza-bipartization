@@ -1,0 +1,86 @@
+LEAVE 58 CROSSING 53
+ROW u=2 l=0 g=0 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=3 l=0 g=0 d=3 columns=635 rectangles=635 matrices=6645 complete=450883 tests=292820
+ROW u=3 l=0 g=1 d=2 columns=105 rectangles=105 matrices=743 complete=0 tests=0
+ROW u=3 l=0 g=2 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
+ROW u=3 l=0 g=3 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=3 l=1 g=0 d=2 columns=105 rectangles=735 matrices=798 complete=0 tests=0
+ROW u=3 l=1 g=1 d=1 columns=12 rectangles=84 matrices=0 complete=0 tests=0
+ROW u=3 l=1 g=2 d=0 columns=1 rectangles=7 matrices=0 complete=0 tests=0
+ROW u=3 l=2 g=0 d=1 columns=12 rectangles=588 matrices=0 complete=0 tests=0
+ROW u=3 l=2 g=1 d=0 columns=1 rectangles=49 matrices=0 complete=0 tests=0
+ROW u=3 l=3 g=0 d=0 columns=1 rectangles=266 matrices=0 complete=0 tests=0
+ROW u=4 l=0 g=0 d=4 columns=2910 rectangles=2910 matrices=68319 complete=2335059 tests=1363163
+ROW u=4 l=0 g=1 d=3 columns=635 rectangles=635 matrices=104865 complete=5069246 tests=3361054
+ROW u=4 l=0 g=2 d=2 columns=105 rectangles=105 matrices=11389 complete=0 tests=0
+ROW u=4 l=0 g=3 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
+ROW u=4 l=0 g=4 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=4 l=1 g=0 d=3 columns=635 rectangles=3810 matrices=203310 complete=5133112 tests=3298536
+ROW u=4 l=1 g=1 d=2 columns=105 rectangles=630 matrices=40106 complete=0 tests=0
+ROW u=4 l=1 g=2 d=1 columns=12 rectangles=72 matrices=0 complete=0 tests=0
+ROW u=4 l=1 g=3 d=0 columns=1 rectangles=6 matrices=0 complete=0 tests=0
+ROW u=4 l=2 g=0 d=2 columns=105 rectangles=3780 matrices=23055 complete=0 tests=0
+ROW u=4 l=2 g=1 d=1 columns=12 rectangles=432 matrices=0 complete=0 tests=0
+ROW u=4 l=2 g=2 d=0 columns=1 rectangles=36 matrices=0 complete=0 tests=0
+ROW u=4 l=3 g=0 d=1 columns=12 rectangles=1992 matrices=162 complete=0 tests=0
+ROW u=4 l=3 g=1 d=0 columns=1 rectangles=166 matrices=129 complete=0 tests=0
+ROW u=4 l=4 g=0 d=0 columns=1 rectangles=696 matrices=150 complete=0 tests=0
+ROW u=5 l=0 g=0 d=3 columns=635 rectangles=635 matrices=20822 complete=1028132 tests=601379
+ROW u=5 l=0 g=1 d=2 columns=105 rectangles=105 matrices=57 complete=0 tests=0
+ROW u=5 l=0 g=2 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
+ROW u=5 l=0 g=3 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=5 l=1 g=0 d=2 columns=105 rectangles=525 matrices=1065 complete=0 tests=0
+ROW u=5 l=1 g=1 d=1 columns=12 rectangles=60 matrices=0 complete=0 tests=0
+ROW u=5 l=1 g=2 d=0 columns=1 rectangles=5 matrices=0 complete=0 tests=0
+ROW u=5 l=2 g=0 d=1 columns=12 rectangles=300 matrices=0 complete=0 tests=0
+ROW u=5 l=2 g=1 d=0 columns=1 rectangles=25 matrices=0 complete=0 tests=0
+ROW u=5 l=3 g=0 d=0 columns=1 rectangles=95 matrices=0 complete=0 tests=0
+ROW u=6 l=0 g=0 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+
+LEAVE 58 CROSSING 54
+ROW u=3 l=0 g=0 d=2 columns=105 rectangles=105 matrices=81 complete=0 tests=0
+ROW u=3 l=0 g=1 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
+ROW u=3 l=0 g=2 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=3 l=1 g=0 d=1 columns=12 rectangles=84 matrices=0 complete=0 tests=0
+ROW u=3 l=1 g=1 d=0 columns=1 rectangles=7 matrices=0 complete=0 tests=0
+ROW u=3 l=2 g=0 d=0 columns=1 rectangles=49 matrices=0 complete=0 tests=0
+ROW u=4 l=0 g=0 d=3 columns=635 rectangles=635 matrices=14627 complete=199701 tests=146112
+ROW u=4 l=0 g=1 d=2 columns=105 rectangles=105 matrices=147 complete=0 tests=0
+ROW u=4 l=0 g=2 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
+ROW u=4 l=0 g=3 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=4 l=1 g=0 d=2 columns=105 rectangles=630 matrices=729 complete=0 tests=0
+ROW u=4 l=1 g=1 d=1 columns=12 rectangles=72 matrices=0 complete=0 tests=0
+ROW u=4 l=1 g=2 d=0 columns=1 rectangles=6 matrices=0 complete=0 tests=0
+ROW u=4 l=2 g=0 d=1 columns=12 rectangles=432 matrices=0 complete=0 tests=0
+ROW u=4 l=2 g=1 d=0 columns=1 rectangles=36 matrices=0 complete=0 tests=0
+ROW u=4 l=3 g=0 d=0 columns=1 rectangles=166 matrices=0 complete=0 tests=0
+ROW u=5 l=0 g=0 d=2 columns=105 rectangles=105 matrices=0 complete=0 tests=0
+ROW u=5 l=0 g=1 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
+ROW u=5 l=0 g=2 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=5 l=1 g=0 d=1 columns=12 rectangles=60 matrices=0 complete=0 tests=0
+ROW u=5 l=1 g=1 d=0 columns=1 rectangles=5 matrices=0 complete=0 tests=0
+ROW u=5 l=2 g=0 d=0 columns=1 rectangles=25 matrices=0 complete=0 tests=0
+
+LEAVE 58 CROSSING 55
+ROW u=3 l=0 g=0 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
+ROW u=3 l=0 g=1 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=3 l=1 g=0 d=0 columns=1 rectangles=7 matrices=0 complete=0 tests=0
+ROW u=4 l=0 g=0 d=2 columns=105 rectangles=105 matrices=12 complete=0 tests=0
+ROW u=4 l=0 g=1 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
+ROW u=4 l=0 g=2 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=4 l=1 g=0 d=1 columns=12 rectangles=72 matrices=0 complete=0 tests=0
+ROW u=4 l=1 g=1 d=0 columns=1 rectangles=6 matrices=0 complete=0 tests=0
+ROW u=4 l=2 g=0 d=0 columns=1 rectangles=36 matrices=0 complete=0 tests=0
+ROW u=5 l=0 g=0 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
+ROW u=5 l=0 g=1 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=5 l=1 g=0 d=0 columns=1 rectangles=5 matrices=0 complete=0 tests=0
+
+LEAVE 58 CROSSING 56
+ROW u=3 l=0 g=0 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=4 l=0 g=0 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
+ROW u=4 l=0 g=1 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=4 l=1 g=0 d=0 columns=1 rectangles=6 matrices=0 complete=0 tests=0
+ROW u=5 l=0 g=0 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+
+LEAVE 58 CROSSING 57
+ROW u=4 l=0 g=0 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0

@@ -17,7 +17,7 @@ struct Pair{int x,y;};
 using M=unsigned;
 M bit(int i){return 1u<<i;}
 int pc(M s){return popcount(s);}
-int n,a,b,na,nb,idx,crossingTarget;
+int n,a,b,na,nb,idx,crossingTarget,leaveSize=59;
 M R[24],C[24],Ar[24],Br[24],A[5],B[5];
 long long matrices;
 bool selected(int i,int j){return i<a?(Ar[i]&Ar[j]):(Br[i-a]&Br[j-a]);}
@@ -192,7 +192,7 @@ void visit(int X){
         if((j<a)==(i<a)&&!selected(i,j)&&!(g[i]&g[j])){
             possible[i]|=bit(j);possible[j]|=bit(i);places++;
         }
-    const int need=59-crossingTarget;
+    const int need=leaveSize-crossingTarget;
     if(places<need)return;
     int used=0;
     for(int i=0;i<n;i++){
@@ -230,7 +230,7 @@ bool insertWitness(Wits& state,M mask){
         state.pair[k]=h;
         state.hits[k]++;
     }
-    return true;
+    return leaveSize!=58||(state.hits[0]==2)+(state.hits[1]==2)+(state.hits[2]==2)<=1;
 }
 bool witnessColumns(){
     M allcols[12]={};
@@ -245,9 +245,9 @@ bool witnessColumns(){
     return true;
 }
 void chooseB(int row,int left,int usedExtra,M firstBase,M usedColors,int needLeft){
-    if(needLeft>2*(59-crossingTarget))return;
+    if(needLeft>2*(leaveSize-crossingTarget))return;
     if(left<0||left>a-row+2-usedExtra)return;
-    if(possibleA+possibleV+pc(eligibleB[0])+pc(eligibleB[1])+pc(eligibleB[2])<59-crossingTarget)return;
+    if(possibleA+possibleV+pc(eligibleB[0])+pc(eligibleB[1])+pc(eligibleB[2])<leaveSize-crossingTarget)return;
     if(row==a){
         if(left||!witnessColumns())return;
         for(int i=0;i<a;i++)if(pc(R[i]&7u)>1)
@@ -345,9 +345,10 @@ void chooseV(int col,M first,Wits state,int contact,int ell,int g){
     }
 }
 int main(int argc,char** argv){
-    if(argc!=2)return 2;
+    if(argc<2||argc>3)return 2;
     crossingTarget=atoi(argv[1]);
-    if(crossingTarget<52||crossingTarget>57)return 2;
+    if(argc==3)leaveSize=atoi(argv[2]);
+    if((leaveSize!=58&&leaveSize!=59)||crossingTarget<leaveSize-7||crossingTarget>57)return 2;
     n=19;idx=19;na=3;nb=1;
     Ar[0]=3;Ar[1]=5;Ar[2]=6;Ar[3]=1;Ar[4]=2;Ar[5]=4;
     Br[0]=Br[1]=Br[2]=1;

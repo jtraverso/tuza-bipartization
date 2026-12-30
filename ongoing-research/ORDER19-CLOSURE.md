@@ -1,6 +1,6 @@
 # What remains at order 19
 
-The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [two-pivot list](order19-two-pivots.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **52 edge-count and packing pairs and 251 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
+The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [refined two-pivot list](order19-deeper-pivots.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **52 edge-count and packing pairs and 245 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
 
 ## 1. Packing number 14
 
@@ -9,12 +9,12 @@ These two pairs have an additional case analysis. The 17 degree profiles for the
 | Pair and subcase | Completed coverage | Remaining obligation |
 | --- | --- | --- |
 | $(14,100)$, 58 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most two for larger sums | Exclude high-cost leaves with three, four, or five vertices outside the two pivot neighborhoods |
-| $(14,100)$, 60 edges after a compatible single opening | Maximum edge degree sum at most 13 for the refined packing choice, every high-cost leaf obeying the two-witness cap in $F$, and the inverse-opening rows with remainder sizes at most two | With maximum degree sum at least 14 and a side with three witnesses in $F$, exclude the inverse-opening cases with remainder sizes three through five |
-| $(14,100)$, choice of opening | All low-cost cuts under the standard opening. All high-cost compatible enlargements with at least 62 edges | Connect the two choices outside their common cases. In particular, treat the low-cost cut of a compatible single opening when it retains the weak rectangle's exceptional double. For larger incompatible collections, find a compatible enlargement or a cut that meets the low-cost hypotheses |
-| $(14,101)$, 59 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most two for larger sums | Exclude high-cost leaves with three, four, or five vertices outside the two pivot neighborhoods |
+| $(14,100)$, 60 edges after a compatible single opening | Maximum edge degree sum at most 13 for the refined packing choice, every high-cost leaf obeying the two-witness cap in $F$, and the inverse-opening rows with remainder sizes at most three | With maximum degree sum at least 14 and a side with three witnesses in $F$, exclude the inverse-opening cases with remainder sizes four and five |
+| $(14,100)$, choice of opening | All standard low-cost cuts and all high-cost compatible enlargements with at least 62 edges. With a single exceptional double, the [new cut analysis](ORDER19-100-CUT-BRIDGE.md) closes the unilateral cuts, the two-to-two cuts, the disjoint and concurrent selections, and three distinct intersections at crossing counts at least 53 | Finish crossing counts 51 and 52 for three distinct intersections opposite one triangle under the compatible single opening. For larger incompatible collections, find a compatible enlargement or a cut that meets the low-cost hypotheses |
+| $(14,101)$, 59 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most three for larger sums | Exclude high-cost leaves with four or five vertices outside the two pivot neighborhoods |
 | $(14,101)$, at least one double | One compatible opening with 61 edges, at most two exceptional bases, all-strong exceptional collections, all-weak exceptional collections whose bases form a matching, and the mixed family below | Treat collections of at least three exceptional bases with intersecting weak bases, and mixed collections where some weak base and its witnesses lie in a five-clique of $J$. A successful choice must preserve the witness rule for the high-cost proof and remove the exceptional sides needed by the low-cost proof |
 
-The sources are the [standard low-cost closure](ORDER19-100-RENEWABLE-BASES.md), the [compatible-opening proof](ORDER19-OPENING-BRIDGE.md), the [new degree argument at 60 edges](ORDER19-60-DEGREE-13.md), the [no-double degree bounds](ORDER19-NO-DOUBLES.md), and the [no-double proof at 58 edges and degree sum 13](ORDER19-SIX-REMAINDER.md). The [inverse-opening verifier](one-opening-three.cpp) uses the same necessary conditions at 60 and 61 edges. The 60-edge [replay](one-opening-three-60-small.txt) records its first two remainder sizes. The [no-double source](no-double-leave.cpp) and [replay](no-double-small.txt) treat the first two sizes at 58 and 59 edges. In all three checks, a remainder of size zero gives a bipartite graph.
+The sources are the [standard low-cost closure](ORDER19-100-RENEWABLE-BASES.md), the [compatible-opening proof](ORDER19-OPENING-BRIDGE.md), the [degree argument at 60 edges](ORDER19-60-DEGREE-13.md), the [no-double degree bounds](ORDER19-NO-DOUBLES.md), and the [no-double proof at 58 edges and degree sum 13](ORDER19-SIX-REMAINDER.md). The [inverse-opening verifier](one-opening-three.cpp) uses the same necessary conditions at 60 and 61 edges. The 60-edge [replay](one-opening-three-60-small.txt) records remainder sizes one through three. The [no-double source](no-double-leave.cpp) and [replay](no-double-small.txt) treat the first two sizes at 58 and the first three at 59. In all three checks, a remainder of size zero gives a bipartite graph.
 
 At 101 edges, the [mixed opening lemma](FIVE-REMAINDER.md#reserving-a-matching-of-bases-with-only-two-witnesses) also covers a mixed set of exceptional bases if its weak bases form a matching and no weak base together with its two witnesses lies in a five-clique of $J$. Two weak exceptional bases cannot have all four unused cross edges, since that would make each the exact witness pair of the other with no extra common neighbor. Thus the lemma opens all exceptional bases simultaneously, up to nine if necessary. When all are opened, the low-cost proof applies, and the compatible high-cost checks apply as soon as at least two are opened. If nine are opened, the 77-edge enlargement uses the dense leave bound. This leaves only the mixed configurations listed in the table.
 
@@ -22,7 +22,7 @@ For the no-double replay, take an edge maximizing the sum of its endpoint degree
 
 ## 2. Packing numbers 15 through 24
 
-The table lists all remaining pairs, also displaying the two packing-number-14 pairs so that the totals can be checked. For exact minimum degrees at each individual pair use the linked two-pivot list. An interval in the table includes both endpoints.
+The table lists all remaining pairs, also displaying the two packing-number-14 pairs so that the totals can be checked. For exact minimum degrees at each pair use the refined two-pivot list. An interval in the table includes both endpoints.
 
 | $r$ | $e(J)$ | Pairs | Minimum-degree profiles |
 |---:|---|---:|---:|
@@ -30,16 +30,29 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | 15 | 101–104 | 4 | 31 |
 | 16 | 102–107 | 6 | 44 |
 | 17 | 103–110 | 8 | 47 |
-| 18 | 104–112 | 9 | 39 |
-| 19 | 105, 106, 108–113 | 8 | 21 |
-| 20 | 106, 107, 113, 114 | 4 | 10 |
+| 18 | 104–112 | 9 | 35 |
+| 19 | 105, 106, 108–113 | 8 | 20 |
+| 20 | 106, 107, 113, 114 | 4 | 9 |
 | 21 | 107, 108 | 2 | 8 |
 | 22 | 108–110 | 3 | 11 |
 | 23 | 109–111 | 3 | 11 |
 | 24 | 110–112 | 3 | 12 |
-| **Total** | | **52** | **251** |
+| **Total** | | **52** | **245** |
 
-The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 50 pairs have 234 profiles. They still require a common structural exclusion, more individual certificates, or a combination. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) applies to 17 of these 234 profiles and to eight of the packing-number-14 profiles. It supplies restrictions on remaining graphs without removing the profiles by itself.
+The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 50 pairs have 228 profiles. They still require a common structural exclusion, more individual certificates, or a combination. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) applies to 17 of these profiles and to eight of the packing-number-14 profiles. It supplies restrictions on remaining graphs without removing the profiles by itself.
+
+### Refining the two-pivot child
+
+In the [previous two-pivot check](ORDER19-TWO-PIVOTS.md), each reserved pair of matchings supplies a child with 17 vertices and exact parameters $(E,r_{\mathrm{upper}},b_{\mathrm{lower}},d_{\mathrm{child}})$. The new check evaluates that child using the one-pivot matching-and-degree refinement already used elsewhere in the verifier. It tests the same range of possible child minimum degrees and keeps a parent type only when a refined child can survive for every guaranteed reservation. The two-pivot cut lift and reservation bounds are unchanged. This excludes the six profiles $(r,e,d)$ below.
+
+$$
+ (18,106,6),\ (18,106,7),\ (18,106,9),\ (18,107,5),\
+ (19,106,6),\ (20,107,6).
+$$
+
+The [verifier](check_19_21.cjs) checks the hash of the 251-profile input and compares its exact output with the 245-profile list. Use the same [pinned small-order input](https://github.com/jtraverso/tuza-bipartization/tree/668df37de47b2bfd433785c1ea7880290e867ebb/ongoing-research).
+
+    node check_19_21.cjs "$BASE" --order19-deeper-pivots
 
 ## 3. Assembly
 
@@ -49,5 +62,6 @@ The small-remainder checks can be reproduced with a C++20 compiler supporting th
 
     c++ -std=c++20 -O3 -mpopcnt no-double-leave.cpp -o no-double-leave
     c++ -std=c++20 -O3 -mpopcnt one-opening-three.cpp -o one-opening-three
-    for f in 58 59; do for k in 1 2; do ./no-double-leave 19 "$f" 14 "$k" || exit 1; done; done
-    for k in 1 2; do ./one-opening-three 19 60 14 "$k" || exit 1; done
+    for k in 1 2; do ./no-double-leave 19 58 14 "$k" || exit 1; done
+    for k in 1 2 3; do ./no-double-leave 19 59 14 "$k" || exit 1; done
+    for k in 1 2 3; do ./one-opening-three 19 60 14 "$k" || exit 1; done

@@ -1,0 +1,54 @@
+# Low-cost cuts with one unpaired double at 100 edges
+
+Let $J$ have order 19, 100 edges, and triangle packing number 14. Choose a maximum packing minimizing the squared degrees of its 58-edge leave $H$. Suppose an enlargement $F$ obtained by opening packed triangles is triangle-free. Assume every untouched side has at most one witness in $H$, with at most one exception. That side may have exactly two witnesses whose common neighbors in $H$ are precisely the endpoints of the side. These are the properties of the compatible single opening, including the remaining double of the weak rectangle.
+
+A minimum cut of $F$ costing $c\le7$ in a counterexample has at least four monochromatic untouched triangles, by the restoration bound $b(J)\le14+c+2m$. The number $X$ of crossing edges of $H$ is at least 51.
+
+## A minimum-square obstruction for the one-sided cuts
+
+The [101-edge common-center argument](ORDER19-OPENING-BRIDGE.md#all-monochromatic-untouched-triangles-on-one-side) also works here. Each of its contradictory upper bounds on $X$ is at most 50. For four selected triangles without a common vertex use the [100-edge replay](one-side-symmetry-100-prefix.txt). Its checks on repeated witnesses use their common-neighbor property. The only four-triangle pattern left has three arms $xy_i z_i$ and the triangle $y_1y_2y_3$, all on one side, and it is the entire monochromatic untouched family by the [four-triangle selection argument](ORDER19-100-SWITCH.md#the-four-triangles-and-the-remaining-side-sizes).
+
+Let $B$ be the opposite side, $b=|B|$, and let $U$ be the vertices on the arm side outside the seven selected vertices. Write $\ell$ for the missing pairs from $U$ to $B$, $d=d_H(x,B)$, and $p$ for the number of original packed triangles with apex $x$ and a base in $B$. The given cut costs exactly 29 in $J$, so $c=7$. Moving $x$ destroys the three monochromatic arms and creates at most $p$ monochromatic triangles. With $k=d+2p$, the change in cost is at most $k-6-d_H(x,U)$. Hence $6\le k\le b$ and $d_H(x)\le d+k-6$. The checked side sizes and $b\ge6$ leave $b=6,7,8$.
+
+For $u\in U$, if its missing degree into $B$ is less than $p$, it sees both ends of one of the $p$ packed B-bases at $x$. By the minimum-square exchange it then has degree at most $d_H(x)+2$. In either case the missing degree of $u$ into $B$ is at least $\min(p,b-d_H(x)-2)$. Thus
+$$
+ \ell\ge(12-b)\min\{(k-d)/2,\ b-d-k+4\}.
+$$
+Also the three arms contribute at most six extra crossing contacts, giving $51\le X\le (15-b)b-\ell-2d+6$.
+
+For $b=8$, these two bounds exclude every $0\le d\le3$ and allowed $k\in\{6,7,8\}$ of the same parity as $d$. For $b=7$ they exclude $d=0,1,2,4$. At $b=7,d=3$, they require $\ell=5$ with one hole per U-row and $d_H(x)=4$. Then $x$ has a neighbor in $U$. That row must miss all three B-neighbors of $x$ to avoid a triangle, impossible. For $b=6$ the parity forces even $d$ and the bounds exclude $d=0,2,6$.
+
+At $b=6,d=4$ and $b=8,d=4,5$, the crossing bound gives $\ell<d$. There is no internal unused neighbor of $x$, since such a row would miss $d$ columns. At $b=8$ some U-row is complete to $B$ because $\ell\le3<|U|$. It witnesses a packed B-base at $x$, contradicting $8>d_H(x)+2$. At $b=6$ there is at most one omission. No arm has two distinct B-witnesses on a side, since their two columns would share a U-neighbor. A full B-witness has degree at least $5+3=8$, greater than $d_H(x)+2=6$. Thus the excess is at most three, giving $X\le49$.
+
+Finally at $b=7,d=5$ the crossing bound gives $\ell\le1$. Again $x$ has no internal unused neighbor and no arm has two distinct B-witnesses on a side. A full B-witness must have degree at most seven, so at least one omission lies in its column, which would otherwise see all five points of $U$ and the three points of its arm. With one omission at most one B-column can supply a full witness, and a degree-seven witness cannot be full on two arms if that same omitted column sees all four U-neighbors still present. The two arms would require five further neighbors. Thus the excess is at most four, giving $X\le50$. This excludes the last one-sided configuration.
+
+## Two triangles on each side
+
+The selected two triangles on either side meet by the [first contact count](TWO-CENTERS.md#1-two-intersecting-pairs). With $u,v$ counting the outside points, $u+v=9$, their crossing budget is $X=uv+28+S-\ell$, $S\le7$. Hence $(u,v)$ is $(3,6)$ or $(4,5)$ up to symmetry. The [two-center bound for larger crossing counts](ORDER19-OPENING-BRIDGE.md#monochromatic-untouched-triangles-on-both-sides) uses only the common-neighbor restriction and excludes $X\ge54$. At $X=51,52,53$ the [same contact enumeration](transfer61-two-two.cpp) with leave size 58 excludes all [18 omission budgets](transfer60-two-two.txt), eight, six, and four, respectively.
+
+## A disjoint pair opposite one triangle
+
+Use the [disjoint-triple count](MONOCHROMATIC-CONTACTS.md#1-three-disjoint-monochromatic-triples-leave-at-most-one-missing-pair) with selected triples $P,Q$ on the first side and $T$ on the second. Write $U,V$ for their outside sets and $a,b$ for the excess contacts of $P,Q$ from $V$ and of $T$ from $U$. That count gives $\ell\le1$, $a\ge3+\ell$, $b\ge1+\ell$, and $(|U|,|V|)=(4,6)$ or $(5,5)$. Two excesses on one triple from the outside rectangle must be a full witness, since $\ell\le1$ excludes two columns with no common neighbor on the other side.
+
+If $\ell=1$, all three triples have full witnesses and the equality argument for one missing pair applies directly. An internal edge into an outside set must meet its missing endpoint, and this requires the opposite missing endpoint to supply the full witness. Such internal contacts cannot occur on both sides since the triples are joined by perfect matchings. No more than five internal edges are possible.
+
+For $\ell=0$, if $a=4$ and $b=2$ all three triples have full witnesses, so the only possible internal edges are a matching between $P,Q$. If $a=3$ and $b=1$, reaching 51 requires a seventh edge between the selected sets on opposite sides. This supplies a second witness for both the partly witnessed first-side triple and $T$, contrary to the single exception. If $a=3,b=2$, one of $P,Q$ and $T$ have full witnesses. The remaining triple can send internal edges into $U$ only at the apex opposite its witnessed base. If it does so, that apex has no crossing neighbor in $V$ in $F$. Local cut optimality leaves at most three such edges, because there are only three vertices of $T$. The full witness of the other first-side triple also sees a vertex in the partly witnessed triple, which excludes that vertex from the internal edges between $P,Q$. Each of the other two vertices has at most one neighbor in the fully witnessed triple. Thus at most two edges run between $P,Q$, so the required seven internal edges cannot occur. If $a=4,b=1$, write $j$ for the size of the internal matching between $P,Q$. Only the apex of $T$ opposite its witnessed base can send internal edges to $V$. If it does so, its crossing neighbors must avoid taking both endpoints of any of the $j$ matching edges and avoid $U$. It contributes at most $6-j$ internal edges. These bounds exclude the last case.
+
+## Three concurrent triangles opposite one triangle
+
+Use the notation of the [concurrent count](THREE-AND-ONE.md#1-the-two-contact-counts), with $p=d_H(x,V)$, $\alpha=e_H(A,V)-3|V|$ and $\delta=42-(|U|+3)(|V|+1)$. Then $3+\ell+\delta\le\alpha\le6-2p$. At $|U|=2$ or 5 the bound forces $p=0,\ell\le1<|U|$. No full witness can see $x$ from $V$, and double witnesses in $V$ cannot share an outside neighbor in $U$. Thus $\alpha\le3$, below the required five. The other possible sizes are $|U|=3,4$. The only case with $\ell\ge |U|$ now requires $\alpha=6$, $p=0$, and two distinct witnesses on every arm, contrary to the single exception. Thus $\ell<|U|$ and $p\le1$.
+
+For $p=1$, the [five-extra](THREE-AND-ONE.md#4-one-contact-at-the-center-and-five-extra-contacts) and [six-extra](THREE-AND-ONE.md#5-three-full-triples) counts apply. In the five-extra case the mixed pair of witnesses merely requires their common-neighbor restriction. The six-extra case uses full witnesses and the same restriction.
+
+For $p=0$, there is one excess at each arm and equality gives $X=51,\ell=0$. Every point of $A\cup U$ meets $T$, and every point of $V$ meets each arm. Let $i$ be the number of neighbors of $x$ in $T$, and write $e_H(A,T)=7+j$. The count with $x$ weighted three times gives $7+j+2i\le10$, since at most one arm can have a further witness in $T$. Hence $i=1,j\le1$. If $j=1$, the opposite triple has one extra witness in $U$ and one in $A$. The latter can only be $x$, since every leaf sees $V$ and $U,V$ are complete across. But $i=1$. Thus $j=0$ and $T$ has a full witness in $U$, which excludes internal edges on its side. The leaves cannot see $U$, at most one edge lies between any two of their pairs, and $x$ misses the full witness of $T$ in $U$. There are at most $3+|U|-1\le6$ internal edges, instead of seven.
+
+## Three distinct intersections opposite one triangle
+
+The [contact inequality and verifier](ORDER19-61-CUTS.md#three-distinct-pairwise-intersections-opposite-one-triangle) apply with $H$ of size 58, $51\le X\le57$, and at most one side with two witnesses. The same omission budgets and minimum-cut checks are necessary. The only changes in the replay are the leave size, crossing range and the extra cap of one repeated witness pair among the chosen arms. The [completed comparisons](transfer60-three-one.txt) cover $53\le X\le57$. The cases $X=51,52$ still require a completed check.
+
+To reproduce the recorded comparisons, compile the two transfer sources with a C++20 compiler supporting bit-count builtins. The second argument gives the leave size.
+
+    c++ -std=c++20 -O3 -mpopcnt transfer61-two-two.cpp -o transfer61-two-two
+    c++ -std=c++20 -O3 -mpopcnt transfer61-three-one.cpp -o transfer61-three-one
+    for x in 51 52 53; do ./transfer61-two-two "$x" 58 || exit 1; done
+    for x in 53 54 55 56 57; do ./transfer61-three-one "$x" 58 || exit 1; done

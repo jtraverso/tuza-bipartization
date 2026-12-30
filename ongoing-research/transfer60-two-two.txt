@@ -1,0 +1,23 @@
+LEAVE 58 CROSSING 51
+ROW X=51 u=3 l=0 configs=3420,283 core=528 holes=0 complete=0 tests=0
+ROW X=51 u=3 l=1 configs=1580,181 core=0 holes=0 complete=0 tests=0
+ROW X=51 u=3 l=2 configs=490,79 core=0 holes=0 complete=0 tests=0
+ROW X=51 u=4 l=0 configs=3356,1156 core=450494 holes=7859 complete=0 tests=0
+ROW X=51 u=4 l=1 configs=2688,1054 core=29248 holes=4457 complete=0 tests=0
+ROW X=51 u=4 l=2 configs=1780,778 core=771 holes=8172 complete=0 tests=0
+ROW X=51 u=4 l=3 configs=885,445 core=0 holes=0 complete=0 tests=0
+ROW X=51 u=4 l=4 configs=562,162 core=0 holes=0 complete=0 tests=0
+
+LEAVE 58 CROSSING 52
+ROW X=52 u=3 l=0 configs=1580,181 core=0 holes=0 complete=0 tests=0
+ROW X=52 u=3 l=1 configs=490,79 core=0 holes=0 complete=0 tests=0
+ROW X=52 u=4 l=0 configs=2688,1054 core=28736 holes=0 complete=0 tests=0
+ROW X=52 u=4 l=1 configs=1780,778 core=729 holes=20 complete=0 tests=0
+ROW X=52 u=4 l=2 configs=885,445 core=0 holes=0 complete=0 tests=0
+ROW X=52 u=4 l=3 configs=298,162 core=0 holes=0 complete=0 tests=0
+
+LEAVE 58 CROSSING 53
+ROW X=53 u=3 l=0 configs=490,79 core=0 holes=0 complete=0 tests=0
+ROW X=53 u=4 l=0 configs=1780,778 core=728 holes=0 complete=0 tests=0
+ROW X=53 u=4 l=1 configs=885,445 core=0 holes=0 complete=0 tests=0
+ROW X=53 u=4 l=2 configs=298,162 core=0 holes=0 complete=0 tests=0
