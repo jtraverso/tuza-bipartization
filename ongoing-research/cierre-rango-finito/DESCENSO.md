@@ -962,6 +962,22 @@ cota de testigos de la etapa 3 del esquema anterior por la comparación (2) de [
 - *Otro umbral en la etapa 3.* Con umbral 9 en \((144,541;\cdot,50,50)\) la holgura es 1,4, 0,3 y −0,5 cuando hay 3, 4 y 5 piezas con
   nueve testigos o más. Serviría solo si son pocas, y agrega otro número a cada historia. No se usa.
 
+- *Los testigos de más vienen con testigos triples.* El Lema 4 de [ONE-ROUND.md](../one-round/ONE-ROUND.md) quita de la cota de la etapa 1
+  los testigos adicionales de la ronda con umbral cinco, a cambio de contar las piezas sin testigo triple. Además, \(X\) puede depender
+  también de \(d\). Holguras en \((144,541)\):
+
+  | \((t,v,u)\) | \(d\) | \(x\) | Sin el lema | Con el lema |
+  |---|---:|---:|---:|---:|
+  | \((4,43,85)\) | 30 | 14 | 0,0 | 2,3 |
+  | \((3,50,87)\) | 34 | 22 | | −0,8 |
+  | \((3,50,87)\) | 39 | 22 | | 1,6 |
+  | \((3,50,87)\) | 39 | 30 | | 1,9 |
+
+  Así la ronda con umbral cinco cierra todos los \(x\) cuando \(v-d\) es chico, y ahí estaba el núcleo. Lo difícil queda en
+  \(12\le v-d\le14\), donde el esquema anterior solo necesita historias con \(v'\ge12\) y \(\delta\) mayor.
+- *Cruzar las dos listas.* Un caso \((t,v,u,d)\) solo importa si queda abierta una historia compatible del esquema anterior, y al revés.
+  Al cruzarlas, los 85.159 casos bajan a 4.022.
+
 ### Usar los órdenes ya demostrados
 
 El teorema vale en todos los órdenes desde 49, así que un contraejemplo \(J\) de
