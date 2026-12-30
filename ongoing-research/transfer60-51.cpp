@@ -27,7 +27,7 @@ M bit(int i){return 1u<<i;}
 int pc(M s){return popcount(s);}
 int n,a,b,na,nb,idx,crossingTarget;
 bool testPairSwitches,reserveOpener,starReserve,arbitraryOpenings;
-bool multipleOpenings, multipleSlack;
+bool multipleOpenings, multipleSlack, reservePairEarly;
 M prescribedOpener;
 int roomByVertex[24];
 M crossingOf[24],zeroSlack,oneSlack;
@@ -299,7 +299,7 @@ bool extendWithOpener(const vector<M>& more){
 
 bool enoughCrossingOpenings(){
     const M left=bit(a)-1,full=bit(n)-1;
-    M possible[24]={};
+    M possible[24]={}, singleton[24]={}, pairing[24][24]={};
     vector<M> openable;
     bool independentPair=false;
     for(int z=0;z<n;z++){
@@ -321,6 +321,8 @@ bool enoughCrossingOpenings(){
                 if(!legal)continue;
                 possible[z]|=bit(x)|bit(y);
                 possible[x]|=bit(z);possible[y]|=bit(z);
+                singleton[x]|=bit(z);singleton[y]|=bit(z);
+                pairing[z][x]|=bit(y);pairing[z][y]|=bit(x);
                 if(!independentPair)for(M earlier:openable)if(pc(triangle&earlier)<=1){independentPair=true;break;}
                 if(!independentPair)openable.push_back(triangle);
             }
@@ -333,6 +335,38 @@ bool enoughCrossingOpenings(){
         const M own=i<a?left:full^left;
         oldCrossing[i]=g2[i]&~own;
         limit[i]=pc(oldCrossing[i]|possible[i])-pc(g2[i]&own);
+        if(limit[i]<0)return false;
+        if(limit[i]==0)zero|=bit(i);
+        if(limit[i]==1)one|=bit(i);
+    }
+    for(int i=0;i<n;i++)if(limit[i]<2*pc(oldCrossing[i]&zero)+pc(oldCrossing[i]&one))return false;
+    if(!reservePairEarly)return true;
+    zero=one=0;
+    for(int i=0;i<n;i++){
+        if(possible[i]!=singleton[i]){
+            // At i a leaf contributes a singleton and an apex contributes
+            // two distinct endpoints. The options in an actual collection
+            // must be disjoint even when we forget every other constraint.
+            M slots[24];
+            int count=0;
+            for(M t=possible[i];t;t&=t-1)slots[count++]=t&-t;
+            int memo[2048]={};
+            M pairs[12]={}, singles=0;
+            for(int j=0;j<count;j++){
+                if(singleton[i]&slots[j])singles|=bit(j);
+                for(int p=0;p<j;p++)if(pairing[i][countr_zero(slots[j])]&slots[p]){
+                    pairs[j]|=bit(p);pairs[p]|=bit(j);
+                }
+            }
+            for(M set=1;set<bit(count);set++){
+                const int j=countr_zero(set);
+                const M rest=set&(set-1);
+                memo[set]=memo[rest]+bool(singles&bit(j));
+                for(M available=rest&pairs[j];available;available&=available-1)
+                    memo[set]=max(memo[set],2+memo[rest^(available&-available)]);
+            }
+            limit[i]-=count-memo[bit(count)-1];
+        }
         if(limit[i]<0)return false;
         if(limit[i]==0)zero|=bit(i);
         if(limit[i]==1)one|=bit(i);
@@ -458,6 +492,87 @@ void atOpener(const M* g,const M* possible,const int* originalReq,int major,int 
     add(0,need,need,used);
 }
 
+
+// Every completion in this branch has two edge-disjoint packed triangles
+// opening across the cut. Requiring those two before placing internal edges
+// only uses conditions forced by this pair, independent of later openings.
+bool canReserveTwo(const M* crossing,const M* possible,const int* required,int need){
+    const M left=bit(a)-1,clique=bit(n)-1;
+    vector<Opening> choices;
+    for(int z=0;z<n;z++){
+        const M opposite=z<a?clique^left:left;
+        for(M first=opposite&~crossing[z];first;first&=first-1){
+            const int x=countr_zero(first);
+            for(M rest=first&(first-1);rest;rest&=rest-1){
+                const int y=countr_zero(rest);
+                if(selected(x,y))continue;
+                const M across=crossing[x]&crossing[y];
+                if(pc(across|(possible[x]&possible[y]))<2)continue;
+                bool valid=true;
+                for(M t=across;t;t&=t-1){
+                    if(pc(crossing[countr_zero(t)])>pc(crossing[z])+min(need,pc(possible[z]))+2){
+                        valid=false;
+                        break;
+                    }
+                }
+                if(valid)choices.push_back({z,x,y,-1});
+            }
+        }
+    }
+    for(int i=0;i<choices.size();i++){
+        const Opening u=choices[i];
+        const M first=bit(u.apex)|bit(u.x)|bit(u.y);
+        for(int j=0;j<i;j++){
+            const Opening v=choices[j];
+            const M second=bit(v.apex)|bit(v.x)|bit(v.y);
+            if(pc(first&second)>1)continue;
+            M enlarged[24],available[24];
+            for(int w=0;w<n;w++)enlarged[w]=crossing[w];
+            const Opening chosenPair[2]={u,v};
+            for(const Opening cut:chosenPair){
+                enlarged[cut.apex]|=bit(cut.x)|bit(cut.y);
+                enlarged[cut.x]|=bit(cut.apex);
+                enlarged[cut.y]|=bit(cut.apex);
+            }
+            int room=0;
+            bool legal=true;
+            for(int t=0;t<na+nb;t++)if(!preservesWitnessRule(chosen[t],enlarged)){
+                legal=false;
+                break;
+            }
+            if(!legal)continue;
+            for(int w=0;w<n;w++){
+                available[w]=possible[w];
+                if(w==u.x)available[w]&=~bit(u.y);
+                if(w==u.y)available[w]&=~bit(u.x);
+                if(w==v.x)available[w]&=~bit(v.y);
+                if(w==v.y)available[w]&=~bit(v.x);
+                for(M t=enlarged[w];t;t&=t-1){
+                    const int x=countr_zero(t);
+                    // Only new crossing edges can invalidate a pair that
+                    // was allowed by the original crossing matrix.
+                    available[w]&=~enlarged[x];
+                }
+                const int capacity=pc(available[w]);
+                if(required[w]>capacity){legal=false;break;}
+                room+=capacity;
+            }
+            if(!legal||room<2*need)continue;
+            for(const Opening cut:chosenPair){
+                M witnesses=(crossing[cut.x]&crossing[cut.y])
+                           |(available[cut.x]&available[cut.y]);
+                if(pc(witnesses)<2){legal=false;break;}
+                const int maxApex=pc(crossing[cut.apex])+min(need,pc(available[cut.apex]));
+                for(M t=crossing[cut.x]&crossing[cut.y];t;t&=t-1)
+                    if(pc(crossing[countr_zero(t)])>maxApex+2){legal=false;break;}
+                if(!legal)break;
+            }
+            if(legal)return true;
+        }
+    }
+    return false;
+}
+
 void visit(int X){
     if(X!=crossingTarget)return;
     ++matrices;
@@ -486,6 +601,7 @@ void visit(int X){
         used+=req;required[i]=originalReq[i]=req;
     }
     if(used>2*need)return;
+    if(reservePairEarly&&!canReserveTwo(g,possible,required,need))return;
     if(starReserve){
         const M sideA=bit(a)-1,sideB=(bit(n)-1)^sideA;
         for(int i=0;i<n;i++){
@@ -634,7 +750,10 @@ void chooseV(int col,M first,Wits state,int contact,int ell,int g){
     }
 }
 int main(int argc,char** argv){
-    if(argc>=3&&(!strcmp(argv[argc-1],"--multiple-openings")||
+    if(argc>=3&&!strcmp(argv[argc-1],"--reserve-opening-pair")){
+        arbitraryOpenings=multipleOpenings=multipleSlack=reservePairEarly=true;
+        --argc;
+    }else if(argc>=3&&(!strcmp(argv[argc-1],"--multiple-openings")||
                  !strcmp(argv[argc-1],"--multiple-openings-slack"))){
         arbitraryOpenings=multipleOpenings=true;
         multipleSlack=!strcmp(argv[argc-1],"--multiple-openings-slack");

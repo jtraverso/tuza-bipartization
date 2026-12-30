@@ -148,11 +148,25 @@ For each completion of $H$ and its packing, the verifier now chooses a whole col
 
 The optional preliminary test takes the union of the possible crossing spokes before extending the packing. Candidates must use disjoint resources from the designated triangles, have two or more witnesses on the base in $H$, and satisfy the minimum-square and two-triangle exchange conditions. The union includes every spoke of a valid collection. Its induced upper bound $s^+(v)$ on the slack of $v$ uses the fixed internal degrees of $H$. A negative upper bound contradicts the single-vertex cut test. On an existing crossing edge $vw$ of $H$, an upper bound zero for $w$ gives an actual slack zero in $F$, and upper bound one gives an actual slack at most one. Thus the necessary star inequality applies with these upper bounds and can reject the candidate before searching for its packing.
 
-The [collection checks](transfer60-collections.txt) and the [checks with the preliminary test](transfer60-collections-slack.txt) settle 61 of the 70 budgets. Every budget at $u=3$ and $u=5$ is covered. The nine remaining budgets all have $u=4$.
+The [collection checks](transfer60-collections.txt) and the [checks with the preliminary test](transfer60-collections-slack.txt) settle 62 of the 70 budgets. The [early pair reservation](#reserving-two-openings-before-choosing-internal-edges) settles one more. Every budget at $u=3$ and $u=5$ is covered. The seven remaining budgets all have $u=4$.
 
 | $u$ | Remaining $(\ell,g,d)$ |
 |---:|---|
-| 4 | $(0,0,6)$, $(0,1,5)$, $(0,2,4)$, $(1,0,5)$, $(1,1,4)$, $(1,2,3)$, $(2,0,4)$, $(2,1,3)$, $(3,0,3)$ |
+| 4 | $(0,0,6)$, $(0,1,5)$, $(0,2,4)$, $(1,0,5)$, $(1,1,4)$, $(2,0,4)$, $(2,1,3)$ |
 
     ./transfer60-51 51 u l g --multiple-openings
     ./transfer60-51 51 u l g --multiple-openings-slack
+
+### Reserving two openings before choosing internal edges
+
+The option `--reserve-opening-pair` first fixes the crossing edges of $H$. Every compatible collection in this branch contains two edge-disjoint opened triangles. Each such triangle $zxy$ has its apex $z$ opposite its endpoints $x,y$, and its spokes $zx,zy$ are absent from $H$. Its base has at least two witnesses in $H$.
+
+For each possible pair of these triangles, insert the four spokes into the crossing graph. Neither base can be an internal edge of $H$. An internal pair sharing a crossing neighbor in the enlarged graph is also forbidden, since it would make a triangle in $F$. These restrictions give an upper bound on the available internal edges of $H$. The verifier checks that at least seven remain and that their available degrees meet the minimum-square requirements from the designated untouched triangles.
+
+For a reserved base, every possible witness is either a common crossing neighbor in the original crossing graph or a common neighbor among the available internal edges. The union must contain at least two vertices. A crossing witness $w$ is already present in $H$. The minimum-square inequality $d_H(w)\le d_H(z)+2$ follows by exchanging the packed triangle $zxy$ for $wxy$. Here the known crossing degree of $w$ is a lower bound and the sum of the crossing degree of $z$ and its available internal degree is an upper bound. The upper internal degree can also be capped by seven. Finally, any violation of the two-side witness rule for one of the designated untouched triangles in the graph with the four released spokes persists after adding edges. These tests preserve the pair from any actual compatible collection. A crossing pattern is discarded if no pair passes.
+
+The same option sharpens the preliminary slack bound at a completed leave. At any vertex, an opening contributes two incident crossing spokes if the vertex is the apex, and one if it is an endpoint. The spokes from an actual compatible collection are distinct. Relax the choices to a disjoint family of singletons and pairs of possible opposite endpoints at the vertex. To maximize the number of endpoints used, process a free endpoint by skipping it, using its singleton if available, or using an available pair with another free endpoint. The resulting upper bound on added crossing degree sharpens the upper slack and its necessary star test.
+
+The [replay](transfer60-reserve-opening-pair.txt) excludes the budget $(u,\ell,g,d)=(4,3,0,3)$ before any extension of the prescribed packing.
+
+    ./transfer60-51 51 4 3 0 --reserve-opening-pair
