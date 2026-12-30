@@ -124,3 +124,18 @@ In both extensions the verifier uses the minimum-square choice of packing. If a 
             for x in $(seq "$((h-7))" 54); do ./four-to-one-contacts "$h" "$x" "$k" || exit 1; done
         done
     done
+
+## Remaining low-cost configuration after several openings
+
+Assume that $F$ is the triangle-free enlargement of the minimum-square leave $H$ by any collection of openings. In this section $e(J)=100$ and $r=14$. Require that each untouched side has at most two witnesses in $H$. If it has two, their only common neighbors in $H$ must be the endpoints of that side. There is no bound on the number of sides with two witnesses. Opening every exceptional base gives this witness condition.
+
+Take a minimum cut of $F$ of cost at most seven. If $J$ is a counterexample, it has at least four monochromatic untouched triangles and at least 51 crossing edges of $H$.
+
+- For a one-sided distribution, all four-triangle catalog checks use the witness condition just stated. In the checker `partnerRows`, a repeated pair of witnesses only imposes restrictions on their common neighbors. There is no requirement that the corresponding side belong to an opened triangle. The same four-triangle selection argument applies, so the only unchecked type has exactly four monochromatic untouched triangles. In the calculation for this type, $6\le d+2p\le b$ follows by switching the center in the original graph and counting all original packed triangles that could become monochromatic. This calculation uses the common-neighbor condition, the minimum-square choice, and the cut cost. None of the ensuing bounds for $b=6,7,8$ uses a global bound on repeated witnesses. The same-center bounds exclude all their configurations at $X\ge51$.
+- If there are two monochromatic untouched triangles on each side, the contact bounds give $X\le53$ using just the common-neighbor condition. The checks for the 58-edge leave keep separate witness counts for each selected triangle and impose that condition where two witnesses occur. They apply without a total bound on the number of sides with two witnesses.
+- Otherwise one side has a single monochromatic untouched triangle. On the other side a disjoint pair or a concurrent triple is excluded by the preceding contact tests. Four pairwise intersecting triangles with no concurrent triple are also excluded. Hence that side must have exactly three monochromatic untouched triangles, with three distinct intersections.
+
+For this last pattern, the crossing bound $X\le57-(u-4)^2$ and the deficit budgets are unchanged. The verifier's `--arbitrary-openings` option allows repeated witness pairs on more than one selected triangle, checks the same local common-neighbor restrictions, and omits the tests that require a single opened triangle. The [134 rows at crossing counts 52 through 57](transfer60-arbitrary-52-57.txt) exhaust that range. At $X=51$, the [12 rows for $u=2,6$](transfer60-arbitrary-51-sizes-2-6.txt) are also excluded. The outstanding low-cost cases with several openings therefore have $X=51$ and $u\in\{3,4,5\}$, with exactly three monochromatic untouched triangles on one side and one on the other.
+
+    for x in 57 56 55 54 53 52; do ./transfer60-51 "$x" --arbitrary-openings || exit 1; done
+    for u in 2 6; do ./transfer60-51 51 "$u" --arbitrary-openings || exit 1; done

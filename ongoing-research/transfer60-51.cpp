@@ -26,7 +26,7 @@ using M=unsigned;
 M bit(int i){return 1u<<i;}
 int pc(M s){return popcount(s);}
 int n,a,b,na,nb,idx,crossingTarget;
-bool testPairSwitches,reserveOpener,starReserve;
+bool testPairSwitches,reserveOpener,starReserve,arbitraryOpenings;
 M prescribedOpener;
 int roomByVertex[24];
 M crossingOf[24],zeroSlack,oneSlack;
@@ -232,7 +232,7 @@ bool extendWithOpener(const vector<M>& more){
 }
 
 void inspect(){
-    if(crossingTarget==51&&!oneOpeningSuppliesDeficits())return;
+    if(!arbitraryOpenings&&!oneOpeningSuppliesDeficits())return;
     {
     // In a minimum F cut every internal H neighbor forbids its opposite contacts.
     for(int i=0;i<n;i++){
@@ -408,7 +408,7 @@ bool insertWitness(Wits& state,M mask){
         state.pair[k]=h;
         state.hits[k]++;
     }
-    return (state.hits[0]==2)+(state.hits[1]==2)+(state.hits[2]==2)<=1;
+    return arbitraryOpenings||(state.hits[0]==2)+(state.hits[1]==2)+(state.hits[2]==2)<=1;
 }
 bool witnessColumns(){
     M allcols[12]={};
@@ -523,7 +523,10 @@ void chooseV(int col,M first,Wits state,int contact,int ell,int g){
     }
 }
 int main(int argc,char** argv){
-    if(argc>=3&&!strcmp(argv[argc-1],"--reserve-stars")){
+    if(argc>=3&&!strcmp(argv[argc-1],"--arbitrary-openings")){
+        arbitraryOpenings=true;
+        --argc;
+    }else if(argc>=3&&!strcmp(argv[argc-1],"--reserve-stars")){
         starReserve=reserveOpener=testPairSwitches=true;
         --argc;
     }else if(argc>=3&&!strcmp(argv[argc-1],"--reserve-opener")){
@@ -535,7 +538,7 @@ int main(int argc,char** argv){
     }
     if(argc!=2&&argc!=3&&argc!=5)return 2;
     crossingTarget=atoi(argv[1]);
-    if(crossingTarget!=51)return 2;
+    if(arbitraryOpenings?(crossingTarget<51||crossingTarget>57):crossingTarget!=51)return 2;
     n=19;idx=19;na=3;nb=1;
     Ar[0]=3;Ar[1]=5;Ar[2]=6;Ar[3]=1;Ar[4]=2;Ar[5]=4;
     Br[0]=Br[1]=Br[2]=1;

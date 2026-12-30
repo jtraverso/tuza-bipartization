@@ -4,13 +4,14 @@ const root=path.resolve(process.argv[2])
 const mode=process.argv[3]
 const childHigh=mode==="--order19-child-high"
 const childLow=mode==="--order19-child-low"
+const anchored=mode==="--order19-anchored"
 const refinedLater=mode==="--order19-refined-later"
 const refined16=mode==="--order19-refined-16"
 const refined17=mode==="--order19-refined-17"
 const refined18=mode==="--order19-refined-18"
 const refined19=mode==="--order19-refined-19"
 const refinedChildren=mode==="--order19-refined-children"
-const combined=refinedLater||refined16||refined17||refined18||refined19||refinedChildren||mode==="--order19-combined"
+const combined=anchored||refinedLater||refined16||refined17||refined18||refined19||refinedChildren||mode==="--order19-combined"
 const deeperPivots=combined||mode==="--order19-deeper-pivots"
 const twoPivots=mode==="--order19-two-pivot"||deeperPivots
 const deep19=childHigh||childLow
@@ -88,6 +89,30 @@ function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
     return out
   }
 
+  const anchoredRows=new Map()
+  // For a set S of t vertices and a fixed pivot, the coefficients give the
+  // expected crossing count times scale. Try both placements of the pivot.
+  function cutRows(n,t,k,at){
+    const id=((n*24+t)*24+k)*24+at
+    if(anchoredRows.has(id))return anchoredRows.get(id)
+    const R=n-1-t,g=k-at, rows=[]
+    if(R>=2){
+      const scale=R*(R-1)
+      for(let p=0;p<R;p++){
+        const u=(R-p)*(R-1), w=2*p*(R-p)
+        const pivot=Math.max(at*scale+p*g*(R-1),(R-p)*g*(R-1))
+        rows.push([u-w,2*u-w,w,u,pivot-u*at-w*g,scale])
+      }
+    }
+    anchoredRows.set(id,rows)
+    return rows
+  }
+  function anchoredNeed(n,e,K,t,k,degreeSum){
+    let answer=0
+    for(const [a,b,w,,c,scale] of cutRows(n,t,k,t))
+      if(a>=0)answer=Math.max(answer,Math.ceil((a*degreeSum+w*e+c-K*scale)/b))
+    return answer
+  }
   // Any t vertices in a graph with maximum cut K must span at least this many edges.
   function need(n,e,d,K,t,D=n-1) {
     const degreeSum=extended ? Math.max(t*d,2*e-(n-t)*D) : t*d
@@ -118,6 +143,10 @@ function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
     if(cache.has(id)) return cache.get(id)
     let K=e-B-1, req=[0], candidates=0, edges=0, triangles=0, options=[]
     for(let k=d; k<n; k++) {
+      if(anchored&&n>=16){
+        req=[0]
+        for(let t=1;t<=k;t++)req[t]=Math.max(need(n,e,d,K,t),anchoredNeed(n,e,K,t,k,t*d))
+      }
       let h=Math.max(0,k+d-n), g=Math.min(k>>1,h)
       for(let t=req.length;t<=k;t++) req[t]=need(n,e,d,K,t)
       while(g<(k>>1) && !barriers(k,g,h).some(z=>z.every((x,i)=>x>=req[i+1]))) g++
@@ -267,6 +296,10 @@ function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
         continue
       }
       let h=Math.max(0,k+d-n),g=Math.min(k>>1,h)
+      if(anchored){
+        req=[0]
+        for(let t=1;t<=k;t++)req[t]=Math.max(need(n,e,d,K,t),anchoredNeed(n,e,K,t,k,t*d))
+      }
       for(let t=req.length;t<=k;t++)req[t]=need(n,e,d,K,t)
       while(g<(k>>1) && !barriers(k,g,h).some(z=>z.every((x,i)=>x>=req[i+1]))) g++
       let st=[]
@@ -412,7 +445,7 @@ function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
       return spectrum
     }
 
-    function degreeSumCap(t,z) {
+    function degreeSumCap(t,z,pivot=-1) {
       const R=n-t
       let upper=K+2*z
       for(let j=1;2*j<R;j++){
@@ -421,10 +454,28 @@ function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
         if(!A){if(rhs<0)return -1;continue}
         upper=Math.min(upper,Math.floor(rhs/A))
       }
+      if(anchored&&pivot>=0)for(const [a,b,w,,c,scale] of cutRows(n,t,pivot,t)){
+        const rhs=K*scale+b*z-w*e-c
+        if(a<0)continue
+        if(a===0){if(rhs<0)return -1;continue}
+        upper=Math.min(upper,Math.floor(rhs/a))
+      }
       return upper
     }
-
-    function groupSpectrum(roles, count, cap, exactTotal, flags, linkOptions=null) {
+    function pivotDegreeCap(k,z){
+      let bound=K+2*z
+      if(!anchored)return bound
+      bound=degreeSumCap(k,z,k)
+      // On the other side, degreeSum(Y)=2e-k-degreeSum(N) and
+      // e(Y)<=e-degreeSum(N)+z. Substitute in the same cut identity.
+      const far=n-1-k
+      for(const [a,b,w,u,c,scale] of cutRows(n,far,k,0)){
+        const rhs=K*scale-a*(2*e-k)+b*(e+z)-w*e-c
+        bound=Math.min(bound,Math.floor(rhs/u))
+      }
+      return bound
+    }
+    function groupSpectrum(roles, count, cap, exactTotal, flags, linkOptions=null, pivot=-1) {
       const nTotal=BigInt(exactTotal), mask=(1n<<(nTotal+1n))-1n
       let near=[0n,0n,0n,0n]
       if(linkOptions===null){
@@ -438,7 +489,7 @@ function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
           for(const p of parts){
             size+=p
             edges+=C(p)
-            const prefixCap=joint19 ? Math.min(degreeSumCap(size,edges),exactTotal) : exactTotal
+            const prefixCap=joint19 ? Math.min(degreeSumCap(size,edges,pivot),exactTotal) : exactTotal
             if(prefixCap<0){ dp=[]; break }
             const prefixMask=(1n<<BigInt(prefixCap+1))-1n
             const [exposed,covered]=groupTypes.get(p)
@@ -459,6 +510,7 @@ function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
           }
         }
       }
+      if(cap<0)return 0n
       const limitMask=(1n<<BigInt(1+Math.min(cap,exactTotal)))-1n
       near=near.map(x=>x&limitMask)
       if(!joint19){
@@ -487,7 +539,8 @@ function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
       const partners=types.filter(w=>w.live&&w.k<=D&&v.ar[w.id])
       const limits = Array.from({length:k},(_,i)=>{
         const t=i+1, q=Math.floor(t/alpha), rem=t%alpha
-        return Math.max(need(n,e,d,K,t,D),alpha*C(q)+rem*q)
+        return Math.max(need(n,e,d,K,t,D),alpha*C(q)+rem*q,
+                        anchored?anchoredNeed(n,e,K,t,k,Math.max(t*d,2*e-(n-t)*D)):0)
       })
       const exactSpectrum=spectrum19&&(n===19||exactChildren&&n===18)
       const oddGroups=m===(k>>1) ? null :
@@ -496,7 +549,7 @@ function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
           oddGroups.map(z=>z[k-1])
       if (!caps.length) return false
       const colorCap=capViaColors(n,e,s,B,k,m)
-      const edgeCap=Math.min(colorCap,Math.max(...caps))
+      const edgeCap=Math.min(colorCap,Math.max(...caps)), nearCap=pivotDegreeCap(k,edgeCap)
       let common=(1n<<BigInt(2*e-k+1))-1n
       for(let j=m;j>=0;j--) {
         const count=[Y,k-2*m,2*(m-j),2*j]
@@ -524,12 +577,12 @@ function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
             if(low===d)hasMin=true
           }
           if(!(hasMin && (!order19 || childHasMin) && lower<=2*e-k && upper>=2*e-k &&
-                 Math.max(near,2*e-k-far)<=K+2*edgeCap))return false
+                 Math.max(near,2*e-k-far)<=nearCap))return false
           if(!exactSpectrum)return true
           const roles=roleTypes.map(role=>role.map(([degree,flags])=>[degree,flags]))
           const flags=+(k===d), total=2*e-k
           if(j!==m||oddGroups===null)
-            return groupSpectrum(roles,count,K+2*edgeCap,total,flags)
+            return groupSpectrum(roles,count,nearCap,total,flags)
           let support=0n
           for(const shape of oddGroups){
             const cap=Math.min(colorCap,shape[k-1]), a=shape.separator, missing=C(Y)+cap-B-1
@@ -545,7 +598,7 @@ function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
               }).map(([degree,flags])=>[degree,flags])
               groupTypes.set(p,[compatible(roleTypes[1]),compatible(roleTypes[3])])
             }
-            support|=groupSpectrum(roles,count,K+2*cap,total,flags,[{parts:shape.parts,separator:a,groupTypes}])
+            support|=groupSpectrum(roles,count,pivotDegreeCap(k,cap),total,flags,[{parts:shape.parts,separator:a,groupTypes}],anchored?k:-1)
             if(support&&!joint19)return true
           }
           return support
@@ -617,24 +670,25 @@ function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
   const first=[],last=[]
   let priorRows=[]
   if(order19){
-    const inputList=refinedLater?"order19-refined-16.txt":refined16?"order19-refined-17.txt":refined17?"order19-refined-18.txt":refined18?"order19-refined-19.txt":refined19?"order19-refined-children.txt":refinedChildren?"order19-combined.txt":combined?"order19-deeper-pivots.txt":deeperPivots?"order19-two-pivots.txt":twoPivots?"order19-next.txt":"after-two-layers.txt"
+    const inputList=anchored?"order19-refined-later.txt":refinedLater?"order19-refined-16.txt":refined16?"order19-refined-17.txt":refined17?"order19-refined-18.txt":refined18?"order19-refined-19.txt":refined19?"order19-refined-children.txt":refinedChildren?"order19-combined.txt":combined?"order19-deeper-pivots.txt":deeperPivots?"order19-two-pivots.txt":twoPivots?"order19-next.txt":"after-two-layers.txt"
     const historical=fs.readFileSync(path.join(__dirname,inputList),"utf8").replace(/\r\n/g,"\n")
     const windowHash=require("node:crypto").createHash("sha256").update(historical).digest("hex")
+    if(anchored&&windowHash!=="c9cf7e97b27eea8b1f3e966bfd6d5a1d94e51eb23e2b1dbbde1b06c53519e6c0")throw Error("Unexpected anchored-cut input list")
     if(refinedLater&&windowHash!=="a01a84d0350e79ff5b760f75eaa3b11142b45b320c3df784ccaf0066894903e6")throw Error("Unexpected lower-packing follow-up input list")
     if(refined16&&windowHash!=="c6f9318eacbeb323c188f318a11a223af9063e98a57d37163ecc3d9ece717075")throw Error("Unexpected packing-size-16 follow-up input list")
     if(refined17&&windowHash!=="3bd4ad585bfa790f6af16075feb162cea5a69f5a3a6e177e47fccd043ecbb893")throw Error("Unexpected packing-size-17 follow-up input list")
     if(refined18&&windowHash!=="28740907904c1522adaa1ad2aa6ccb9e3cddb490fa33d4f04a062082ad4cc7c4")throw Error("Unexpected packing-size-18 follow-up input list")
     if(refined19&&windowHash!=="b5df68dac45ec399f98fc78dfcfb742050f85a67cdce0bb2acede6feb45a6291")throw Error("Unexpected order-19 follow-up input list")
     if(refinedChildren&&windowHash!=="5c7bf7fccdf3d82bac2e75c2d98b01f09aecee97a49fb60ce26ed4fcb85f5016")throw Error("Unexpected refined-child input list")
-    if(combined&&!refinedChildren&&!refined19&&!refined18&&!refined17&&!refined16&&!refinedLater&&windowHash!=="4c754333beb6b706f73ec3dc9c46edebed9c1c6b5e4daf79371a452e2b1a4f56")throw Error("Unexpected combined input list")
+    if(combined&&!refinedChildren&&!refined19&&!refined18&&!refined17&&!refined16&&!refinedLater&&!anchored&&windowHash!=="4c754333beb6b706f73ec3dc9c46edebed9c1c6b5e4daf79371a452e2b1a4f56")throw Error("Unexpected combined input list")
     if(deeperPivots&&!combined&&windowHash!=="2691346fb926acc16438239dd074f0c29aed0f4559841881c2f35692ffc90b06")throw Error("Unexpected deeper two-pivot input list")
     if(twoPivots&&!deeperPivots&&windowHash!=="019cf30566f4e9c242cefbc160162a2ded9a8c87ce2d9ad5a074cf19e0286f5d")throw Error("Unexpected two-pivot input list")
     if(!twoPivots&&windowHash!=="50cd6d985ba1fafc3b5ae7e7938ce705695becfa1991803f8f35d31c4b1a2f80")throw Error("Unexpected order 19 input list")
     priorRows=historical.trim().split("\n").map(row=>row.split(/\s+/).map(Number))
                         .filter(row=>row[0]===19)
   }
-  if(refined16||refinedLater){
-    const targets = refinedLater?[[16,106,4],[16,107,5],[15,101,2],[15,102,3]]:[[16,102,2],[16,103,3]]
+  if(anchored||refined16||refinedLater){
+    const targets = anchored?[[24,111,9],[24,111,8],[24,110,7],[23,110,8],[23,109,7],[22,108,7],[22,108,6],[21,107,6],[20,113,10],[20,106,7],[20,106,6],[19,106,8],[19,105,6],[18,105,7],[18,104,6]]:refinedLater?[[16,106,4],[16,107,5],[15,101,2],[15,102,3]]:[[16,102,2],[16,103,3]]
     for(const [r,e,d] of targets){
       if(!priorRows.some(row=>row[1]===r&&row[2]===e&&row.slice(3).includes(d)))throw Error("Missing target profile")
       if(solve(19,e,r,2*r,d)&&refine(19,e,r,2*r,d))throw Error(`Profile survived ${r},${e},${d}`)
@@ -680,7 +734,7 @@ function solveSelectedChildren(input,file,packing,firstEdge,lastEdge){
     ? checked.last.filter(x=>x[2]===row[2]) : [row])
   return {first:baseline,last}
 }
-const result=(refined16||refinedLater)?run({prof,facts},schedule,17,true,false):
+const result=anchored?run({prof,facts},schedule,17,true,true):(refined16||refinedLater)?run({prof,facts},schedule,17,true,false):
   refined17?solveSelectedChildren({prof,facts},"order19-refined-18.txt",17,106,106):
   refined18?solveSelectedChildren({prof,facts},"order19-refined-19.txt",18,107,107):
   refined19?solveSelectedChildren({prof,facts},"order19-refined-children.txt",19,109,111):
@@ -699,7 +753,7 @@ for(const [n] of schedule)for(const stage of [first,last,remaining]){
 }
 
 if(order19){
-  const filename=refinedLater?"order19-refined-later.txt":refined16?"order19-refined-16.txt":refined17?"order19-refined-17.txt":refined18?"order19-refined-18.txt":refined19?"order19-refined-19.txt":refinedChildren?"order19-refined-children.txt":combined?"order19-combined.txt":childHigh?"order19-child-high.txt":childLow?"order19-child-low.txt":
+  const filename=anchored?"order19-anchored.txt":refinedLater?"order19-refined-later.txt":refined16?"order19-refined-16.txt":refined17?"order19-refined-17.txt":refined18?"order19-refined-18.txt":refined19?"order19-refined-19.txt":refinedChildren?"order19-refined-children.txt":combined?"order19-combined.txt":childHigh?"order19-child-high.txt":childLow?"order19-child-low.txt":
     joint19?"order19-joint.txt":deeperPivots?"order19-deeper-pivots.txt":twoPivots?"order19-two-pivots.txt":
     spectrum19?"order19-spectrum.txt":"order19-current.txt"
   if(process.argv[4]==="--write")fs.writeFileSync(path.join(__dirname,filename),results)
