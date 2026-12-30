@@ -12,7 +12,7 @@ These two pairs have an additional case analysis. The 17 degree profiles for the
 | --- | --- | --- |
 | $(14,100)$, 58 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most three for larger sums | Exclude high-cost leaves with four or five vertices outside the two pivot neighborhoods. Every pentagon has at least two outside vertices with at most one neighbor on it |
 | $(14,100)$, 60 edges after a compatible single opening | Maximum edge degree sum at most 13 for the refined packing choice, every high-cost leaf obeying the two-witness cap in $F$, and the inverse-opening rows with remainder sizes at most three | With maximum degree sum at least 14 and a side with three witnesses in $F$, exclude the inverse-opening cases with remainder sizes four and five |
-| $(14,100)$, choice of opening | All standard low-cost cuts and all high-cost compatible enlargements with at least 62 edges. All exceptional doubles can be opened together, with the dense leave argument settling nine or more. The [cut analysis](ORDER19-100-CUT-BRIDGE.md) closes the low-cost branch for a compatible single opening. With several openings satisfying the common-neighbor condition it excludes all configurations other than three distinct intersections opposite one triangle. It also excludes that configuration at crossing counts 52 through 57 and at crossing count 51 with outside size $u=2$ or $6$ | The low-cost branch with several openings can survive only at crossing count 51, with three monochromatic untouched triangles opposite one. The [collection checks](ORDER19-100-CUT-BRIDGE.md#reserving-the-entire-collection-at-crossing-count-51) leave seven omission budgets, all at $u=4$ |
+| $(14,100)$, choice of opening | Closed for a compatible collection with at least two openings. The high-cost checks cover the resulting leaves of size at least 62. The [low-cost check](ORDER19-100-CUT-BRIDGE.md#checking-the-cut-before-completing-the-leave) covers all 216 omission budgets of the final three-against-one pattern, and the other low-cost configurations were excluded earlier. | — |
 | $(14,101)$, 59 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most three for larger sums | Exclude high-cost leaves with four or five vertices outside the two pivot neighborhoods. Every pentagon has at least two outside vertices with at most one neighbor on it |
 | $(14,101)$, at least one double | Closed for the maximum packing minimizing the squared degrees in the leave. Use the one- or two-opening proof for at most two exceptional doubles and the simultaneous opening lemma otherwise | — |
 
@@ -44,6 +44,8 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | **Total** | | **43** | **195** |
 
 The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 41 pairs have 178 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
+
+The [independent-set cut bound](ORDER19-INDEPENDENCE.md) gives an independence bound below eight for 68 of the profiles. In all six profiles with $r=24$, it gives $\alpha(J)\le4$.
 
 ### Refining the two-pivot child
 

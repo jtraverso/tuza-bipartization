@@ -135,7 +135,7 @@ Take a minimum cut of $F$ of cost at most seven. If $J$ is a counterexample, it 
 - If there are two monochromatic untouched triangles on each side, the contact bounds give $X\le53$ using just the common-neighbor condition. The checks for the 58-edge leave keep separate witness counts for each selected triangle and impose that condition where two witnesses occur. They apply without a total bound on the number of sides with two witnesses.
 - Otherwise one side has a single monochromatic untouched triangle. On the other side a disjoint pair or a concurrent triple is excluded by the preceding contact tests. Four pairwise intersecting triangles with no concurrent triple are also excluded. Hence that side must have exactly three monochromatic untouched triangles, with three distinct intersections.
 
-For this last pattern, the crossing bound $X\le57-(u-4)^2$ and the deficit budgets are unchanged. The verifier's `--arbitrary-openings` option allows repeated witness pairs on more than one selected triangle, checks the same local common-neighbor restrictions, and omits the tests that require a single opened triangle. The [134 rows at crossing counts 52 through 57](transfer60-arbitrary-52-57.txt) exhaust that range. At $X=51$, the [12 rows for $u=2,6$](transfer60-arbitrary-51-sizes-2-6.txt) are also excluded. The outstanding low-cost cases with several openings therefore have $X=51$ and $u\in\{3,4,5\}$, with exactly three monochromatic untouched triangles on one side and one on the other.
+For this last pattern, the crossing bound $X\le57-(u-4)^2$ and the deficit budgets are unchanged. The verifier's `--arbitrary-openings` option allows repeated witness pairs on more than one selected triangle, checks the same local common-neighbor restrictions, and omits the tests that require a single opened triangle. The [134 rows at crossing counts 52 through 57](transfer60-arbitrary-52-57.txt) exhaust that range. At $X=51$, the [12 rows for $u=2,6$](transfer60-arbitrary-51-sizes-2-6.txt) are also excluded. The low-cost cases at this stage of the multiple-opening argument therefore have $X=51$ and $u\in\{3,4,5\}$, with exactly three monochromatic untouched triangles on one side and one on the other.
 
     for x in 57 56 55 54 53 52; do ./transfer60-51 "$x" --arbitrary-openings || exit 1; done
     for u in 2 6; do ./transfer60-51 51 "$u" --arbitrary-openings || exit 1; done
@@ -148,11 +148,7 @@ For each completion of $H$ and its packing, the verifier now chooses a whole col
 
 The optional preliminary test takes the union of the possible crossing spokes before extending the packing. Candidates must use disjoint resources from the designated triangles, have two or more witnesses on the base in $H$, and satisfy the minimum-square and two-triangle exchange conditions. The union includes every spoke of a valid collection. Its induced upper bound $s^+(v)$ on the slack of $v$ uses the fixed internal degrees of $H$. A negative upper bound contradicts the single-vertex cut test. On an existing crossing edge $vw$ of $H$, an upper bound zero for $w$ gives an actual slack zero in $F$, and upper bound one gives an actual slack at most one. Thus the necessary star inequality applies with these upper bounds and can reject the candidate before searching for its packing.
 
-The [collection checks](transfer60-collections.txt) and the [checks with the preliminary test](transfer60-collections-slack.txt) settle 62 of the 70 budgets. The [early pair reservation](#reserving-two-openings-before-choosing-internal-edges) settles one more. Every budget at $u=3$ and $u=5$ is covered. The seven remaining budgets all have $u=4$.
-
-| $u$ | Remaining $(\ell,g,d)$ |
-|---:|---|
-| 4 | $(0,0,6)$, $(0,1,5)$, $(0,2,4)$, $(1,0,5)$, $(1,1,4)$, $(2,0,4)$, $(2,1,3)$ |
+The [collection checks](transfer60-collections.txt), the [preliminary slack checks](transfer60-collections-slack.txt), the [early pair reservation](#reserving-two-openings-before-choosing-internal-edges), and the [cut checks along the internal-edge search](#checking-the-cut-before-completing-the-leave) together settle all 70 budgets for $u=3,4,5$. Together with the earlier replay for $u=2,6$, this closes crossing count 51.
 
     ./transfer60-51 51 u l g --multiple-openings
     ./transfer60-51 51 u l g --multiple-openings-slack
@@ -170,3 +166,23 @@ The same option sharpens the preliminary slack bound at a completed leave. At an
 The [replay](transfer60-reserve-opening-pair.txt) excludes the budget $(u,\ell,g,d)=(4,3,0,3)$ before any extension of the prescribed packing.
 
     ./transfer60-51 51 4 3 0 --reserve-opening-pair
+
+### Checking the cut before completing the leave
+
+The option `--reserve-cut-prefix` uses all individually possible openings to bound which spokes can be added to the fixed crossing graph of $H$. This bound need not itself be achievable by a packing. Along the search over internal edges, let $Q(v)$ be the set of internal neighbors of $v$ already placed. Because $F$ is triangle-free, a crossing neighbor of $v$ cannot be a fixed crossing neighbor of any vertex of $Q(v)$. Delete all such vertices from the upper set of possible crossing neighbors. Subtract the internal degree already placed and the further internal degree still required by the minimum-square tests. This gives an upper bound on the final cut slack of $v$. A negative bound contradicts minimality of the cut. The star test also applies using the fixed crossing neighbors and these upper bounds.
+
+The same option checks switches with up to three centers once the internal part of $H$ is complete. Let $S$ be the set of centers on one side and fix a center $v\in S$. Any set $W$ of its crossing neighbors is independent because $F$ is triangle-free. If $s(x)$ is the crossing degree minus the internal degree in $F$, switching $S\cup W$ changes the internal edge count by
+$$
+\sum_{x\in S}s(x)+2e_F(S)+\sum_{y\in W}igl(s(y)-2|N_F(y)\cap S|igr).
+$$
+It follows that the first two terms must be at least the sum of the positive gains $2|N_F(y)\cap S|-s(y)$ over crossing neighbors of $v$. With only the crossing edges of $H$ fixed, the verifier uses upper bounds on the slack and lower bounds on these neighbor counts. The internal edges on $S$ are already fixed because all released spokes cross. With a finished collection, the verifier can use the actual enlarged graph instead.
+
+The [replay](transfer60-reserve-cut-prefix.txt) covers the final seven budgets at outside size four. Run the options below for the rows $(\ell,g)=(0,0),(0,1),(0,2),(1,0),(1,1),(2,0),(2,1)$.
+
+    ./transfer60-51 51 4 l g --reserve-cut-prefix
+
+The [budget-grid checker](check-transfer60-budget-grid.py) compares the replay records with the complete integer grid. It verifies coverage of 82 budgets at 51 crossings and 134 at 52 through 57. Each replay row comes from the indicated C++ search. The grid check verifies that no budget was missed when assembling those searches.
+
+    python3 check-transfer60-budget-grid.py
+
+This completes the low-cost multiple-opening branch at $(r,e)=(14,100)$. The previously established high-cost checks apply when the compatible collection opens at least two triangles and the enlarged leave has at least 62 edges.

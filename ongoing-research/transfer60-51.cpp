@@ -27,7 +27,7 @@ M bit(int i){return 1u<<i;}
 int pc(M s){return popcount(s);}
 int n,a,b,na,nb,idx,crossingTarget;
 bool testPairSwitches,reserveOpener,starReserve,arbitraryOpenings;
-bool multipleOpenings, multipleSlack, reservePairEarly;
+bool multipleOpenings, multipleSlack, reservePairEarly, reserveCutPrefix;
 M prescribedOpener;
 int roomByVertex[24];
 M crossingOf[24],zeroSlack,oneSlack;
@@ -91,6 +91,46 @@ struct Opening{int apex,x,y,index;};
 
 bool preservesWitnessRule(M triangle,const M* graph);
 
+
+
+// Fix a set of centers on one side of the cut. The crossing neighborhood
+// of any one of them is independent. Switching its positive-gain vertices
+// with the centers gives a necessary inequality for a minimum cut.
+bool toleratesAnchoredSwitches(const M* cross,const int* slack){
+    M small[6]={};
+    for(int i=0;i<n;i++){
+        if(slack[i]<0)return false;
+        if(slack[i]<6)small[slack[i]]|=bit(i);
+    }
+    auto gain=[&](M set,int incidences){
+        int result=0;
+        for(int i=0;i<2*incidences;i++)result+=(2*incidences-i)*pc(set&small[i]);
+        return result;
+    };
+    for(int i=0;i<n;i++)for(int j=0;j<i;j++){
+        if((i<a)!=(j<a))continue;
+        const M first=cross[i],second=cross[j],common=first&second;
+        const int internal=2*int(bool(g2[i]&bit(j)));
+        const int room=slack[i]+slack[j]+internal;
+        const int base=gain(common,2);
+        if(base+max(gain(first&~second,1),gain(second&~first,1))>room)return false;
+        for(int k=0;k<j;k++){
+            if((i<a)!=(k<a))continue;
+            const M third=cross[k];
+            const int totalRoom=room+slack[k]+2*int(bool(g2[i]&bit(k)))+2*int(bool(g2[j]&bit(k)));
+            const M all=common&third;
+            const int shared=gain(all,3);
+            const int firstGain=shared+gain(first&(second^third),2)+gain(first&~(second|third),1);
+            if(firstGain>totalRoom)return false;
+            const int secondGain=shared+gain(second&(first^third),2)+gain(second&~(first|third),1);
+            if(secondGain>totalRoom)return false;
+            const int thirdGain=shared+gain(third&(first^second),2)+gain(third&~(first|second),1);
+            if(thirdGain>totalRoom)return false;
+        }
+    }
+    return true;
+}
+
 bool compatibleCollection(){
     const M left=bit(a)-1;
     Opening choices[14];
@@ -145,6 +185,7 @@ bool compatibleCollection(){
                     if(slack[i]==1)one|=bit(i);
                 }
                 for(int i=0;i<n;i++)if(slack[i]<2*pc(cross[i]&zero)+pc(cross[i]&one)){legal=false;break;}
+                if(reserveCutPrefix&&legal&&!toleratesAnchoredSwitches(cross,slack))legal=false;
                 if(legal)for(int i=0;i<14;i++)if(!(used&bit(i))&&!preservesWitnessRule(selectedPack[i],graph)){legal=false;break;}
                 if(legal)return true;
             }
@@ -372,7 +413,7 @@ bool enoughCrossingOpenings(){
         if(limit[i]==1)one|=bit(i);
     }
     for(int i=0;i<n;i++)if(limit[i]<2*pc(oldCrossing[i]&zero)+pc(oldCrossing[i]&one))return false;
-    return true;
+    return !reserveCutPrefix||toleratesAnchoredSwitches(oldCrossing,limit);
 }
 
 void inspect(){
@@ -433,8 +474,30 @@ bool balancedStars(M sites){
     }
     return true;
 }
+
+M fixedCross[24], addedSpokes[24];
+bool canExtendTheCut(){
+    const M left=bit(a)-1,full=bit(n)-1;
+    int upper[24];
+    M zero=0,one=0;
+    for(int i=0;i<n;i++){
+        const M own=i<a?left:full^left;
+        M inside=g2[i]&own;
+        M possible=fixedCross[i]|addedSpokes[i];
+        for(M t=inside;t;t&=t-1)possible&=~fixedCross[countr_zero(t)];
+        upper[i]=pc(possible)-pc(inside)-max(0,required[i]);
+        if(upper[i]<0)return false;
+        if(upper[i]==0)zero|=bit(i);
+        if(upper[i]==1)one|=bit(i);
+    }
+    for(int i=0;i<n;i++)
+        if(upper[i]<2*pc(fixedCross[i]&zero)+pc(fixedCross[i]&one))return false;
+    return true;
+}
+
 void add(int start,int need,int room,int sum){
     if(sum>2*room)return;
+    if(reserveCutPrefix&&!canExtendTheCut())return;
     if(need<=0&&sum==0)inspect();
     if(!room)return;
     for(int k=start;k+max(1,need)<=int(inside.size());k++){
@@ -499,6 +562,7 @@ void atOpener(const M* g,const M* possible,const int* originalReq,int major,int 
 bool canReserveTwo(const M* crossing,const M* possible,const int* required,int need){
     const M left=bit(a)-1,clique=bit(n)-1;
     vector<Opening> choices;
+    for(int i=0;i<n;i++){fixedCross[i]=crossing[i];addedSpokes[i]=0;}
     for(int z=0;z<n;z++){
         const M opposite=z<a?clique^left:left;
         for(M first=opposite&~crossing[z];first;first&=first-1){
@@ -515,7 +579,12 @@ bool canReserveTwo(const M* crossing,const M* possible,const int* required,int n
                         break;
                     }
                 }
-                if(valid)choices.push_back({z,x,y,-1});
+                if(valid){
+                    choices.push_back({z,x,y,-1});
+                    addedSpokes[z]|=bit(x)|bit(y);
+                    addedSpokes[x]|=bit(z);
+                    addedSpokes[y]|=bit(z);
+                }
             }
         }
     }
@@ -750,7 +819,10 @@ void chooseV(int col,M first,Wits state,int contact,int ell,int g){
     }
 }
 int main(int argc,char** argv){
-    if(argc>=3&&!strcmp(argv[argc-1],"--reserve-opening-pair")){
+    if(argc>=3&&!strcmp(argv[argc-1],"--reserve-cut-prefix")){
+        arbitraryOpenings=multipleOpenings=multipleSlack=reservePairEarly=reserveCutPrefix=true;
+        --argc;
+    }else if(argc>=3&&!strcmp(argv[argc-1],"--reserve-opening-pair")){
         arbitraryOpenings=multipleOpenings=multipleSlack=reservePairEarly=true;
         --argc;
     }else if(argc>=3&&(!strcmp(argv[argc-1],"--multiple-openings")||
