@@ -5,6 +5,7 @@ ROW u=4 l=2 g=0 d=4 columns=2910 rectangles=104760 matrices=5260637 complete=196
 ROW u=4 l=2 g=2 d=2 columns=105 rectangles=3780 matrices=1305558 complete=126 tests=0
 ROW u=4 l=2 g=3 d=1 columns=12 rectangles=432 matrices=0 complete=0 tests=0
 ROW u=4 l=2 g=4 d=0 columns=1 rectangles=36 matrices=0 complete=0 tests=0
+ROW u=4 l=3 g=0 d=3 columns=635 rectangles=105410 matrices=8292600 complete=651676 tests=196800
 ROW u=4 l=3 g=1 d=2 columns=105 rectangles=17430 matrices=1603027 complete=1995 tests=0
 ROW u=4 l=3 g=2 d=1 columns=12 rectangles=1992 matrices=24709 complete=0 tests=0
 ROW u=4 l=3 g=3 d=0 columns=1 rectangles=166 matrices=223 complete=0 tests=0

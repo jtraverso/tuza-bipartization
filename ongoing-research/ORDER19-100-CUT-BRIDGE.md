@@ -54,7 +54,17 @@ A further necessary condition comes from switching two vertices $v,w$. Before op
 
 The [specialized verifier](transfer60-51.cpp) uses the single-vertex condition and can also test the two-vertex condition. It orders equal rows and columns of the contact rectangles, then considers every compatible contact pattern and internal-edge placement at each omission budget. It checks the selected triangles against the witness and minimum-square constraints and searches for an extension to a packing of fourteen. An extension is rejected if it gives an explicit cut of cost at most 28 or an explicit packing of fifteen. The [single-vertex comparisons](transfer60-51-prefix.txt) cover all 27 budgets with $u=2,3$ and two budgets at $u=4$. The [two-vertex comparisons](transfer60-51-pair-switches.txt) cover all 27 budgets with $u=5,6$ and ten at $u=4$, namely every row with $\ell=0$ and the three rows with $\ell=1$ and $0\le g\le2$.
 
-The [reserved-opening comparisons](transfer60-51-reserve-openers.txt) require the tested opening to occur in the packing being extended. Try each possible triangle $zxy$ that releases two crossing spokes satisfying the single- and two-vertex tests. Its edges must be disjoint from the prescribed untouched triangles. After adding its two spokes, test the two-side witness rule in the enlargement for the prescribed triangles and for every remaining candidate in the extension. These conditions are necessary for a compatible single opening. This covers 16 additional budgets at $u=4$. The three records together cover 80 of the 82 budgets satisfying $\ell+g+d=6-(u-4)^2$. The remaining budgets both have $u=4$ and $d=3$. Their pairs $(\ell,g)$ are $(2,1)$ and $(3,0)$.
+The [reserved-opening comparisons](transfer60-51-reserve-openers.txt) require the tested opening to occur in the packing being extended. Try each possible triangle $zxy$ that releases two crossing spokes satisfying the single- and two-vertex tests. Its edges must be disjoint from the prescribed untouched triangles. After adding its two spokes, test the two-side witness rule in the enlargement for the prescribed triangles and for every remaining candidate in the extension. These conditions are necessary for a compatible single opening. This covers 17 additional budgets at $u=4$. Only $(u,\ell,g,d)=(4,2,1,3)$ remains after these checks.
+
+### Reserving the opening before completing the internal edges
+
+In a minimum cut of the triangle-free enlargement $F$, write $s(v)=d_\times(v)-d_{\mathrm{in}}(v)\ge0$ and put $Z_i=\{v:s(v)=i\}$. For any $W\subseteq N_\times(v)$, triangle-freeness makes $W$ independent. Switching $v$ and every member of $W$ saves $-s(v)-\sum_{w\in W}s(w)+2|W|$ internal edges. The correction accounts for the crossing edges between the center and the switched neighbors, which stay crossing when both endpoints move. Taking all crossing neighbors with slack zero or one gives the necessary condition
+$$
+2|N_\times(v)\cap Z_0|+|N_\times(v)\cap Z_1|\le s(v).
+$$
+The inequality is necessary at every stage of completing the internal edges when the crossing edges of $F$ have been fixed. Each later internal edge can only lower the two endpoint slacks and increase the left side of the tests involving those endpoints.
+
+The [last comparison](transfer60-51-star-reserve.txt) chooses a possible opening before adding any internal edges. It keeps only internal edges that neither belong to the prescribed packed triangles nor create a triangle with two already present crossing edges in $F$. The opening base is also withheld. The branch must leave room for two witnesses of that base. These constraints apply to every compatible single opening of an actual counterexample. Enforcing the displayed inequality during completion leaves no candidate that passes even the test on the four prescribed triangles. Together the records exhaust all 82 budgets at crossing count 51 for a compatible single opening.
 
 To reproduce the recorded comparisons, compile the two transfer sources with a C++20 compiler supporting bit-count builtins. The second argument gives the leave size.
 
@@ -76,6 +86,7 @@ To reproduce the recorded comparisons, compile the two transfer sources with a C
     ./transfer60-51 51 6 --two-vertex
     sed -n 's/^ROW u=\([0-9]*\) l=\([0-9]*\) g=\([0-9]*\) .*/\1 \2 \3/p' transfer60-51-reserve-openers.txt |
         while read -r u l g; do ./transfer60-51 51 "$u" "$l" "$g" --reserve-opener || exit 1; done
+    ./transfer60-51 51 4 2 1 --reserve-stars
 
 ## Four pairwise intersecting triangles opposite one triangle
 

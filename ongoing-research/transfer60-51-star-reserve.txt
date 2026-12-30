@@ -1,0 +1,1 @@
+ROW u=4 l=2 g=1 d=3 columns=635 rectangles=22860 matrices=9840601 complete=96 tests=0

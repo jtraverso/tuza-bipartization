@@ -26,7 +26,10 @@ using M=unsigned;
 M bit(int i){return 1u<<i;}
 int pc(M s){return popcount(s);}
 int n,a,b,na,nb,idx,crossingTarget;
-bool testPairSwitches,reserveOpener;
+bool testPairSwitches,reserveOpener,starReserve;
+M prescribedOpener;
+int roomByVertex[24];
+M crossingOf[24],zeroSlack,oneSlack;
 M R[24],C[24],Ar[24],Br[24],A[5],B[5];
 long long matrices;
 bool selected(int i,int j){return i<a?(Ar[i]&Ar[j]):(Br[i-a]&Br[j-a]);}
@@ -180,6 +183,7 @@ bool oneOpeningSuppliesDeficits(){
                 int y=countr_zero(t);
                 if(selected(x,y))continue;
                 const M moved=bit(z)|bit(x)|bit(y);
+                if(prescribedOpener&&moved!=prescribedOpener)continue;
                 if((deficient&~moved)||pc(g2[x]&g2[y])<2)continue;
                 bool legal=true;
                 for(Move move:improvements){
@@ -267,6 +271,23 @@ void inspect(){
     exit(1);
 }
 int required[24];
+void lowerSlack(int v){
+    --roomByVertex[v];
+    if(roomByVertex[v]==1)oneSlack|=bit(v);
+    if(roomByVertex[v]==0){oneSlack^=bit(v);zeroSlack|=bit(v);}
+}
+void raiseSlack(int v){
+    if(roomByVertex[v]==1)oneSlack^=bit(v);
+    if(roomByVertex[v]==0){zeroSlack^=bit(v);oneSlack|=bit(v);}
+    ++roomByVertex[v];
+}
+bool balancedStars(M sites){
+    for(M t=sites;t;t&=t-1){
+        const int v=countr_zero(t);
+        if(2*pc(crossingOf[v]&zeroSlack)+pc(crossingOf[v]&oneSlack)>roomByVertex[v])return false;
+    }
+    return true;
+}
 void add(int start,int need,int room,int sum){
     if(sum>2*room)return;
     if(need<=0&&sum==0)inspect();
@@ -274,14 +295,58 @@ void add(int start,int need,int room,int sum){
     for(int k=start;k+max(1,need)<=int(inside.size());k++){
         auto [i,j]=inside[k];
         if(g2[i]&g2[j])continue;
+        if(starReserve){
+            if(!roomByVertex[i]||!roomByVertex[j])continue;
+            lowerSlack(i);lowerSlack(j);
+            M changed=bit(i)|bit(j);
+            if(roomByVertex[i]<=1)changed|=crossingOf[i];
+            if(roomByVertex[j]<=1)changed|=crossingOf[j];
+            if(!balancedStars(changed)){raiseSlack(i);raiseSlack(j);continue;}
+        }
         g2[i]|=bit(j);g2[j]|=bit(i);
         int paid=(required[i]>0)+(required[j]>0);
         --required[i];--required[j];
         add(k+1,need-1,room-1,sum-paid);
+        if(starReserve){raiseSlack(i);raiseSlack(j);}
         ++required[i];++required[j];
         g2[i]^=bit(j);g2[j]^=bit(i);
     }
 }
+void atOpener(const M* g,const M* possible,const int* originalReq,int major,int x,int y,int need,int used){
+    if(selected(x,y))return;
+    if(pc(g[x]&g[y])+pc(possible[x]&possible[y])<2)return;
+    M extended[24],available[24]={};
+    for(int i=0;i<n;i++)extended[i]=g[i];
+    extended[major]|=bit(x)|bit(y);
+    extended[x]|=bit(major);extended[y]|=bit(major);
+    inside.clear();
+    for(int i=0;i<n;i++){
+        M own=possible[i];
+        if(i==x)own&=~bit(y);
+        if(i==y)own&=~bit(x);
+        for(M t=own&(bit(i)-1);t;t&=t-1){
+            const int j=countr_zero(t);
+            if(extended[i]&extended[j])continue;
+            available[i]|=bit(j);available[j]|=bit(i);
+            inside.push_back({i,j});
+        }
+    }
+    if(inside.size()<need||pc(g[x]&g[y])+pc(available[x]&available[y])<2)return;
+    zeroSlack=oneSlack=0;
+    for(int i=0;i<n;i++){
+        crossingOf[i]=extended[i];
+        roomByVertex[i]=pc(extended[i]);
+        if(roomByVertex[i]==0)zeroSlack|=bit(i);
+        if(roomByVertex[i]==1)oneSlack|=bit(i);
+        required[i]=originalReq[i];
+        if(required[i]>pc(available[i])||required[i]>roomByVertex[i])return;
+        g2[i]=g[i];
+    }
+    if(!balancedStars(bit(n)-1))return;
+    prescribedOpener=bit(major)|bit(x)|bit(y);
+    add(0,need,need,used);
+}
+
 void visit(int X){
     if(X!=crossingTarget)return;
     ++matrices;
@@ -295,7 +360,7 @@ void visit(int X){
         }
     const int need=58-crossingTarget;
     if(places<need)return;
-    int used=0;
+    int used=0,originalReq[24];
     for(int i=0;i<n;i++){
         int req=0;
         for(int j=0;j<(i<a?na:nb);j++){
@@ -307,9 +372,21 @@ void visit(int X){
             for(;w;w&=w-1)req=max(req,pc(g[countr_zero(w)])-pc(g[i])-2);
         }
         if(req>pc(possible[i]))return;
-        used+=req;required[i]=req;
+        used+=req;required[i]=originalReq[i]=req;
     }
     if(used>2*need)return;
+    if(starReserve){
+        const M sideA=bit(a)-1,sideB=(bit(n)-1)^sideA;
+        for(int i=0;i<n;i++){
+            const M candidates=(i<a?sideB:sideA)&~g[i];
+            for(M first=candidates;first;first&=first-1){
+                const int x=countr_zero(first);
+                for(M second=first&(first-1);second;second&=second-1)
+                    atOpener(g,possible,originalReq,i,x,countr_zero(second),need,used);
+            }
+        }
+        return;
+    }
     inside.clear();
     for(int i=0;i<n;i++)for(M t=possible[i]&(bit(i)-1);t;t&=t-1)inside.push_back({i,countr_zero(t)});
     for(int i=0;i<n;i++)g2[i]=g[i];
@@ -446,7 +523,10 @@ void chooseV(int col,M first,Wits state,int contact,int ell,int g){
     }
 }
 int main(int argc,char** argv){
-    if(argc>=3&&!strcmp(argv[argc-1],"--reserve-opener")){
+    if(argc>=3&&!strcmp(argv[argc-1],"--reserve-stars")){
+        starReserve=reserveOpener=testPairSwitches=true;
+        --argc;
+    }else if(argc>=3&&!strcmp(argv[argc-1],"--reserve-opener")){
         reserveOpener=testPairSwitches=true;
         --argc;
     }else if(argc>=3&&!strcmp(argv[argc-1],"--two-vertex")){
