@@ -95,6 +95,33 @@ The [replay](pentagon-two-partial-replay.txt) closes all 32 parameter rows, enco
     c++ -std=c++20 -O3 -mpopcnt pentagon-two-partial.cpp -o pentagon-two-partial
     ./pentagon-two-partial
 
+## Choosing the pentagon
+
+Choose a pentagon in the triangle-free leave that maximizes the number of labelled vertices. Let $L_i$ be its label classes and $U$ its unlabelled vertices. For $p\in L_i$, let $D(p)$ count its missing neighbors in $L_{i-1}\cup L_{i+1}$. Call $p$ intact when $D(p)=0$. Each cycle vertex is intact.
+
+If $p\in L_i$ is outside the cycle, replacing $c_i$ by $p$ gives another pentagon. The old vertex $c_i$ still has the two neighbors $c_{i-1},c_{i+1}$ on the cycle. The only labelled vertices that can lose their labels are in classes $i-1$ and $i+1$, and at most $D(p)$ do. Every $z\in U$ whose one old cycle neighbor differs from $c_i$ gains a label if it is adjacent to $p$. Maximality therefore gives
+$$
+\bigl|\{z\in U:z\sim p,\ |N_H(z)\cap V(C)|=1,\ c_i\notin N_H(z)\}\bigr|\le D(p).
+$$
+
+For each $z\in U$, all its intact neighbors belong to a single label class. When $z$ has one cycle neighbor, this follows from the displayed inequality. When it has none, suppose it has intact neighbors $p\in L_i$ and $q\in L_j$ with $i\ne j$. The labels are nonconsecutive, since consecutive intact neighbors are joined and would form a triangle with $z$. Replace $c_i,c_j$ by $p,q$ simultaneously. The replacements are at nonconsecutive positions and all the required cycle edges are present. Every previously labelled vertex retains the two contacts for its label, including the displaced vertices $c_i,c_j$. The vertex $z$ now has two contacts, contradicting the choice of the pentagon.
+
+In a cut that puts only the link $L_i,L_{i+1}$ inside a side, place each unlabelled vertex with an intact neighbor opposite its class of intact neighbors. This crosses all edges from $U$ to intact vertices for every choice of $i$. If $R$ denotes the number of edges from $U$ to labelled vertices that are missing at least one neighbor on a consecutive link, then
+$$
+b(H)\le \min_i e_H(L_i,L_{i+1})+R+e(H[U]).
+$$
+In particular, any such pentagon in a leave of cut cost at least eight needs at least $8-\min_i e_H(L_i,L_{i+1})-e(H[U])$ contacts with these vertices. This restriction and the single-vertex replacement inequality apply to any number of unlabelled vertices.
+
+### Bounding the number of fully labelled triangles by their centers
+
+Suppose every packed side has at most one witness in $H$. A fully labelled packed triangle has a unique middle label $i$ and a unique vertex $p\in L_i$. Any intact vertex in $L_i$ is a witness on the side joining the outer labels $i-1,i+1$. There is already the witness $c_i$, so $L_i$ must have exactly one intact vertex. For $p\in L_i$ let $D_-(p)$ and $D_+(p)$ count the missing pairs from $p$ to $L_{i-1}$ and $L_{i+1}$ respectively. The triangle uses one such pair in each direction. Distinct packed triangles centered at $p$ use distinct pairs. Thus, if $q$ counts the fully labelled packed triangles,
+$$
+r-\sum_{z\in U}\left\lfloor\frac{|V(J)|-1-d_H(z)}2\right\rfloor
+\ \le q\le
+\sum_{i:\,L_i\text{ has exactly one intact vertex}}\ \sum_{p\in L_i}\min\{D_-(p),D_+(p)\}.
+$$
+The lower bound counts how many packed triangles can meet $U$. The upper bound depends only on the pattern of missing consecutive pairs, and in particular discards classes in which the cycle vertex has an intact replacement.
+
 ## Opening fully labelled triangles
 
 The label structure also permits some openings at a base with just one witness. From the all-labelled packed triangles, choose any collection whose vertices occur in no packed triangle meeting an unlabelled vertex. In each chosen triangle retain the side joining nonconsecutive labels as its base and release the other two sides. The resulting leave is triangle-free and preserves the two-side witness rule on the untouched triangles.

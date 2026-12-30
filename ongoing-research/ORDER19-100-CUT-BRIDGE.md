@@ -44,11 +44,30 @@ For $p=0$, there is one excess at each arm and equality gives $X=51,\ell=0$. Eve
 
 ## Three distinct intersections opposite one triangle
 
-The [contact inequality and verifier](ORDER19-61-CUTS.md#three-distinct-pairwise-intersections-opposite-one-triangle) apply with $H$ of size 58, $51\le X\le57$, and at most one side with two witnesses. The same omission budgets and minimum-cut checks are necessary. The only changes in the replay are the leave size, crossing range and the extra cap of one repeated witness pair among the chosen arms. The [completed comparisons](transfer60-three-one.txt) cover $52\le X\le57$. At $X=52$ there are 57 triples of nonnegative deficits over the five possible sizes $u=2,3,4,5,6$. These are precisely the rows satisfying $\ell+g+d=5-(u-4)^2$. Only $X=51$ still requires a completed check.
+The [contact inequality and verifier](ORDER19-61-CUTS.md#three-distinct-pairwise-intersections-opposite-one-triangle) apply with $H$ of size 58, $51\le X\le57$, and at most one side with two witnesses. The same omission budgets and minimum-cut checks are necessary. The [completed comparisons](transfer60-three-one.txt) cover $52\le X\le57$. At $X=52$ there are 57 triples of nonnegative deficits over the five possible sizes $u=2,3,4,5,6$. These are precisely the rows satisfying $\ell+g+d=5-(u-4)^2$.
+
+### Using the opened triangle when $X=51$
+
+The cut then has seven internal edges in $H$ and at most seven in $F$. Both added spokes cross. For a vertex $v$ put $s_v=d_H(v,\text{same side})-d_H(v,\text{opposite side})$. An opening centered at $z$ with leaves $x,y$ decreases $s_z$ by two and $s_x,s_y$ by one. Since the cut is minimum in $F$, every positive value of $s_v$ must be paid for this way. In particular a vertex with $s_v=2$ must be the center. The two spokes are absent in $H$ and each has no witness there, since $F$ is triangle-free. The base of a compatible opening has two or more witnesses and is the side of an opened packed triangle, so it cannot belong to any of the selected untouched triangles.
+
+A further necessary condition comes from switching two vertices $v,w$. Before opening, the saving is $s_v+s_w+2$ when $vw$ crosses in $H$, $s_v+s_w-2$ when it is internal in $H$, and $s_v+s_w$ when $vw$ is absent. Each added spoke cancels one unit of this saving if exactly one of its endpoints switches sides. No saving greater than two is possible. In particular, if a crossing edge offers a saving of two, the center must be one of its endpoints and neither leaf can switch. Two vertex-disjoint crossing edges with this property therefore rule out the configuration, independently of the other packed triangles.
+
+The [specialized verifier](transfer60-51.cpp) uses the single-vertex condition and can also test the two-vertex condition. It orders equal rows and columns of the contact rectangles, then considers every compatible contact pattern and internal-edge placement at each omission budget. It checks the selected triangles against the witness and minimum-square constraints and searches for an extension to a packing of fourteen. An extension is rejected if it gives an explicit cut of cost at most 28 or an explicit packing of fifteen. The [single-vertex comparisons](transfer60-51-prefix.txt) cover all 27 budgets with $u=2,3$ and two budgets at $u=4$, namely $(\ell,g,d)=(0,0,6),(0,1,5)$. The [two-vertex comparisons](transfer60-51-pair-switches.txt) independently check those two $u=4$ budgets and add $(u,\ell,g,d)=(5,0,0,5)$ and all six budgets with $u=6$. Of the 82 budgets satisfying $\ell+g+d=6-(u-4)^2$, 46 remain, all with $u=4$ or $5$.
 
 To reproduce the recorded comparisons, compile the two transfer sources with a C++20 compiler supporting bit-count builtins. The second argument gives the leave size.
 
     c++ -std=c++20 -O3 -mpopcnt transfer61-two-two.cpp -o transfer61-two-two
     c++ -std=c++20 -O3 -mpopcnt transfer61-three-one.cpp -o transfer61-three-one
+    c++ -std=c++20 -O3 -mpopcnt transfer60-51.cpp -o transfer60-51
     for x in 51 52 53; do ./transfer61-two-two "$x" 58 || exit 1; done
     for x in 52 53 54 55 56 57; do ./transfer61-three-one "$x" 58 || exit 1; done
+    for u in 2 3; do
+        t=$((6-(u-4)*(u-4)))
+        for l in $(seq 0 "$t"); do
+            for g in $(seq 0 "$((t-l))"); do ./transfer60-51 51 "$u" "$l" "$g" || exit 1; done
+        done
+    done
+    for g in 0 1; do ./transfer60-51 51 4 0 "$g" || exit 1; done
+    for g in 0 1; do ./transfer60-51 51 4 0 "$g" --two-vertex || exit 1; done
+    ./transfer60-51 51 5 0 0 --two-vertex
+    ./transfer60-51 51 6 --two-vertex

@@ -4,10 +4,12 @@ const root=path.resolve(process.argv[2])
 const mode=process.argv[3]
 const childHigh=mode==="--order19-child-high"
 const childLow=mode==="--order19-child-low"
+const refined16=mode==="--order19-refined-16"
+const refined17=mode==="--order19-refined-17"
 const refined18=mode==="--order19-refined-18"
 const refined19=mode==="--order19-refined-19"
 const refinedChildren=mode==="--order19-refined-children"
-const combined=refined18||refined19||refinedChildren||mode==="--order19-combined"
+const combined=refined16||refined17||refined18||refined19||refinedChildren||mode==="--order19-combined"
 const deeperPivots=combined||mode==="--order19-deeper-pivots"
 const twoPivots=mode==="--order19-two-pivot"||deeperPivots
 const deep19=childHigh||childLow
@@ -614,23 +616,36 @@ function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
   const first=[],last=[]
   let priorRows=[]
   if(order19){
-    const inputList=refined18?"order19-refined-19.txt":refined19?"order19-refined-children.txt":refinedChildren?"order19-combined.txt":combined?"order19-deeper-pivots.txt":deeperPivots?"order19-two-pivots.txt":twoPivots?"order19-next.txt":"after-two-layers.txt"
+    const inputList=refined16?"order19-refined-17.txt":refined17?"order19-refined-18.txt":refined18?"order19-refined-19.txt":refined19?"order19-refined-children.txt":refinedChildren?"order19-combined.txt":combined?"order19-deeper-pivots.txt":deeperPivots?"order19-two-pivots.txt":twoPivots?"order19-next.txt":"after-two-layers.txt"
     const historical=fs.readFileSync(path.join(__dirname,inputList),"utf8").replace(/\r\n/g,"\n")
     const windowHash=require("node:crypto").createHash("sha256").update(historical).digest("hex")
+    if(refined16&&windowHash!=="c6f9318eacbeb323c188f318a11a223af9063e98a57d37163ecc3d9ece717075")throw Error("Unexpected packing-size-16 follow-up input list")
+    if(refined17&&windowHash!=="3bd4ad585bfa790f6af16075feb162cea5a69f5a3a6e177e47fccd043ecbb893")throw Error("Unexpected packing-size-17 follow-up input list")
     if(refined18&&windowHash!=="28740907904c1522adaa1ad2aa6ccb9e3cddb490fa33d4f04a062082ad4cc7c4")throw Error("Unexpected packing-size-18 follow-up input list")
     if(refined19&&windowHash!=="b5df68dac45ec399f98fc78dfcfb742050f85a67cdce0bb2acede6feb45a6291")throw Error("Unexpected order-19 follow-up input list")
     if(refinedChildren&&windowHash!=="5c7bf7fccdf3d82bac2e75c2d98b01f09aecee97a49fb60ce26ed4fcb85f5016")throw Error("Unexpected refined-child input list")
-    if(combined&&!refinedChildren&&!refined19&&!refined18&&windowHash!=="4c754333beb6b706f73ec3dc9c46edebed9c1c6b5e4daf79371a452e2b1a4f56")throw Error("Unexpected combined input list")
+    if(combined&&!refinedChildren&&!refined19&&!refined18&&!refined17&&!refined16&&windowHash!=="4c754333beb6b706f73ec3dc9c46edebed9c1c6b5e4daf79371a452e2b1a4f56")throw Error("Unexpected combined input list")
     if(deeperPivots&&!combined&&windowHash!=="2691346fb926acc16438239dd074f0c29aed0f4559841881c2f35692ffc90b06")throw Error("Unexpected deeper two-pivot input list")
     if(twoPivots&&!deeperPivots&&windowHash!=="019cf30566f4e9c242cefbc160162a2ded9a8c87ce2d9ad5a074cf19e0286f5d")throw Error("Unexpected two-pivot input list")
     if(!twoPivots&&windowHash!=="50cd6d985ba1fafc3b5ae7e7938ce705695becfa1991803f8f35d31c4b1a2f80")throw Error("Unexpected order 19 input list")
     priorRows=historical.trim().split("\n").map(row=>row.split(/\s+/).map(Number))
                         .filter(row=>row[0]===19)
   }
+  if(refined16){
+    const targets = [[16,102,2],[16,103,3]]
+    for(const [r,e,d] of targets){
+      if(!priorRows.some(row=>row[1]===r&&row[2]===e&&row.slice(3).includes(d)))throw Error("Missing target profile")
+      if(solve(19,e,r,2*r,d)&&refine(19,e,r,2*r,d))throw Error(`Profile survived ${r},${e},${d}`)
+      console.log(`Excluded ${r},${e},${d}`)
+    }
+    const reduced=priorRows.map(([n,r,e,...ds])=>[n,r,e,...ds.filter(d=>!targets.some(([s,f,g])=>r===s&&e===f&&d===g))])
+    return {first:priorRows,last:reduced}
+  }
   const priorProfiles=new Set(priorRows.flatMap(([n,r,e,...ds])=>ds.map(d=>[r,e,d].join(","))))
   for(const [n,start,end,from] of orders){
 
     for(let s=end;s>=start;s--)for(let e=Math.max(3*s,T(n)+s+1);e<=C(n);e++){
+      if(refined17&&(s!==17||e!==106))continue
       if(refined18&&(s!==18||e!==107))continue
       if(refined19&&(s!==19||e<109||e>111))continue
       if(childHigh&&(s!==25||e<112||e>113))continue
@@ -663,7 +678,9 @@ function solveSelectedChildren(input,file,packing,firstEdge,lastEdge){
     ? checked.last.filter(x=>x[2]===row[2]) : [row])
   return {first:baseline,last}
 }
-const result=refined18?solveSelectedChildren({prof,facts},"order19-refined-19.txt",18,107,107):
+const result=refined16?run({prof,facts},schedule,17,true,false):
+  refined17?solveSelectedChildren({prof,facts},"order19-refined-18.txt",17,106,106):
+  refined18?solveSelectedChildren({prof,facts},"order19-refined-19.txt",18,107,107):
   refined19?solveSelectedChildren({prof,facts},"order19-refined-children.txt",19,109,111):
   refinedChildren?solveRefinedChildren({prof,facts}):run({prof,facts},schedule)
 if(parity19) return
@@ -680,7 +697,7 @@ for(const [n] of schedule)for(const stage of [first,last,remaining]){
 }
 
 if(order19){
-  const filename=refined18?"order19-refined-18.txt":refined19?"order19-refined-19.txt":refinedChildren?"order19-refined-children.txt":combined?"order19-combined.txt":childHigh?"order19-child-high.txt":childLow?"order19-child-low.txt":
+  const filename=refined16?"order19-refined-16.txt":refined17?"order19-refined-17.txt":refined18?"order19-refined-18.txt":refined19?"order19-refined-19.txt":refinedChildren?"order19-refined-children.txt":combined?"order19-combined.txt":childHigh?"order19-child-high.txt":childLow?"order19-child-low.txt":
     joint19?"order19-joint.txt":deeperPivots?"order19-deeper-pivots.txt":twoPivots?"order19-two-pivots.txt":
     spectrum19?"order19-spectrum.txt":"order19-current.txt"
   if(process.argv[4]==="--write")fs.writeFileSync(path.join(__dirname,filename),results)

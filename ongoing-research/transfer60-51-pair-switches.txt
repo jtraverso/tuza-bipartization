@@ -1,0 +1,9 @@
+ROW u=4 l=0 g=0 d=6 columns=34706 rectangles=34706 matrices=422906 complete=168846 tests=15916
+ROW u=4 l=0 g=1 d=5 columns=10911 rectangles=10911 matrices=1337031 complete=154931 tests=22248
+ROW u=5 l=0 g=0 d=5 columns=10659 rectangles=10659 matrices=282844 complete=97360 tests=14250
+ROW u=6 l=0 g=0 d=2 columns=105 rectangles=105 matrices=291 complete=0 tests=0
+ROW u=6 l=0 g=1 d=1 columns=12 rectangles=12 matrices=0 complete=0 tests=0
+ROW u=6 l=0 g=2 d=0 columns=1 rectangles=1 matrices=0 complete=0 tests=0
+ROW u=6 l=1 g=0 d=1 columns=12 rectangles=48 matrices=0 complete=0 tests=0
+ROW u=6 l=1 g=1 d=0 columns=1 rectangles=4 matrices=0 complete=0 tests=0
+ROW u=6 l=2 g=0 d=0 columns=1 rectangles=16 matrices=0 complete=0 tests=0
