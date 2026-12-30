@@ -1,0 +1,938 @@
+{
+  "schema": 5,
+  "kind": "farkas",
+  "solver_free": true,
+  "note_key": "cert.note.farkas",
+  "note_args": {},
+  "note": "Non-negative rational multipliers whose combination cancels every monomial and closes the system. Verified by multiplying and adding in Fraction: no solver, no search. This is what linarith emits; with nonlinear=true the extra rows are products and squares of the hypotheses, which is what nlinarith adds.",
+  "provenance": {
+    "certo_version": "0.40.0",
+    "created": "2026-12-30T16:33:32+00:00",
+    "spec_path": "certo_triples.py",
+    "spec_sha256": "df4df2812f0486da12c66ade6b64ba80ba254f2ff104cb5406cd00ce19841e66"
+  },
+  "payload": {
+    "rows": [
+      {
+        "name": "bound",
+        "poly": {
+          "A": "3",
+          "B": "2",
+          "R": "2",
+          "S": "1",
+          "W": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "splitting",
+        "poly": {
+          "M": "1",
+          "M f": "-1",
+          "R f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "intact",
+        "poly": {
+          "A": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "proportion",
+        "poly": {
+          "A f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "__goal__",
+        "poly": {
+          "A": "-2",
+          "R": "-2",
+          "M": "-2",
+          "B": "-2",
+          "S": "-1",
+          "A f": "2",
+          "R f": "2",
+          "M f": "2",
+          "W": "1"
+        },
+        "rel": "<"
+      },
+      {
+        "name": "bound*splitting",
+        "poly": {
+          "A M": "-3",
+          "A M f": "3",
+          "A R f": "3",
+          "B M": "-2",
+          "B M f": "2",
+          "B R f": "2",
+          "M R": "-2",
+          "M R f": "2",
+          "R R f": "2",
+          "M S": "-1",
+          "M S f": "1",
+          "R S f": "1",
+          "M W": "1",
+          "M W f": "-1",
+          "R W f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "bound*intact",
+        "poly": {
+          "A A": "3",
+          "A B": "2",
+          "A R": "2",
+          "A S": "1",
+          "A W": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "bound*proportion",
+        "poly": {
+          "A A f": "3",
+          "A B f": "2",
+          "A R f": "2",
+          "A S f": "1",
+          "A W f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "bound*__goal__",
+        "poly": {
+          "A A": "6",
+          "A R": "10",
+          "A M": "6",
+          "A B": "10",
+          "A S": "5",
+          "A A f": "-6",
+          "A R f": "-10",
+          "A M f": "-6",
+          "A W": "-5",
+          "B R": "8",
+          "B M": "4",
+          "B B": "4",
+          "B S": "4",
+          "A B f": "-4",
+          "B R f": "-4",
+          "B M f": "-4",
+          "B W": "-4",
+          "R R": "4",
+          "M R": "4",
+          "R S": "4",
+          "R R f": "-4",
+          "M R f": "-4",
+          "R W": "-4",
+          "M S": "2",
+          "S S": "1",
+          "A S f": "-2",
+          "R S f": "-2",
+          "M S f": "-2",
+          "S W": "-2",
+          "M W": "-2",
+          "A W f": "2",
+          "R W f": "2",
+          "M W f": "2",
+          "W W": "1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "splitting*intact",
+        "poly": {
+          "A M": "1",
+          "A M f": "-1",
+          "A R f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "splitting*proportion",
+        "poly": {
+          "A M f": "1",
+          "A M f f": "-1",
+          "A R f f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "splitting*__goal__",
+        "poly": {
+          "A M": "2",
+          "M R": "2",
+          "M M": "2",
+          "B M": "2",
+          "M S": "1",
+          "A M f": "-4",
+          "M R f": "-6",
+          "M M f": "-4",
+          "M W": "-1",
+          "B M f": "-2",
+          "M S f": "-1",
+          "A M f f": "2",
+          "M R f f": "4",
+          "M M f f": "2",
+          "M W f": "1",
+          "A R f": "-2",
+          "R R f": "-2",
+          "B R f": "-2",
+          "R S f": "-1",
+          "A R f f": "2",
+          "R R f f": "2",
+          "R W f": "1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "intact*proportion",
+        "poly": {
+          "A A f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "intact*__goal__",
+        "poly": {
+          "A A": "-2",
+          "A R": "-2",
+          "A M": "-2",
+          "A B": "-2",
+          "A S": "-1",
+          "A A f": "2",
+          "A R f": "2",
+          "A M f": "2",
+          "A W": "1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "proportion*__goal__",
+        "poly": {
+          "A A f": "-2",
+          "A R f": "-2",
+          "A M f": "-2",
+          "A B f": "-2",
+          "A S f": "-1",
+          "A A f f": "2",
+          "A R f f": "2",
+          "A M f f": "2",
+          "A W f": "1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "bound^2",
+        "poly": {
+          "A A": "-9",
+          "A B": "-12",
+          "A R": "-12",
+          "A S": "-6",
+          "A W": "6",
+          "B B": "-4",
+          "B R": "-8",
+          "B S": "-4",
+          "B W": "4",
+          "R R": "-4",
+          "R S": "-4",
+          "R W": "4",
+          "S S": "-1",
+          "S W": "2",
+          "W W": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "splitting^2",
+        "poly": {
+          "M M": "-1",
+          "M M f": "2",
+          "M R f": "2",
+          "M M f f": "-1",
+          "M R f f": "-2",
+          "R R f f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "intact^2",
+        "poly": {
+          "A A": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "proportion^2",
+        "poly": {
+          "A A f f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "__goal__^2",
+        "poly": {
+          "A A": "-4",
+          "A R": "-8",
+          "A M": "-8",
+          "A B": "-8",
+          "A S": "-4",
+          "A A f": "8",
+          "A R f": "16",
+          "A M f": "16",
+          "A W": "4",
+          "R R": "-4",
+          "M R": "-8",
+          "B R": "-8",
+          "R S": "-4",
+          "R R f": "8",
+          "M R f": "16",
+          "R W": "4",
+          "M M": "-4",
+          "B M": "-8",
+          "M S": "-4",
+          "M M f": "8",
+          "M W": "4",
+          "B B": "-4",
+          "B S": "-4",
+          "A B f": "8",
+          "B R f": "8",
+          "B M f": "8",
+          "B W": "4",
+          "S S": "-1",
+          "A S f": "4",
+          "R S f": "4",
+          "M S f": "4",
+          "S W": "2",
+          "A A f f": "-4",
+          "A R f f": "-8",
+          "A M f f": "-8",
+          "A W f": "-4",
+          "R R f f": "-4",
+          "M R f f": "-8",
+          "R W f": "-4",
+          "M M f f": "-4",
+          "M W f": "-4",
+          "W W": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_A",
+        "poly": {
+          "A A": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_B",
+        "poly": {
+          "B B": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_M",
+        "poly": {
+          "M M": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_R",
+        "poly": {
+          "R R": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_S",
+        "poly": {
+          "S S": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_W",
+        "poly": {
+          "W W": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_f",
+        "poly": {
+          "f f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_A_B",
+        "poly": {
+          "A A": "-1",
+          "A B": "2",
+          "B B": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_A_M",
+        "poly": {
+          "A A": "-1",
+          "A M": "2",
+          "M M": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_A_R",
+        "poly": {
+          "A A": "-1",
+          "A R": "2",
+          "R R": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_A_S",
+        "poly": {
+          "A A": "-1",
+          "A S": "2",
+          "S S": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_A_W",
+        "poly": {
+          "A A": "-1",
+          "A W": "2",
+          "W W": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_A_f",
+        "poly": {
+          "A A": "-1",
+          "A f": "2",
+          "f f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_B_M",
+        "poly": {
+          "B B": "-1",
+          "B M": "2",
+          "M M": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_B_R",
+        "poly": {
+          "B B": "-1",
+          "B R": "2",
+          "R R": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_B_S",
+        "poly": {
+          "B B": "-1",
+          "B S": "2",
+          "S S": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_B_W",
+        "poly": {
+          "B B": "-1",
+          "B W": "2",
+          "W W": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_B_f",
+        "poly": {
+          "B B": "-1",
+          "B f": "2",
+          "f f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_M_R",
+        "poly": {
+          "M M": "-1",
+          "M R": "2",
+          "R R": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_M_S",
+        "poly": {
+          "M M": "-1",
+          "M S": "2",
+          "S S": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_M_W",
+        "poly": {
+          "M M": "-1",
+          "M W": "2",
+          "W W": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_M_f",
+        "poly": {
+          "M M": "-1",
+          "M f": "2",
+          "f f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_R_S",
+        "poly": {
+          "R R": "-1",
+          "R S": "2",
+          "S S": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_R_W",
+        "poly": {
+          "R R": "-1",
+          "R W": "2",
+          "W W": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_R_f",
+        "poly": {
+          "R R": "-1",
+          "R f": "2",
+          "f f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_S_W",
+        "poly": {
+          "S S": "-1",
+          "S W": "2",
+          "W W": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_S_f",
+        "poly": {
+          "S S": "-1",
+          "S f": "2",
+          "f f": "-1"
+        },
+        "rel": "<="
+      },
+      {
+        "name": "sq_W_f",
+        "poly": {
+          "W W": "-1",
+          "W f": "2",
+          "f f": "-1"
+        },
+        "rel": "<="
+      }
+    ],
+    "multipliers": [
+      "1",
+      "2",
+      "1",
+      "2",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "constant": "0",
+    "strict": true,
+    "nonlinear": true,
+    "base_rows": 5,
+    "sorts": {
+      "A": "Real",
+      "B": "Real",
+      "M": "Real",
+      "R": "Real",
+      "S": "Real",
+      "W": "Real",
+      "f": "Real",
+      "r": "Real",
+      "u": "Real"
+    },
+    "vacuous": false,
+    "derived": {
+      "bound*splitting": {
+        "kind": "product",
+        "of": [
+          "bound",
+          "splitting"
+        ]
+      },
+      "bound*intact": {
+        "kind": "product",
+        "of": [
+          "bound",
+          "intact"
+        ]
+      },
+      "bound*proportion": {
+        "kind": "product",
+        "of": [
+          "bound",
+          "proportion"
+        ]
+      },
+      "bound*__goal__": {
+        "kind": "product",
+        "of": [
+          "bound",
+          "__goal__"
+        ]
+      },
+      "splitting*intact": {
+        "kind": "product",
+        "of": [
+          "splitting",
+          "intact"
+        ]
+      },
+      "splitting*proportion": {
+        "kind": "product",
+        "of": [
+          "splitting",
+          "proportion"
+        ]
+      },
+      "splitting*__goal__": {
+        "kind": "product",
+        "of": [
+          "splitting",
+          "__goal__"
+        ]
+      },
+      "intact*proportion": {
+        "kind": "product",
+        "of": [
+          "intact",
+          "proportion"
+        ]
+      },
+      "intact*__goal__": {
+        "kind": "product",
+        "of": [
+          "intact",
+          "__goal__"
+        ]
+      },
+      "proportion*__goal__": {
+        "kind": "product",
+        "of": [
+          "proportion",
+          "__goal__"
+        ]
+      },
+      "bound^2": {
+        "kind": "square",
+        "of": {
+          "A": "3",
+          "B": "2",
+          "R": "2",
+          "S": "1",
+          "W": "-1"
+        }
+      },
+      "splitting^2": {
+        "kind": "square",
+        "of": {
+          "M": "1",
+          "M f": "-1",
+          "R f": "-1"
+        }
+      },
+      "intact^2": {
+        "kind": "square",
+        "of": {
+          "A": "-1"
+        }
+      },
+      "proportion^2": {
+        "kind": "square",
+        "of": {
+          "A f": "-1"
+        }
+      },
+      "__goal__^2": {
+        "kind": "square",
+        "of": {
+          "A": "-2",
+          "R": "-2",
+          "M": "-2",
+          "B": "-2",
+          "S": "-1",
+          "A f": "2",
+          "R f": "2",
+          "M f": "2",
+          "W": "1"
+        }
+      },
+      "sq_A": {
+        "kind": "square",
+        "of": {
+          "A": "1"
+        }
+      },
+      "sq_B": {
+        "kind": "square",
+        "of": {
+          "B": "1"
+        }
+      },
+      "sq_M": {
+        "kind": "square",
+        "of": {
+          "M": "1"
+        }
+      },
+      "sq_R": {
+        "kind": "square",
+        "of": {
+          "R": "1"
+        }
+      },
+      "sq_S": {
+        "kind": "square",
+        "of": {
+          "S": "1"
+        }
+      },
+      "sq_W": {
+        "kind": "square",
+        "of": {
+          "W": "1"
+        }
+      },
+      "sq_f": {
+        "kind": "square",
+        "of": {
+          "f": "1"
+        }
+      },
+      "sq_A_B": {
+        "kind": "square",
+        "of": {
+          "A": "1",
+          "B": "-1"
+        }
+      },
+      "sq_A_M": {
+        "kind": "square",
+        "of": {
+          "A": "1",
+          "M": "-1"
+        }
+      },
+      "sq_A_R": {
+        "kind": "square",
+        "of": {
+          "A": "1",
+          "R": "-1"
+        }
+      },
+      "sq_A_S": {
+        "kind": "square",
+        "of": {
+          "A": "1",
+          "S": "-1"
+        }
+      },
+      "sq_A_W": {
+        "kind": "square",
+        "of": {
+          "A": "1",
+          "W": "-1"
+        }
+      },
+      "sq_A_f": {
+        "kind": "square",
+        "of": {
+          "A": "1",
+          "f": "-1"
+        }
+      },
+      "sq_B_M": {
+        "kind": "square",
+        "of": {
+          "B": "1",
+          "M": "-1"
+        }
+      },
+      "sq_B_R": {
+        "kind": "square",
+        "of": {
+          "B": "1",
+          "R": "-1"
+        }
+      },
+      "sq_B_S": {
+        "kind": "square",
+        "of": {
+          "B": "1",
+          "S": "-1"
+        }
+      },
+      "sq_B_W": {
+        "kind": "square",
+        "of": {
+          "B": "1",
+          "W": "-1"
+        }
+      },
+      "sq_B_f": {
+        "kind": "square",
+        "of": {
+          "B": "1",
+          "f": "-1"
+        }
+      },
+      "sq_M_R": {
+        "kind": "square",
+        "of": {
+          "M": "1",
+          "R": "-1"
+        }
+      },
+      "sq_M_S": {
+        "kind": "square",
+        "of": {
+          "M": "1",
+          "S": "-1"
+        }
+      },
+      "sq_M_W": {
+        "kind": "square",
+        "of": {
+          "M": "1",
+          "W": "-1"
+        }
+      },
+      "sq_M_f": {
+        "kind": "square",
+        "of": {
+          "M": "1",
+          "f": "-1"
+        }
+      },
+      "sq_R_S": {
+        "kind": "square",
+        "of": {
+          "R": "1",
+          "S": "-1"
+        }
+      },
+      "sq_R_W": {
+        "kind": "square",
+        "of": {
+          "R": "1",
+          "W": "-1"
+        }
+      },
+      "sq_R_f": {
+        "kind": "square",
+        "of": {
+          "R": "1",
+          "f": "-1"
+        }
+      },
+      "sq_S_W": {
+        "kind": "square",
+        "of": {
+          "S": "1",
+          "W": "-1"
+        }
+      },
+      "sq_S_f": {
+        "kind": "square",
+        "of": {
+          "S": "1",
+          "f": "-1"
+        }
+      },
+      "sq_W_f": {
+        "kind": "square",
+        "of": {
+          "W": "1",
+          "f": "-1"
+        }
+      }
+    },
+    "spec_path": "certo_triples.py"
+  }
+}

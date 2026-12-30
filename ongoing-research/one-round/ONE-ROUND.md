@@ -127,8 +127,8 @@ between the old charge and (2). A case is excluded by a certificate of the new s
 ## The pieces with three or four witnesses
 
 Let $x$ be the number of pieces whose largest number of witnesses on a side in $F_0$ is three or four. So $d-x$ pieces have exactly five. We
-use different rounds for $x\ge X$ and for $x<X$. The packing, $t$ and $v$ are the same in both, so $X$ may depend on them. For each profile and each $(t,v)$ we take the largest $X\le\max(12,v-20)$ for which the
-certificates exclude all the cases with $x<X$. So only the cases with $x\ge X$ have to be checked afterwards. In the hardest profiles of order 47, $X$ is about $v-32$.
+use different rounds for $x\ge X$ and for $x<X$. The packing, $t$, $v$ and $d$ are the same in both, so $X$ may depend on them. For each profile and each $(t,v,d)$ we take the largest $X\le d+1$ for which the
+certificates exclude all the cases with $x<X$. So only the cases with $x\ge X$ have to be checked afterwards, and none if $X=d+1$.
 
 **Large $x$.** The $x$ pieces have at most four witnesses, not five. If $x\ge X$, the bounds (1) and (2) can be lowered by $X$. Nothing else changes.
 
@@ -141,8 +141,7 @@ are those of the table above with these changes.
 - At stage 3 the bound is $\omega+2(u-v)+11(v-t)-6d-x$.
 
 The number $u$ of this round is not bounded by $u'$, since a piece with exactly five witnesses may wait until the last round of the previous scheme.
-So all the $u\ge v$ allowed by the witness bounds are considered. There are few cases, because $d$ only enters in stage 3, where a smaller $d$ is worse. It is enough to take, for each $(t,v)$,
-the least $d$ among the cases $(t,v,u,d)$ that the certificates leave open for the round at threshold six without the condition on $x$.
+So all the $u\ge v$ allowed by the witness bounds are considered, for each $(t,v,d)$ of a case $(t,v,u,d)$ that the certificates leave open for the round at threshold six without the condition on $x$.
 
 ### What can be avoided at threshold five
 
@@ -219,7 +218,25 @@ in MOVEMENT.md, with $B+R$ in place of $B$. Hence $3A'+2(B+R)+S\le W(u)$ and at 
 joined to them by arms, so it is not a witness in $F_0$, and these pieces have none there. $\square$
 
 The inequality (3) of MOVEMENT.md gives $p_BR\le g(m,r)-g_uu$ for each of its certificates with $p_B>0$. With the largest integer $R$ allowed and $M=\lfloor\varphi R/(1-\varphi)\rfloor$, the charge of stage 1 is
-$W(u)+R+3M$. The stages 2 and 3 keep $\omega\le W(u)$ and $g(u)$. The witness cuts of the certificates bound $3A'+2(B+R)+S$, which is common to the three stages, so they are used as before.
+$W(u)+e$ with $e=R+3M$. The stages 2 and 3 keep $\omega\le W(u)$ and $g(u)$. The witness cuts of the certificates bound $3A'+2(B+R)+S$, which is common to the three stages, so they are used as before.
+
+**Lemma 4.** Let $\omega$ be the number of witnesses in $F''$ of the never opened pieces, let $N$ be the number of those without a triple witness there, and $\theta=1+2\varphi$. Then
+$$
+ \omega+\theta N\le W(u)+\theta(r-u).
+ \tag{3}
+$$
+
+**Proof.** In the notation of Lemma 3, $\omega=3(A'+R+M)+2B+S$ and $N=r-u-A'-R-M$. Since $3A'+2(B+R)+S\le W(u)$,
+$$
+ \omega+\theta N-\theta(r-u)-W(u)\le-\theta A'+(1-\theta)R+(3-\theta)M .
+$$
+Here $M\le\varphi R/(1-\varphi)$, and $(1-\theta)(1-\varphi)+(3-\theta)\varphi=0$. $\square$
+
+[`certo_triples.py`](certo_triples.py) has this computation for certo, with its [certificate](certo_triples.cert.json).
+
+The extra witnesses do not appear in (3): each of them comes with a triple witness. A certificate may give at stage 1 a price $c$ to each witness and a credit $a$ to each piece without a
+triple witness, with $a\le\theta c$. It uses (3) with weight $a/\theta$ and $\omega\le W(u)+e$ with weight $c-a/\theta$. The charge is $c(W(u)+e)+a(r-u-e/\theta)$. For $n=47$, $\theta=27/19$. At $(r,m)=(144,541)$,
+$(t,v,u)=(4,43,85)$, $x=14$, where $W=45$ and $e=36$, the slack of the semidefinite program goes from $0.0$ to $2.3$ edges.
 
 ## What it gives
 
@@ -235,7 +252,7 @@ values and not part of any proof.
 
 The previous scheme gives $-0.05$ at its history $(3,10,48)$ of the same profile. One order costs about 1.2.
 
-[`verify_round.py`](verify_round.py) replays an order with both schemes in integer arithmetic. It computes the open histories of the previous scheme and the numbers $X(t,v)$ from the certificates. It accepts the profiles $(104,541)$ and
+[`verify_round.py`](verify_round.py) replays an order with both schemes in integer arithmetic. It computes the open histories of the previous scheme and the numbers $X(t,v,d)$ from the certificates. It accepts the profiles $(104,541)$ and
 $(147,543)$ of order 47, which the previous scheme leaves open. No order has been closed with the new scheme yet.
 ### Opening some of the pieces with five witnesses
 
