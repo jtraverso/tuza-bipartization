@@ -95,7 +95,7 @@ $F'\subseteq F_{v'}$. In the same way, a piece with at least three witnesses in 
 previous scheme opens it if it was still closed. $\square$
 
 Hence a case $(t,v,u,d)$ of the new scheme needs a history $(t,v',u')$ of the previous scheme with
-$v'\ge v-d$ and $u'\ge u$ that its certificates did not exclude. If the new certificates exclude all the cases that remain, the
+$v'\ge v-d$ and $u'\ge u$ that its certificates did not exclude. If $v'=v-d$, both schemes open the same pieces before the last round, so $u'=u$. If the new certificates exclude all the cases that remain, the
 profile is excluded. In particular every bound proved for $u'$ also holds for $u$.
 
 This is what makes the new scheme practical. At order 47 the previous scheme leaves 126 profiles with 20,818 histories. By themselves
@@ -114,13 +114,21 @@ $$
  \tag{2}
 $$
 in place of $\omega'+5(u'-v')+11(v'-t)$. The archived certificates can be evaluated again with (2). For each $(t,v,d)$ they exclude many
-of the histories $(t,v',u')$, and a case only remains if some history with $v'\ge v-d$, $u'\ge u$ does. No new
-certificate is needed. At order 47 the 7,654,604 cases become 289,979.
+of the histories $(t,v',u')$, and a case only remains if some history with $v'\ge v-d$, $u'\ge u$ does. At order 47 the
+7,654,604 cases become 289,979 without any new certificate.
+
+New certificates of the previous scheme can also be optimized for the charge (2). Then a single one excludes thousands of histories, each with
+its least value of the difference
+$$
+ \delta=3(u'-v)+6(v'-v+d)
+$$
+between the old charge and (2). A case is excluded by a certificate of the new scheme, or when the certificates of the previous scheme exclude every compatible history.
 
 ## The pieces with three or four witnesses
 
 Let $x$ be the number of pieces whose largest number of witnesses on a side in $F_0$ is three or four. So $d-x$ pieces have exactly five. We
-use different rounds for $x\ge X$ and for $x<X$. The packing, $t$, $v$ and $d$ are the same in both, so $X$ may depend on them. We take $X=\min(11,\max(4,v-33))$.
+use different rounds for $x\ge X$ and for $x<X$. The packing, $t$ and $v$ are the same in both, so $X$ may depend on them. For each profile and each $(t,v)$ we take the largest $X\le\max(12,v-20)$ for which the
+certificates exclude all the cases with $x<X$. So only the cases with $x\ge X$ have to be checked afterwards. In the hardest profiles of order 47, $X$ is about $v-32$.
 
 **Large $x$.** The $x$ pieces have at most four witnesses, not five. If $x\ge X$, the bounds (1) and (2) can be lowered by $X$. Nothing else changes.
 
@@ -227,7 +235,8 @@ values and not part of any proof.
 
 The previous scheme gives $-0.05$ at its history $(3,10,48)$ of the same profile. One order costs about 1.2.
 
-[`verify_round.py`](verify_round.py) replays an order with both schemes in integer arithmetic. It computes the open histories of the previous scheme from its certificates. No order has been closed with the new scheme yet.
+[`verify_round.py`](verify_round.py) replays an order with both schemes in integer arithmetic. It computes the open histories of the previous scheme and the numbers $X(t,v)$ from the certificates. It accepts the profiles $(104,541)$ and
+$(147,543)$ of order 47, which the previous scheme leaves open. No order has been closed with the new scheme yet.
 ### Opening some of the pieces with five witnesses
 
 Open first, besides the pieces with at least six witnesses, $j\le5$ of the pieces with exactly five. The exceptional case of Lemma 3 needs six of them, so it

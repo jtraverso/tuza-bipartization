@@ -4,11 +4,12 @@
 
 ARCHIVE is read by ../linked-stages/verify_linked.py. For some profiles its certificates leave histories (t,v,u) of the
 previous scheme open. ROUND has the certificates for one round of openings from the initial leave. Let x be the number of pieces
-with exactly three or four witnesses in the initial leave. The certificates have to exclude, for each profile,
+with exactly three or four witnesses in the initial leave. For each profile,
 
-- if x >= split(v), every case of the round at threshold six that is compatible with an open history,
-- if x < split(v), every case of the round at threshold five with the numbers (t,v,d) of a case of the round at threshold six
-  that they leave open. Here only the certificates without prices for the pieces at stage 0 are used.
+- the certificates exclude cases of the round at threshold six that are compatible with an open history, for any x,
+- for the numbers (t,v) of the cases left, the certificates exclude the cases of the round at threshold five with x < X. The
+  number X = X(t,v) is the largest one for which they do. Here only the certificates without prices for the pieces at stage 0 are used,
+- they have to exclude every case of the round at threshold six for these (t,v) with x >= X.
 """
 from fractions import Fraction
 from functools import lru_cache
@@ -26,9 +27,10 @@ from movement_lp import affine, constant
 n = V.n
 
 
-def split(v):
-    """The least number of pieces with three or four witnesses for which the round at threshold six is used."""
-    return np.clip(v-33, 4, 11)
+def limit(v):
+    """X(t,v) is at most this."""
+    return np.maximum(12, v-20)
+
 
 OLD = V.evaluate, V.QS, V.STEPS
 QS = (0, 3, 3, 12, 0, 0)
@@ -72,26 +74,27 @@ class Refined(V.Grid):
 class Round(V.Grid):
     """The cases of the new scheme. There are t and v pieces with at least 12 and 3 witnesses in F_0, u opened pieces, and
     d pieces with three to five witnesses in F_0. The previous scheme opens in its second and third rounds at least the v-d
-    pieces and the u pieces opened here, and x <= 2(u'-v)+11(v-t)-6d-few for its history (t,v',u'), when at least few(v) pieces have
-    three or four witnesses. So a case needs an open history with v' >= v-d, u' >= u which is not excluded for this bound of x."""
+    pieces and the u pieces opened here, and x <= 2(u'-v)+11(v-t)-6d-few for its history (t,v',u'), when at least few[t,v] pieces have
+    three or four witnesses. So a case needs an open history that is not excluded for this bound of x, with v' > v-d and u' >= u, or
+    with v' = v-d and u' = u."""
 
     def __init__(self, before, still, few):
         U, T = int(before.u.max()), int(before.t.max())
         V.Grid.__init__(self, before.r, before.m, U, U, T)
         number = 5*(before.u-before.v)+11*(before.v-before.t)
         v, d, t = (a.ravel() for a in np.meshgrid(np.arange(U+1), np.arange(U+1), np.arange(T+1), indexing="ij"))
-        some = (d <= v-t) & (d >= few(v))
+        some = (d <= v-t) & (d >= few[t, v])
         v, d, t = v[some], d[some], t[some]
-        less = few(v)
-        most = np.full(len(v), -1, np.int64)            # largest u' of the histories compatible with t, v, d
+        less = few[t, v]
+        case = np.zeros((len(v), U+1), bool)            # the numbers u for each (t,v,d)
         for row, (t1, v1, u1) in enumerate(zip(before.t, before.v, before.u)):
             some = np.nonzero((t == t1) & (v-d <= v1) & (v <= u1))[0]
             x = np.minimum(2*(u1-v[some])+11*(v[some]-t1)-6*d[some]-less[some], number[row])
             some = some[still[row, x]]
-            most[some] = np.maximum(most[some], u1)
-        number = np.maximum(0, most-v+1)
-        rows = np.repeat(np.arange(len(number)), number)
-        u = v[rows]+np.arange(len(rows))-np.repeat(np.cumsum(number)-number, number)
+            same = v[some]-d[some] == v1
+            case[some[same], u1] = True
+            case[some[~same]] |= np.arange(U+1) <= u1
+        rows, u = np.nonzero(case & (np.arange(U+1) >= v[:, None]))
         place = np.full((U+1, U+1, T+1), -1, np.int64)
         place[self.u, self.v, self.t] = np.arange(len(self.u))
         self.d, self.few, rows = d[rows], less[rows], place[u, v[rows], t[rows]]
@@ -161,7 +164,7 @@ def alike(r, m, width):
 
 
 class Five(V.Grid):
-    """The cases with d < split(v) pieces with three or four witnesses, for the round at threshold five. The numbers (t,v) are those of
+    """The cases with d < limit(v) pieces with three or four witnesses, for the round at threshold five. The numbers (t,v) are those of
     the cases in left, with the least number low of pieces with three to five witnesses. The d pieces wait for the last round."""
 
     def __init__(self, left):
@@ -171,7 +174,7 @@ class Five(V.Grid):
         rows = []
         for t, v in np.unique(np.stack([left.t, left.v], 1), axis=0):
             some = left.d[(left.t == t) & (left.v == v)]
-            d = np.arange(min(int(split(v))-1, int(some.max()))+1)
+            d = np.arange(min(int(limit(v))-1, int(some.max()))+1)
             u = np.arange(v, top+1)
             rows.append(np.stack([np.full(len(d)*len(u), t), np.full(len(d)*len(u), v), np.tile(u, len(d)),
                                   np.repeat(d, len(u)), np.repeat(6*int(some.min())+d, len(u))], 1))
@@ -229,14 +232,18 @@ def main():
         second += 1
         still, used = histories(grid, before.get((r, m), []), old), after.get((r, m), [])
         scheme(1)
-        many = Round(grid, still, split)
-        rest = Round(grid, still, np.zeros_like)
+        few = np.zeros((int(grid.t.max())+1, int(grid.u.max())+1), np.int64)
+        rest = Round(grid, still, few)
         count[1] += len(rest.u)
-        number = len(exclude(many, lambda i: pair(i)[0], used).u)
-        if len(exclude(rest, lambda i: pair(i)[0], used).u):
-            rest = Five(rest)
-            count[2] += len(rest.u)
-            number += len(exclude(rest, lambda i: pair(i)[0], [i for i in used if pair(i)[1]]).u)
+        if not len(exclude(rest, lambda i: pair(i)[0], used).u):
+            continue
+        few[:] = few.shape[1]           # no case has so many pieces
+        few[rest.t, rest.v] = limit(rest.v)
+        five = Five(rest)
+        count[2] += len(five.u)
+        exclude(five, lambda i: pair(i)[0], [i for i in used if pair(i)[1]])
+        np.minimum.at(few, (five.t, five.v), five.d)
+        number = len(exclude(Round(grid, still, few), lambda i: pair(i)[0], used).u)
         if number:
             left.append((r, m, number))
     print("PASS" if not left else "OPEN", n, f"part {part+1}/{parts}", "profiles", total, "short", len(short),
