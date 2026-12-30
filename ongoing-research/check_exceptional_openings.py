@@ -1,8 +1,8 @@
-"""Verify the path request for three exceptional double bases."""
+"""Verify the path request for three or four exceptional double bases."""
 from collections import Counter
 from itertools import combinations, product
 
-from check_two_witnesses import assign, choices, edges, pack, spokes
+from check_two_witnesses import assign, choices, edges, spokes
 from three_reserves import pattern
 
 
@@ -12,6 +12,31 @@ def triangle_free(edge_set):
         neighbors.setdefault(x, set()).add(y)
         neighbors.setdefault(y, set()).add(x)
     return not any(neighbors[x] & neighbors[y] for x, y in edge_set)
+
+
+def has_packing(graph, count):
+    if len(graph) < 3 * count:
+        return False
+    triangles = []
+    for vertices in combinations(sorted(set().union(*graph)), 3):
+        triangle = edges(vertices)
+        if triangle <= graph:
+            triangles.append(triangle)
+    compatible = [sum(1 << j for j in range(i + 1, len(triangles))
+                      if not triangle & triangles[j])
+                  for i, triangle in enumerate(triangles)]
+
+    def select(remaining, needed):
+        if needed == 1:
+            return bool(remaining)
+        while remaining.bit_count() >= needed:
+            pick = remaining & -remaining
+            remaining ^= pick
+            if select(remaining & compatible[pick.bit_length() - 1], needed - 1):
+                return True
+        return False
+
+    return select((1 << len(triangles)) - 1, count)
 
 
 def concrete(bases, data, free, packed, weak):
@@ -24,7 +49,7 @@ def concrete(bases, data, free, packed, weak):
 
     def extra_witnesses(i, graph, vertices, selected):
         if i == len(weak):
-            if pack(graph | packed, len(packed) // 3 + 1):
+            if has_packing(graph | packed, len(packed) // 3 + 1):
                 return None
             return graph
         j = weak[i]
@@ -75,7 +100,7 @@ def concrete(bases, data, free, packed, weak):
     return identify(0, known, all_vertices, [])
 
 
-def run(path, protected, count):
+def run(path, protected, count, expected):
     tally = Counter()
     for bases, free, packed in pattern(path, protected):
         if len(bases) != count:
@@ -94,11 +119,16 @@ def run(path, protected, count):
                     if failure:
                         print("OPEN", bases, free, packed, weak, data, sorted(failure), tally)
                         return 1
-    assert tally == Counter(assigned=56429, concrete=1283, placements=152)
+    assert tally == expected
     print("PASS", count, tally)
     return 0
 
 
 if __name__ == "__main__":
     path = [(0, 1), (1, 2), (2, 3), (3, 4)]
-    raise SystemExit(run(path, edges([0, 2, 4]), 3))
+    protected = edges([0, 2, 4])
+    counts = {3: Counter(assigned=56429, concrete=1283, placements=152),
+              4: Counter(assigned=1494415, concrete=12453, placements=144)}
+    for count, expected in counts.items():
+        if run(path, protected, count, expected):
+            raise SystemExit(1)

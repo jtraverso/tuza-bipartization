@@ -48,7 +48,7 @@ In the other configurations, choose two unpaired doubles including all exception
 
 Two further families close when there are at least three exceptional bases. If they are all strong, use the [simultaneous strong opening lemma](TWELVE.md#1-three-witnesses-suffice). If they are all weak and their bases form a matching, use the [simultaneous two-witness opening lemma](PAIRED-BASES.md#the-exact-obstruction-for-one-opening). Weak exceptional bases are unpaired and cannot have the full cross rectangle with one another. In each family open all exceptional bases, stopping at nine openings if there are more. With at most eight openings all exceptional bases have been opened, and the same low-cost assertion or high-cost check applies. With nine openings the 77-edge enlargement and its five untouched triangles meet the [dense leave bound](DENSE-OPENINGS.md#the-exchange-argument).
 
-At 101 edges, a counterexample therefore requires either a high-cost leave with no double or at least three exceptional bases in the selected packing. In the second case, the exceptional bases must include both a strong and a weak base, or they must be weak bases which do not form a matching.
+The [simultaneous exceptional opening lemma](ORDER19-EXCEPTIONAL-OPENINGS.md#simultaneous-exceptional-openings) now covers arbitrary collections of exceptional bases. With at least three exceptional bases, open all of them up to a maximum of nine. With fewer than nine openings the two cost ranges above use the same graph. With nine openings the dense leave bound applies directly. Thus at 101 edges a counterexample must have a high-cost leave with no double in the chosen packing.
 
 To reproduce the new comparisons, run the following commands from this directory.
 
