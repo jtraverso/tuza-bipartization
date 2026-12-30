@@ -2,7 +2,7 @@
 
 Let $J$ be a remaining graph with order 19, 110 edges, packing number 24, and $b(J)\ge49$. Thus every cut has at most 61 crossing edges. The [independent-set bound](ORDER19-INDEPENDENCE.md) gives $\alpha(J)\le4$. The nine-pair argument from the [complement matching proof](ORDER19-COMPLEMENT-RESERVES.md) shows that $\overline J$ has matching number at most eight.
 
-At minimum degree ten, only the Tutte–Berge partitions with two universal vertices, or with three vertices universal off a one-vertex separator, remain possible. At minimum degree nine, only a partition yielding an eleven-vertex clique $A$ remains possible. Its eight-vertex complement $B$ in the vertex set of $J$ must satisfy $17\le e(J[B])\le20$. These conclusions restrict the corresponding profiles. Neither profile is excluded in full here.
+At minimum degree ten, only the Tutte–Berge partitions with two universal vertices, or with three vertices universal off a one-vertex separator, need further checks. The [weighted color-cut argument](ORDER19-110-DEGREE10.md) excludes both. At minimum degree nine, the partition yielding an eleven-vertex clique is the last case to check. The cut and link comparisons on its eight outside vertices exclude it. The remaining minimum degree at this edge count and packing number is eight.
 
 ## Which Tutte–Berge partitions remain
 
@@ -81,10 +81,41 @@ The two removed vertices of $B$ can choose disjoint bases in their own part of $
 
 Thus the clique case at minimum degree nine reduces to $17\le z\le20$. At minimum degree ten it was already excluded by $z\ge25$.
 
-For either surviving minimum-degree-ten shape, every missing edge raises the packing number from 24 to 25 when added. Adding the edge preserves minimum degree at least ten and cannot decrease the minimum internal cut. If the packing number stayed at 24, the [111-edge result](ORDER19-111-EDGES.md) would give $b(J)\le48$. Conversely, one new edge can contribute to at most one triangle of a packing, so the increase is at most one.
+### Closing the four remaining edge counts
+
+Write $w=55-z$ for the number of edges from $A$ to $B$. If $z=20$ and a cut of $J[B]$ has at least 14 crossing edges, keep that division and split the clique into five and six vertices. Randomly interchange the two parts of the clique. The expected total crossing count is at least $30+14+35/2>61$. The check at $z=20$ verifies that every graph on eight vertices with 20 edges has such a cut or has five packed triangles. In the latter case, the bipartite graph from $A$ to $B$ has 35 edges, so it has the six-edge path described above. The path adds three triangles to the two clique and outside packings, giving at least 25.
+
+For $17\le z\le19$, put $d_i=d_{J[B]}(i)$ for each $i\in B$ and write $a_i=d_A(i)$. Minimum degree nine gives $a_i=9-d_i+s_i$, where $s_i$ is a nonnegative integer. Summing these degrees shows $\sum_{i\in B}s_i=z-17$. Only zero, one, or two units have to be assigned among the eight vertices.
+
+If $s_i=0$, vertex $i$ has degree nine. Its link contains the clique on its $a_i$ neighbors in $A$ and the graph induced by its neighbors in $B$. Matchings in those two disjoint vertex sets can be combined. Consequently
+$$
+\left\lfloor\frac{a_i}{2}\right\rfloor+
+\nu_2\bigl(J[N_{J[B]}(i)]\bigr)\le3,
+$$
+since a fourth matching base would yield the forbidden link reservation proved above.
+
+For a cut $S\sqcup(B\setminus S)$ of $J[B]$ with crossing count $c$, let
+$$
+\ell_x=d_S(x)-d_{B\setminus S}(x)\quad(x\in A),
+\qquad
+\eta=\sum_{x\in A}\ell_x=2\sum_{i\in S}a_i-w.
+$$
+Sort the eleven values $\ell_x$ and let $m$ be their median. If five or six clique vertices are placed on the side of $S$, the optimal choice uses the five or six smallest values. Taking the better of these two cuts gives crossing count
+$$
+30+c+\frac{w+|m|+\sum_{x\in A}|\ell_x-m|}{2}.
+$$
+In particular, any viable allocation of the $s_i$ must satisfy, for every cut of $B$,
+$$
+w+2c+
+\min_{-8\le m\le8,\ m\in\mathbb Z}\bigl(|m|+|\eta-11m|\bigr)
+\le62.
+$$
+Here the absolute-value term follows by summing the signed deviations from the median, and the allowed integers include every possible median of the eleven differences.
+
+The eight-vertex verifier lists every labelled graph with $z=17,18,19$. It checks every allocation of the $z-17$ units by the link and cut inequalities. If an allocation survives, it would need a packing of five in $B$ to pass, since at least 36 edges from $A$ to $B$ again give a six-edge path and its three extra triangles. In the verified runs every graph at these three edge counts was excluded by the cut or link comparisons. This exhausts the degree-nine profile.
 
 The integer comparisons and the eight-vertex packing check can be replayed with
 
     python verify-order19-110-edges.py
     c++ -O3 -std=c++20 check-order19-core8.cpp -o check-order19-core8
-    ./check-order19-core8
+    for e in 17 18 19 20 21; do ./check-order19-core8 "$e" || exit 1; done

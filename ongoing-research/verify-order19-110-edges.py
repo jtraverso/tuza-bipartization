@@ -1,25 +1,65 @@
 from functools import lru_cache
 from itertools import combinations, combinations_with_replacement
 from math import comb
+from pathlib import Path
 
 
-def barriers(min_degree):
-    cap = 18 - min_degree
-    for s in range(9):
-        size = 19 - s
+def odd_groups(n):
+    for s in range((n - 3) // 2 + 1):
+        size = n - s
         for parts in combinations_with_replacement(range(1, size - s - 1, 2), s + 3):
             if sum(parts) != size:
                 continue
             sums = {0}
             for p in parts:
                 sums |= {x + p for x in sums}
-            cut = max(x * (size - x) for x in sums)
-            if 2 * cut + min_degree * s - comb(s, 2) > 122:
-                continue
-            edge_bound = cap * s + sum(p * min(cap, p - 1) // 2 for p in parts)
-            degree_bound = (cap * s + sum(p * min(cap, p + s - 1) for p in parts)) // 2
-            if min(edge_bound, degree_bound) >= 61:
-                yield s, parts
+            yield s, parts, size, sums
+
+
+def edge_bound(s, parts, cap):
+    from_edges = cap * s + sum(p * min(cap, p - 1) // 2 for p in parts)
+    from_degrees = (cap * s + sum(p * min(cap, p + s - 1) for p in parts)) // 2
+    return min(from_edges, from_degrees)
+
+
+def barriers(min_degree):
+    for s, parts, size, sums in odd_groups(19):
+        cut = max(x * (size - x) for x in sums)
+        if 2 * cut + min_degree * s - comb(s, 2) <= 122 and edge_bound(s, parts, 18-min_degree) >= 61:
+            yield s, parts
+
+
+def verify_universal_cases():
+    for s, parts, size, sums in odd_groups(17):
+        cut = max(x * (size - x) for x in sums)
+        assert 2 * cut + 8 * s - comb(s, 2) > 86 or edge_bound(s, parts, 8) < 61
+    for s, parts, size, sums in odd_groups(15):
+        cut = max(x * (size - x) + 3 * max(x, size - x) for x in sums)
+        for degree in range(10, 17):
+            assert 2 * cut + 9 * s - comb(s, 2) + degree > 122 or edge_bound(s, parts, 8) < 43+degree
+    for degree in (9, 11, 13, 15):
+        assert 15 * (75-degree) > 28 * (40-(degree+1)//2)
+    assert 15 * 59 > 28 * 31
+    mismatch = [
+        sum(comb(t, j) * comb(8-t, 3-j) for j in (1, 3) if j <= t and 3-j <= 8-t)
+        for t in (2, 4, 6)
+    ]
+    assert mismatch == [30, 28, 26] and min(min(v, 56-v) for v in mismatch) > 22
+    for degree in (8, 10, 12, 14):
+        k = 40 - degree // 2
+        budget = 2 * (degree-5)
+        bounds = [
+            D for D in range(33)
+            if D % 2 == k % 2 and 0 <= 21*k - 10*(75-degree) - 5*D <= budget
+        ]
+        if degree in (8, 14):
+            assert 8*max(bounds) < 2*(75-degree)
+        else:
+            low, high = bounds
+            assert (8*high-2*(75-degree))//(high-low) == (3 if degree == 10 else 1)
+            assert 21*k - 10*(75-degree) - 5*low == budget
+            assert (3*high-k) % 3 != 0
+    assert all(10*(75+t)+5*24 > 21*40 for t in (1, 2))
 
 
 def path_branches(a, b, cap):
@@ -90,4 +130,13 @@ assert [(value, row) for value, row in path_branches(11, 8, 11) if value >= 32] 
 assert 41 * 7 + 4 * (53 - 13) > 61 * 7
 assert 45 * 10 + 5 * 25 + 6 * (32 - 25) == 617
 verify_small_packings()
-print("PASS: complement partitions, path bounds, and explicit small packings.")
+verify_universal_cases()
+folder = Path(__file__).resolve().parent
+previous = (folder / "order19-current.txt").read_text(encoding="utf-8")
+target = "19 24 110 8 9 10\n"
+assert previous.count(target) == 1
+current = (folder / "order19-core8.txt").read_text(encoding="utf-8")
+assert current == previous.replace(target, "19 24 110 8\n")
+rows = current.splitlines()
+assert len(rows) == 42 and sum(len(row.split()) - 3 for row in rows) == 190
+print("PASS: complement partitions, path bounds, explicit small packings, and inventory.")

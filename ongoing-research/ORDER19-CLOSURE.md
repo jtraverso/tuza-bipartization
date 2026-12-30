@@ -1,6 +1,6 @@
 # What remains at order 19
 
-The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-current.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **42 edge-count and packing pairs and 192 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
+The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-core8.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **42 edge-count and packing pairs and 190 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
 
 The [four-vertex restriction](ORDER19-FOUR-BLOCK-FREE.md) shows that any counterexample contains an induced four-vertex path, four-cycle, or claw. It uses only component-size signatures in the class excluded by this test.
 
@@ -16,7 +16,7 @@ These two pairs have an additional case analysis. The 17 degree profiles for the
 | $(14,101)$, 59 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most three for larger sums | Exclude high-cost leaves with four or five vertices outside the two pivot neighborhoods. Every pentagon has at least two outside vertices with at most one neighbor on it |
 | $(14,101)$, at least one double | Closed for the maximum packing minimizing the squared degrees in the leave. Use the one- or two-opening proof for at most two exceptional doubles and the simultaneous opening lemma otherwise | — |
 
-The only remaining packing-size-14 branches are the high-cost no-double leaves with 58 and 59 edges.
+The only remaining packing-size-14 branches are the high-cost no-double leaves with 58 and 59 edges. The [checked exclusions for fixed remainders](ORDER19-NO-DOUBLES-SAT.md) include the 59-edge $K_{2,3}$ remainder at pivot sizes $(5,9)$.
 
 The [degree-sum and DRAT checks](ORDER19-NO-DOUBLES-SAT.md) require both pivot neighborhoods to have at least five vertices when the remainder has size four or five. For the smaller neighborhood of size five, they exclude a four-cycle remainder at both leave sizes. They also exclude a pentagon remainder at both leave sizes, by a checked certificate at 58 edges and by the degree bound at 59 edges. Other remainder shapes and larger neighborhoods remain in the two rows.
 
@@ -44,12 +44,12 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | 21 | 107 | 1 | 4 |
 | 22 | 108, 109 | 2 | 4 |
 | 23 | 109, 110 | 2 | 5 |
-| 24 | 110 | 1 | 3 |
-| **Total** | | **42** | **192** |
+| 24 | 110 | 1 | 1 |
+| **Total** | | **42** | **190** |
 
-The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 40 pairs have 175 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
+The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 40 pairs have 173 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
 
-The [independent-set cut bound](ORDER19-INDEPENDENCE.md) gives an independence bound below eight for 68 of the profiles. In all three surviving profiles with $r=24$, it gives $\alpha(J)\le4$.
+The [independent-set cut bound](ORDER19-INDEPENDENCE.md) gives an independence bound below eight for 68 of the profiles in its input list. In the surviving profile with $r=24$, it gives $\alpha(J)\le4$.
 
 ### Refining the two-pivot child
 
@@ -156,7 +156,7 @@ The [111-edge proof](ORDER19-111-EDGES.md) excludes the remaining degree-ten pro
 
 ### The remaining 110-edge pair at packing number 24
 
-The [110-edge restrictions](ORDER19-110-EDGES.md) force a counterexample of minimum degree nine to have an eleven-vertex clique whose outside eight vertices induce 17 to 20 edges. At minimum degree ten only two complement partitions remain possible, and adding any missing edge must raise the packing number to 25. These restrictions retain the three numerical profiles at this pair.
+The [110-edge proof](ORDER19-110-EDGES.md) excludes minimum degree nine. The eleven-vertex clique case reduces to four eight-vertex checks, using the degree allocation on the outside vertices, cut imbalance on the clique, and near-perfect link reservations. The [weighted color-cut comparison](ORDER19-110-DEGREE10.md) excludes the two remaining partitions at minimum degree ten. Only minimum degree eight remains at this pair.
 
 ## 3. Assembly
 
