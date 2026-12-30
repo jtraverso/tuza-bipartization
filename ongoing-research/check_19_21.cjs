@@ -688,7 +688,7 @@ function run(input, orders, depth=17, exactChildren=deep19, robustLinks=false) {
                         .filter(row=>row[0]===19)
   }
   if(anchored||refined16||refinedLater){
-    const targets = anchored?[[24,111,9],[24,111,8],[24,110,7],[23,110,8],[23,109,7],[22,108,7],[22,108,6],[21,107,6],[20,113,10],[20,106,7],[20,106,6],[19,106,8],[19,105,6],[18,105,7],[18,104,6]]:refinedLater?[[16,106,4],[16,107,5],[15,101,2],[15,102,3]]:[[16,102,2],[16,103,3]]
+    const targets = anchored?[[24,111,9],[24,111,8],[24,110,7],[23,110,8],[23,109,7],[22,108,7],[22,108,6],[21,107,6],[20,113,10],[20,106,7],[20,106,6],[19,106,8],[19,105,6],[18,110,6],[18,105,7],[18,104,6]]:refinedLater?[[16,106,4],[16,107,5],[15,101,2],[15,102,3]]:[[16,102,2],[16,103,3]]
     for(const [r,e,d] of targets){
       if(!priorRows.some(row=>row[1]===r&&row[2]===e&&row.slice(3).includes(d)))throw Error("Missing target profile")
       if(solve(19,e,r,2*r,d)&&refine(19,e,r,2*r,d))throw Error(`Profile survived ${r},${e},${d}`)

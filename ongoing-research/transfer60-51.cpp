@@ -27,6 +27,7 @@ M bit(int i){return 1u<<i;}
 int pc(M s){return popcount(s);}
 int n,a,b,na,nb,idx,crossingTarget;
 bool testPairSwitches,reserveOpener,starReserve,arbitraryOpenings;
+bool multipleOpenings, multipleSlack;
 M prescribedOpener;
 int roomByVertex[24];
 M crossingOf[24],zeroSlack,oneSlack;
@@ -86,6 +87,71 @@ bool augmentTwo(M t,M u){
 }
 
 M selectedPack[14];
+struct Opening{int apex,x,y,index;};
+
+bool preservesWitnessRule(M triangle,const M* graph);
+
+bool compatibleCollection(){
+    const M left=bit(a)-1;
+    Opening choices[14];
+    int count=0;
+    M required=0;
+    for(int i=0;i<14;i++){
+        const M triangle=selectedPack[i];
+        for(M t=triangle;t;t&=t-1){
+            const int apex=countr_zero(t);
+            const M base=triangle^bit(apex);
+            const int x=countr_zero(base),y=31-countl_zero(base);
+            const M witnesses=g2[x]&g2[y];
+            const int q=pc(witnesses);
+            if(q<2)continue;
+            bool exceptional=q>=3;
+            if(q==2){
+                const M common=g2[countr_zero(witnesses)]&g2[31-countl_zero(witnesses)];
+                exceptional=bool(common&~base);
+            }
+            if(i<na+nb||((x<a)==(apex<a))||((y<a)==(apex<a))){
+                if(exceptional)return false;
+                continue;
+            }
+            if(exceptional)required|=bit(count);
+            choices[count++]={apex,x,y,i};
+        }
+    }
+    if(count<2||pc(required)>=9)return false;
+    const M options=(bit(count)-1)&~required;
+    for(M extra=options;;extra=(extra-1)&options){
+        const M selected=extra|required;
+        const int q=pc(selected);
+        if(q>=2&&q<=8){
+            M graph[24],used=0;
+            for(int i=0;i<n;i++)graph[i]=g2[i];
+            bool legal=true;
+            for(M s=selected;s;s&=s-1){
+                const Opening o=choices[countr_zero(s)];
+                if((graph[o.apex]&graph[o.x])||(graph[o.apex]&graph[o.y])){legal=false;break;}
+                graph[o.apex]|=bit(o.x)|bit(o.y);
+                graph[o.x]|=bit(o.apex);graph[o.y]|=bit(o.apex);
+                used|=bit(o.index);
+            }
+            if(legal){
+                int slack[24];
+                M cross[24],zero=0,one=0;
+                for(int i=0;i<n;i++){
+                    const M own=i<a?left:~left;
+                    cross[i]=graph[i]&~own;
+                    slack[i]=pc(cross[i])-pc(graph[i]&own);
+                    if(slack[i]==0)zero|=bit(i);
+                    if(slack[i]==1)one|=bit(i);
+                }
+                for(int i=0;i<n;i++)if(slack[i]<2*pc(cross[i]&zero)+pc(cross[i]&one)){legal=false;break;}
+                if(legal)for(int i=0;i<14;i++)if(!(used&bit(i))&&!preservesWitnessRule(selectedPack[i],graph)){legal=false;break;}
+                if(legal)return true;
+            }
+        }
+        if(!extra)return false;
+    }
+}
 bool cheapJ(){
     M g[24];
     for(int i=0;i<n;i++)g[i]=g2[i];
@@ -129,7 +195,7 @@ bool cheapJ(){
     return false;
 }
 bool extendPacking(const vector<M>& more,int cnt){
-    if(cnt<=0)return !cheapJ();
+    if(cnt<=0)return (!multipleOpenings||compatibleCollection())&&!cheapJ();
     for(int i=0;i+cnt<=int(more.size());i++){
         vector<M> next;
         for(int j=i+1;j<int(more.size());j++)
@@ -231,7 +297,52 @@ bool extendWithOpener(const vector<M>& more){
     return false;
 }
 
+bool enoughCrossingOpenings(){
+    const M left=bit(a)-1,full=bit(n)-1;
+    M possible[24]={};
+    vector<M> openable;
+    bool independentPair=false;
+    for(int z=0;z<n;z++){
+        const M across=z<a?full^left:left;
+        M spokes=across&~g2[z];
+        for(M v=spokes;v;v&=v-1){
+            const int x=countr_zero(v);
+            if(g2[z]&g2[x])spokes^=bit(x);
+        }
+        for(M v=spokes;v;v&=v-1){
+            const int x=countr_zero(v);
+            for(M w=(v&(v-1))&~g2[x];w;w&=w-1){
+                const int y=countr_zero(w);
+                if(selected(x,y)||pc(g2[x]&g2[y])<2)continue;
+                const M triangle=bit(z)|bit(x)|bit(y);
+                if(!admissible(triangle,false))continue;
+                bool legal=true;
+                for(int i=0;i<na+nb;i++)if(augmentTwo(triangle,chosen[i])){legal=false;break;}
+                if(!legal)continue;
+                possible[z]|=bit(x)|bit(y);
+                possible[x]|=bit(z);possible[y]|=bit(z);
+                if(!independentPair)for(M earlier:openable)if(pc(triangle&earlier)<=1){independentPair=true;break;}
+                if(!independentPair)openable.push_back(triangle);
+            }
+        }
+    }
+    if(!independentPair)return false;
+    M zero=0,one=0,oldCrossing[24];
+    int limit[24];
+    for(int i=0;i<n;i++){
+        const M own=i<a?left:full^left;
+        oldCrossing[i]=g2[i]&~own;
+        limit[i]=pc(oldCrossing[i]|possible[i])-pc(g2[i]&own);
+        if(limit[i]<0)return false;
+        if(limit[i]==0)zero|=bit(i);
+        if(limit[i]==1)one|=bit(i);
+    }
+    for(int i=0;i<n;i++)if(limit[i]<2*pc(oldCrossing[i]&zero)+pc(oldCrossing[i]&one))return false;
+    return true;
+}
+
 void inspect(){
+    if(multipleSlack&&!enoughCrossingOpenings())return;
     if(!arbitraryOpenings&&!oneOpeningSuppliesDeficits())return;
     {
     // In a minimum F cut every internal H neighbor forbids its opposite contacts.
@@ -523,7 +634,12 @@ void chooseV(int col,M first,Wits state,int contact,int ell,int g){
     }
 }
 int main(int argc,char** argv){
-    if(argc>=3&&!strcmp(argv[argc-1],"--arbitrary-openings")){
+    if(argc>=3&&(!strcmp(argv[argc-1],"--multiple-openings")||
+                 !strcmp(argv[argc-1],"--multiple-openings-slack"))){
+        arbitraryOpenings=multipleOpenings=true;
+        multipleSlack=!strcmp(argv[argc-1],"--multiple-openings-slack");
+        --argc;
+    }else if(argc>=3&&!strcmp(argv[argc-1],"--arbitrary-openings")){
         arbitraryOpenings=true;
         --argc;
     }else if(argc>=3&&!strcmp(argv[argc-1],"--reserve-stars")){
@@ -539,6 +655,7 @@ int main(int argc,char** argv){
     if(argc!=2&&argc!=3&&argc!=5)return 2;
     crossingTarget=atoi(argv[1]);
     if(arbitraryOpenings?(crossingTarget<51||crossingTarget>57):crossingTarget!=51)return 2;
+    if(multipleOpenings&&crossingTarget!=51)return 2;
     n=19;idx=19;na=3;nb=1;
     Ar[0]=3;Ar[1]=5;Ar[2]=6;Ar[3]=1;Ar[4]=2;Ar[5]=4;
     Br[0]=Br[1]=Br[2]=1;

@@ -1,6 +1,6 @@
 # What remains at order 19
 
-The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-anchored.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **43 edge-count and packing pairs and 196 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
+The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-anchored.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **43 edge-count and packing pairs and 195 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
 
 ## 1. Packing number 14
 
@@ -10,7 +10,7 @@ These two pairs have an additional case analysis. The 17 degree profiles for the
 | --- | --- | --- |
 | $(14,100)$, 58 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most three for larger sums | Exclude high-cost leaves with four or five vertices outside the two pivot neighborhoods. Every pentagon has at least two outside vertices with at most one neighbor on it |
 | $(14,100)$, 60 edges after a compatible single opening | Maximum edge degree sum at most 13 for the refined packing choice, every high-cost leaf obeying the two-witness cap in $F$, and the inverse-opening rows with remainder sizes at most three | With maximum degree sum at least 14 and a side with three witnesses in $F$, exclude the inverse-opening cases with remainder sizes four and five |
-| $(14,100)$, choice of opening | All standard low-cost cuts and all high-cost compatible enlargements with at least 62 edges. All exceptional doubles can be opened together, with the dense leave argument settling nine or more. The [cut analysis](ORDER19-100-CUT-BRIDGE.md) closes the low-cost branch for a compatible single opening. With several openings satisfying the common-neighbor condition it excludes all configurations other than three distinct intersections opposite one triangle. It also excludes that configuration at crossing counts 52 through 57 and at crossing count 51 with outside size $u=2$ or $6$ | The low-cost branch with several openings can survive only at crossing count 51, with three monochromatic untouched triangles opposite one and $u\in\{3,4,5\}$. The remaining domain has 70 omission budgets |
+| $(14,100)$, choice of opening | All standard low-cost cuts and all high-cost compatible enlargements with at least 62 edges. All exceptional doubles can be opened together, with the dense leave argument settling nine or more. The [cut analysis](ORDER19-100-CUT-BRIDGE.md) closes the low-cost branch for a compatible single opening. With several openings satisfying the common-neighbor condition it excludes all configurations other than three distinct intersections opposite one triangle. It also excludes that configuration at crossing counts 52 through 57 and at crossing count 51 with outside size $u=2$ or $6$ | The low-cost branch with several openings can survive only at crossing count 51, with three monochromatic untouched triangles opposite one. The [collection checks](ORDER19-100-CUT-BRIDGE.md#reserving-the-entire-collection-at-crossing-count-51) leave 14 omission budgets |
 | $(14,101)$, 59 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most three for larger sums | Exclude high-cost leaves with four or five vertices outside the two pivot neighborhoods. Every pentagon has at least two outside vertices with at most one neighbor on it |
 | $(14,101)$, at least one double | Closed for the maximum packing minimizing the squared degrees in the leave. Use the one- or two-opening proof for at most two exceptional doubles and the simultaneous opening lemma otherwise | — |
 
@@ -32,16 +32,16 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | 15 | 101–104 | 4 | 29 |
 | 16 | 102–107 | 6 | 40 |
 | 17 | 103–110 | 8 | 44 |
-| 18 | 104–112 | 9 | 30 |
+| 18 | 104–112 | 9 | 29 |
 | 19 | 105, 110–113 | 5 | 13 |
 | 20 | 106, 107 | 2 | 4 |
 | 21 | 107 | 1 | 4 |
 | 22 | 108, 109 | 2 | 4 |
 | 23 | 109, 110 | 2 | 5 |
 | 24 | 110, 111 | 2 | 6 |
-| **Total** | | **43** | **196** |
+| **Total** | | **43** | **195** |
 
-The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 41 pairs have 179 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
+The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 41 pairs have 178 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
 
 ### Refining the two-pivot child
 
@@ -120,13 +120,13 @@ The order-18 child refinement excludes $(16,106,4)$, $(16,107,5)$, $(15,101,2)$,
 
 ### Cut bounds with a fixed pivot
 
-The [fixed-pivot inequalities](ORDER19-ANCHORED-CUTS.md) use the exact degree of the pivot to strengthen the tests on its neighborhood and on the vertices outside it. Combine them with the sharper order-18 child tests and the two-pivot matching guarantees. The verifier excludes the following fifteen triples $(r,e,d)$ from the 211-profile input.
+The [fixed-pivot inequalities](ORDER19-ANCHORED-CUTS.md) use the exact degree of the pivot to strengthen the tests on its neighborhood and on the vertices outside it. Combine them with the sharper order-18 child tests and the two-pivot matching guarantees. The verifier excludes the following sixteen triples $(r,e,d)$ from the 211-profile input.
 
 $$
 \begin{aligned}
  &(24,111,9),\ (24,111,8),\ (24,110,7),\ (23,110,8),\ (23,109,7),\\
  &(22,108,7),\ (22,108,6),\ (21,107,6),\ (20,113,10),\ (20,106,7),\\
- &(20,106,6),\ (19,106,8),\ (19,105,6),\ (18,105,7),\ (18,104,6).
+ &(20,106,6),\ (19,106,8),\ (19,105,6),\ (18,110,6),\ (18,105,7),\ (18,104,6).
 \end{aligned}
 $$
 

@@ -139,3 +139,21 @@ For this last pattern, the crossing bound $X\le57-(u-4)^2$ and the deficit budge
 
     for x in 57 56 55 54 53 52; do ./transfer60-51 "$x" --arbitrary-openings || exit 1; done
     for u in 2 6; do ./transfer60-51 51 "$u" --arbitrary-openings || exit 1; done
+
+### Reserving the entire collection at crossing count 51
+
+At this crossing count the cut has seven internal edges in $H$. The cost in $F$ is at most seven, so every added spoke crosses the cut. In the remaining multiple-opening case we may choose a compatible collection of between two and eight triangles, including all exceptional bases. The argument for nine exceptional openings settles that case separately. The designated four monochromatic triangles are untouched.
+
+For each completion of $H$ and its packing, the verifier now chooses a whole collection from that packing. It keeps only choices containing every exceptional base. It checks triangle-freeness when inserting the two spokes of each opening and the witness rule on every untouched triangle. The minimum-cut star inequality above must also hold simultaneously at all vertices.
+
+The optional preliminary test takes the union of the possible crossing spokes before extending the packing. Candidates must use disjoint resources from the designated triangles, have two or more witnesses on the base in $H$, and satisfy the minimum-square and two-triangle exchange conditions. The union includes every spoke of a valid collection. Its induced upper bound $s^+(v)$ on the slack of $v$ uses the fixed internal degrees of $H$. A negative upper bound contradicts the single-vertex cut test. On an existing crossing edge $vw$ of $H$, an upper bound zero for $w$ gives an actual slack zero in $F$, and upper bound one gives an actual slack at most one. Thus the necessary star inequality applies with these upper bounds and can reject the candidate before searching for its packing.
+
+The [collection checks](transfer60-collections.txt) and the [checks with the preliminary test](transfer60-collections-slack.txt) settle 56 of the 70 budgets. The remaining 14 budgets are listed below.
+
+| $u$ | Remaining $(\ell,g,d)$ |
+|---:|---|
+| 4 | $(0,0,6)$, $(0,1,5)$, $(0,2,4)$, $(1,0,5)$, $(1,1,4)$, $(1,2,3)$, $(2,0,4)$, $(2,1,3)$, $(3,0,3)$ |
+| 5 | $(1,1,3)$, $(1,2,2)$, $(1,3,1)$, $(1,4,0)$, $(2,0,3)$ |
+
+    ./transfer60-51 51 u l g --multiple-openings
+    ./transfer60-51 51 u l g --multiple-openings-slack
