@@ -22,8 +22,13 @@ new free graph. Then open every other piece with a side that has at least three 
 By [Hicks, Lemma 4.2](https://hexagonmath.org/pdf/2612.03200v1#page=11) with $s=6$, any six edges of $F'$ can be avoided by a maximum packing that keeps the
 pieces not opened in the first round. This is the only property of the round at threshold 6 used in the
 previous proofs for $F_v$: it gives the coincidence of witnesses in $F'$, the absence of triangles in $F'$ and $F_u$, and the
-[auxiliary graph](../linked-stages/MOVEMENT.md) with its bounds for the number of witnesses. The first round at threshold 12 served the
-requests of eight edges for the coincidence of witnesses in $F_u$. That fact is not used here.
+[auxiliary graph](../linked-stages/MOVEMENT.md) with its bounds for the number of witnesses. 
+
+**Four edges of a path.** The four edges of a simple path in $F_u$ can also be avoided. This is the last property used by the previous proofs.
+It gives the coincidence of witnesses in $F_u$: if two sides of a never opened piece have different witnesses, the four edges that join them to the sides form a simple path, and the piece could be replaced by two triangles.
+The proof is the one of [Hicks, Sections 7 and 8](https://hexagonmath.org/pdf/2612.03200v1#page=37) with singleton classes. There $S$ is the free graph before the round at threshold six and $F$ is the one after it. The four edges
+give at most eight requests in $F$, and Sections 8.3–8.5 with the list lemma of Section 7 choose witnesses in $S$ for the touched pieces. They only use that $S$ has no triangle and that every list has
+at least six witnesses in $S$. The round at threshold twelve comes later, in Sections 6.3 and 8.6, only to avoid the at most sixteen edges of $S$ that are left. Here $S=F_0$, whose edges are all free, so nothing is left to avoid.
 
 ## The numbers of a history
 
@@ -54,7 +59,7 @@ $$
 
 | Stage | Free graph | Graph | Openings in the free graph | Threshold | Witnesses of the intact pieces |
 |---|---|---|---:|---:|---|
-| 0 | $F_u$ | $J_u$ | $u$ | | not used |
+| 0 | $F_u$ | $J_u$ | $u$ | | not counted |
 | 1 | $F'$ | $J_u$ | $v-d$ | 3 | $\omega$ |
 | 2 | $F_0$ | $J_v$ | 0 | 3 | $\omega+2(u-v)$ |
 | 3 | $F_0$ | $J_t$ | 0 | 12 | $\omega+2(u-v)+11(v-t)-6d$ |
@@ -62,7 +67,7 @@ $$
 | 5 | $F_u\cup(J_t\setminus J_u)$ | | $u$ | | |
 
 At stages 1, 2 and 3 an intact piece has fewer witnesses on each side than the threshold, and the lock of a removed one has at least that many. The prices of the
-pieces are valid under these two conditions and the coincidence of witnesses, which holds in $F_0$ and in $F'$. Stage 0 only has densities, squares and rooted cuts, like stage 4.
+pieces are valid under these two conditions and the coincidence of witnesses, which holds in $F_0$ and in $F'$. Stage 0 has the prices of the previous scheme, which use the coincidence of witnesses in $F_u$.
 
 The chain is
 $$
@@ -123,6 +128,7 @@ use different rounds for $x\ge X$ and for $x<X$. The packing, $t$, $v$ and $d$ a
 graph. Then open every other piece with at least three witnesses in $F''$. Now $x$ of the $v$ pieces wait for the last round. The stages
 are those of the table above with these changes.
 
+- At stage 0 the pieces have no prices, only densities, squares and rooted cuts are used. The coincidence of witnesses in $F_u$ would need eight requests in $F''$.
 - At stage 1 the free graph is $F''$, with $v-x$ openings, and the witnesses are bounded by Lemma 3 below.
 - At stage 3 the bound is $\omega+2(u-v)+11(v-t)-6d-x$.
 
@@ -222,4 +228,20 @@ values and not part of any proof.
 The previous scheme gives $-0.05$ at its history $(3,10,48)$ of the same profile. One order costs about 1.2.
 
 [`verify_round.py`](verify_round.py) replays an order with both schemes in integer arithmetic. It computes the open histories of the previous scheme from its certificates. No order has been closed with the new scheme yet.
+### Opening some of the pieces with five witnesses
+
+Open first, besides the pieces with at least six witnesses, $j\le5$ of the pieces with exactly five. The exceptional case of Lemma 3 needs six of them, so it
+cannot occur, and stage 1 has $v-d+j$ openings. Let $u_j$ be the number of all the openings. The coincidence of witnesses in the last free graph is not proved for this round.
+It can be replaced by the one of the round at threshold six, because the last round of that scheme also opens the $j$ pieces. So its last graph $F_u$ contains the new $F'$, and
+$(F_u,J_{u_j})$ can be used as stage 0, with $u_j-u$ reserved sides that have no arms in $F_u$. The slack at order 47, $(r,m)=(143,541)$, $(t,v,d)=(6,40,30)$, $u=50$, is
+
+| $j$ | $u_j$ | Slack |
+|---:|---:|---:|
+| 0 | 50 | -0.1 |
+| 5 | 50 | 7.7 |
+| 5 | 60 | -0.9 |
+| 5 | 75 | -0.6 |
+
+It only helps when $u_j-u$ is small, and there is no bound for this number yet. This option is not used.
+
 These results have no complete Lean proof and no independent audit.

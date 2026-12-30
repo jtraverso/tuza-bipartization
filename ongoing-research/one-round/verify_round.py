@@ -8,7 +8,7 @@ with exactly three or four witnesses in the initial leave. The certificates have
 
 - if x >= split(v), every case of the round at threshold six that is compatible with an open history,
 - if x < split(v), every case of the round at threshold five with the numbers (t,v,d) of a case of the round at threshold six
-  that they leave open.
+  that they leave open. Here only the certificates without prices for the pieces at stage 0 are used.
 """
 from fractions import Fraction
 from functools import lru_cache
@@ -37,10 +37,11 @@ STEPS = tuple((a, b, (0,)) if (a, b) == (3, 2) else (a, b, c) for a, b, c in V.S
 
 
 def evaluate(width, link, record, stage, extra=None):
-    """The record of stage 0 has no price for the pieces: densities, squares and rooted cuts only."""
+    """At stage 0, note whether the record has no price for the pieces: densities, squares and rooted cuts only."""
     if stage == 0:
-        V.require(not any(record[1]) and not record[3] and not any(record[0][6:])
-                  and all(0 <= flag[0] < 8 or flag[0] == 17 for flag in record[2]), "terminal record")
+        global plain
+        plain = (not any(record[1]) and not record[3] and not any(record[0][6:])
+                 and all(0 <= flag[0] < 8 or flag[0] == 17 for flag in record[2]))
     return OLD[0](width, link, record, stage, extra)
 
 
@@ -191,6 +192,14 @@ class Five(V.Grid):
         self.d, self.fewer, self.first = self.d[~mask], self.fewer[~mask], self.first[~mask]
 
 
+def noted(certificate):
+    """The certificates of the new scheme, and whether they have no price for the pieces at stage 0."""
+    @lru_cache(None)
+    def pair(i):
+        return certificate(i), plain
+    return pair
+
+
 def exclude(grid, certificate, used):
     for i in used:
         if not len(grid.u):
@@ -209,6 +218,7 @@ def main():
         rows = [x for x in rows if x[:2] not in short]
     count, second, left = [0, 0, 0], 0, []
     (old, before), (new, after) = readers
+    pair = noted(new)
     for r, m, *caps in rows:
         scheme(0)               # certificates are evaluated when they are first used
         grid = V.Grid(r, m, *caps[:3])
@@ -222,11 +232,11 @@ def main():
         many = Round(grid, still, split)
         rest = Round(grid, still, np.zeros_like)
         count[1] += len(rest.u)
-        number = len(exclude(many, new, used).u)
-        if len(exclude(rest, new, used).u):
+        number = len(exclude(many, lambda i: pair(i)[0], used).u)
+        if len(exclude(rest, lambda i: pair(i)[0], used).u):
             rest = Five(rest)
             count[2] += len(rest.u)
-            number += len(exclude(rest, new, used).u)
+            number += len(exclude(rest, lambda i: pair(i)[0], [i for i in used if pair(i)[1]]).u)
         if number:
             left.append((r, m, number))
     print("PASS" if not left else "OPEN", n, f"part {part+1}/{parts}", "profiles", total, "short", len(short),
