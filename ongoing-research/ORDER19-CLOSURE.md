@@ -1,6 +1,6 @@
 # What remains at order 19
 
-The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-24-closed.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **41 edge-count and packing pairs and 189 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
+The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-exposed-pair.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **40 edge-count and packing pairs and 188 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
 
 The [four-vertex restriction](ORDER19-FOUR-BLOCK-FREE.md) shows that any counterexample contains an induced four-vertex path, four-cycle, or claw. It uses only component-size signatures in the class excluded by this test.
 
@@ -41,14 +41,14 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | 16 | 102â€“107 | 6 | 40 |
 | 17 | 103â€“110 | 8 | 44 |
 | 18 | 104â€“112 | 9 | 29 |
-| 19 | 105, 110â€“113 | 5 | 13 |
+| 19 | 105, 110–112 | 4 | 12 |
 | 20 | 106, 107 | 2 | 4 |
 | 21 | 107 | 1 | 4 |
 | 22 | 108, 109 | 2 | 4 |
 | 23 | 109, 110 | 2 | 5 |
-| **Total** | | **41** | **189** |
+| **Total** | | **40** | **188** |
 
-The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 39 pairs have 172 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
+The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 38 pairs have 171 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
 
 The [independent-set cut bound](ORDER19-INDEPENDENCE.md) gives an independence bound below eight for 68 of the profiles in its input list. In the surviving profile with $r=24$, it gives $\alpha(J)\le4$.
 
@@ -162,6 +162,10 @@ The [110-edge proof](ORDER19-110-EDGES.md) excludes minimum degree nine. The ele
 ### Restrictions at packing number 23
 
 The [109-edge complement analysis](ORDER19-109-EDGES.md) excludes eight-colorable graphs at both remaining edge counts and excludes an eleven-clique for the 109-edge pair in its remaining degree profiles. At minimum degree eight, the one-vertex separator is excluded by a clique packing and cuts based only on edge counts. The seven-vertex separator is excluded by the clique reserve and the six separator checks. Thus at 109 edges and minimum degree eight, nine, or eleven, and at 110 edges and minimum degree eleven, every remaining graph has a matching of size nine in its complement. At minimum degree ten a smaller complement matching now forces two universal vertices. The other 17 vertices admit eight complement pairs. The [opposite base reservations](ORDER19-CUT30.md) and [two-vertex moves at a neighborhood cut](ORDER19-NEIGHBORHOOD-CUTS.md) confine the **minimum** balanced cut on those vertices to 31 through 34. At 34, at most four degrees in the 17-vertex graph are odd. The nonadjacent degree-eight pairs with five common neighbors form a matching. This uses the [earlier checks through 29](ORDER19-BALANCED-CLIQUE-RESERVES.md) and the [ten- and eleven-hole checks](ORDER19-CUT30-A10.md). These restrictions leave the numerical inventory unchanged.
+
+### Closing 113 edges at packing number 19
+
+The [degree-two replacement](ORDER19-EXPOSED-PAIR.md) excludes the last profile $(19,113,10)$ from the [previous list](order19-24-closed.txt). Equality in the cut extension forces two exposed neighbors onto opposite sides. A reduced graph would have the already excluded profile $(15,101,2)$. With a smaller neighborhood matching, the independent-set argument in the same proof gives a contradiction. The [independent transversal extension](ORDER19-EXPOSED-PAIR.md#replacing-a-pivot-by-an-independent-transversal) also restricts links at degrees four, six and eight without deleting further profiles.
 
 ## 3. Assembly
 
