@@ -90,6 +90,28 @@ eight-set property. Thus only $t_x=6$ can survive at any $x\in X$.
 But then the total edge count is $9+9+30+9\cdot6=102$,
 a contradiction. This proves the proposition.
 
+## The denser links at degree eight
+
+In the two minimum-degree-eight profiles at 111 and 112 edges,
+the [previous reservation theorem](ORDER19-TWO-TRIANGLES.md)
+confines each degree-eight link to seven through thirteen edges
+and matching number two. Tutte–Berge further gives one of the
+following three descriptions.
+
+1. All edges are supported on at most five vertices.
+2. After deleting one vertex, all remaining edges lie on a
+   single triple.
+3. Two vertices cover every edge.
+
+Indeed the separator has size $j\le2$ and leaves at least $j+4$
+odd components. Merge groups as in the proof above. At $j=0$ the
+group sizes are $5+1+1+1$ or $3+3+1+1$. The latter permits at most
+six edges. At $j=1$ the seven remaining vertices are split as
+$3+1+1+1+1$. At $j=2$ the six remaining vertices are singletons.
+In the first two descriptions there are at most ten edges, so
+**every link with eleven through thirteen edges has a two-vertex
+cover**.
+
 ## Reduction under the upper induction hypothesis
 
 Suppose the residual implication is available at order 20 for

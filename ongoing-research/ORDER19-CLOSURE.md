@@ -195,6 +195,8 @@ At $(19,111,8)$ and $(19,112,8)$ the [six-triangle reservation](ORDER19-TWO-TRIA
 
 The [degree-nine pivot argument](ORDER19-THREE-CLIQUE-LINK.md) excludes a link consisting of three disjoint triangles at 111 and 112 edges with minimum degree at least nine. It also records the reductions available when descending from order 20 at packing number 19. In that setting all three profiles at 112 edges and the degree-six and degree-eight profiles at 111 edges are excluded. At 111 edges and minimum degree nine the link must have clique sizes $1+1+7$ or $1+3+5$. The direct inventory still includes all twelve degree profiles at packing number 19.
 
+At minimum degree eight the [Tutte–Berge partition](ORDER19-THREE-CLIQUE-LINK.md#the-denser-links-at-degree-eight) confines the surviving links to three families. In particular every link with eleven through thirteen edges has a two-vertex cover.
+
 ## 3. Assembly
 
 The following proof obligations remain.
