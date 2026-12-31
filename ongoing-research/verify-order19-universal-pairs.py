@@ -1,4 +1,5 @@
 from math import comb
+from itertools import combinations
 
 
 def odd_parts(n, k, lo=1):
@@ -35,4 +36,11 @@ for dz in range(10, 17):
 for t in (1, 2):
     for d in range(17):
         assert 2 * (860 + 10 * t - 10 * d) > 21 * (82 - d)
+triangles = [(0, 4, 7), (0, 5, 9), (0, 6, 8), (1, 2, 4), (1, 3, 9),
+             (1, 5, 6), (1, 7, 8), (2, 3, 6), (2, 5, 8), (2, 7, 9),
+             (3, 4, 8), (3, 5, 7), (4, 6, 9)]
+used = [edge for triangle in triangles for edge in combinations(triangle, 2)]
+leave = {(0, 1), (0, 2), (0, 3), (4, 5), (6, 7), (8, 9)}
+assert len(used) == len(set(used)) == 39 and set(used) | leave == set(combinations(range(10), 2))
+assert not set(used) & leave
 print('PASS: no barrier; both cut inequalities verified')
