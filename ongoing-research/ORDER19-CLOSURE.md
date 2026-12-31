@@ -161,7 +161,7 @@ The [110-edge proof](ORDER19-110-EDGES.md) excludes minimum degree nine. The ele
 
 ### Restrictions at packing number 23
 
-The [109-edge complement analysis](ORDER19-109-EDGES.md) excludes eight-colorable graphs at both remaining edge counts and excludes an eleven-clique for the 109-edge pair in its remaining degree profiles. At 109 edges and minimum degree nine or eleven, and at 110 edges and minimum degree eleven, every remaining graph has a matching of size nine in its complement. At minimum degree eight, the one-vertex separator is excluded by a clique packing and cuts based only on edge counts. This leaves only the seven-vertex separator with at most 15 edges, or a matching of size nine in the complement. At minimum degree ten with a smaller complement matching, there are just two possible separator structures. These restrictions leave the numerical inventory unchanged.
+The [109-edge complement analysis](ORDER19-109-EDGES.md) excludes eight-colorable graphs at both remaining edge counts and excludes an eleven-clique for the 109-edge pair in its remaining degree profiles. At minimum degree eight, the one-vertex separator is excluded by a clique packing and cuts based only on edge counts. The seven-vertex separator is excluded by the clique reserve and the six separator checks. Thus at 109 edges and minimum degree eight, nine, or eleven, and at 110 edges and minimum degree eleven, every remaining graph has a matching of size nine in its complement. At minimum degree ten with a smaller complement matching, there are just two possible separator structures. These restrictions leave the numerical inventory unchanged.
 
 ## 3. Assembly
 

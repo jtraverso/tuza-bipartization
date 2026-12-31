@@ -124,7 +124,18 @@ At $z=3$, the cut mean and degree lower bound force $s=10$ and equality in the c
 
 For separator size seven and $d=9$, the three-vertex group induces $z$ edges and the separator induces at least $17+z$. The twelve vertices off the separator give the [nineteen-triangle packing](ORDER19-110-EDGES.md#nine-singletons-and-a-triple-off-the-separator) with a reserve on any specified pair that meets a singleton. If the separator has at least 18 edges it gives five triangles by the same construction. If it has 17 edges, then $z=0$ and it gives four triangles. There are 29 edges to its complement, so some separator vertex has a neighbor in a singleton class. Its pair of neighbors can be reserved, giving 24 triangles altogether.
 
-At $d=8$ the same argument excludes at least 16 separator edges. There are four packed triangles in the separator and at least $46-3-21=22$ edges to its complement. At most 21 of these end in the three-vertex group. A vertex seeing a singleton has at least two neighbors across by minimum degree eight, so it supplies the additional triangle.
+At $d=8$ the same argument excludes every separator containing four packed triangles, in particular every separator with at least 16 edges. There are at least $46-3-21=22$ edges from the separator to its complement. At most 21 of these end in the three-vertex group. A vertex seeing a singleton has at least two neighbors across by minimum degree eight, so it supplies the additional triangle.
+
+It remains to consider $10+z\le s\le15$, where the lower bound comes from the degree sum on $S$. A cut of $S$ with $c$ crossings extends to $Q$ by choosing six vertices of $Q$ on each side with $W$ entirely in one side, and uniformly choosing whether to flip the two parts of $Q$. All 36 pairs between the two parts of $Q$ are edges, and the expected contribution between $S$ and $Q$ is $(46-z-s)/2$. Thus $2\operatorname{MaxCut}(J[S])\le s+z+6$.
+
+The [seven-vertex separator verifier](check-order19-separator7.cpp) uses the [cut and link tests for nine singletons](ORDER19-110-DEGREE8.md#separators-of-sizes-seven-and-eight) with cut cap 62. It enumerates the induced graphs of $S$ up to relabeling and the attachments of the three vertices of $W$ to $S$, including $z=3$. Let $B'=S\cup W$ and $w=e(U,B')$. If there are $j$ edges from $S$ to $W$, then $w=73-z-s-j$. The available surplus in the degree allocation into $U$ is computed after accounting for the 27 edges from $W$ to $U$. A cut crossing $c$ edges of $J[B']$ has median allowance $84-w-2c$, since a balanced cut of the nine-clique crosses 20 edges. For every allocation surviving these allowances the Hall test must fail to give four disjoint matches at every vertex of degree eight. A successful Hall test contradicts the order-18 implication. The degree constraints put every vertex outside $S$ above degree eight, so at least one degree-eight vertex must occur in $S$.
+
+The [six replay rows](order19-separator7-r23-replay.txt) exclude all the remaining separator sizes. The one-argument mode still verifies the earlier seven-vertex cases at packing number 24.
+
+```sh
+c++ -std=c++20 -O3 -mpopcnt check-order19-separator7.cpp -o check-order19-separator7
+for s in 10 11 12 13 14 15; do ./check-order19-separator7 "$s" 23 || exit 1; done
+```
 
 ### Separator size eight
 
@@ -147,4 +158,4 @@ for z in 10 11 12 13 14 15 16 17 18 19 20; do ./check-order19-degree8 "$z" 8 || 
 for z in 18 19 20; do ./check-order19-degree8 "$z" 9 || exit 1; done
 ```
 
-Thus a surviving profile at 109 edges and minimum degree nine must admit nine complement pairs. At minimum degree eight, the complements without nine pairs reduce to separator size seven with at most 15 separator edges. At minimum degree ten, the complements without nine pairs reduce to two universal vertices or three vertices universal off a one-vertex separator. The profile at minimum degree eleven at either edge count already requires nine complement pairs. These restrictions leave the five numerical profiles in the current list.
+Thus every surviving graph at 109 edges and minimum degree eight, nine, or eleven admits nine complement pairs, as does every survivor at 110 edges and minimum degree eleven. At 109 edges and minimum degree ten, the complements without nine pairs reduce to two universal vertices or three vertices universal off a one-vertex separator. These restrictions leave the five numerical profiles in the current list.
