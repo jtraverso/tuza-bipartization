@@ -157,6 +157,10 @@ The [111-edge proof](ORDER19-111-EDGES.md) excludes the remaining degree-ten pro
 
 The [110-edge proof](ORDER19-110-EDGES.md) excludes minimum degree nine. The eleven-vertex clique case reduces to four eight-vertex checks, using the degree allocation on the outside vertices, cut imbalance on the clique, and near-perfect link reservations. The [weighted color-cut comparison](ORDER19-110-DEGREE10.md) excludes the two remaining partitions at minimum degree ten. At minimum degree eight, the [clique packings, complement cuts, and exact separator checks](ORDER19-110-DEGREE8.md) exclude the last profile. Every pair at packing number 24 is now closed.
 
+### Restrictions at packing number 23
+
+The [109-edge complement analysis](ORDER19-109-EDGES.md) excludes eight-colorable graphs at both remaining edge counts and excludes an eleven-clique for the 109-edge pair in its remaining degree profiles. At 109 edges and minimum degree nine or eleven, and at 110 edges and minimum degree eleven, every remaining graph has a matching of size nine in its complement. The degree-eight and degree-ten cases at 109 edges also have fewer possible Tutte–Berge partitions. These restrictions leave the numerical inventory unchanged.
+
 ## 3. Assembly
 
 The following proof obligations remain.
