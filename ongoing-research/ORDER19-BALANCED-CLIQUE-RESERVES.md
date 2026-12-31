@@ -1,6 +1,6 @@
 # Clique reserves for balanced cuts at order 19
 
-Let $J$ have two universal vertices, and let $W$ be its other 17 vertices. Suppose $e(J[W])=74$ and $\delta(J[W])\ge8$. The [clique reserve through ten holes](ORDER19-109-EDGES.md#almost-universal-vertices-at-minimum-degree-ten) excludes a balanced cut with at most 20 crossing edges when $\nu_3(J)\le23$. We extend the exclusion to 25 crossing edges.
+Let $J$ have two universal vertices, and let $W$ be its other 17 vertices. Suppose $e(J[W])=74$ and $\delta(J[W])\ge8$. The [clique reserve through ten holes](ORDER19-109-EDGES.md#almost-universal-vertices-at-minimum-degree-ten) excludes a balanced cut with at most 20 crossing edges when $\nu_3(J)\le23$. We extend the exclusion to 27 crossing edges.
 
 Write $X,Y$ for the sides of sizes nine and eight, $c=e(X,Y)$, and $a=36-e(J[X])$, $b=28-e(J[Y])$ for their numbers of holes. Then $h=a+b=c-10$. The degree sums on the two sides give
 $$
@@ -47,9 +47,23 @@ Here it suffices to use the two local packings with no cross-part reservation. T
 
 Every line again gives at least 24 triangles.
 
+## Sixteen or seventeen holes
+
+The degree sums give $7\le a\le13$, with $a=7$ possible only for sixteen holes. For $a=9$ and $a=12$, use an additional single-edge reservation in the eleven-vertex check. For each local graph on $X$ and the two universal vertices the verifier finds a vertex $x\in X$ incident with a hole, and a packing avoiding the base $ux$ at a fixed universal vertex $u$. Such an $x$ has some neighbor $y\in Y$ by $\delta(J[W])\ge8$, since $x$ has at most seven neighbors in $X$. The triangle $uxy$ augments the first packing. The packing on $Y$ avoids the spoke $uy$, and contains neither of the other two edges used by the extra triangle.
+
+| Holes in $X$ | Triangles on the eleven-vertex set | Additional triangle | Edges in $Y$ guaranteed | Spokes reserved at an anchor | Triangles on $Y$ with the anchors |
+|---:|---:|---:|---:|---:|---:|
+| 7 or 8 | 14 | 0 | 19 | 0 | 10 |
+| 9 | 13 | 1 | 20 | 1 | 10 |
+| 10 or 11 | 13 | 0 | 21 | 0 | 11 |
+| 12 | 12 | 1 | 23 | 1 | 11 |
+| 13 | 12 | 0 | 24 | 0 | 12 |
+
+For $a=7$ the edge count $e(J[Y])\ge19$ uses $h=16$. For $a=8$ through 13 it follows from $e(J[Y])\ge11+a$. Each line gives 24 triangles.
+
 ## Reproduction
 
-The [replay record](order19-balanced-clique-replay.txt) lists the two checks in the order below. The first counts masks and degree-ordered inputs. Its last column gives the largest number of deterministic greedy attempts needed, with 151 recording that the exact search was used after 150 attempts. The second counts masks and degree-ordered inputs and tests all placements of the specified number of reserved spokes at one universal vertex.
+The [replay record](order19-balanced-clique-replay.txt) lists the two checks in the order below. The first counts masks and degree-ordered inputs. The next column gives the largest number of deterministic greedy attempts needed, with 151 recording that the exact search was used after 150 attempts. If present, a final column gives the number of bases reserved. The second counts masks and degree-ordered inputs and tests all placements of the specified number of reserved spokes at one universal vertex.
 
 ```sh
 c++ -std=c++20 -O3 -mpopcnt check-nine-with-universal-edge.cpp -o check-nine-with-universal-edge
@@ -60,6 +74,11 @@ c++ -std=c++20 -O3 -mpopcnt check-nine-with-universal-edge.cpp -o check-nine-wit
 ./check-nine-with-universal-edge 10 13
 ./check-nine-with-universal-edge 11 12
 ./check-nine-with-universal-edge 12 12
+./check-nine-with-universal-edge 8 14
+./check-nine-with-universal-edge 11 13
+./check-nine-with-universal-edge 13 12
+./check-nine-with-universal-edge 9 13 1
+./check-nine-with-universal-edge 12 12 1
 c++ -std=c++20 -O3 -mpopcnt check-eight-with-two-anchors.cpp -o check-eight-with-two-anchors
 ./check-eight-with-two-anchors 21 8 2
 ./check-eight-with-two-anchors 22 9 2
@@ -72,6 +91,9 @@ c++ -std=c++20 -O3 -mpopcnt check-eight-with-two-anchors.cpp -o check-eight-with
 ./check-eight-with-two-anchors 24 12 0
 ./check-eight-with-two-anchors 25 12 0
 ./check-eight-with-two-anchors 26 13 0
+./check-eight-with-two-anchors 19 10 0
+./check-eight-with-two-anchors 20 10 1
+./check-eight-with-two-anchors 23 11 1
 ```
 
-Thus a surviving graph in the two-universal-vertex branch has at least 26 crossings in every balanced cut of $W$. This closes five additional crossing counts, through 25, without an enumeration of graphs on 19 vertices.
+Thus a surviving graph in the two-universal-vertex branch has at least 28 crossings in every balanced cut of $W$. This closes seven additional crossing counts, through 27, without an enumeration of graphs on 19 vertices.

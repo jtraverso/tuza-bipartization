@@ -77,9 +77,10 @@ Mask nextMask(Mask mask) {
 }
 
 int main(int argc, char** argv) {
-    if (argc != 3) return 2;
+    if (argc != 3 && argc != 4) return 2;
     const int holes = std::atoi(argv[1]), target = std::atoi(argv[2]);
-    if (holes < 1 || holes > 12 || target < 1) return 2;
+    const int reserve = argc == 4 ? std::atoi(argv[3]) : 0;
+    if (holes < 1 || holes > 13 || target < 1 || reserve < 0 || reserve > 2) return 2;
     std::array<Mask, 9> incident{};
     std::array<std::pair<int, int>, 36> edge{};
     int ix = 0;
@@ -107,19 +108,40 @@ int main(int argc, char** argv) {
             adj[u] ^= 1u << v;
             adj[v] ^= 1u << u;
         }
-        int p = 1;
-        while (p <= 150 && !packing(adj, target, 2654435761u * p)) ++p;
-        if (p > 150) {
-            std::unordered_set<Mask> impossible;
-            if (!exact(adj, target, impossible)) {
-                std::cout << "FAIL " << holes << ' ' << target << ' ' << missing << ' ' << tested << '\n';
-                return 1;
+        bool packed = false;
+        for (Mask anchors = (Mask{1} << reserve) - 1; anchors < 512;) {
+            Row available = adj;
+            int strong = 0, usable = 0;
+            for (Mask s = anchors; s; s &= s - 1) {
+                const int v = std::countr_zero(s);
+                const int d = std::popcount(missing & incident[v]);
+                usable += d >= 1;
+                strong += d >= 2;
+                available[v] ^= 1u << 9;
+                available[9] ^= 1u << v;
             }
+            if (usable == reserve && (reserve < 2 || strong)) {
+                int p = 1;
+                while (p <= 150 && !packing(available, target, 2654435761u * p)) ++p;
+                std::unordered_set<Mask> impossible;
+                if (p <= 150 || exact(available, target, impossible)) {
+                    packed = true;
+                    if (p > attempts) attempts = p;
+                    break;
+                }
+            }
+            if (!anchors) break;
+            anchors = nextMask(anchors);
         }
-        if (p > attempts) attempts = p;
+        if (!packed) {
+            std::cout << "FAIL " << holes << ' ' << target << ' ' << missing << ' ' << tested << '\n';
+            return 1;
+        }
     }
     long long expected = 1;
     for (int i = 1; i <= holes; ++i) expected = expected * (37 - i) / i;
     if (masks != expected) return 2;
-    std::cout << "PASS " << holes << ' ' << target << ' ' << masks << ' ' << tested << ' ' << attempts << '\n';
+    std::cout << "PASS " << holes << ' ' << target << ' ' << masks << ' ' << tested << ' ' << attempts;
+    if (reserve) std::cout << ' ' << reserve;
+    std::cout << '\n';
 }
