@@ -6,6 +6,7 @@
 #include <iostream>
 #include <string_view>
 #include <unordered_set>
+#include <vector>
 
 using Mask = std::uint64_t;
 using Row = std::array<unsigned, 11>;
@@ -126,21 +127,81 @@ bool cutReserve(const Row& adj, const std::array<Mask, 9>& incident,
     return false;
 }
 
-int nineHoleCase(const Row& adj, const std::array<Mask, 9>& incident,
-                 const std::array<std::pair<int, int>, 36>& edges, Mask missing) {
+int balancedNeighborhoodBound(const std::array<Mask, 9>& incident,
+                              const std::array<std::pair<int, int>, 36>& edges,
+                              Mask missing, Mask reservable) {
+    unsigned support = 0;
+    int alpha = 0;
+    for (unsigned side = 0; side < 512; ++side) {
+        const int size = std::popcount(side);
+        if (size < 4) continue;
+        bool independent = true;
+        for (Mask s = reservable; s; s &= s - 1) {
+            const auto [x, z] = edges[std::countr_zero(s)];
+            const unsigned endpoints = (1u << x) | (1u << z);
+            if ((side & endpoints) == endpoints) { independent = false; break; }
+        }
+        if (independent) {
+            support |= side;
+            alpha = std::max(alpha, size);
+        }
+    }
+    if (!support) return 3;
+    int internalBoundary = 0, holeCapacity = 0;
+    for (int i = 0; i < 36; ++i) {
+        const auto [x, z] = edges[i];
+        if ((((support >> x) ^ (support >> z)) & 1u) && !(missing & (Mask{1} << i))) ++internalBoundary;
+    }
+    for (unsigned s = support; s; s &= s - 1) holeCapacity += std::popcount(incident[std::countr_zero(s)] & missing);
+    const int highDegreeCount = (alpha + 2) / (alpha - 3);
+    const int forced = std::max(holeCapacity, 6 + 3 * highDegreeCount);
+    return internalBoundary + forced + 2 * (17 - std::popcount(support)) > 62 ? 4 : 0;
+}
+
+int elevenHoleCase(const Row& adj, const std::array<Mask, 9>& incident,
+                   const std::array<std::pair<int, int>, 36>& edges, Mask missing) {
+    if (findPacking(adj, 14)) return 1;
+    int goodCapacity = 0, badUpper = 0;
+    for (int x = 0; x < 9; ++x) {
+        const int d = std::popcount(incident[x] & missing);
+        Row available = adj;
+        available[9] ^= 1u << x;
+        available[x] ^= 1u << 9;
+        if (findPacking(available, 13)) goodCapacity += d;
+        else badUpper += std::min(8, (72 - 8 * d) / 6);
+    }
+    if (std::max(goodCapacity, 30 - badUpper) > 18) return 2;
+    Mask reservable = 0;
+    for (int i = 0; i < 36; ++i) {
+        if (missing & (Mask{1} << i)) continue;
+        const auto [x, z] = edges[i];
+        Row available = adj;
+        available[x] ^= 1u << z;
+        available[z] ^= 1u << x;
+        if (findPacking(available, 13)) reservable |= Mask{1} << i;
+    }
+    return balancedNeighborhoodBound(incident, edges, missing, reservable);
+}
+
+int crossingReserveCase(const Row& adj, const std::array<Mask, 9>& incident,
+                        const std::array<std::pair<int, int>, 36>& edges, Mask missing,
+                        bool thirtyCrossings) {
     if (findPacking(adj, 15)) return 1;
+    const int cross = thirtyCrossings ? 30 : 29;
+    const int badY = thirtyCrossings ? 11 : 10;
+    const int swapConstant = thirtyCrossings ? 70 : 71;
     std::array<int, 9> upper{};
     int goodCapacity = 0, badUpper = 0;
     for (int x = 0; x < 9; ++x) {
         const int d = std::popcount(incident[x] & missing);
-        upper[x] = std::min(8, (71 - 8 * d) / 6);
+        upper[x] = std::min(8, (swapConstant - 8 * d) / 6);
         Row available = adj;
         available[9] ^= 1u << x;
         available[x] ^= 1u << 9;
         if (findPacking(available, 14)) goodCapacity += d;
         else badUpper += upper[x];
     }
-    if (std::max(goodCapacity, 29 - badUpper) > 10) return 2;
+    if (std::max(goodCapacity, cross - badUpper) > badY) return 2;
 
     Mask reservable = 0;
     for (int i = 0; i < 36; ++i) {
@@ -149,16 +210,19 @@ int nineHoleCase(const Row& adj, const std::array<Mask, 9>& incident,
         Row withoutBase = adj;
         withoutBase[x] ^= 1u << z;
         withoutBase[z] ^= 1u << x;
-        int blockedCapacity = upper[x] + upper[z];
+        int blockedCapacity = thirtyCrossings ? 0 : upper[x] + upper[z];
         for (int w = 0; w < 9; ++w) {
-            if (w == x || w == z) continue;
+            const bool endpoint = w == x || w == z;
+            if (endpoint && !thirtyCrossings) continue;
             Row available = withoutBase;
             available[9] ^= 1u << w;
             available[w] ^= 1u << 9;
             if (!findPacking(available, 13)) blockedCapacity += upper[w];
+            else if (endpoint) ++blockedCapacity;
         }
         if (blockedCapacity < 19) reservable |= Mask{1} << i;
     }
+    if (thirtyCrossings) return balancedNeighborhoodBound(incident, edges, missing, reservable);
     int independentFour = 0, lastBoundary = 0;
     for (unsigned side = 0; side < 512; ++side) {
         if (std::popcount(side) != 4) continue;
@@ -177,17 +241,73 @@ int nineHoleCase(const Row& adj, const std::array<Mask, 9>& incident,
     return 0;
 }
 
+void writeTileReservations(const Row& graph, int part, int target, bool includePairs) {
+    std::vector<std::pair<int, int>> edges;
+    for (int u = 0; u < 11; ++u) for (int v = u + 1; v < 11; ++v) {
+        if (graph[u] & (1u << v)) edges.emplace_back(u, v);
+    }
+    auto key = [part](std::pair<int, int> e) {
+        const auto translate = [part](int v) { return part ? v + 9 : v < 9 ? v : v + 8; };
+        return 19 * translate(e.first) + translate(e.second);
+    };
+    auto without = [](Row graph, std::pair<int, int> e) {
+        graph[e.first] &= ~(1u << e.second);
+        graph[e.second] &= ~(1u << e.first);
+        return graph;
+    };
+    for (std::size_t i = 0; i < edges.size(); ++i) {
+        const Row available = without(graph, edges[i]);
+        if (!findPacking(available, target)) continue;
+        std::cout << part << ' ' << target << ' ' << key(edges[i]) << " -1\n";
+        if (!includePairs) continue;
+        for (std::size_t j = i + 1; j < edges.size(); ++j) {
+            if (findPacking(without(available, edges[j]), target)) {
+                std::cout << part << ' ' << target << ' ' << key(edges[i]) << ' ' << key(edges[j]) << '\n';
+            }
+        }
+    }
+}
+
+int checkTwoCrossTiles(Mask missing, Mask onY) {
+    if (std::popcount(missing) != 10 || std::popcount(onY) != 18 || missing >= (Mask{1} << 36) || onY >= (Mask{1} << 28)) return 2;
+    Row x{}, y{};
+    auto insert = [](Row& graph, int u, int v) {
+        graph[u] |= 1u << v;
+        graph[v] |= 1u << u;
+    };
+    int bit = 0;
+    for (int u = 0; u < 9; ++u) for (int v = u + 1; v < 9; ++v, ++bit) if (!(missing >> bit & 1)) insert(x, u, v);
+    bit = 0;
+    for (int u = 0; u < 8; ++u) for (int v = u + 1; v < 8; ++v, ++bit) if (onY >> bit & 1) insert(y, u, v);
+    for (int u = 0; u < 9; ++u) { insert(x, u, 9); insert(x, u, 10); }
+    insert(x, 9, 10);
+    for (int u = 0; u < 8; ++u) { insert(y, u, 8); insert(y, u, 9); }
+    if (!findPacking(x, 13) || !findPacking(y, 9)) return 2;
+    std::cout << "sizes " << bool(findPacking(x, 14)) << ' ' << bool(findPacking(y, 10)) << '\n';
+    writeTileReservations(x, 0, 13, true);
+    writeTileReservations(x, 0, 14, false);
+    writeTileReservations(y, 1, 9, true);
+    writeTileReservations(y, 1, 10, false);
+    return 0;
+}
+
 int main(int argc, char** argv) {
+    if (argc == 4 && std::string_view(argv[1]) == "--two-cross-tiles") {
+        return checkTwoCrossTiles(std::strtoull(argv[2], nullptr, 10), std::strtoull(argv[3], nullptr, 10));
+    }
     if (argc != 3 && argc != 4 && argc != 5) return 2;
     const int holes = std::atoi(argv[1]), target = std::atoi(argv[2]);
     const int reserve = argc >= 4 ? std::atoi(argv[3]) : 0;
     const bool finalSplit = reserve == 4;
     const bool compareCutCapacities = reserve == 6;
     const bool withNineHoles = reserve == 7;
-    const bool readTypes = finalSplit || compareCutCapacities || withNineHoles;
+    const bool thirtyCrossings = reserve == 8;
+    const bool withElevenHoles = reserve == 9;
+    const bool readTypes = finalSplit || compareCutCapacities || withNineHoles || thirtyCrossings || withElevenHoles;
     if (readTypes) {
         if (argc != 5 || std::string_view(argv[4]) != "--types") return 2;
-        if (finalSplit ? holes != 14 || target != 12 : holes != (withNineHoles ? 9 : 10) || target != 13) return 2;
+        const int expectedHoles = finalSplit ? 14 : withNineHoles ? 9 : withElevenHoles ? 11 : 10;
+        if (holes != expectedHoles || target != (finalSplit ? 12 : 13)) return 2;
     } else if (holes < 1 || holes > 13 || target < 1 || reserve < 0 || reserve > 5 || argc == 5) return 2;
     const bool countCapacity = reserve == 3 || reserve == 5 || compareCutCapacities;
     const int spokes = countCapacity ? 1 : finalSplit ? 2 : reserve;
@@ -219,7 +339,7 @@ int main(int argc, char** argv) {
             last = degree;
         }
         if (!sorted) continue;
-        if ((reserve == 5 || compareCutCapacities || withNineHoles) && std::popcount(missing & incident[0]) > 5) continue;
+        if ((reserve == 5 || (readTypes && !finalSplit)) && std::popcount(missing & incident[0]) > 5) continue;
         if (finalSplit && std::popcount(missing & incident[0]) > 6) continue;
         ++tested;
         Row adj{};
@@ -229,9 +349,14 @@ int main(int argc, char** argv) {
             adj[u] ^= 1u << v;
             adj[v] ^= 1u << u;
         }
-        if (withNineHoles) {
-            const int category = nineHoleCase(adj, incident, edge, missing);
+        if (withNineHoles || thirtyCrossings || withElevenHoles) {
+            const int category = withElevenHoles ? elevenHoleCase(adj, incident, edge, missing)
+                                                : crossingReserveCase(adj, incident, edge, missing, thirtyCrossings);
             if (!category) {
+                if (thirtyCrossings) {
+                    std::cout << "RESIDUAL " << missing << '\n';
+                    continue;
+                }
                 std::cout << "FAIL " << holes << ' ' << target << ' ' << missing << ' ' << tested << '\n';
                 return 1;
             }
@@ -291,7 +416,7 @@ int main(int argc, char** argv) {
     }
     long long expected = 1;
     for (int i = 1; i <= holes; ++i) expected = expected * (37 - i) / i;
-    const int expectedTypes = finalSplit ? 15615 : withNineHoles ? 771 : 1637;
+    const int expectedTypes = finalSplit ? 15615 : withNineHoles ? 771 : withElevenHoles ? 3252 : 1637;
     if (readTypes ? (masks != expectedTypes || !std::cin.eof()) : masks != expected) return 2;
     std::cout << "PASS " << holes << ' ' << target << ' ' << masks << ' ' << tested << ' ' << attempts;
     if (reserve) std::cout << ' ' << reserve;
@@ -301,6 +426,8 @@ int main(int argc, char** argv) {
                               << ", cut-forced base " << withCutReserve << '\n';
     if (compareCutCapacities) std::cout << "Larger packing " << unreserved << ", capacity comparison "
                                        << tested - unreserved << '\n';
-    if (withNineHoles) std::cout << "Larger packing " << nineHoleCases[1] << ", one spoke " << nineHoleCases[2]
-                                 << ", two reservations " << nineHoleCases[3] << ", cut comparison " << nineHoleCases[4] << '\n';
+    if (withNineHoles || thirtyCrossings) std::cout << "Larger packing " << nineHoleCases[1] << ", one spoke " << nineHoleCases[2]
+                                                    << ", two reservations " << nineHoleCases[3] << ", cut comparison " << nineHoleCases[4] << '\n';
+    if (withElevenHoles) std::cout << "Larger packing " << nineHoleCases[1] << ", one spoke " << nineHoleCases[2]
+                                 << ", one base " << nineHoleCases[3] << ", cut comparison " << nineHoleCases[4] << '\n';
 }

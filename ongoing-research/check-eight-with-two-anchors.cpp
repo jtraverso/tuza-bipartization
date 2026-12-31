@@ -3,6 +3,7 @@
 #include <bit>
 #include <cstdlib>
 #include <iostream>
+#include <string_view>
 #include <vector>
 
 using Mask = unsigned;
@@ -62,8 +63,9 @@ int main(int argc, char** argv) {
     const int forbiddenCount = std::atoi(argv[3]);
     if (m < 1 || m > 28 || target < 1 || forbiddenCount < 0 || forbiddenCount > 4) return 2;
     const bool reserveBase = forbiddenCount == 4;
-    if (reserveBase != (argc == 6)) return 2;
-    const int maxHoles = reserveBase ? std::atoi(argv[4]) : 7;
+    const bool listFailures = !forbiddenCount && argc == 6 && std::string_view(argv[5]) == "--list-failures";
+    if ((reserveBase || listFailures) != (argc == 6)) return 2;
+    const int maxHoles = (reserveBase || listFailures) ? std::atoi(argv[4]) : 7;
     const int maxIndependence = reserveBase ? std::atoi(argv[5]) : 8;
     if (maxHoles < 0 || maxHoles > 7 || maxIndependence < 1 || maxIndependence >= 9) return 2;
     Row edge{};
@@ -133,6 +135,10 @@ int main(int argc, char** argv) {
             }
         } else if (!forbiddenCount) {
             if (!packing(graph, target, 0)) {
+                if (listFailures) {
+                    std::cout << "RESIDUAL " << graph << '\n';
+                    continue;
+                }
                 std::cout << "OPEN " << m << ' ' << target << ' ' << graph << '\n';
                 return 1;
             }
