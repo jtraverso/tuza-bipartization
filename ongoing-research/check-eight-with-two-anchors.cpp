@@ -56,11 +56,16 @@ Mask nextMask(Mask mask) {
 }
 
 int main(int argc, char** argv) {
-    if (argc != 4) return 2;
+    if (argc != 4 && argc != 6) return 2;
     const int m = std::atoi(argv[1]);
     const int target = std::atoi(argv[2]);
     const int forbiddenCount = std::atoi(argv[3]);
-    if (m < 1 || m > 28 || target < 1 || forbiddenCount < 0 || forbiddenCount > 3) return 2;
+    if (m < 1 || m > 28 || target < 1 || forbiddenCount < 0 || forbiddenCount > 4) return 2;
+    const bool reserveBase = forbiddenCount == 4;
+    if (reserveBase != (argc == 6)) return 2;
+    const int maxHoles = reserveBase ? std::atoi(argv[4]) : 7;
+    const int maxIndependence = reserveBase ? std::atoi(argv[5]) : 8;
+    if (maxHoles < 0 || maxHoles > 7 || maxIndependence < 1 || maxIndependence >= 9) return 2;
     Row edge{};
     int ix = 0;
     for (int u = 0; u < 8; ++u) {
@@ -78,7 +83,15 @@ int main(int argc, char** argv) {
     makeMatchings(edge, 255, 0, 0);
     if (matchings[0].size() != 1 || matchings[1].size() != 28 || matchings[2].size() != 210 ||
         matchings[3].size() != 420 || matchings[4].size() != 105) return 2;
-    long long masks = 0, tested = 0;
+    std::array<Mask, 256> internal{};
+    if (reserveBase) {
+        for (unsigned sub = 0; sub < 256; ++sub) {
+            for (int u = 0; u < 8; ++u) for (int v = u + 1; v < 8; ++v) {
+                if ((sub & (1u << u)) && (sub & (1u << v))) internal[sub] |= 1u << (edge[u] + v - u - 1);
+            }
+        }
+    }
+    long long masks = 0, tested = 0, withLargerPacking = 0, withEverySpoke = 0;
     int largestBadCapacity = 0;
     for (Mask graph = (1u << m) - 1; graph < (1u << 28); graph = nextMask(graph)) {
         ++masks;
@@ -90,8 +103,35 @@ int main(int argc, char** argv) {
             }
         }
         if (!sorted) continue;
+        if (7 - std::popcount(graph & incident[7]) > maxHoles) continue;
         ++tested;
-        if (!forbiddenCount) {
+        if (reserveBase) {
+            if (packing(graph, target + 1, 0)) {
+                ++withLargerPacking;
+                continue;
+            }
+            Mask availableBases = 0;
+            for (Mask left = graph; left; left &= left - 1) {
+                const Mask base = left & -left;
+                if (packing(graph ^ base, target, 0)) availableBases |= base;
+            }
+            bool largeIndependentSet = false;
+            for (unsigned sub = 0; sub < 256; ++sub) {
+                if (std::popcount(sub) == maxIndependence + 1 && !(availableBases & internal[sub])) {
+                    largeIndependentSet = true;
+                    break;
+                }
+            }
+            if (largeIndependentSet) {
+                for (int u = 0; u < 8; ++u) {
+                    if (!packing(graph, target, incident[u])) {
+                        std::cout << "OPEN " << m << ' ' << target << ' ' << graph << ' ' << u << '\n';
+                        return 1;
+                    }
+                }
+                ++withEverySpoke;
+            }
+        } else if (!forbiddenCount) {
             if (!packing(graph, target, 0)) {
                 std::cout << "OPEN " << m << ' ' << target << ' ' << graph << '\n';
                 return 1;
@@ -118,4 +158,7 @@ int main(int argc, char** argv) {
     if (masks != expected) return 2;
     std::cout << "PASS " << m << ' ' << target << ' ' << forbiddenCount << ' ' << masks << ' ' << tested << '\n';
     if (forbiddenCount == 3) std::cout << "Maximum bad capacity " << largestBadCapacity << '\n';
+    if (reserveBase) std::cout << "Larger packing " << withLargerPacking << ", independence at most "
+                               << maxIndependence << " for " << tested - withLargerPacking - withEverySpoke
+                               << ", every spoke " << withEverySpoke << '\n';
 }

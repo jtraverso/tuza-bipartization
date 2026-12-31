@@ -1,0 +1,12 @@
+PASS 10 13 1637 1537 151 6
+Minimum good capacity 20
+Larger packing 1431, capacity comparison 106
+PASS 9 13 771 737 0 7
+Larger packing 84, one spoke 535, two reservations 112, cut comparison 6
+PASS 11 13 600805296 398437 151 1
+PASS 21 11 4 1184040 3616
+Larger packing 315, independence at most 3 for 3300, every spoke 1
+PASS 22 11 4 376740 1282
+Larger packing 848, independence at most 3 for 434, every spoke 0
+PASS 23 11 4 98280 493
+Larger packing 481, independence at most 2 for 12, every spoke 0

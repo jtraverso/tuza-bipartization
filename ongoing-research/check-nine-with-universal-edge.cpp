@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <array>
 #include <bit>
 #include <cstdint>
@@ -125,15 +126,70 @@ bool cutReserve(const Row& adj, const std::array<Mask, 9>& incident,
     return false;
 }
 
+int nineHoleCase(const Row& adj, const std::array<Mask, 9>& incident,
+                 const std::array<std::pair<int, int>, 36>& edges, Mask missing) {
+    if (findPacking(adj, 15)) return 1;
+    std::array<int, 9> upper{};
+    int goodCapacity = 0, badUpper = 0;
+    for (int x = 0; x < 9; ++x) {
+        const int d = std::popcount(incident[x] & missing);
+        upper[x] = std::min(8, (71 - 8 * d) / 6);
+        Row available = adj;
+        available[9] ^= 1u << x;
+        available[x] ^= 1u << 9;
+        if (findPacking(available, 14)) goodCapacity += d;
+        else badUpper += upper[x];
+    }
+    if (std::max(goodCapacity, 29 - badUpper) > 10) return 2;
+
+    Mask reservable = 0;
+    for (int i = 0; i < 36; ++i) {
+        if (missing & (Mask{1} << i)) continue;
+        const auto [x, z] = edges[i];
+        Row withoutBase = adj;
+        withoutBase[x] ^= 1u << z;
+        withoutBase[z] ^= 1u << x;
+        int blockedCapacity = upper[x] + upper[z];
+        for (int w = 0; w < 9; ++w) {
+            if (w == x || w == z) continue;
+            Row available = withoutBase;
+            available[9] ^= 1u << w;
+            available[w] ^= 1u << 9;
+            if (!findPacking(available, 13)) blockedCapacity += upper[w];
+        }
+        if (blockedCapacity < 19) reservable |= Mask{1} << i;
+    }
+    int independentFour = 0, lastBoundary = 0;
+    for (unsigned side = 0; side < 512; ++side) {
+        if (std::popcount(side) != 4) continue;
+        int boundary = 0;
+        bool independent = true;
+        for (int i = 0; i < 36; ++i) {
+            const auto [x, z] = edges[i];
+            const int ends = ((side >> x) & 1u) + ((side >> z) & 1u);
+            if (ends == 2 && (reservable & (Mask{1} << i))) { independent = false; break; }
+            if (ends == 1 && !(missing & (Mask{1} << i))) ++boundary;
+        }
+        if (independent) { ++independentFour; lastBoundary = boundary; }
+    }
+    if (!independentFour) return 3;
+    if (independentFour == 1 && lastBoundary >= 17) return 4;
+    return 0;
+}
+
 int main(int argc, char** argv) {
     if (argc != 3 && argc != 4 && argc != 5) return 2;
     const int holes = std::atoi(argv[1]), target = std::atoi(argv[2]);
     const int reserve = argc >= 4 ? std::atoi(argv[3]) : 0;
     const bool finalSplit = reserve == 4;
-    if (finalSplit) {
-        if (holes != 14 || target != 12 || argc != 5 || std::string_view(argv[4]) != "--types") return 2;
+    const bool compareCutCapacities = reserve == 6;
+    const bool withNineHoles = reserve == 7;
+    const bool readTypes = finalSplit || compareCutCapacities || withNineHoles;
+    if (readTypes) {
+        if (argc != 5 || std::string_view(argv[4]) != "--types") return 2;
+        if (finalSplit ? holes != 14 || target != 12 : holes != (withNineHoles ? 9 : 10) || target != 13) return 2;
     } else if (holes < 1 || holes > 13 || target < 1 || reserve < 0 || reserve > 5 || argc == 5) return 2;
-    const bool countCapacity = reserve == 3 || reserve == 5;
+    const bool countCapacity = reserve == 3 || reserve == 5 || compareCutCapacities;
     const int spokes = countCapacity ? 1 : finalSplit ? 2 : reserve;
     std::array<Mask, 9> incident{};
     std::array<std::pair<int, int>, 36> edge{};
@@ -144,14 +200,15 @@ int main(int argc, char** argv) {
         edge[ix] = {u, v};
     }
     long long masks = 0, tested = 0;
+    std::array<int, 5> nineHoleCases{};
     long long unreserved = 0, withTwoSpokes = 0, withCutReserve = 0;
     int attempts = 0, minimumGoodCapacity = 2 * holes;
     const auto next = [&](Mask mask) {
-        if (!finalSplit) return nextMask(mask);
+        if (!readTypes) return nextMask(mask);
         Mask input = 0;
         return (std::cin >> input) ? input : Mask{1} << 36;
     };
-    for (Mask missing = finalSplit ? next(0) : (Mask{1} << holes) - 1;
+    for (Mask missing = readTypes ? next(0) : (Mask{1} << holes) - 1;
          missing < (Mask{1} << 36); missing = next(missing)) {
         if (std::popcount(missing) != holes) return 2;
         ++masks;
@@ -162,7 +219,7 @@ int main(int argc, char** argv) {
             last = degree;
         }
         if (!sorted) continue;
-        if (reserve == 5 && std::popcount(missing & incident[0]) > 5) continue;
+        if ((reserve == 5 || compareCutCapacities || withNineHoles) && std::popcount(missing & incident[0]) > 5) continue;
         if (finalSplit && std::popcount(missing & incident[0]) > 6) continue;
         ++tested;
         Row adj{};
@@ -172,12 +229,22 @@ int main(int argc, char** argv) {
             adj[u] ^= 1u << v;
             adj[v] ^= 1u << u;
         }
-        if (finalSplit && findPacking(adj, 12)) {
+        if (withNineHoles) {
+            const int category = nineHoleCase(adj, incident, edge, missing);
+            if (!category) {
+                std::cout << "FAIL " << holes << ' ' << target << ' ' << missing << ' ' << tested << '\n';
+                return 1;
+            }
+            ++nineHoleCases[category];
+            continue;
+        }
+        if ((finalSplit && findPacking(adj, 12)) || (compareCutCapacities && findPacking(adj, 14))) {
             ++unreserved;
             continue;
         }
         bool packed = false;
         int goodCapacity = 0;
+        Mask reservable = 0;
         for (Mask anchors = (Mask{1} << spokes) - 1; anchors < 512;) {
             Row available = adj;
             int strong = 0, usable = 0, weight = 0;
@@ -196,6 +263,7 @@ int main(int argc, char** argv) {
                     packed = true;
                     if (p > attempts) attempts = p;
                     goodCapacity += weight;
+                    reservable |= anchors;
                     if (!countCapacity) break;
                 }
             }
@@ -206,7 +274,16 @@ int main(int argc, char** argv) {
             if (packed) ++withTwoSpokes;
             else if (cutReserve(adj, incident, edge, missing)) { packed = true; ++withCutReserve; }
         }
-        if ((reserve == 5 && goodCapacity <= 9) || (!countCapacity && !packed)) {
+        if (compareCutCapacities) {
+            int badUpper = 0;
+            for (int x = 0; x < 9; ++x) {
+                if (reservable & (Mask{1} << x)) continue;
+                const int d = std::popcount(missing & incident[x]);
+                badUpper += std::min(8, (73 - 8 * d) / 6);
+            }
+            goodCapacity = std::max(goodCapacity, 29 - badUpper);
+        }
+        if ((reserve == 5 && goodCapacity <= 9) || (compareCutCapacities && goodCapacity <= 17) || (!countCapacity && !packed)) {
             std::cout << "FAIL " << holes << ' ' << target << ' ' << missing << ' ' << tested << '\n';
             return 1;
         }
@@ -214,11 +291,16 @@ int main(int argc, char** argv) {
     }
     long long expected = 1;
     for (int i = 1; i <= holes; ++i) expected = expected * (37 - i) / i;
-    if (finalSplit ? (masks != 15615 || !std::cin.eof()) : masks != expected) return 2;
+    const int expectedTypes = finalSplit ? 15615 : withNineHoles ? 771 : 1637;
+    if (readTypes ? (masks != expectedTypes || !std::cin.eof()) : masks != expected) return 2;
     std::cout << "PASS " << holes << ' ' << target << ' ' << masks << ' ' << tested << ' ' << attempts;
     if (reserve) std::cout << ' ' << reserve;
     std::cout << '\n';
     if (countCapacity) std::cout << "Minimum good capacity " << minimumGoodCapacity << '\n';
     if (finalSplit) std::cout << "Unreserved " << unreserved << ", two spokes " << withTwoSpokes
                               << ", cut-forced base " << withCutReserve << '\n';
+    if (compareCutCapacities) std::cout << "Larger packing " << unreserved << ", capacity comparison "
+                                       << tested - unreserved << '\n';
+    if (withNineHoles) std::cout << "Larger packing " << nineHoleCases[1] << ", one spoke " << nineHoleCases[2]
+                                 << ", two reservations " << nineHoleCases[3] << ", cut comparison " << nineHoleCases[4] << '\n';
 }
