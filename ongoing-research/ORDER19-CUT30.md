@@ -6,6 +6,8 @@ Suppose that $J$ has 19 vertices, 109 edges, two universal vertices $u,u'$, mini
 
 The [earlier local packings](ORDER19-BALANCED-CLIQUE-RESERVES.md) give $c\ge30$. We first exclude equality, then give a separate upper bound on the minimum.
 
+The subsequent [neighborhood argument](ORDER19-NEIGHBORHOOD-CUTS.md) improves the upper bound to 34 and gives additional restrictions at equality.
+
 ## Moving a single vertex
 
 Suppose $c=30$. Let $a,b$ be the numbers of missing pairs inside $X,Y$, respectively. Write $\ell_v$ for missing degree within a side and $r_v$ for cross degree. Then
