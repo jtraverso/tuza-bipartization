@@ -191,6 +191,10 @@ At packing number 19 the new pivot rules out all such links with a vertex of int
 
 At $(19,111,8)$ and $(19,112,8)$ the [six-triangle reservation](ORDER19-TWO-TRIANGLES.md) now excludes **all** links with four through six edges, independently of $(15,101,3)$. The key lemma finds two triangles through a common neighbor and four disjoint pairs in any nine-vertex graph with at least 25 edges in which every eight vertices admit a perfect matching. Both profiles remain open with **seven through thirteen** link edges. At $(18,110,8)$ and $(18,111,8)$ the range is still four through thirteen. All four require matching number two.
 
+### Three triangles in a degree-nine link
+
+The [degree-nine pivot argument](ORDER19-THREE-CLIQUE-LINK.md) excludes a link consisting of three disjoint triangles at 111 and 112 edges with minimum degree at least nine. It also records the reductions available when descending from order 20 at packing number 19. In that setting all three profiles at 112 edges and the degree-six and degree-eight profiles at 111 edges are excluded. At 111 edges and minimum degree nine the link must have clique sizes $1+1+7$ or $1+3+5$. The direct inventory still includes all twelve degree profiles at packing number 19.
+
 ## 3. Assembly
 
 The following proof obligations remain.
