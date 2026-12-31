@@ -1,6 +1,6 @@
 # Clique reserves for balanced cuts at order 19
 
-Let $J$ have two universal vertices, and let $W$ be its other 17 vertices. Suppose $e(J[W])=74$ and $\delta(J[W])\ge8$. The [clique reserve through ten holes](ORDER19-109-EDGES.md#almost-universal-vertices-at-minimum-degree-ten) excludes a balanced cut with at most 20 crossing edges when $\nu_3(J)\le23$. We extend the exclusion to 27 crossing edges.
+Let $J$ have two universal vertices, and let $W$ be its other 17 vertices. Suppose $e(J[W])=74$ and $\delta(J[W])\ge8$. The [clique reserve through ten holes](ORDER19-109-EDGES.md#almost-universal-vertices-at-minimum-degree-ten) excludes a balanced cut with at most 20 crossing edges when $\nu_3(J)\le23$. We extend the exclusion to 28 crossing edges when $\operatorname{MaxCut}(W)\le44$.
 
 Write $X,Y$ for the sides of sizes nine and eight, $c=e(X,Y)$, and $a=36-e(J[X])$, $b=28-e(J[Y])$ for their numbers of holes. Then $h=a+b=c-10$. The degree sums on the two sides give
 $$
@@ -61,6 +61,59 @@ The degree sums give $7\le a\le13$, with $a=7$ possible only for sixteen holes. 
 
 For $a=7$ the edge count $e(J[Y])\ge19$ uses $h=16$. For $a=8$ through 13 it follows from $e(J[Y])\ge11+a$. Each line gives 24 triangles.
 
+## Eighteen holes and the minimum balanced cut
+
+Consider a minimum balanced cut of the 17-vertex graph $W=J-\{u,u'\}$, with $|X|=9$ and $|Y|=8$. Write $c=e_W(X,Y)$, and let $a,b$ be the numbers of missing pairs within $X,Y$. Since $e(W)=74$, we have $a+b=c-10$. Write $\ell_v$ for the missing degree of $v$ on its own side, and $r_v$ for its cross degree. The assumption $\delta(W)\ge8$ gives $r_x\ge\ell_x$ for $x\in X$ and $r_y\ge1+\ell_y$ for $y\in Y$. In particular, $2a\le c$ and $8+2b\le c$. For $c=28$, the possible values of $a$ are $8,\ldots,14$, and $e(W[Y])=10+a$.
+
+Swapping $x\in X$ with $y\in Y$ cannot decrease $c$. Counting the changed edges yields
+$$
+r_x+r_y+\ell_x+\ell_y\le15+2\mathbf 1_{xy\in E(W)}.
+$$
+Sum over $y\in Y$ and use $r_x\ge\ell_x$ to obtain $c+2b+14\ell_x\le120$. In particular, the maximum missing degree in $X$ is at most five when $a=8$ and at most six when $a=14$. At $a=14$ we also have $r_x=\ell_x$ for every $x$. If some $x$ has $\ell_x=6$, every one of its swap inequalities is tight. Thus $r_y+\ell_y$ equals five at its neighbors and three at its nonneighbors. This implies $\ell_y\le2$, and any two vertices of missing degree six in $X$ have identical neighborhoods in $Y$.
+
+The first two rows use the following capacity comparison. Call $x$ good if the indicated packing on $X\cup\{u,u'\}$ can avoid the spoke $ux$. Call $y$ bad if the indicated packing on $Y\cup\{u,u'\}$ cannot avoid $uy$ while leaving $uu'$ unused. If $G_X$ is the set of good vertices and $B_Y$ the set of bad vertices, then
+$$
+e_W(G_X,Y)\ge\sum_{x\in G_X}\ell_x,
+\qquad
+e_W(X,B_Y)\le \sum_{y\in B_Y}(1+\ell_y)+c-8-2b.
+$$
+The second inequality follows by allocating the entire excess of the cross-degree sum on $Y$ to the bad set. For $a=8$, the local checks give a good capacity of at least eleven and a bad capacity of at most nine, with zero excess. For $a=9$, their respective bounds are 18 and 14, with excess two. In either case there is an edge $xy$ from a good $x$ to a vertex $y$ that is not bad. The two packings can be combined with $uxy$.
+
+| $a$ | Triangles on $X$ with the anchors | Cross triangles | $e(W[Y])$ | Triangles on $Y$ with the anchors | Reservation |
+|---:|---:|---:|---:|---:|---|
+| 8 | 14 | 1 | 18 | 9 | Capacity comparison |
+| 9 | 13 | 1 | 19 | 10 | Capacity comparison |
+| 10 | 13 | 1 | 20 | 10 | One spoke |
+| 11 | 13 | 0 | 21 | 11 | None |
+| 12 | 12 | 1 | 22 | 11 | One spoke |
+| 13 | 11 | 2 | 23 | 11 | Two spokes at one anchor |
+
+In each row with a single prescribed spoke on $X$, its endpoint in $X$ is incident to a hole and therefore has a neighbor in $Y$. In the row with two spokes, their endpoints in $X$ are incident to holes, with at least two holes at one endpoint. Since the corresponding cross degrees are at least one and two, Hall's theorem gives them distinct neighbors in $Y$. Reserving both corresponding spokes at $u$ on the $Y$ side allows both cross triangles. Every row gives 24 triangles.
+
+### Reserving an internal base across a local cut
+
+Suppose there is a cut $P\sqcup Q$ of $X$ and a set $C\subseteq X$ such that every pair between $P\setminus C$ and $Q\setminus C$ is an edge of $W$ that can be left unused by an eleven-triangle packing on $X\cup\{u,u'\}$. If each $y\in Y$ has its neighbors outside $C$ in just one side, place it on the other side. At least $e_W(P,Q)+c-\sum_{x\in C}r_x$ edges then cross in $W$. If this exceeds 44, some $y$ sees both an $x\in P\setminus C$ and a $z\in Q\setminus C$. Take the eleven-triangle packing avoiding $xz$, the twelve-triangle packing on $Y$ and the two anchors avoiding $uu'$, and the triangle $xzy$. These three collections are edge-disjoint. This criterion is available at $a=14$, since $e(W[Y])=24$ and $r_x=\ell_x$.
+
+For instance, if $W[X]$ is a complete join of a five-vertex graph with one edge and a four-vertex graph with one edge, take $C=\varnothing$ and let $P,Q$ be the two parts of the join. The cross edges fall in four classes according to whether each endpoint lies on its part's sole edge. The [four explicit reservations](verify-order19-crossing-base.py) give eleven triangles avoiding a representative of each class. Since $20+28>44$, this configuration is excluded. It is a configuration where distributing two reservations over the two universal vertices cannot give eleven triangles on the first side.
+
+At $a=14$ the [generator of hole graphs](nine-hole-types.cpp) produces 15,615 isomorphism types with nine vertices and fourteen edges. It adds one vertex at a time, retaining only extensions in which the new vertex has minimum degree. This is exhaustive because one can delete a minimum-degree vertex of any graph. Deleting such a vertex from a graph of order $i$ with at least $m$ edges leaves at least $m-\lfloor 2m/i\rfloor$ edges, as the latter expression is nondecreasing in $m$. The generator uses this lower bound recursively from order nine. To identify isomorphic graphs, it takes the least adjacency mask among all labellings in nonincreasing degree order. Within one group of equal degrees it skips a permutation choice only when the two candidate vertices are interchangeable by a transposition preserving the graph and fixing the already placed vertices.
+
+The degree-six bound leaves 14,976 types. The packing check covers all of them by the following alternatives.
+
+| Construction on $X$ and the two anchors | Number of types | Completion |
+|---|---:|---|
+| Twelve triangles | 14,954 | Twelve triangles on $Y$ with $uu'$ unused |
+| Eleven triangles avoiding two spokes at one anchor | 17 | Two cross triangles by Hall's theorem and eleven triangles on $Y$ avoiding the prescribed spokes |
+| The cut criterion with $e_W(P,Q)-\sum_{x\in C}\ell_x\ge17$ | 5 | One cross triangle with a base in $X$ and twelve triangles on $Y$ with $uu'$ unused |
+
+The two-spoke case uses an endpoint with at least two holes and another with at least one. This gives the same Hall condition as for $a=13$. In the last case, the verifier tests both the cut bound and the existence of an eleven-triangle packing avoiding each individual candidate base. The crossing vertex in $Y$ and the base are chosen before that packing is selected.
+
+The cut argument also gives a criterion for multiple reservations. Let $D$ consist of the pairs between $P\setminus C$ and $Q\setminus C$, and assume $D\subseteq E(W[X])$. Suppose every set of at most $k$ bases in $D$ can be avoided by a packing of size $p$ on $X$ and the two anchors. After selecting $j<k$ triangles of the form $xzy$ with $xz\in D$, let $W'$ be $W$ with their edges removed. Include one endpoint of each used base in $C$. Its additional cost is at most $j\max_{x\in X}r_x$. If there is no next triangle using an unspent base, each vertex of $Y$ has its remaining neighbors outside the enlarged set in just one of $P,Q$. Placing each on the opposite side exhibits a cut in $W$ with at least
+$$
+ e_W(P,Q)+c-\sum_{x\in C}r_x-j\bigl(2+\max_{x\in X}r_x\bigr)
+$$
+crossing edges. Here the first term counts the original edges of $W[X]$, also after the packing has used some of them. Only the two consumed edges into $Y$ per triangle are lost from the cross-part count. If this expression for $j=k-1$ exceeds $\operatorname{MaxCut}(W)$, the $k$ triangles can be chosen one at a time. The packing on $X$ then avoids their $k$ bases by assumption. This extends the one-base criterion whenever the local packing can avoid the reserved set simultaneously.
+
 ## Reproduction
 
 The [replay record](order19-balanced-clique-replay.txt) lists the two checks in the order below. The first counts masks and degree-ordered inputs. The next column gives the largest number of deterministic greedy attempts needed, with 151 recording that the exact search was used after 150 attempts. If present, a final column gives the number of bases reserved. The second counts masks and degree-ordered inputs and tests all placements of the specified number of reserved spokes at one universal vertex.
@@ -96,4 +149,22 @@ c++ -std=c++20 -O3 -mpopcnt check-eight-with-two-anchors.cpp -o check-eight-with
 ./check-eight-with-two-anchors 23 11 1
 ```
 
-Thus a surviving graph in the two-universal-vertex branch has at least 28 crossings in every balanced cut of $W$. This closes seven additional crossing counts, through 27, without an enumeration of graphs on 19 vertices.
+For the six completed rows at 28 crossings, use the [additional replay record](order19-eighteen-holes-replay.txt). Mode 3 reports the total missing degree of good endpoints on $X$, or the total capacity of bad endpoints on $Y$, taking the minimum or maximum over the local inputs. On $X$, mode 5 restricts the largest missing degree to five and checks that the good capacity exceeds nine. The commands are
+
+```sh
+./check-nine-with-universal-edge 8 14 5
+./check-nine-with-universal-edge 9 13 3
+./check-nine-with-universal-edge 10 13 1
+./check-nine-with-universal-edge 12 12 1
+./check-nine-with-universal-edge 13 11 2
+./check-eight-with-two-anchors 18 9 3
+./check-eight-with-two-anchors 19 10 3
+./check-eight-with-two-anchors 22 11 1
+./check-eight-with-two-anchors 23 11 2
+python verify-order19-crossing-base.py
+c++ -std=c++20 -O3 -mpopcnt nine-hole-types.cpp -o nine-hole-types
+./nine-hole-types 14 > nine-hole-types-14.txt
+./check-nine-with-universal-edge 14 12 4 --types < nine-hole-types-14.txt
+```
+
+Thus a surviving graph in the two-universal-vertex branch has at least 29 crossings in every balanced cut of $W$. These checks enumerate only the two local packing instances.

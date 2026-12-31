@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <string_view>
 #include <unordered_set>
 
 using Mask = std::uint64_t;
@@ -76,11 +77,64 @@ Mask nextMask(Mask mask) {
     return carry | (((carry ^ mask) / low) >> 2);
 }
 
+int findPacking(const Row& adj, int target) {
+    for (int attempt = 1; attempt <= 150; ++attempt) {
+        if (packing(adj, target, 2654435761u * attempt)) return attempt;
+    }
+    std::unordered_set<Mask> impossible;
+    return exact(adj, target, impossible) ? 151 : 0;
+}
+
+bool cutReserve(const Row& adj, const std::array<Mask, 9>& incident,
+                const std::array<std::pair<int, int>, 36>& edges, Mask missing) {
+    std::array<int, 36> reserves{};
+    for (unsigned side = 1; side < 512; side += 2) {
+        const int size = std::popcount(side);
+        if (size * (9 - size) < 17) continue;
+        Mask crossing = 0;
+        for (int i = 0; i < 36; ++i) {
+            const auto [x,z] = edges[i];
+            if (((side >> x) ^ (side >> z)) & 1u) crossing |= Mask{1} << i;
+        }
+        const int cutEdges = std::popcount(crossing & ~missing);
+        if (cutEdges < 17) continue;
+        for (unsigned excluded = 0; excluded < 512; ++excluded) {
+            int cost = 0;
+            Mask needed = crossing;
+            for (unsigned s = excluded; s; s &= s - 1) {
+                const int x = std::countr_zero(s);
+                cost += std::popcount(incident[x] & missing);
+                needed &= ~incident[x];
+            }
+            if (cutEdges - cost < 17 || (needed & missing)) continue;
+            bool canReserveEveryBase = true;
+            for (Mask s = needed; s && canReserveEveryBase; s &= s - 1) {
+                const int i = std::countr_zero(s);
+                const auto [x,z] = edges[i];
+                if (!reserves[i]) {
+                    Row remaining = adj;
+                    remaining[x] ^= 1u << z;
+                    remaining[z] ^= 1u << x;
+                    reserves[i] = findPacking(remaining, 11) ? 1 : -1;
+                }
+                canReserveEveryBase = reserves[i] > 0;
+            }
+            if (canReserveEveryBase) return true;
+        }
+    }
+    return false;
+}
+
 int main(int argc, char** argv) {
-    if (argc != 3 && argc != 4) return 2;
+    if (argc != 3 && argc != 4 && argc != 5) return 2;
     const int holes = std::atoi(argv[1]), target = std::atoi(argv[2]);
-    const int reserve = argc == 4 ? std::atoi(argv[3]) : 0;
-    if (holes < 1 || holes > 13 || target < 1 || reserve < 0 || reserve > 2) return 2;
+    const int reserve = argc >= 4 ? std::atoi(argv[3]) : 0;
+    const bool finalSplit = reserve == 4;
+    if (finalSplit) {
+        if (holes != 14 || target != 12 || argc != 5 || std::string_view(argv[4]) != "--types") return 2;
+    } else if (holes < 1 || holes > 13 || target < 1 || reserve < 0 || reserve > 5 || argc == 5) return 2;
+    const bool countCapacity = reserve == 3 || reserve == 5;
+    const int spokes = countCapacity ? 1 : finalSplit ? 2 : reserve;
     std::array<Mask, 9> incident{};
     std::array<std::pair<int, int>, 36> edge{};
     int ix = 0;
@@ -90,8 +144,16 @@ int main(int argc, char** argv) {
         edge[ix] = {u, v};
     }
     long long masks = 0, tested = 0;
-    int attempts = 0;
-    for (Mask missing = (Mask{1} << holes) - 1; missing < (Mask{1} << 36); missing = nextMask(missing)) {
+    long long unreserved = 0, withTwoSpokes = 0, withCutReserve = 0;
+    int attempts = 0, minimumGoodCapacity = 2 * holes;
+    const auto next = [&](Mask mask) {
+        if (!finalSplit) return nextMask(mask);
+        Mask input = 0;
+        return (std::cin >> input) ? input : Mask{1} << 36;
+    };
+    for (Mask missing = finalSplit ? next(0) : (Mask{1} << holes) - 1;
+         missing < (Mask{1} << 36); missing = next(missing)) {
+        if (std::popcount(missing) != holes) return 2;
         ++masks;
         bool sorted = true;
         for (int u = 1, last = std::popcount(missing & incident[0]); u < 9; ++u) {
@@ -100,6 +162,8 @@ int main(int argc, char** argv) {
             last = degree;
         }
         if (!sorted) continue;
+        if (reserve == 5 && std::popcount(missing & incident[0]) > 5) continue;
+        if (finalSplit && std::popcount(missing & incident[0]) > 6) continue;
         ++tested;
         Row adj{};
         for (int u = 0; u < 11; ++u) adj[u] = 2047u ^ (1u << u);
@@ -108,40 +172,53 @@ int main(int argc, char** argv) {
             adj[u] ^= 1u << v;
             adj[v] ^= 1u << u;
         }
+        if (finalSplit && findPacking(adj, 12)) {
+            ++unreserved;
+            continue;
+        }
         bool packed = false;
-        for (Mask anchors = (Mask{1} << reserve) - 1; anchors < 512;) {
+        int goodCapacity = 0;
+        for (Mask anchors = (Mask{1} << spokes) - 1; anchors < 512;) {
             Row available = adj;
-            int strong = 0, usable = 0;
+            int strong = 0, usable = 0, weight = 0;
             for (Mask s = anchors; s; s &= s - 1) {
                 const int v = std::countr_zero(s);
                 const int d = std::popcount(missing & incident[v]);
                 usable += d >= 1;
                 strong += d >= 2;
+                weight += d;
                 available[v] ^= 1u << 9;
                 available[9] ^= 1u << v;
             }
-            if (usable == reserve && (reserve < 2 || strong)) {
-                int p = 1;
-                while (p <= 150 && !packing(available, target, 2654435761u * p)) ++p;
-                std::unordered_set<Mask> impossible;
-                if (p <= 150 || exact(available, target, impossible)) {
+            if (usable == spokes && (spokes < 2 || strong)) {
+                const int p = findPacking(available, finalSplit ? 11 : target);
+                if (p) {
                     packed = true;
                     if (p > attempts) attempts = p;
-                    break;
+                    goodCapacity += weight;
+                    if (!countCapacity) break;
                 }
             }
             if (!anchors) break;
             anchors = nextMask(anchors);
         }
-        if (!packed) {
+        if (finalSplit) {
+            if (packed) ++withTwoSpokes;
+            else if (cutReserve(adj, incident, edge, missing)) { packed = true; ++withCutReserve; }
+        }
+        if ((reserve == 5 && goodCapacity <= 9) || (!countCapacity && !packed)) {
             std::cout << "FAIL " << holes << ' ' << target << ' ' << missing << ' ' << tested << '\n';
             return 1;
         }
+        if (countCapacity && goodCapacity < minimumGoodCapacity) minimumGoodCapacity = goodCapacity;
     }
     long long expected = 1;
     for (int i = 1; i <= holes; ++i) expected = expected * (37 - i) / i;
-    if (masks != expected) return 2;
+    if (finalSplit ? (masks != 15615 || !std::cin.eof()) : masks != expected) return 2;
     std::cout << "PASS " << holes << ' ' << target << ' ' << masks << ' ' << tested << ' ' << attempts;
     if (reserve) std::cout << ' ' << reserve;
     std::cout << '\n';
+    if (countCapacity) std::cout << "Minimum good capacity " << minimumGoodCapacity << '\n';
+    if (finalSplit) std::cout << "Unreserved " << unreserved << ", two spokes " << withTwoSpokes
+                              << ", cut-forced base " << withCutReserve << '\n';
 }

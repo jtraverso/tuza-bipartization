@@ -60,7 +60,7 @@ int main(int argc, char** argv) {
     const int m = std::atoi(argv[1]);
     const int target = std::atoi(argv[2]);
     const int forbiddenCount = std::atoi(argv[3]);
-    if (m < 1 || m > 28 || target < 1 || forbiddenCount < 0 || forbiddenCount > 2) return 2;
+    if (m < 1 || m > 28 || target < 1 || forbiddenCount < 0 || forbiddenCount > 3) return 2;
     Row edge{};
     int ix = 0;
     for (int u = 0; u < 8; ++u) {
@@ -79,6 +79,7 @@ int main(int argc, char** argv) {
     if (matchings[0].size() != 1 || matchings[1].size() != 28 || matchings[2].size() != 210 ||
         matchings[3].size() != 420 || matchings[4].size() != 105) return 2;
     long long masks = 0, tested = 0;
+    int largestBadCapacity = 0;
     for (Mask graph = (1u << m) - 1; graph < (1u << 28); graph = nextMask(graph)) {
         ++masks;
         bool sorted = true;
@@ -95,6 +96,12 @@ int main(int argc, char** argv) {
                 std::cout << "OPEN " << m << ' ' << target << ' ' << graph << '\n';
                 return 1;
             }
+        } else if (forbiddenCount == 3) {
+            int badCapacity = 0;
+            for (int u = 0; u < 8; ++u) {
+                if (!packing(graph, target, incident[u])) badCapacity += 8 - std::popcount(graph & incident[u]);
+            }
+            largestBadCapacity = std::max(largestBadCapacity, badCapacity);
         } else {
             for (Mask absent = (1u << forbiddenCount) - 1; absent < 256; absent = nextMask(absent)) {
                 Mask banned = 0;
@@ -110,4 +117,5 @@ int main(int argc, char** argv) {
     for (int i = 1; i <= m; ++i) expected = expected * (29 - i) / i;
     if (masks != expected) return 2;
     std::cout << "PASS " << m << ' ' << target << ' ' << forbiddenCount << ' ' << masks << ' ' << tested << '\n';
+    if (forbiddenCount == 3) std::cout << "Maximum bad capacity " << largestBadCapacity << '\n';
 }

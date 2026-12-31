@@ -1,0 +1,16 @@
+PASS 8 14 30260340 30418 151 5
+Minimum good capacity 11
+PASS 9 13 94143280 99899 151 3
+Minimum good capacity 18
+PASS 10 13 254186856 203019 151 1
+PASS 12 12 1251677700 767031 151 1
+PASS 13 11 2310789600 1407768 151 2
+PASS 18 9 3 13123110 29180
+Maximum bad capacity 9
+PASS 19 10 3 6906900 17759
+Maximum bad capacity 14
+PASS 22 11 1 376740 1310
+PASS 23 11 2 98280 494
+PASS four crossing-base reservations of eleven triangles
+PASS 14 12 15615 14976 151 4
+Unreserved 14954, two spokes 17, cut-forced base 5
