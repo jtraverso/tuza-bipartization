@@ -71,7 +71,46 @@ At minimum degree eight, suppose that $z$ is a minimum-degree vertex and all ver
 * If $t=2$, the graph on the six vertices of $X$ has matching number at most one and therefore at most five edges. Put four uniform vertices of $Y$ with $X$ to obtain an expected cut of at least $36+5(53-5)/9>62$.
 * If $t=1$, the graph on the seven vertices of $X$ has matching number at most two and at most eleven edges. Write $E=e(X,Y)\le34$ by the cut separating $X$. If $e(J[X])\le10$, placing four uniform vertices of $Y$ with $X$ gives an expected cut of at least $40+4(53-10)/7-34/14>62$. At eleven edges the Tutte–Berge partition is a two-vertex separator joined completely to five independent vertices: the bounds for separators of size zero or one are ten and nine. Call the two vertices $T$ and the independent set $I$. There are at least fifteen edges from $I$ to $Y$ by degree at least nine on $W$. Put $I$, the one neighbor of $z$ in $U$, and three uniform vertices of $Y$ on one side. If $j=e(T,Y)$ and $k=e(I,Y)$, the expected cut is $41+3j/8+5k/8+15(42-j-k)/28\ge3487/56>62$, using $j\le16$ and $k\ge15$.
 
-Therefore when $z$ is the unique minimum-degree vertex, it has no neighbor in $U$.
+It remains, when $z$ is the unique minimum-degree vertex, to consider $t=0$. Then $|X|=8$, $|Y|=7$, and every vertex of $W$ has degree at least nine in $J$. Write $b=e(J[X])$. Put $X$ and three uniform vertices of $Y$ opposite $U$ and $z$. The expected cut has size $41+4(53-b)/7$. Hence $b\ge17$.
+
+The link at $z$ has no perfect matching. Tutte–Berge gives a separator in $X$ of size $a$ with at least $a+2$ odd components, where $0\le a\le3$. For $a=0$, at least 17 edges require odd groups of sizes one and seven. Indeed, every other partition with at least two odd groups has at most 16 pairs within its groups. For $a=1$, 17 edges require groups of sizes one, one, and five with every allowed edge present. For $a=2$, the maximum is $13+3=16$. For $a=3$, the five remaining vertices are independent. Write $S$ for the separator in this last case and $I=X\setminus S$. The two edge counts $(e(J[S]),e(S,I))$ must be $(2,15)$, $(3,14)$, or $(3,15)$.
+
+For $a=1$, write $T$ for the five-vertex group, $I$ for the two singletons, and $z'$ for the separator. Put four uniform vertices of $T$, $I$, and three uniform vertices of $Y$ opposite $U,z,z'$. The expected size of the cut is
+$$
+43+\frac47\cdot36-\frac{e(T,Y)+5e(z',Y)}{35}.
+$$
+The degree sum on $Y$ gives $e(J[Y])\ge6$. Each vertex in $I$ has at least four neighbors in $Y$, so $e(T,Y)+e(z',Y)\le22$. Also $e(z',Y)\le7$. The displayed mean is at least $435/7>62$.
+
+For $a=3$, put $I$, one vertex of $U$, and three uniform vertices of $Y$ on one side. For $(2,15)$ or $(3,15)$ the mean is $45+[4(53-b)-e(S,Y)]/7$. In the first case $e(S,Y)\le21$ suffices. In the second, the degree sum on $Y$ gives $e(J[Y])\ge7$ and the degrees on $I$ give $e(I,Y)\ge10$, so $e(S,Y)\le18$. Both means exceed 62. For $(3,14)$, put $I$ and four uniform vertices of $Y$ opposite all of $U$. The mean is $46+[4(53-b)-e(I,Y)]/7$. Here $e(I,Y)\le30$ because $e(J[Y])\ge6$, so the mean also exceeds 62.
+
+Finally suppose $a=0$ with singleton $v$ and seven-vertex group $T$. Put $i=e(v,Y)$, $c=e(T,Y)$, and $j=e(J[Y])$, so $b+c+i+j=53$ and $i\ge5$. Put four uniform vertices of $T$, all of $U$, and $v$ on one side, with $z$ and all of $Y$ opposite. The mean is $35+i+4(b+c)/7$. The cut cap gives $4j\ge23+3i$, so $i+j\ge15$. If $b=17$, put six uniform vertices of $T$, four uniform vertices of $Y$, and $v$ opposite $U$ and $z$. The mean is $(2990-i+6j)/49>62$ by $i\le7$ and $j\ge10$. Thus $b\ge18$.
+
+The eleven vertices $T\cup U\cup\{z\}$ induce a clique with at most three missing edges, all in $T$. Place two of the missing edges in the four-cycle leave of the [seventeen-triangle packing](ORDER19-111-EDGES.md#eleven-clique-vertices), or place all the missing edges there if there are fewer than two. Two pairs, whether incident or disjoint, embed in a four-cycle. At most one triangle must then be discarded, leaving at least sixteen.
+
+We use the following elementary fact. Every graph on eight vertices with at least fifteen edges has eight edges properly colorable with three colors. Take a fifteen-edge subgraph. A matching of size four can be followed by two matchings of size two, since the intermediate graphs have eleven and nine edges and a graph of matching number at most one has at most seven. Otherwise take a maximum matching of size three. If the remaining twelve edges contain three disjoint edges, a last matching of size two finishes. In the remaining case the twelve edges have a two-vertex cover: Tutte–Berge applied to matching number at most two on eight vertices gives a separator of size at most two. With no separator the groups contribute at most ten edges, and with a one-vertex separator they contribute at most three in addition to its seven incident edges. A two-vertex separator leaves six singleton groups. This argument also proves that the original fifteen-edge graph has a matching of size at least three. At least two edges avoid the cover since at most thirteen can meet it. The edges avoiding it belong to the removed matching, so there are two or three such edges. Consequently at least eleven spokes join the two cover vertices to the other six. Choose two of the edges avoiding the cover for color one. The two vertices not on these edges admit distinct spokes from the cover vertices because the spokes omit at most one of the twelve possible edges. Add these spokes to color one. Assign two more spokes at each cover vertex to colors two and three. Each cover vertex has at least four unused neighbors before these choices, so the spokes of either color can be chosen with distinct endpoints. This gives eight edges in three matchings.
+
+Apply this fact to $Y\cup\{v\}$, which has $i+j\ge15$ edges. The three vertices of $U$ serve as anchors, one for each color, giving eight triangles outside the edges used by the sixteen-triangle packing. This contradicts $r=23$ and closes the one-vertex separator when $z$ is the unique vertex of degree eight.
+
+### A degree-eight vertex outside the separator
+
+Now suppose $v\in W$ has degree eight. Let $\eta$ indicate $vz\in E(J)$ and keep $t=d_U(z)$. Write $A=N_W(v)$ and $B=W\setminus(A\cup\{v\})$, so $|A|=5-\eta$ and $|B|=9+\eta$. If $\eta=0$, then $A$ is independent: an edge of $A$ and three disjoint matches from the other vertices of $A$ to $U$ would give four matches in the link at $v$. If $\eta=1$, $z$ has no neighbor in $A$ by the same test, reserving $z$ for the first match. If also $t>0$, then $A$ is independent: an edge in $A$, a match from $z$ to $U$, and two matches joining the unused vertices of $A$ to the unused vertices of $U$ would give four. These restrictions are all necessary by the order-18 induction.
+
+Put $a_z=e(z,A)$, $b_z=e(z,B)$, $g=e(J[A])$, $h=e(A,B)$, and $j=e(J[B])$. The edge count within $W$ is $61-d_J(z)$, so $g+h+j=61-d_J(z)-|A|$. The degree sums on $A$ and $B$ imply
+$$
+2g+h+a_z\ge4|A|,\qquad 2j+h+b_z\ge5|B|.
+$$
+The [verifier](verify-order19-one-separator.py) applies cuts that select fixed numbers of uniform vertices of $A$, $B$, and each of the two classes $N_U(z)$ and $U\setminus N_U(z)$. The side containing $v$ is fixed. Vertices from different classes $C_i,C_j$, of sizes $s_i,s_j$, with chosen counts $k_i,k_j$, are separated with probability $(k_i(s_j-k_j)+k_j(s_i-k_i))/(s_i s_j)$. Within one class it is $2k_i(s_i-k_i)/(s_i(s_i-1))$. The verifier calculates the expected cut using only the five edge counts and the fixed adjacencies to $v,z,U$. A mean greater than 62 excludes the entire tuple.
+
+Of the 5,371 tuples satisfying the edge and degree conditions, seven survive. All have $\eta=1$, $t=a_z=0$, and $b_z=7$. Split $B$ into $X=N_B(z)$ and $Y=B\setminus X$ of sizes seven and three. The vertex degrees force
+$$
+2e(J[X])+e(X,Y)+e(A,X)\ge28,\qquad
+2e(J[Y])+e(X,Y)+e(A,Y)\ge15.
+$$
+Apply the same expected-cut formula with separate uniform selections from $A,X,Y$ and fixed selections from $U,\{v\},\{z\}$. Four choices of class sizes suffice to give a mean above 62 for each of the 4,108 refinements satisfying the degree and edge counts. This excludes the one-vertex separator at minimum degree eight. The verification uses no adjacency enumeration.
+
+```sh
+python verify-order19-one-separator.py
+```
 
 ### Separators of size six and seven
 
@@ -108,4 +147,4 @@ for z in 10 11 12 13 14 15 16 17 18 19 20; do ./check-order19-degree8 "$z" 8 || 
 for z in 18 19 20; do ./check-order19-degree8 "$z" 9 || exit 1; done
 ```
 
-Thus a surviving profile at 109 edges and minimum degree nine must admit nine complement pairs. At minimum degree eight, the complements without nine pairs reduce to separator size one or to size seven with at most 15 separator edges. At minimum degree ten, the complements without nine pairs reduce to two universal vertices or three vertices universal off a one-vertex separator. The profile at minimum degree eleven at either edge count already requires nine complement pairs. These restrictions leave the five numerical profiles in the current list.
+Thus a surviving profile at 109 edges and minimum degree nine must admit nine complement pairs. At minimum degree eight, the complements without nine pairs reduce to separator size seven with at most 15 separator edges. At minimum degree ten, the complements without nine pairs reduce to two universal vertices or three vertices universal off a one-vertex separator. The profile at minimum degree eleven at either edge count already requires nine complement pairs. These restrictions leave the five numerical profiles in the current list.

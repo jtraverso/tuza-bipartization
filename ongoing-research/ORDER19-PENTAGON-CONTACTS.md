@@ -156,3 +156,7 @@ The [four comparison rows](pentagon-quotient-8.txt) exclude both values of the l
 The same argument and verifier exclude nine cross contacts. If such a pentagon exists, a maximally labelled pentagon with the fewest cross contacts has exactly nine, since the smaller counts have already been excluded. The [four rows at nine contacts](pentagon-quotient-9.txt) test 3,644,249 omission patterns and give no surviving assignment. The required number of cross contacts is therefore at least ten.
 
     ./pentagon-quotient 9
+
+At ten contacts the same verifier excludes all four combinations of leave size and the edge between the two unlabelled vertices. The [replay](pentagon-quotient-10.txt) counts 11,074,278 omission patterns, and no contact assignment passes the packing test. Thus a pentagon with exactly two unlabelled vertices requires at least eleven cross contacts.
+
+    ./pentagon-quotient 10
