@@ -72,7 +72,7 @@ to the two stages.
 Every order in the table has its whole density window excluded. Together with
 [order 69](../WINDOW69.md) and the earlier notes this proves
 $$
- n\ge48,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
+ n\ge47,\qquad 2(e-r)>\binom n2\quad\Longrightarrow\quad b\le2r .
 $$
 
 | Order | Profiles | Histories | Single-stage certificates | Linked certificates | Data |
@@ -98,6 +98,10 @@ $$
 | 50 | 3,246 | 61,125,699 | 14 | 305 | [archive](order50.json.gz) · [replay](order50-replay.txt) |
 | 49 | 2,996 | 31,174,574 | 12 | 246 | [archive](order49.json.gz) · [1,556 profiles without histories](../short-certificates/order49-short.json.gz) · [replay](order49-replay.txt) |
 | 48 | 2,887 | 29,481,009 | 7 | 259 | [archive](order48.json.gz) · [1,899 profiles without histories](../short-certificates/order48-short.json.gz) · [replay](order48-replay.txt) |
+| 47 | 2,800 | 32,333,222 | 5 | 278 | [archive](order47.json.gz) · [118 certificates of the second scheme](../one-round/round47.json.gz) · [1,488 profiles without histories](../short-certificates/order47-short.json.gz) · [replay](../one-round/order47-replay.txt) |
+
+At order 47 the archive leaves histories open in 67 profiles. [One round of openings](../one-round/ONE-ROUND.md) excludes them. That
+note has the proof and the command of the replay.
 
 ## The exact replay
 

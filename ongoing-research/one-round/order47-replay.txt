@@ -1,0 +1,4 @@
+PASS 47 part 1/4 profiles 700 short 348 with the second scheme 38 histories 8864802 cases 8564 6111277 certificates 277 118 retained 0 []
+PASS 47 part 2/4 profiles 700 short 365 with the second scheme 18 histories 8286268 cases 1446 1300946 certificates 271 118 retained 0 []
+PASS 47 part 3/4 profiles 700 short 380 with the second scheme 11 histories 7831100 cases 346 190838 certificates 260 118 retained 0 []
+PASS 47 part 4/4 profiles 700 short 395 with the second scheme 0 histories 7351052 cases 0 0 certificates 249 0 retained 0 []

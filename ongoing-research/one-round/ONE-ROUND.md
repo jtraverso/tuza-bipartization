@@ -252,8 +252,22 @@ values and not part of any proof.
 
 The previous scheme gives $-0.05$ at its history $(3,10,48)$ of the same profile. One order costs about 1.2.
 
-[`verify_round.py`](verify_round.py) replays an order with both schemes in integer arithmetic. It computes the open histories of the previous scheme and the numbers $X(t,v,d)$ from the certificates. It accepts the profiles $(104,541)$ and
-$(147,543)$ of order 47, which the previous scheme leaves open. No order has been closed with the new scheme yet.
+## The exact replay of order 47
+
+[`verify_round.py`](verify_round.py) replays an order with both schemes in integer arithmetic. It computes the open histories of the previous scheme and the numbers $X(t,v,d)$ from the certificates.
+
+~~~console
+python -B verify_round.py 47 ../linked-stages/order47.json.gz round47.json.gz 0 1 ../short-certificates/order47-short.json.gz
+~~~
+
+The two numbers after the archives are a part and the number of parts. The [output](order47-replay.txt) of the replay in four parts adds up to this.
+
+| Profiles | Without histories | With the second scheme | Histories | Cases at threshold six | Cases at threshold five |
+|---:|---:|---:|---:|---:|---:|
+| 2,800 | 1,488 | 67 | 32,333,222 | 10,356 | 7,603,061 |
+
+No case is left, so $2(e-r)>\binom{47}2$ implies $b\le2r$ at order 47. With the [previous orders](../linked-stages/LINKED-STAGES.md) the bound holds for all $n\ge47$.
+
 ### Opening some of the pieces with five witnesses
 
 Open first, besides the pieces with at least six witnesses, $j\le5$ of the pieces with exactly five. The exceptional case of Lemma 3 needs six of them, so it
