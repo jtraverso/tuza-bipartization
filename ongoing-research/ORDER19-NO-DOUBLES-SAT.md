@@ -32,9 +32,10 @@ The resulting formulas were proved unsatisfiable. The proof traces were checked 
 | 59 | $(5,9)$ | $K_{2,3}$ | 80,181 | 163,947 | [Compressed DRAT](certificates/no-double-19/cert-59-k23-a5-core.drat.gz) |
 | 58 | $(6,9)$ | Four-cycle | 60,770 | 131,223 | [Compressed DRAT](certificates/no-double-19/cert-58-c4-a6-core.drat.xz) |
 | 59 | $(6,9)$ | Four-cycle | 60,792 | 131,267 | [Compressed original DRAT](certificates/no-double-19/cert-59-c4-a6.drat.xz) |
+| 58 | $(7,8)$ | Four-cycle | 62,045 | 274,323 | [Split compressed DRAT](certificates/no-double-19/cert-58-c4-a7-tight.drat.xz.part01) |
 | 59 | $(7,8)$ | Four-cycle | 62,071 | 274,375 | [Split compressed DRAT](certificates/no-double-19/cert-59-c4-a7-tight.drat.gz.part01) |
 
-At 59 edges the listed exclusions now cover every four-cycle remainder, since the admissible pivot sizes are $(5,10)$, $(6,9)$, and $(7,8)$. Remainders with other induced graphs are still needed in the order-19 argument.
+At 58 and 59 edges the listed exclusions cover every four-cycle remainder. The admissible pivot sizes are $(5,10)$, $(6,9)$, and $(7,8)$. Remainders with other induced graphs are still needed in the order-19 argument.
 
 ## Reproduction of the $(7,8)$ four-cycle row at 59 edges
 
@@ -50,6 +51,18 @@ The SHA-256 of the DIMACS input with LF line endings is `29d3723fd4c5c13f656cf64
 cat certificates/no-double-19/cert-59-c4-a7-tight.drat.gz.part* | gzip -dc > c4-a7-59.drat
 drat-trim c4-a7-59.cnf c4-a7-59.drat -I
 ```
+
+## Reproduction of the $(7,8)$ four-cycle row at 58 edges
+
+```sh
+python verify-order19-no-double-sat.py 7 58 --cyclic-tightening --cnf-only c4-a7-58.cnf
+cat certificates/no-double-19/cert-58-c4-a7-tight.drat.xz.part* | xz -dc > c4-a7-58.drat
+drat-trim c4-a7-58.cnf c4-a7-58.drat -I
+```
+
+The LF-normalized DIMACS SHA-256 is `4c39bca9dc8e2380c504f0fd5e8a2eef3360a677184b8c697a88d0d8d029189e`.
+The uncompressed DRAT SHA-256 is `90dd88bd78d8b4bc415288879996e51935f24fbd5f9ec6dd640ff00cbb958c4a`.
+The [check record](no-double-58-c4-a7-replay.txt) records the separately run verification.
 
 ## Reproduction of the other rows
 

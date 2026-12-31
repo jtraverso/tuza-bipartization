@@ -167,7 +167,7 @@ The [109-edge complement analysis](ORDER19-109-EDGES.md) excludes eight-colorabl
 
 The following proof obligations remain.
 
-1. At $(r,e)=(14,100)$, exclude the remaining high-cost no-double leaves with 58 edges and four vertices outside the pivot neighborhoods.
+1. At $(r,e)=(14,100)$, exclude the remaining high-cost no-double leaves with 58 edges and four vertices outside the pivot neighborhoods. The four-cycle remainder is closed for all three pivot sizes.
 2. At the same pair, exclude the corresponding leaves with five outside vertices.
 3. At $(14,101)$, exclude the remaining 59-edge leaves with four outside vertices. The four-cycle remainder is closed for all three pivot sizes.
 4. At the same pair, exclude the corresponding leaves with five outside vertices.
