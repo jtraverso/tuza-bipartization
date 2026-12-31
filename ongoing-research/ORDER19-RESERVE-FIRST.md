@@ -339,6 +339,10 @@ contradiction.
 
 ## When the isolates see nine vertices
 
+**Subsequent result.** The [six-triangle reservation](ORDER19-TWO-TRIANGLES.md) uses
+the next paragraph to exclude this case at both edge counts for
+$r=19$. It bypasses the conditional degree-three reduction below.
+
 For $r=19$, the last argument leaves no degree-one vertex of $X$.
 Every isolate in $X$ sees exactly nine vertices of $Y$. In addition,
 **every eight vertices of $Y$ have a perfect matching**, by the same

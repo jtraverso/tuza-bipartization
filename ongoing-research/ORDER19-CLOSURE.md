@@ -187,6 +187,10 @@ The [two reserved bases and six-color construction](ORDER19-RESERVE-FIRST.md) ap
 
 At packing number 19 the new pivot rules out all such links with a vertex of internal degree one. Every isolated neighbor sees exactly nine of the ten outside vertices. At $(19,112,8)$ a link with at most six edges and no two-vertex cover forces $(15,101,3)$ with every other degree at least six. This is the same open target as in the corrected degree-ten reduction, with a weaker lower bound on the other degrees. No entire profile is deleted here.
 
+### Two triangles with a common vertex
+
+At $(19,111,8)$ and $(19,112,8)$ the [six-triangle reservation](ORDER19-TWO-TRIANGLES.md) now excludes **all** links with four through six edges, independently of $(15,101,3)$. The key lemma finds two triangles through a common neighbor and four disjoint pairs in any nine-vertex graph with at least 25 edges in which every eight vertices admit a perfect matching. Both profiles remain open with **seven through thirteen** link edges. At $(18,110,8)$ and $(18,111,8)$ the range is still four through thirteen. All four require matching number two.
+
 ## 3. Assembly
 
 The following proof obligations remain.
