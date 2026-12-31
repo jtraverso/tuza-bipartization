@@ -11,10 +11,10 @@ These two pairs have an additional case analysis. The 17 degree profiles for the
 | Pair and subcase | Completed coverage | Remaining obligation |
 | --- | --- | --- |
 | $(14,100)$, 58 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most three for larger sums | Exclude high-cost leaves with four or five vertices outside the two pivot neighborhoods. Every pentagon has at least two outside vertices with at most one neighbor on it |
-| $(14,100)$, 60 edges after a compatible single opening | Closed. The low-cost proof covers every cut of cost at most seven. For high cost, the two-witness argument handles the light triples. A three-witness side permits a [second opening](ORDER19-SECOND-OPENING.md), reducing to the verified 62-edge layer. | — |
-| $(14,100)$, choice of opening | Closed for a compatible collection with at least two openings. The high-cost checks cover the resulting leaves of size at least 62. The [low-cost check](ORDER19-100-CUT-BRIDGE.md#checking-the-cut-before-completing-the-leave) covers all 216 omission budgets of the final three-against-one pattern, and the other low-cost configurations were excluded earlier. | — |
+| $(14,100)$, 60 edges after a compatible single opening | Closed. The low-cost proof covers every cut of cost at most seven. For high cost, the two-witness argument handles the light triples. A three-witness side permits a [second opening](ORDER19-SECOND-OPENING.md), reducing to the verified 62-edge layer. | â€” |
+| $(14,100)$, choice of opening | Closed for a compatible collection with at least two openings. The high-cost checks cover the resulting leaves of size at least 62. The [low-cost check](ORDER19-100-CUT-BRIDGE.md#checking-the-cut-before-completing-the-leave) covers all 216 omission budgets of the final three-against-one pattern, and the other low-cost configurations were excluded earlier. | â€” |
 | $(14,101)$, 59 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most three for larger sums | Exclude high-cost leaves with four or five vertices outside the two pivot neighborhoods. Every pentagon has at least two outside vertices with at most one neighbor on it |
-| $(14,101)$, at least one double | Closed for the maximum packing minimizing the squared degrees in the leave. Use the one- or two-opening proof for at most two exceptional doubles and the simultaneous opening lemma otherwise | — |
+| $(14,101)$, at least one double | Closed for the maximum packing minimizing the squared degrees in the leave. Use the one- or two-opening proof for at most two exceptional doubles and the simultaneous opening lemma otherwise | â€” |
 
 The only remaining packing-size-14 branches are the high-cost no-double leaves with 58 and 59 edges. The [checked exclusions for fixed remainders](ORDER19-NO-DOUBLES-SAT.md) cover the $K_{2,3}$ remainder at pivot sizes $(5,9)$ and the four-cycle remainder at pivot sizes $(6,9)$ for both leave sizes.
 
@@ -37,11 +37,11 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | $r$ | $e(J)$ | Pairs | Minimum-degree profiles |
 |---:|---|---:|---:|
 | 14 | 100, 101 | 2 | 17 |
-| 15 | 101–104 | 4 | 29 |
-| 16 | 102–107 | 6 | 40 |
-| 17 | 103–110 | 8 | 44 |
-| 18 | 104–112 | 9 | 29 |
-| 19 | 105, 110–113 | 5 | 13 |
+| 15 | 101â€“104 | 4 | 29 |
+| 16 | 102â€“107 | 6 | 40 |
+| 17 | 103â€“110 | 8 | 44 |
+| 18 | 104â€“112 | 9 | 29 |
+| 19 | 105, 110â€“113 | 5 | 13 |
 | 20 | 106, 107 | 2 | 4 |
 | 21 | 107 | 1 | 4 |
 | 22 | 108, 109 | 2 | 4 |
@@ -145,13 +145,13 @@ Thus no profile remains at $(r,e)=(19,106)$ or $(r,e)=(20,113)$.
 
 ### Complement matching and balanced color cuts
 
-The [complement matching proof](ORDER19-COMPLEMENT-RESERVES.md) excludes minimum degree 11 at both $(r,e)=(24,110)$ and $(24,111)$. A Tutte–Berge partition guarantees nine pairs in the complement. At 111 edges, parity and the two conditional cut means force a unique degree pattern, which yields a cut of size 64. The 195-profile input is the output of the fixed-pivot check above.
+The [complement matching proof](ORDER19-COMPLEMENT-RESERVES.md) excludes minimum degree 11 at both $(r,e)=(24,110)$ and $(24,111)$. A Tutteâ€“Berge partition guarantees nine pairs in the complement. At 111 edges, parity and the two conditional cut means force a unique degree pattern, which yields a cut of size 64. The 195-profile input is the output of the fixed-pivot check above.
 
     python verify-order19-complement.py
 
 ### Closing the 111-edge pair at packing number 24
 
-The [111-edge proof](ORDER19-111-EDGES.md) excludes the remaining degree-ten profile. A nine-edge matching in the complement would produce one of three weighted color quotients, each ruled out by a single-vertex cut switch. With a smaller matching, the five possible Tutte–Berge partitions are excluded by explicit cuts, a perfect link matching, or a 25-triangle packing. This closes the pair $(r,e)=(24,111)$.
+The [111-edge proof](ORDER19-111-EDGES.md) excludes the remaining degree-ten profile. A nine-edge matching in the complement would produce one of three weighted color quotients, each ruled out by a single-vertex cut switch. With a smaller matching, the five possible Tutteâ€“Berge partitions are excluded by explicit cuts, a perfect link matching, or a 25-triangle packing. This closes the pair $(r,e)=(24,111)$.
 
     python verify-order19-111-edges.py
 
@@ -169,7 +169,7 @@ The following proof obligations remain.
 
 1. At $(r,e)=(14,100)$, exclude the remaining high-cost no-double leaves with 58 edges and four vertices outside the pivot neighborhoods.
 2. At the same pair, exclude the corresponding leaves with five outside vertices.
-3. At $(14,101)$, exclude the corresponding 59-edge leaves with four outside vertices.
+3. At $(14,101)$, exclude the remaining 59-edge leaves with four outside vertices. The four-cycle remainder is closed for all three pivot sizes.
 4. At the same pair, exclude the corresponding leaves with five outside vertices.
 5. For packing numbers 15 through 23, exclude the remaining profiles in the table. Each exclusion must cover every graph represented by the corresponding line of the refined list.
 6. Assemble the maximum-packing and opening choices at packing number 14, check coverage of the full profile list, and replay the finite checks with their pinned inputs and hashes. This proves the statement for all $e-r\ge86$ at order 19.

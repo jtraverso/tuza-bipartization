@@ -18,7 +18,7 @@ class Shape(NamedTuple):
     h: int
 
 
-def encode(shape):
+def encode(shape, cyclic_tightening=False):
     a, b, rest, size = shape
     q = a + b
     A, B, R = set(range(a)), set(range(a, q)), set(range(q, 19))
@@ -151,6 +151,44 @@ def encode(shape):
         for move in range(-1, q):
             side2 = side ^ {move} if move >= 0 else side
             count([H[u, v] for u, v in pairs if (u in side2) == (v in side2)], 8)
+    if cyclic_tightening:
+        assert q == 15 and rest == ((0, 1), (1, 2), (2, 3), (0, 3))
+        sparse = {u: pool.id() for u in range(q) if u not in (0, a)}
+        for u, marker in sparse.items():
+            for v, w in combinations(sorted(R), 2):
+                add([-marker, -H[u, v], -H[u, w]])
+        count(sparse.values(), 4)
+        for triangle, lit in packing.items():
+            if 0 not in triangle and a not in triangle:
+                add([-lit, *(sparse[u] for u in triangle if u in sparse)])
+
+        nondegree = {}
+        for v in range(n):
+            missing = [-H[v, w] for w in range(n) if w != v]
+            fixed = missing.count(truth)
+            live = [x for x in missing if abs(x) != truth]
+            if len(live) > 1:
+                total = ITotalizer(live, ubound=len(live), top_id=pool.top)
+                cnf.extend(total.cnf.clauses)
+                pool.occupy(pool.top + 1, total.top_id)
+                pool.top = max(pool.top, total.top_id)
+                rhs = list(total.rhs)
+                total.delete()
+            else:
+                rhs = live
+            nondegree[v] = [truth] * (fixed + 1) + rhs
+        for triangle, lit in packing.items():
+            for u, v in combinations(triangle, 2):
+                apex, = set(triangle) - {u, v}
+                for w in range(n):
+                    if w in triangle or H[u, w] == -truth or H[v, w] == -truth:
+                        continue
+                    for d in range(3, len(degree[w])):
+                        # Both comparison literals are forced when the witness has
+                        # degree at least d and the apex has degree at most d-3.
+                        deficit = 21 - d
+                        if deficit < len(nondegree[apex]):
+                            add([-lit, -H[u, w], -H[v, w], -degree[w][d], -nondegree[apex][deficit]])
     return cnf, pool, H, packing
 
 
@@ -162,7 +200,10 @@ def main():
     parser.add_argument("--remainder", choices=("cycle4", "cycle5", "bipartite23"), default="cycle4")
     parser.add_argument("--certificate", type=Path)
     parser.add_argument("--cnf-only", type=Path)
+    parser.add_argument("--cyclic-tightening", action="store_true")
     options = parser.parse_args()
+    if options.cyclic_tightening and options.remainder != "cycle4":
+        parser.error("--cyclic-tightening requires a four-cycle remainder")
     if options.remainder == "cycle4":
         q, edges = 15, ((0, 1), (1, 2), (2, 3), (0, 3))
     elif options.remainder == "cycle5":
@@ -170,7 +211,7 @@ def main():
     else:
         q, edges = 14, tuple((i, j) for i in range(2) for j in range(2, 5))
     shape = Shape(options.a, q - options.a, edges, options.h)
-    formula, pool, H, packing = encode(shape)
+    formula, pool, H, packing = encode(shape, options.cyclic_tightening)
     print(shape, pool.top, len(formula.clauses), len(packing), flush=True)
     if options.cnf_only:
         formula.to_file(str(options.cnf_only))

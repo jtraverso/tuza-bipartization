@@ -15,6 +15,12 @@ The feasible-packing encoding uses variables for edges of $H$ and for members of
 
 In this case a packed triangle has at most one outside vertex with at least two neighbors in it in $H$. Two witnesses to the same side give a double. Witnesses at different vertices on different sides give two edge-disjoint triangles that replace one packed triangle, contradicting the maximum packing size. The encoding uses this fact for each selected triangle. Sorting contact sets within each pivot neighborhood only relabels nonpivot vertices.
 
+For the $(7,8)$ four-cycle case, the [quotient packing argument](ORDER19-CYCLIC-REMAINDER.md) requires at least four sparse open vertices. In addition, every packed triangle avoiding the two pivots must use a sparse vertex. The stronger formula uses these two restrictions and the minimum-square choice of maximum packing. If $uvx$ belongs to that packing and $w$ witnesses $uv$ in the leave, replacing $uvx$ by $uvw$ increases the leave degree of $x$ by two and decreases that of $w$ by two. Minimality gives
+$$
+(d_H(x)+2)^2+(d_H(w)-2)^2-d_H(x)^2-d_H(w)^2=4(d_H(x)-d_H(w))+8\ge0.
+$$
+Thus $d_H(w)\le d_H(x)+2$. The degree and nondegree counters encode precisely the forbidden simultaneous bounds $d_H(w)\ge d$ and $d_H(x)\le d-3$ when the triangle and witness are present.
+
 The resulting formulas were proved unsatisfiable. The proof traces were checked separately with DRAT-trim.
 
 | Leave edges | $(a,b)$ | Remainder | DIMACS variables | DIMACS clauses | Checked core proof |
@@ -26,10 +32,26 @@ The resulting formulas were proved unsatisfiable. The proof traces were checked 
 | 59 | $(5,9)$ | $K_{2,3}$ | 80,181 | 163,947 | [Compressed DRAT](certificates/no-double-19/cert-59-k23-a5-core.drat.gz) |
 | 58 | $(6,9)$ | Four-cycle | 60,770 | 131,223 | [Compressed DRAT](certificates/no-double-19/cert-58-c4-a6-core.drat.xz) |
 | 59 | $(6,9)$ | Four-cycle | 60,792 | 131,267 | [Compressed original DRAT](certificates/no-double-19/cert-59-c4-a6.drat.xz) |
+| 59 | $(7,8)$ | Four-cycle | 62,071 | 274,375 | [Split compressed DRAT](certificates/no-double-19/cert-59-c4-a7-tight.drat.gz.part01) |
 
-These exclusions apply to the indicated neighborhoods. The general no-double cases at 58 and 59 edges still have other pivot shapes.
+At 59 edges the listed exclusions now cover every four-cycle remainder, since the admissible pivot sizes are $(5,10)$, $(6,9)$, and $(7,8)$. Remainders with other induced graphs are still needed in the order-19 argument.
 
-## Reproduction
+## Reproduction of the $(7,8)$ four-cycle row at 59 edges
+
+Generate the 62,071-variable, 274,375-clause formula as follows.
+
+```sh
+python verify-order19-no-double-sat.py 7 59 --cyclic-tightening --cnf-only c4-a7-59.cnf
+```
+
+The SHA-256 of the DIMACS input with LF line endings is `29d3723fd4c5c13f656cf64b95d06c76cd71458aaef098ce7a0cd43abe239644`. The [check record](no-double-59-c4-a7-replay.txt) gives the size of the checked core. The split gzip archive contains the raw proof in contiguous numbered parts. To reconstruct it, concatenate the compressed bytes in ascending part order and decompress the resulting gzip stream.
+
+```sh
+cat certificates/no-double-19/cert-59-c4-a7-tight.drat.gz.part* | gzip -dc > c4-a7-59.drat
+drat-trim c4-a7-59.cnf c4-a7-59.drat -I
+```
+
+## Reproduction of the other rows
 
 Use the [formula generator](verify-order19-no-double-sat.py) with Python-SAT `1.9.dev15`. Use [DRAT-trim](https://github.com/marijnheule/drat-trim/blob/master/drat-trim.c), source blob `cf8a676ffcc7ef5a47124bbafc9b680a2df333e0`. On the Windows build used here, `gcc -O3 -Dgetc_unlocked=getc drat-trim.c -o drat-trim.exe` provides the compatible input routine.
 
