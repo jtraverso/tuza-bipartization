@@ -167,6 +167,10 @@ The [109-edge complement analysis](ORDER19-109-EDGES.md) excludes eight-colorabl
 
 The [degree-two replacement](ORDER19-EXPOSED-PAIR.md) excludes the last profile $(19,113,10)$ from the [previous list](order19-24-closed.txt). Equality in the cut extension forces two exposed neighbors onto opposite sides. A reduced graph would have the already excluded profile $(15,101,2)$. With a smaller neighborhood matching, the independent-set argument in the same proof gives a contradiction. The [independent transversal extension](ORDER19-EXPOSED-PAIR.md#replacing-a-pivot-by-an-independent-transversal) also restricts links at degrees four, six and eight without deleting further profiles.
 
+### Excluding all three-pair links at degree eight in six ranges
+
+The [four-triangle reservation and mixed cuts](ORDER19-THREE-PAIRS.md) exclude all three remaining link shapes with matching number three at a degree-eight pivot for $(17,110)$, $(18,110)$, $(18,111)$, $(18,112)$, $(19,111)$ and $(19,112)$ when the minimum degree is at least five. The $(18,112)$ profile already requires minimum degree ten. In the other five pairs the degree-eight link must have matching number at most two. At $(18,110)$, $(18,111)$, $(19,111)$ and $(19,112)$ with minimum degree eight, the [sparse-link argument](ORDER19-THREE-PAIRS.md#the-sparse-end-of-the-same-interval) also confines its edge count to 3 through 13. These are restrictions within the existing profiles. All 40 pairs and 188 minimum-degree profiles remain on the list.
+
 ## 3. Assembly
 
 The following proof obligations remain.

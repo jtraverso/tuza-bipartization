@@ -190,5 +190,7 @@ pairs. Thus both exposed vertices are isolated. Any missing pair among
 the six remaining vertices would give a forbidden triple with one
 isolate. This proves the claim.
 
+The subsequent [four-triangle reservation and mixed cuts](ORDER19-THREE-PAIRS.md) exclude all three displayed graphs in the degree-eight row and also at $(17,110)$, under the stated minimum-degree hypothesis.
+
 These link restrictions do not assume that the pivot has minimum
 degree. They leave open graphs satisfying the stated alternatives.
