@@ -291,6 +291,28 @@ int checkTwoCrossTiles(Mask missing, Mask onY) {
     return 0;
 }
 
+// A fully joined independent four-set with at most one exceptional
+// outside vertex in the graph of reservable bases.
+bool fourSetReserve(const Row& adj, const std::array<Mask, 9>& incident, Mask usable) {
+    for (unsigned side = 0; side < 512; ++side) {
+        if (std::popcount(side) != 4) continue;
+        int full = 0, complete = 0;
+        for (int v = 0; v < 9; ++v) {
+            if (side >> v & 1u) {
+                if ((adj[v] & 511u) == (511u ^ side)) ++full;
+            } else {
+                int count = 0;
+                for (unsigned s = side; s; s &= s - 1) {
+                    if (incident[v] & incident[std::countr_zero(s)] & usable) ++count;
+                }
+                if (count == 4) ++complete;
+            }
+        }
+        if (full == 4 && complete >= 4) return true;
+    }
+    return false;
+}
+
 int main(int argc, char** argv) {
     if (argc == 4 && std::string_view(argv[1]) == "--two-cross-tiles") {
         return checkTwoCrossTiles(std::strtoull(argv[2], nullptr, 10), std::strtoull(argv[3], nullptr, 10));
@@ -303,8 +325,12 @@ int main(int argc, char** argv) {
     const bool withNineHoles = reserve == 7;
     const bool thirtyCrossings = reserve == 8;
     const bool withElevenHoles = reserve == 9;
-    const bool readTypes = finalSplit || compareCutCapacities || withNineHoles || thirtyCrossings || withElevenHoles;
-    if (readTypes) {
+    const bool opposite = argc == 5 && std::string_view(argv[4]) == "--opposite-bases";
+    const bool readTypes = finalSplit || compareCutCapacities || withNineHoles || thirtyCrossings || withElevenHoles || opposite;
+    if (opposite) {
+        if (reserve != 0 || !((holes == 9 && target == 15) || (holes == 12 && target == 13) ||
+                              (holes == 13 && target == 12))) return 2;
+    } else if (readTypes) {
         if (argc != 5 || std::string_view(argv[4]) != "--types") return 2;
         const int expectedHoles = finalSplit ? 14 : withNineHoles ? 9 : withElevenHoles ? 11 : 10;
         if (holes != expectedHoles || target != (finalSplit ? 12 : 13)) return 2;
@@ -338,7 +364,9 @@ int main(int argc, char** argv) {
             if (degree > last) { sorted = false; break; }
             last = degree;
         }
+        if (!sorted && opposite) return 2;
         if (!sorted) continue;
+        if (opposite && std::popcount(missing & incident[0]) > 4) continue;
         if ((reserve == 5 || (readTypes && !finalSplit)) && std::popcount(missing & incident[0]) > 5) continue;
         if (finalSplit && std::popcount(missing & incident[0]) > 6) continue;
         ++tested;
@@ -348,6 +376,24 @@ int main(int argc, char** argv) {
             const auto [u, v] = edge[std::countr_zero(s)];
             adj[u] ^= 1u << v;
             adj[v] ^= 1u << u;
+        }
+        if (opposite) {
+            if (findPacking(adj, target)) { ++unreserved; continue; }
+            if (holes == 13) return 1;
+            Mask usable = 0;
+            for (int i = 0; i < 36; ++i) {
+                if (missing >> i & 1) continue;
+                const auto [x,z] = edge[i];
+                Row available = adj;
+                available[x] ^= 1u << z;
+                available[z] ^= 1u << x;
+                if (findPacking(available, target - 1)) usable |= Mask{1} << i;
+            }
+            const int kind = balancedNeighborhoodBound(incident, edge, missing, usable);
+            if (kind) ++nineHoleCases[kind];
+            else if (fourSetReserve(adj, incident, usable)) ++withCutReserve;
+            else { std::cout << "OPEN " << missing << '\n'; return 1; }
+            continue;
         }
         if (withNineHoles || thirtyCrossings || withElevenHoles) {
             const int category = withElevenHoles ? elevenHoleCase(adj, incident, edge, missing)
@@ -416,11 +462,14 @@ int main(int argc, char** argv) {
     }
     long long expected = 1;
     for (int i = 1; i <= holes; ++i) expected = expected * (37 - i) / i;
-    const int expectedTypes = finalSplit ? 15615 : withNineHoles ? 771 : withElevenHoles ? 3252 : 1637;
+    const int expectedTypes = opposite ? (holes == 9 ? 771 : holes == 12 ? 5995 : 10120)
+                                      : finalSplit ? 15615 : withNineHoles ? 771 : withElevenHoles ? 3252 : 1637;
     if (readTypes ? (masks != expectedTypes || !std::cin.eof()) : masks != expected) return 2;
     std::cout << "PASS " << holes << ' ' << target << ' ' << masks << ' ' << tested << ' ' << attempts;
     if (reserve) std::cout << ' ' << reserve;
     std::cout << '\n';
+    if (opposite) std::cout << "Direct " << unreserved << ", independence " << nineHoleCases[3]
+                            << ", support cut " << nineHoleCases[4] << ", four-set " << withCutReserve << '\n';
     if (countCapacity) std::cout << "Minimum good capacity " << minimumGoodCapacity << '\n';
     if (finalSplit) std::cout << "Unreserved " << unreserved << ", two spokes " << withTwoSpokes
                               << ", cut-forced base " << withCutReserve << '\n';

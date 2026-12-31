@@ -1,0 +1,12 @@
+PASS 12 13 5995 2723 0
+Direct 2721, independence 2, support cut 0, four-set 0
+PASS 20 10 4 3108105 10193
+Larger packing 6357, independence 3836, join 0
+PASS 13 12 10120 3129 0
+Direct 3129, independence 0, support cut 0, four-set 0
+PASS 21 11 4 1184040 3616
+Larger packing 315, independence 3300, join 1
+PASS 9 15 771 610 0
+Direct 79, independence 467, support cut 60, four-set 4
+PASS 17 8 4 21474180 37701
+Larger packing 37692, independence 0, join 9

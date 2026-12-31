@@ -1,0 +1,88 @@
+{
+  "schema": 5,
+  "kind": "lp_dual",
+  "solver_free": true,
+  "note_key": "cert.note.lp_dual.exact",
+  "note_args": {},
+  "note": "Optimality certified in EXACT rationals: primal and dual feasibility plus c.x = b.y, all in Fraction. No tolerances and no trust in CBC.",
+  "provenance": {
+    "certo_version": "0.41.0",
+    "created": "2026-12-31T11:35:29+00:00",
+    "spec_path": "certo_order19_four_set.py",
+    "spec_sha256": "46a72b2c8f27f39315118fe1c813a340ec5f90b5400692d43b72c9e914a5e452"
+  },
+  "payload": {
+    "sense": "max",
+    "objective": "64/3",
+    "dual": [
+      "0",
+      "1/6",
+      "1",
+      "0",
+      "0"
+    ],
+    "primal": [
+      "40/3",
+      "8"
+    ],
+    "A": [
+      [
+        "-1",
+        "0"
+      ],
+      [
+        "6",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "b": [
+      "-12",
+      "80",
+      "8",
+      "32",
+      "40"
+    ],
+    "c": [
+      "1",
+      "1"
+    ],
+    "names": [
+      "minimum_degree_geq",
+      "switch_sum",
+      "one_exception",
+      "bound_t_hi",
+      "bound_z_hi"
+    ],
+    "var_names": [
+      "t",
+      "z"
+    ],
+    "exact": true,
+    "integer": false,
+    "integral_point": null,
+    "integral_objective": null,
+    "kinds": {
+      "t": "continuous",
+      "z": "continuous"
+    },
+    "target": null,
+    "declared": {
+      "objective": "64/3"
+    },
+    "loads": [],
+    "backend": "pulp/HiGHS",
+    "claim_scope": "optimum"
+  }
+}

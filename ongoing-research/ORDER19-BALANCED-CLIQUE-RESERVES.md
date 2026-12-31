@@ -218,4 +218,4 @@ c++ -std=c++20 -O3 -mpopcnt nine-hole-types.cpp -o nine-hole-types
 
 The [19-hole replay](order19-nineteen-holes-replay.txt) records the additional checks at 29 crossings. Thus a surviving graph in the two-universal-vertex branch has at least 30 crossings in every balanced cut of $W$. These checks enumerate only the two local packing instances.
 
-At 30 crossings, the [proof for ten and eleven holes on the nine-vertex side](ORDER19-CUT30-A10.md) excludes those two hole splits. Other splits at 30 crossings remain.
+At 30 crossings, the [proof for ten and eleven holes on the nine-vertex side](ORDER19-CUT30-A10.md) excludes those two hole splits. The [opposite base reservations](ORDER19-CUT30.md) cover the other five splits and bound the minimum balanced cut from above by 36.

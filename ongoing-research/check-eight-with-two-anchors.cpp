@@ -57,14 +57,16 @@ Mask nextMask(Mask mask) {
 }
 
 int main(int argc, char** argv) {
-    if (argc != 4 && argc != 6) return 2;
+    const bool opposite = argc == 7 && std::string_view(argv[6]) == "--opposite-bases";
+    if (argc != 4 && argc != 6 && !opposite) return 2;
     const int m = std::atoi(argv[1]);
     const int target = std::atoi(argv[2]);
     const int forbiddenCount = std::atoi(argv[3]);
     if (m < 1 || m > 28 || target < 1 || forbiddenCount < 0 || forbiddenCount > 4) return 2;
     const bool reserveBase = forbiddenCount == 4;
     const bool listFailures = !forbiddenCount && argc == 6 && std::string_view(argv[5]) == "--list-failures";
-    if ((reserveBase || listFailures) != (argc == 6)) return 2;
+    if (opposite && !reserveBase) return 2;
+    if ((reserveBase || listFailures) != (argc >= 6)) return 2;
     const int maxHoles = (reserveBase || listFailures) ? std::atoi(argv[4]) : 7;
     const int maxIndependence = reserveBase ? std::atoi(argv[5]) : 8;
     if (maxHoles < 0 || maxHoles > 7 || maxIndependence < 1 || maxIndependence >= 9) return 2;
@@ -93,7 +95,7 @@ int main(int argc, char** argv) {
             }
         }
     }
-    long long masks = 0, tested = 0, withLargerPacking = 0, withEverySpoke = 0;
+    long long masks = 0, tested = 0, withLargerPacking = 0, withEverySpoke = 0, withJoin = 0;
     int largestBadCapacity = 0;
     for (Mask graph = (1u << m) - 1; graph < (1u << 28); graph = nextMask(graph)) {
         ++masks;
@@ -124,7 +126,16 @@ int main(int argc, char** argv) {
                     break;
                 }
             }
-            if (largeIndependentSet) {
+            if (largeIndependentSet && opposite) {
+                bool joined = false;
+                for (unsigned sub = 0; sub < 256; ++sub) {
+                    if (std::popcount(sub) != 3) continue;
+                    const Mask crossing = internal[255] ^ internal[sub] ^ internal[255 ^ sub];
+                    if ((availableBases & crossing) == crossing) { joined = true; break; }
+                }
+                if (!joined) { std::cout << "OPEN " << graph << '\n'; return 1; }
+                ++withJoin;
+            } else if (largeIndependentSet) {
                 for (int u = 0; u < 8; ++u) {
                     if (!packing(graph, target, incident[u])) {
                         std::cout << "OPEN " << m << ' ' << target << ' ' << graph << ' ' << u << '\n';
@@ -164,7 +175,9 @@ int main(int argc, char** argv) {
     if (masks != expected) return 2;
     std::cout << "PASS " << m << ' ' << target << ' ' << forbiddenCount << ' ' << masks << ' ' << tested << '\n';
     if (forbiddenCount == 3) std::cout << "Maximum bad capacity " << largestBadCapacity << '\n';
-    if (reserveBase) std::cout << "Larger packing " << withLargerPacking << ", independence at most "
+    if (opposite) std::cout << "Larger packing " << withLargerPacking << ", independence "
+                            << tested - withLargerPacking - withJoin << ", join " << withJoin << '\n';
+    else if (reserveBase) std::cout << "Larger packing " << withLargerPacking << ", independence at most "
                                << maxIndependence << " for " << tested - withLargerPacking - withEverySpoke
                                << ", every spoke " << withEverySpoke << '\n';
 }
