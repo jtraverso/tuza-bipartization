@@ -1,4 +1,4 @@
-# Checked exclusions for three pivot shapes without double sides
+# Checked exclusions for pivot shapes without double sides
 
 Let $H$ be a triangle-free leave on 19 vertices, with 58 or 59 edges and $b(H)\ge8$, in the [no-double case at packing number 14](ORDER19-NO-DOUBLES.md). For a maximum degree-sum edge, let $A,B$ be its disjoint independent neighborhoods and $R$ the remaining vertices. Write $a=|A|$, $b=|B|$, and $g=e(H[R])$. Both endpoints have no neighbors in $R$.
 
@@ -22,8 +22,9 @@ The resulting formulas were proved unsatisfiable. The proof traces were checked 
 | 58 | $(5,9)$ | Pentagon | 89,718 | 183,891 | [Compressed DRAT](certificates/no-double-19/cert-58-c5-a5-core.drat.gz) |
 | 58 | $(5,10)$ | Four-cycle | 59,504 | 128,143 | [Compressed DRAT](certificates/no-double-19/cert-58-c4-a5-core.drat.gz) |
 | 59 | $(5,10)$ | Four-cycle | 59,518 | 128,171 | [Compressed DRAT](certificates/no-double-19/cert-59-c4-a5-core.drat.gz) |
-
+| 58 | $(5,9)$ | $K_{2,3}$ | 80,155 | 163,895 | [Compressed original DRAT](certificates/no-double-19/cert-58-k23-a5.drat.xz) |
 | 59 | $(5,9)$ | $K_{2,3}$ | 80,181 | 163,947 | [Compressed DRAT](certificates/no-double-19/cert-59-k23-a5-core.drat.gz) |
+| 59 | $(6,9)$ | Four-cycle | 60,792 | 131,267 | [Compressed original DRAT](certificates/no-double-19/cert-59-c4-a6.drat.xz) |
 
 These exclusions apply to the indicated neighborhoods. The general no-double cases at 58 and 59 edges still have other pivot shapes.
 
@@ -35,20 +36,28 @@ Use the [formula generator](verify-order19-no-double-sat.py) with Python-SAT `1.
 python verify-order19-no-double-sat.py 5 58 --remainder cycle5 --cnf-only leave58.cnf
 python verify-order19-no-double-sat.py 5 58 --remainder cycle4 --cnf-only c4-58.cnf
 python verify-order19-no-double-sat.py 5 59 --remainder cycle4 --cnf-only leave59.cnf
+python verify-order19-no-double-sat.py 5 58 --remainder bipartite23 --cnf-only k23-58.cnf
 python verify-order19-no-double-sat.py 5 59 --remainder bipartite23 --cnf-only k23-59.cnf
+python verify-order19-no-double-sat.py 6 59 --remainder cycle4 --cnf-only c4-a6-59.cnf
 python -c "import gzip; from pathlib import Path; Path('leave58.drat').write_bytes(gzip.decompress(Path('certificates/no-double-19/cert-58-c5-a5-core.drat.gz').read_bytes()))"
 python -c "import gzip; from pathlib import Path; Path('c4-58.drat').write_bytes(gzip.decompress(Path('certificates/no-double-19/cert-58-c4-a5-core.drat.gz').read_bytes()))"
 python -c "import gzip; from pathlib import Path; Path('leave59.drat').write_bytes(gzip.decompress(Path('certificates/no-double-19/cert-59-c4-a5-core.drat.gz').read_bytes()))"
 python -c "import gzip; from pathlib import Path; Path('k23-59.drat').write_bytes(gzip.decompress(Path('certificates/no-double-19/cert-59-k23-a5-core.drat.gz').read_bytes()))"
+python -c "import lzma,shutil; a=lzma.open('certificates/no-double-19/cert-58-k23-a5.drat.xz'); b=open('k23-58.drat','wb'); shutil.copyfileobj(a,b); a.close(); b.close()"
+python -c "import lzma,shutil; a=lzma.open('certificates/no-double-19/cert-59-c4-a6.drat.xz'); b=open('c4-a6-59.drat','wb'); shutil.copyfileobj(a,b); a.close(); b.close()"
+drat-trim k23-58.cnf k23-58.drat -I
 drat-trim k23-59.cnf k23-59.drat -I
+drat-trim c4-a6-59.cnf c4-a6-59.drat -I
 drat-trim leave58.cnf leave58.drat -I
 drat-trim c4-58.cnf c4-58.drat -I
 drat-trim leave59.cnf leave59.drat -I
 ```
 
-To regenerate a trace instead, replace `--cnf-only leave58.cnf` with `--budget 0 --certificate leave58`, and likewise for the 59-edge case. The formula generator is deterministic. The SHA-256 digests of the four DIMACS files after normalizing their line endings to LF are
+To regenerate a trace instead, replace `--cnf-only leave58.cnf` with `--budget 0 --certificate leave58`, and likewise for the other cases. The formula generator is deterministic. The SHA-256 digests of the six DIMACS files after normalizing their line endings to LF are
 
 - `60501eb3f9b2159e5b67736b5039114e747a13da04e536ec66faf89e08b3eaf6` for `cert-58-c5-a5.cnf`.
 - `accc303cc579038b05bf7cd729802456da6f1580f04c6dd55cef3a4968ae5178` for `cert-58-c4-a5.cnf`.
 - `028a68c34f1e50508ce3e6c07d60c5d3fc4a28ebe2b7a577f006057298445116` for `cert-59-c4-a5.cnf`.
+- `29e158c9948ece309395a1ebf4a5c4e094e98759a974788c2f73f34e51981690` for `cert-58-k23-a5.cnf`.
 - `b4799220765709e87666572d6caca1dc3dbb35a30a40a5faa2540df189090ffd` for `cert-59-k23-a5.cnf`.
+- `00c1b081d162092be198a70648a6d30b701ae4351fc124c9d51fc13d65ad8c36` for `cert-59-c4-a6.cnf`.
