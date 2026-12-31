@@ -197,6 +197,10 @@ The [degree-nine pivot argument](ORDER19-THREE-CLIQUE-LINK.md) excludes a link c
 
 At minimum degree eight the [Tutte–Berge partition](ORDER19-THREE-CLIQUE-LINK.md#the-denser-links-at-degree-eight) confines the surviving links to three families. In particular every link with eleven through thirteen edges has a two-vertex cover.
 
+### Clique components and a packing that avoids the minimum vertex
+
+The [new pivot proofs](ORDER19-CLIQUE-COMPONENTS.md) exclude the degree-nine link $K_1\sqcup K_3\sqcup K_5$ at 111 and 112 edges. They exclude $2K_1\sqcup K_7$ when the nine vertices outside the closed neighborhood have independence number at most two. Consequently the descending induction from order 20 now also excludes minimum degree nine at 111 edges. This brings the number of exclusions conditional on order 20 to six. At 111 edges and minimum degree six, a maximum packing must avoid each degree-six vertex in a separate choice. The note also proves that every edge is internal in some optimum cut. All twelve direct profiles at packing number 19 remain in the inventory.
+
 ## 3. Assembly
 
 The following proof obligations remain.

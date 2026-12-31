@@ -114,6 +114,11 @@ cover**.
 
 ## Reduction under the upper induction hypothesis
 
+The [subsequent pivot proofs](ORDER19-CLIQUE-COMPONENTS.md) exclude both remaining
+degree-nine link types in the descending induction. In particular,
+the degree-nine profile at 111 edges is excluded under the same
+order-20 hypothesis.
+
 Suppose the residual implication is available at order 20 for
 packing number 19. Adding a vertex joined to an independent set of
 $J$ creates no triangle. It preserves $r$ and cannot lower $b$.
