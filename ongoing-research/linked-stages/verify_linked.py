@@ -27,6 +27,7 @@ from math import ceil
 from pathlib import Path
 import gzip
 import json
+import re
 import sys
 import types
 
@@ -479,10 +480,22 @@ def short_module():
     return verify_short
 
 
+def unpack(path):
+    """The function that decodes a record of an archive, and the other parts of the archive. The records stay as text."""
+    with gzip.open(path, "rt", encoding="utf-8") as stream:
+        text = stream.read()
+    decode, skip = json.JSONDecoder().raw_decode, re.compile(r"\s*").match
+    require(text.startswith("[["), "archive")
+    ends = [1]
+    while text[ends[-1]] != "]":
+        ends.append(skip(text, decode(text, skip(text, ends[-1]+1).end())[1]).end())
+        require(text[ends[-1]] in ",]", "archive")
+    return lambda i: json.loads(text[ends[i]+1:ends[i+1]]), json.loads("["+text[ends[-1]+1:].lstrip()[1:])
+
+
 def reader(path):
     """The function that builds the certificates of an archive, and its plan."""
-    with gzip.open(path, "rt", encoding="utf-8") as stream:
-        records, plan, *rest = json.load(stream)
+    record_at, (plan, *rest) = unpack(path)
     cuts = lru_cache(None)(lambda i: Cut(rest[0][i]))
     plan = {(r, m): used for r, m, used in plan}
     verify_short = short_module()
@@ -490,7 +503,7 @@ def reader(path):
 
     @lru_cache(None)
     def certificate(i):
-        kind, width, *data = records[i]
+        kind, width, *data = record_at(i)
         if kind == "linked":
             first, second, link = data
             require(len(link) == 34 and all(type(a) is int for a in link), "link")
