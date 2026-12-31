@@ -175,6 +175,12 @@ The [four-triangle reservation and mixed cuts](ORDER19-THREE-PAIRS.md) exclude a
 
 The [third-spoke argument](ORDER19-THIRD-SPOKE.md) rules out $(r,e,\delta)=(19,112,10)$ from the [preceding list](order19-exposed-pair.txt). The replacement permits the third vertex to lie outside the pivot neighborhood. It forces two odd cliques, which give forbidden matchings at other pivots. The [degree-eight argument](ORDER19-THIRD-SPOKE.md#three-edges-in-an-eight-vertex-link) excludes all three-edge links at minimum degree eight for $(18,110)$, $(18,111)$, $(19,111)$, and $(19,112)$. Those four profiles remain open with four to thirteen link edges. The [updated list](order19-third-spoke.txt) has 40 pairs and 187 minimum-degree profiles.
 
+### Excluding stars at degree eight
+
+At minimum degree eight for $(18,110)$, $(18,111)$, $(19,111)$, and $(19,112)$, [seven independent neighbors and two changes of pivot](ORDER19-STAR-LINKS.md) exclude the four remaining stars, including their isolated vertices. Every degree-eight link now has matching number **exactly two**. The proof uses joint cut switches and a packing obtained by reserving a triangle before coloring the remaining bases.
+
+The [two-pair inequality](ORDER19-STAR-LINKS.md#two-reserved-pairs) applies to every choice of two disjoint edges in such a link, with either end of each edge chosen as a center. If the centers have at most six edges to the other six neighbors $P$, every five-set $D$ outside the closed neighborhood satisfies $e(P)+e(D)\ge e(J)-r-91$. The four profiles remain open. The [inventory](order19-third-spoke.txt) still contains 40 pairs and 187 minimum-degree profiles.
+
 ## 3. Assembly
 
 The following proof obligations remain.

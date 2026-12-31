@@ -352,5 +352,6 @@ high vertices and pair the last two. This is a full matching at
 degree eleven.
 
 This proves assertion 2. The star conclusion follows because a family
-of pairwise intersecting edges is a star or a triangle. The argument
-leaves the four indicated degree-eight profiles open.
+of pairwise intersecting edges is a star or a triangle. The subsequent [star exclusion](ORDER19-STAR-LINKS.md) eliminates that last
+matching-number-one possibility. The four profiles remain open with
+matching number two.
