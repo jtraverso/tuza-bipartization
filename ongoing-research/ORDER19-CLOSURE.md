@@ -1,6 +1,6 @@
 # What remains at order 19
 
-The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-exposed-pair.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **40 edge-count and packing pairs and 188 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
+The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-third-spoke.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **40 edge-count and packing pairs and 187 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
 
 The [four-vertex restriction](ORDER19-FOUR-BLOCK-FREE.md) shows that any counterexample contains an induced four-vertex path, four-cycle, or claw. It uses only component-size signatures in the class excluded by this test.
 
@@ -41,14 +41,14 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | 16 | 102â€“107 | 6 | 40 |
 | 17 | 103â€“110 | 8 | 44 |
 | 18 | 104â€“112 | 9 | 29 |
-| 19 | 105, 110–112 | 4 | 12 |
+| 19 | 105, 110–112 | 4 | 11 |
 | 20 | 106, 107 | 2 | 4 |
 | 21 | 107 | 1 | 4 |
 | 22 | 108, 109 | 2 | 4 |
 | 23 | 109, 110 | 2 | 5 |
-| **Total** | | **40** | **188** |
+| **Total** | | **40** | **187** |
 
-The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 38 pairs have 171 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
+The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 38 pairs have 170 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
 
 The [independent-set cut bound](ORDER19-INDEPENDENCE.md) gives an independence bound below eight for 68 of the profiles in its input list. In the surviving profile with $r=24$, it gives $\alpha(J)\le4$.
 
@@ -169,7 +169,11 @@ The [degree-two replacement](ORDER19-EXPOSED-PAIR.md) excludes the last profile 
 
 ### Excluding all three-pair links at degree eight in six ranges
 
-The [four-triangle reservation and mixed cuts](ORDER19-THREE-PAIRS.md) exclude all three remaining link shapes with matching number three at a degree-eight pivot for $(17,110)$, $(18,110)$, $(18,111)$, $(18,112)$, $(19,111)$ and $(19,112)$ when the minimum degree is at least five. The $(18,112)$ profile already requires minimum degree ten. In the other five pairs the degree-eight link must have matching number at most two. At $(18,110)$, $(18,111)$, $(19,111)$ and $(19,112)$ with minimum degree eight, the [sparse-link argument](ORDER19-THREE-PAIRS.md#the-sparse-end-of-the-same-interval) also confines its edge count to 3 through 13. These are restrictions within the existing profiles. All 40 pairs and 188 minimum-degree profiles remain on the list.
+The [four-triangle reservation and mixed cuts](ORDER19-THREE-PAIRS.md) exclude all three remaining link shapes with matching number three at a degree-eight pivot for $(17,110)$, $(18,110)$, $(18,111)$, $(18,112)$, $(19,111)$ and $(19,112)$ when the minimum degree is at least five. The $(18,112)$ profile already requires minimum degree ten. In the other five pairs the degree-eight link must have matching number at most two. At $(18,110)$, $(18,111)$, $(19,111)$ and $(19,112)$ with minimum degree eight, the [sparse-link argument](ORDER19-THREE-PAIRS.md#the-sparse-end-of-the-same-interval) also confines its edge count to 3 through 13. These are restrictions within the existing profiles. This step left 40 pairs and 188 minimum-degree profiles.
+
+### An external third spoke and a switch of pivot
+
+The [third-spoke argument](ORDER19-THIRD-SPOKE.md) rules out $(r,e,\delta)=(19,112,10)$ from the [preceding list](order19-exposed-pair.txt). The replacement permits the third vertex to lie outside the pivot neighborhood. It forces two odd cliques, which give forbidden matchings at other pivots. The [degree-eight argument](ORDER19-THIRD-SPOKE.md#three-edges-in-an-eight-vertex-link) excludes all three-edge links at minimum degree eight for $(18,110)$, $(18,111)$, $(19,111)$, and $(19,112)$. Those four profiles remain open with four to thirteen link edges. The [updated list](order19-third-spoke.txt) has 40 pairs and 187 minimum-degree profiles.
 
 ## 3. Assembly
 
