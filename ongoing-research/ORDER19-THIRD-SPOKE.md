@@ -3,15 +3,21 @@
 Write $e=e(J)$, $r=\nu_3(J)$, and let $b(J)$ be the minimum number
 of internal edges of a bipartition. We prove two assertions at order 19.
 
-1. If $(r,e,\delta)=(19,112,10)$, then $b(J)\le38$.
+1. A violation at $(r,e,\delta)=(19,112,10)$ implies a violation
+   at $(15,101,3)$ with all other degrees at least eight.
 2. Suppose $\delta\ge8$, $b(J)\ge2r+1$, and
    $$(r,e)\in\{(18,110),(18,111),(19,111),(19,112)\}.$$
    Every degree-eight vertex has between **four and thirteen** edges
    in its neighborhood. In particular, if the neighborhood has matching
    number one, its nontrivial component is a star with at least four leaves.
 
-We use the [order-18 implication](ORDER18.md), the
-[previous profile exclusions](ORDER19-CLOSURE.md#four-more-exclusions-at-packing-numbers-15-and-16),
+**Correction.** The earlier exclusion of $(19,112,10)$ is withdrawn.
+The [previous exclusions](ORDER19-CLOSURE.md#four-more-exclusions-at-packing-numbers-15-and-16)
+at packing number 15 concern $(15,101,2)$ and $(15,102,3)$.
+The profile $(15,101,3)$ remains open. Assertion 2 is independent
+of assertion 1.
+
+We use the [order-18 implication](ORDER18.md)
 and the [three-pair lemma](ORDER19-THREE-PAIRS.md). All the deductions
 below are by hand. A link is the graph induced by the neighbors of a
 vertex. A full matching at degree $d$ has $\lfloor d/2\rfloor$ edges.
@@ -56,10 +62,12 @@ both components are complete.
 
 ## Applying the replacement at ten
 
-Take $(r,e,\delta)=(19,112,10)$. At any degree-ten vertex a matching
-of size four would give the preceding situation with $m=4$. The
-order-18 hypothesis holds and the replacement would have minimum
-degree three and parameters $(15,101)$, already excluded. Thus the
+Take $(r,e,\delta)=(19,112,10)$ and suppose no violation of the
+kind asserted in part 1 exists at $(15,101,3)$. At any degree-ten
+vertex a matching of size four gives the preceding situation with
+$m=4$. The order-18 hypothesis holds. Any third-spoke replacement
+would have minimum degree three and parameters $(15,101)$ with
+all other degrees at least eight. Under our supposition the
 link would consist of two odd cliques. No singleton is possible since
 there are only eight vertices $Y$ outside the closed neighborhood.
 
@@ -103,7 +111,7 @@ We have excluded four pairs at **every** degree-ten vertex. The
 [seven independent neighbors and two independent sets argument](ORDER19-EXPOSED-PAIR.md#how-a-small-matching-forces-seven-independent-neighbors)
 applies verbatim. Its hypotheses are minimum degree ten, at most 113
 edges, internal cost at least 39, and at most three pairs at every
-degree-ten vertex. This proves assertion 1.
+degree-ten vertex. This proves the reduction in assertion 1. Both profiles remain open.
 
 ## Three edges in an eight-vertex link
 

@@ -1,6 +1,6 @@
 # What remains at order 19
 
-The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-third-spoke.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **40 edge-count and packing pairs and 187 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
+The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-third-spoke.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **40 edge-count and packing pairs and 188 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
 
 The [four-vertex restriction](ORDER19-FOUR-BLOCK-FREE.md) shows that any counterexample contains an induced four-vertex path, four-cycle, or claw. It uses only component-size signatures in the class excluded by this test.
 
@@ -41,14 +41,14 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | 16 | 102â€“107 | 6 | 40 |
 | 17 | 103â€“110 | 8 | 44 |
 | 18 | 104â€“112 | 9 | 29 |
-| 19 | 105, 110–112 | 4 | 11 |
+| 19 | 105, 110–112 | 4 | 12 |
 | 20 | 106, 107 | 2 | 4 |
 | 21 | 107 | 1 | 4 |
 | 22 | 108, 109 | 2 | 4 |
 | 23 | 109, 110 | 2 | 5 |
-| **Total** | | **40** | **187** |
+| **Total** | | **40** | **188** |
 
-The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 38 pairs have 170 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
+The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 38 pairs have 171 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
 
 The [independent-set cut bound](ORDER19-INDEPENDENCE.md) gives an independence bound below eight for 68 of the profiles in its input list. In the surviving profile with $r=24$, it gives $\alpha(J)\le4$.
 
@@ -173,13 +173,19 @@ The [four-triangle reservation and mixed cuts](ORDER19-THREE-PAIRS.md) exclude a
 
 ### An external third spoke and a switch of pivot
 
-The [third-spoke argument](ORDER19-THIRD-SPOKE.md) rules out $(r,e,\delta)=(19,112,10)$ from the [preceding list](order19-exposed-pair.txt). The replacement permits the third vertex to lie outside the pivot neighborhood. It forces two odd cliques, which give forbidden matchings at other pivots. The [degree-eight argument](ORDER19-THIRD-SPOKE.md#three-edges-in-an-eight-vertex-link) excludes all three-edge links at minimum degree eight for $(18,110)$, $(18,111)$, $(19,111)$, and $(19,112)$. Those four profiles remain open with four to thirteen link edges. The [updated list](order19-third-spoke.txt) has 40 pairs and 187 minimum-degree profiles.
+**Correction.** The [third-spoke argument](ORDER19-THIRD-SPOKE.md) reduces $(19,112,10)$ to $(15,101,3)$ with the other degrees at least eight. The earlier exclusion is withdrawn because the excluded degree-three profile had 102 edges. The [current list](order19-third-spoke.txt) restores $(19,112,10)$. The [degree-eight argument](ORDER19-THIRD-SPOKE.md#three-edges-in-an-eight-vertex-link) excludes all three-edge links at minimum degree eight for $(18,110)$, $(18,111)$, $(19,111)$, and $(19,112)$. Those four profiles remain open with four to thirteen link edges.
 
 ### Excluding stars at degree eight
 
 At minimum degree eight for $(18,110)$, $(18,111)$, $(19,111)$, and $(19,112)$, [seven independent neighbors and two changes of pivot](ORDER19-STAR-LINKS.md) exclude the four remaining stars, including their isolated vertices. Every degree-eight link now has matching number **exactly two**. The proof uses joint cut switches and a packing obtained by reserving a triangle before coloring the remaining bases.
 
-The [two-pair inequality](ORDER19-STAR-LINKS.md#two-reserved-pairs) applies to every choice of two disjoint edges in such a link, with either end of each edge chosen as a center. If the centers have at most six edges to the other six neighbors $P$, every five-set $D$ outside the closed neighborhood satisfies $e(P)+e(D)\ge e(J)-r-91$. The four profiles remain open. The [inventory](order19-third-spoke.txt) still contains 40 pairs and 187 minimum-degree profiles.
+The [two-pair inequality](ORDER19-STAR-LINKS.md#two-reserved-pairs) applies to every choice of two disjoint edges in such a link, with either end of each edge chosen as a center. If the centers have at most six edges to the other six neighbors $P$, every five-set $D$ outside the closed neighborhood satisfies $e(P)+e(D)\ge e(J)-r-91$. The four profiles remain open. The [inventory](order19-third-spoke.txt) contains 40 pairs and 188 minimum-degree profiles.
+
+### Reserving before covering the link
+
+The [two reserved bases and six-color construction](ORDER19-RESERVE-FIRST.md) apply to all four degree-eight profiles above when the link has at most six edges. Two centers cover what remains after reservation, even if two centers did not cover the original link. Among the other ten vertices there is no independent five-set and no seven-set with two isolates.
+
+At packing number 19 the new pivot rules out all such links with a vertex of internal degree one. Every isolated neighbor sees exactly nine of the ten outside vertices. At $(19,112,8)$ a link with at most six edges and no two-vertex cover forces $(15,101,3)$ with every other degree at least six. This is the same open target as in the corrected degree-ten reduction, with a weaker lower bound on the other degrees. No entire profile is deleted here.
 
 ## 3. Assembly
 
