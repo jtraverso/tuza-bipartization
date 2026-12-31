@@ -16,7 +16,7 @@ These two pairs have an additional case analysis. The 17 degree profiles for the
 | $(14,101)$, 59 unused edges and no double | Low-cost cuts, maximum edge degree sum at most 13, and remainder sizes at most three for larger sums | Exclude high-cost leaves with four or five vertices outside the two pivot neighborhoods. Every pentagon has at least two outside vertices with at most one neighbor on it |
 | $(14,101)$, at least one double | Closed for the maximum packing minimizing the squared degrees in the leave. Use the one- or two-opening proof for at most two exceptional doubles and the simultaneous opening lemma otherwise | — |
 
-The only remaining packing-size-14 branches are the high-cost no-double leaves with 58 and 59 edges. The [checked exclusions for fixed remainders](ORDER19-NO-DOUBLES-SAT.md) cover the $K_{2,3}$ remainder at pivot sizes $(5,9)$ for both leave sizes and the 59-edge four-cycle remainder at pivot sizes $(6,9)$.
+The only remaining packing-size-14 branches are the high-cost no-double leaves with 58 and 59 edges. The [checked exclusions for fixed remainders](ORDER19-NO-DOUBLES-SAT.md) cover the $K_{2,3}$ remainder at pivot sizes $(5,9)$ and the four-cycle remainder at pivot sizes $(6,9)$ for both leave sizes.
 
 The [degree-sum and DRAT checks](ORDER19-NO-DOUBLES-SAT.md) require both pivot neighborhoods to have at least five vertices when the remainder has size four or five. For the smaller neighborhood of size five, they exclude a four-cycle remainder at both leave sizes. They also exclude a pentagon remainder at both leave sizes, by a checked certificate at 58 edges and by the degree bound at 59 edges. Other remainder shapes and larger neighborhoods remain in the two rows.
 
