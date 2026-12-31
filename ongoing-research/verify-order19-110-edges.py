@@ -165,4 +165,9 @@ current = (folder / "order19-core8.txt").read_text(encoding="utf-8")
 assert current == previous.replace(target, "19 24 110 8\n")
 rows = current.splitlines()
 assert len(rows) == 42 and sum(len(row.split()) - 3 for row in rows) == 190
+closed = (folder / "order19-24-closed.txt").read_text(encoding="utf-8")
+assert current.count("19 24 110 8\n") == 1
+assert closed == current.replace("19 24 110 8\n", "")
+remaining = closed.splitlines()
+assert len(remaining) == 41 and sum(len(row.split()) - 3 for row in remaining) == 189
 print("PASS: complement partitions, path bounds, explicit small packings, and inventory.")

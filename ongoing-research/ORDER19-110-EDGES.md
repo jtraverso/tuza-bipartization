@@ -2,7 +2,7 @@
 
 Let $J$ be a remaining graph with order 19, 110 edges, packing number 24, and $b(J)\ge49$. Thus every cut has at most 61 crossing edges. The [independent-set bound](ORDER19-INDEPENDENCE.md) gives $\alpha(J)\le4$. The nine-pair argument from the [complement matching proof](ORDER19-COMPLEMENT-RESERVES.md) shows that $\overline J$ has matching number at most eight.
 
-At minimum degree ten, only the Tutte–Berge partitions with two universal vertices, or with three vertices universal off a one-vertex separator, need further checks. The [weighted color-cut argument](ORDER19-110-DEGREE10.md) excludes both. At minimum degree nine, the partition yielding an eleven-vertex clique is the last case to check. The cut and link comparisons on its eight outside vertices exclude it. The remaining minimum degree at this edge count and packing number is eight.
+At minimum degree ten, only the Tutte–Berge partitions with two universal vertices, or with three vertices universal off a one-vertex separator, need further checks. The [weighted color-cut argument](ORDER19-110-DEGREE10.md) excludes both. At minimum degree nine, the partition yielding an eleven-vertex clique is the last case to check. The cut and link comparisons on its eight outside vertices exclude it. The [degree-eight argument](ORDER19-110-DEGREE8.md) closes the last profile at this edge count and packing number.
 
 ## Which Tutte–Berge partitions remain
 

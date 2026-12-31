@@ -1,6 +1,6 @@
 # What remains at order 19
 
-The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-core8.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **42 edge-count and packing pairs and 190 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
+The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-24-closed.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **41 edge-count and packing pairs and 189 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
 
 The [four-vertex restriction](ORDER19-FOUR-BLOCK-FREE.md) shows that any counterexample contains an induced four-vertex path, four-cycle, or claw. It uses only component-size signatures in the class excluded by this test.
 
@@ -28,7 +28,7 @@ For the no-double replay, take an edge maximizing the sum of its endpoint degree
 
 If a pentagon has exactly two unlabelled outside vertices, they must send at least ten edges to the labelled part in the minimum-square leave. The [eight- and nine-contact exclusions](ORDER19-PENTAGON-CONTACTS.md#eight-cross-contacts) establish this restriction for every remainder size. Choosing a [pentagon that maximizes the number of labels](ORDER19-PENTAGON-CONTACTS.md#choosing-the-pentagon) confines every unlabelled vertex's intact neighbors to one class and bounds the number of fully labelled packed triangles. The [labelled-triangle opening argument](ORDER19-PENTAGON-CONTACTS.md#opening-fully-labelled-triangles) gives two ways to identify simultaneously openable triangles.
 
-## 2. Packing numbers 15 through 24
+## 2. Packing numbers 15 through 23
 
 The table lists all remaining pairs, also displaying the two packing-number-14 pairs so that the totals can be checked. For exact minimum degrees at each pair use the refined list. An interval in the table includes both endpoints.
 
@@ -44,10 +44,9 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | 21 | 107 | 1 | 4 |
 | 22 | 108, 109 | 2 | 4 |
 | 23 | 109, 110 | 2 | 5 |
-| 24 | 110 | 1 | 1 |
-| **Total** | | **42** | **190** |
+| **Total** | | **41** | **189** |
 
-The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 40 pairs have 173 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
+The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 39 pairs have 172 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
 
 The [independent-set cut bound](ORDER19-INDEPENDENCE.md) gives an independence bound below eight for 68 of the profiles in its input list. In the surviving profile with $r=24$, it gives $\alpha(J)\le4$.
 
@@ -154,9 +153,9 @@ The [111-edge proof](ORDER19-111-EDGES.md) excludes the remaining degree-ten pro
 
     python verify-order19-111-edges.py
 
-### The remaining 110-edge pair at packing number 24
+### Closing the 110-edge pair at packing number 24
 
-The [110-edge proof](ORDER19-110-EDGES.md) excludes minimum degree nine. The eleven-vertex clique case reduces to four eight-vertex checks, using the degree allocation on the outside vertices, cut imbalance on the clique, and near-perfect link reservations. The [weighted color-cut comparison](ORDER19-110-DEGREE10.md) excludes the two remaining partitions at minimum degree ten. At minimum degree eight, the [clique packings and complement cut arguments](ORDER19-110-DEGREE8.md) restrict the separator to sizes seven and eight and narrow their edge counts.
+The [110-edge proof](ORDER19-110-EDGES.md) excludes minimum degree nine. The eleven-vertex clique case reduces to four eight-vertex checks, using the degree allocation on the outside vertices, cut imbalance on the clique, and near-perfect link reservations. The [weighted color-cut comparison](ORDER19-110-DEGREE10.md) excludes the two remaining partitions at minimum degree ten. At minimum degree eight, the [clique packings, complement cuts, and exact separator checks](ORDER19-110-DEGREE8.md) exclude the last profile. Every pair at packing number 24 is now closed.
 
 ## 3. Assembly
 
@@ -167,8 +166,7 @@ The following proof obligations remain.
 3. At $(14,101)$, exclude the corresponding 59-edge leaves with four outside vertices.
 4. At the same pair, exclude the corresponding leaves with five outside vertices.
 5. For packing numbers 15 through 23, exclude the remaining profiles in the table. Each exclusion must cover every graph represented by the corresponding line of the refined list.
-6. At $(24,110)$, close the degree-eight partition of separator size seven with at most 17 separator edges and at most two edges in the three-vertex group, and the one of separator size eight with 9 to 19 separator edges.
-7. Assemble the maximum-packing and opening choices at packing number 14, check coverage of the full profile list, and replay the finite checks with their pinned inputs and hashes. This proves the statement for all $e-r\ge86$ at order 19.
+6. Assemble the maximum-packing and opening choices at packing number 14, check coverage of the full profile list, and replay the finite checks with their pinned inputs and hashes. This proves the statement for all $e-r\ge86$ at order 19.
 
 The threshold of 50 for the full problem stays in force while the orders from 19 through 49 remain open.
 

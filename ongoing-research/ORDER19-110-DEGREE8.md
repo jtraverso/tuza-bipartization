@@ -69,8 +69,65 @@ If $z\le5$, this is at least $63+3/5-2z/5>61$. For $z=6$, four edges are missing
 
 ## Separators of sizes seven and eight
 
-At size seven, let $W$ be the group of size three and $S$ the separator. If $J[W]$ is complete, the twelve vertices off the separator form a clique. Otherwise the [nineteen-triangle construction](ORDER19-110-EDGES.md#nine-singletons-and-a-triple-off-the-separator) applies to those twelve vertices. When $e(J[S])\ge18$, there are five triangles in $S$. There are at least $47-2-21=24$ edges from $S$ to its complement. At most 21 end in $W$, so a vertex of $S$ has a neighbor outside $W$ and at least two neighbors across in total. Its base can be aligned with one pair of the leave outside $S$, giving a 25th triangle. Only $e(J[W])\le2$ and $e(J[S])\le17$ remain at this separator size.
+At size seven, let $W$ be the group of size three, $S$ the separator, $Q=V(J)\setminus S$, and $U=Q\setminus W$. If $J[W]$ is complete, $Q$ is a twelve-clique. Otherwise the [nineteen-triangle construction](ORDER19-110-EDGES.md#nine-singletons-and-a-triple-off-the-separator) applies to $Q$. Write $s=e(J[S])$ and $z=e(J[W])\le2$. There are $47-z-s$ edges from $S$ to $Q$, and each vertex of $S$ has at least two neighbors in $Q$ by minimum degree eight. A pair of neighbors in $Q$ that meets $U$ can be aligned with an edge of the matching leave in $Q$.
+
+When $s\ge18$, there are five triangles in $S$. At least $47-2-21=24$ edges run from $S$ to $Q$, of which at most 21 end in $W$. A vertex of $S$ with a neighbor in $U$ supplies one base, giving 25 triangles.
+
+Suppose $s=16$ or $17$. There are four packed triangles in $S$ and at least 28 edges from $S$ to $Q$. Two distinct vertices of $S$ with disjoint bases meeting $U$ complete the packing. Assume these cannot be found, and choose $x\in S$ with largest neighborhood in $Q$. It has at least four neighbors there.
+
+- If $x$ sees at least three vertices of $U$, any base meeting $U$ at another vertex would leave $x$ at least two free neighbors including one in $U$. All other vertices therefore have their neighborhoods in $Q$ contained in $W$. Each has degree at least five within $S$, so $d_{J[S]}(x)\le2s-30<s-12$. The leave of the four triangles in $S$ has $s-12$ edges, and consequently it has an edge $uv$ avoiding $x$. Both endpoints see at least two vertices in $W$, so they have a common neighbor there. Use that neighbor with $uv$ and use a base in $Q$ at $x$. The two new triangles are edge-disjoint and complete the packing.
+- If $x$ sees exactly two vertices of $U$, any other vertex that can choose a base meeting $U$ must have exactly those two neighbors in $Q$. A base other than that pair would leave a base at $x$. Thus each other vertex sees at most three vertices of $Q$ and $x$ sees at most five. This gives at most 23 edges from $S$ to $Q$.
+- If $x$ sees exactly one vertex of $U$, every vertex of $S$ has at most four neighbors in $Q$, by the choice of $x$. There are at least 28 crossing edges, so each sees exactly four. If any other vertex has a neighbor in $U$ different from the unique $U$-neighbor of $x$, it can choose a base avoiding that unique neighbor. That would leave a base at $x$. Hence all neighborhoods in $Q$ are the same four-set, consisting of $W$ and that neighbor. Take a cut with those four vertices and two further vertices of $Q$ on one side, and all of $S$ on the other. It crosses 36 edges in $Q$ and 28 more from $S$ to $Q$, a contradiction.
+
+Since $|W|=3$, the cases exhaust the choices for $x$. Only $z\le2$ and $s\le15$ remain at separator size seven.
 
 At size eight, let $A$ be the eleven-clique, $B$ the separator, and $z=e(J[B])$. The [clique packing proof](ORDER19-110-EDGES.md#the-eleven-vertex-clique) for $z\ge24$ did not use minimum degree nine, so it still applies. For $20\le z\le23$, the crossing graph has $w=55-z\ge32$ edges. Each vertex of $B$ has at least one crossing neighbor. Remove the $k$ vertices of $B$ having exactly one such neighbor. The [six-edge path bound](ORDER19-110-EDGES.md#the-case-with-no-such-path) applies with the remaining $8-k$ vertices and eleven possible neighbors. Adding back the $k$ edges, the bounds for $k=0,1,\ldots,8$ are $34,32,30,28,26,25,28,18,8$. These are integer evaluations of the same recursion.
 
 If $w\ge33$, either the path exists or $k=0$ and the previous no-path packing argument applies. If $w=32$ and $k=1$, the recursion permits only the branch with a maximum-degree vertex of degree eight, one touching vertex of degree eight, and no further neighbors of the touching vertex outside their common support. The five other positive-degree vertices of the pruned side must supply 15 edges on the three remaining vertices of $A$. They therefore all see that triple. Five new triangles can be reserved as in the no-path argument, using three different vertices on the triple and one each on two disjoint pairs in the support of size eight. The case $w=32$ with $k=0$ is already covered by the same no-path argument, and $k\ge2$ forces the path. At $z=20$ the existing check gives either the cut contradiction in $B$ or five triangles there. For $21\le z\le23$ it gives five triangles. This extends the exclusion to every $z\ge20$. The degree bound $55+z\ge64$ leaves $9\le z\le19$ at separator size eight.
+
+### Sparse separators of size eight
+
+The [exact eight-vertex check](check-order19-degree8.cpp) excludes all $9\le z\le19$. It needs only $J[B]$ and the degree vector across the clique, so the edges from $A$ to $B$ need not be enumerated. Let $a_i=d_A(i)$ and $d_i=d_{J[B]}(i)$ for $i\in B$. Write $a_i=8-d_i+s_i$, where $s_i\ge0$, $a_i\le11$, and $\sum_i s_i=z-9$. At least one $s_i$ is zero because every vertex of $A$ has degree at least ten. The input graph $J[B]$ has independence number at most four.
+
+For a cut $R$ of $B$, let $c$ be its crossing count, put $\ell_x=d_R(x)-d_{B\setminus R}(x)$ for $x\in A$, and write $\eta=2\sum_{i\in R}a_i-w=\sum_x\ell_x$. Let $m$ be the median of the eleven values $\ell_x$. To maximize crossings among cuts putting five or six clique vertices opposite $R$, put the vertices with the largest signed degrees opposite $R$. The best crossing count is
+$$
+30+c+\frac{w+|m|+\sum_{x\in A}|\ell_x-m|}{2}.
+$$
+Indeed, the sum of the five largest signed degrees is $(\eta+\sum_x|\ell_x-m|-m)/2$, and the sum of the six largest adds $m$. The crossing contribution before these signed degrees are added is $(w-\eta)/2$. Thus if $L=62-w-2c$, some integer median $m\in[-8,8]$ must satisfy both $|\eta-11m|\le L-|m|$ and
+$$
+\#\{x\in A:\ell_x\not\equiv m\pmod 2\}\le L-|m|.
+$$
+The number of odd $\ell_x$ equals the number of odd degrees from $A$ into $B$, independent of $R$. It also has the parity of $\eta$. For each cut, the verifier retains the possible values of that common number. If their intersection is empty, the degree allocation is impossible.
+
+For a vertex $v$ with $s_v=0$, take a subset $C$ of its neighbors in $B$ such that the remaining neighbors in $B$ have a perfect matching. For $u\in C$, the number of common neighbors of $u,v$ in $A$ is at least $a_u+a_v-11$. If the $j$th smallest of these lower bounds is at least $j$ for every $1\le j\le |C|$, Hall's theorem gives distinct clique neighbors for the vertices of $C$. Indeed any $j$ of the lists include one with size at least $j$. When $|C|\le a_v$ and $a_v-|C|$ is even, pair the unused neighbors in the clique. Together the three matchings give a perfect link at $v$ and exclude the allocation.
+
+The verifier enumerates the $z$-edge masks on eight vertices and checks their binomial count. Relabeling $B$ puts its degrees in nonincreasing order, so it checks only masks with this order and with independence number at most four. It tries every feasible surplus allocation for each retained mask. Each allocation fails the cut restrictions or has a perfect link at a vertex of degree eight. Reproduce with
+
+```sh
+c++ -std=c++20 -O3 -mpopcnt check-order19-degree8.cpp -o check-order19-degree8
+for z in 9 10 11 12 13 14 15 16 17 18 19; do ./check-order19-degree8 "$z" || exit 1; done
+```
+
+### Sparse separators of size seven
+
+It remains to consider $z=e(J[W])\le2$ and $s=e(J[S])\le15$. The degree sum on $S$ is $s+47-z\ge56$, giving $s\ge9+z$. Divide $Q=U\cup W$ into two parts of size six with $W$ on one side. This cut crosses 36 edges in $Q$, since the missing edges of $Q$ all lie within $W$. Flip it independently of a maximum cut of $J[S]$. The expected number of crossings is $36+\operatorname{MaxCut}(J[S])+(47-z-s)/2$, so
+$$
+2\operatorname{MaxCut}(J[S])\le s+z+3.
+$$
+
+The [seven-vertex separator check](check-order19-separator7.cpp) generates the $s$-edge masks on $S$. It verifies the binomial count and uses all permutations of seven vertices to keep one representative of each type that satisfies the cut bound and has independence number at most four. For each of these types, it attaches the fixed three-vertex graph on $W$ with $z$ edges to $S$. These attachments specify only the edges from $S$ to $W$. They are generated by taking all three neighbor sets in $S$, up to permuting the indistinguishable vertices of $W$.
+
+For a fixed attachment, put $B'=S\cup W$ and take $U$ as the clique. If the attachment has $j$ edges, there are $w=74-z-s-j$ edges from $U$ to $B'$. All vertices of $W$ have nine neighbors in $U$. A vertex $i$ of $S$ has at least $l_i=\max(0,8-d_{J[B']}(i))$ neighbors there. Its actual number is $l_i+s_i$, where $0\le s_i\le9-l_i$ and $\sum_{i\in S}s_i=w-27-\sum_{i\in S}l_i\le s-9-z$. A vertex of degree eight must belong to $S$, satisfy $d_{J[B']}(i)\le8$, and have $s_i=0$.
+
+Use the same cut and link conditions as for the eleven-clique. The balanced cut in the nine-clique crosses 20 edges, so at a cut of $B'$ of crossing count $c$, the allowance becomes $L=82-w-2c$. Replace $11m$ by $9m$ in the median comparison and replace 11 by 9 in the lower bound on common clique neighbors. When Hall's condition already holds at the lower degrees $l_i$ for a candidate pivot with $s_i=0$, that vertex must receive positive surplus. Raising the degree of another vertex cannot reduce any common-neighbor lower bound used for this pivot. The verifier can therefore discard attachments that force more positive entries than the total surplus. It then uses the cut allowances and tests all remaining surplus allocations, rejecting any that admit a perfect link at a degree-eight vertex.
+
+Reproduce the finite check with
+
+```sh
+c++ -std=c++20 -O3 -mpopcnt check-order19-separator7.cpp -o check-order19-separator7
+for s in 9 10 11 12 13 14 15; do ./check-order19-separator7 "$s" || exit 1; done
+```
+
+This excludes the final separator. The profile $(r,e,\delta)=(24,110,8)$ is impossible. Combined with the [degree-nine](ORDER19-110-EDGES.md#closing-the-four-remaining-edge-counts) and [degree-ten](ORDER19-110-DEGREE10.md) proofs, this closes the pair $(r,e)=(24,110)$.
+
+The size-seven replay retained 172 combinations of separator type and value of $z$. Its preliminary restrictions left 4,203 attachments for the final surplus-allocation check, and none admitted an allocation. The size-eight replay checked every one of the eleven separator edge counts in its stated range.
