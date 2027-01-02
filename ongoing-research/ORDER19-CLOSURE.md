@@ -225,6 +225,10 @@ The [degree argument](ORDER19-DEGREE-GAP.md) excludes minimum degree ten at $r=1
 
 The [nine-neighbor proof](ORDER19-NINE-NEIGHBORS.md) excludes minimum degree nine at packing number 19 with 111 or 112 edges. It compares the vertices missed by different members of an independent set and packs twenty triangles when three vertices share a neighborhood. At 111 edges the remaining minimum degrees are six and eight. At 112 edges only eight remains. Neither exclusion uses the result at order 20.
 
+### Four exposed neighbors at 112 edges
+
+At $(19,112,8)$, the [four-spoke cut](ORDER19-FOUR-EXPOSED.md) forces a cut of at least 68 edges in the graph without the pivot for **each** two-edge matching in the link. The four matched vertices are on one side and the four exposed vertices on the other. At least four link edges cross. This rules out every link supported on five vertices. It also excludes any matching with more than $e(X)-4$ edges induced by its endpoints. The profile remains open for links covered by two vertices or reduced to a triple and isolated vertices after deleting one vertex.
+
 ## 3. Assembly
 
 The following proof obligations remain.
