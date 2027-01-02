@@ -211,6 +211,10 @@ The [clique reservation proof](ORDER19-CLIQUE-RESTRICTIONS.md) shows that every 
 
 The [eleven-clique proof at packing number 20](ORDER19-ELEVEN-CLIQUE-R20.md) extends the clique-number bound of ten to all four profiles at 106 and 107 edges. It uses the four-cycle left by the clique packing and disjoint reservations at the outside vertices, including when the outside graph is triangle-free and has twelve edges. These structural exclusions retain all four numerical profiles.
 
+### Complement matchings at 105 and 106 edges
+
+The [separator argument](ORDER19-COMPLEMENT-LOWEST-PAIRS.md) forces a nine-edge matching in the complement at $(r,e,\delta)=(19,105,11)$ and $(20,106,11)$. At minimum degree ten the only exception at 105 edges has two universal vertices. At 106 edges there is also a three-singleton configuration with a degree-ten or degree-eleven separator and an explicit bound on its contacts. No numerical profile is removed.
+
 ## 3. Assembly
 
 The following proof obligations remain.
