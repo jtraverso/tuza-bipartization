@@ -1,6 +1,6 @@
 # What remains at order 19
 
-The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-degree-gap.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **39 edge-count and packing pairs and 182 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
+The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-nine-neighbors.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **39 edge-count and packing pairs and 180 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
 
 The [four-vertex restriction](ORDER19-FOUR-BLOCK-FREE.md) shows that any counterexample contains an induced four-vertex path, four-cycle, or claw. It uses only component-size signatures in the class excluded by this test.
 
@@ -45,14 +45,14 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | 16 | 102â€“107 | 6 | 40 |
 | 17 | 103â€“110 | 8 | 44 |
 | 18 | 104–111 | 8 | 25 |
-| 19 | 105, 110–112 | 4 | 10 |
+| 19 | 105, 110–112 | 4 | 8 |
 | 20 | 106, 107 | 2 | 4 |
 | 21 | 107 | 1 | 4 |
 | 22 | 108, 109 | 2 | 4 |
 | 23 | 109, 110 | 2 | 5 |
-| **Total** | | **39** | **182** |
+| **Total** | | **39** | **180** |
 
-The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 37 pairs have 165 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
+The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 37 pairs have 163 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
 
 The [independent-set cut bound](ORDER19-INDEPENDENCE.md) gives an independence bound below eight for 68 of the profiles in its input list. In the surviving profile with $r=24$, it gives $\alpha(J)\le4$.
 
@@ -220,6 +220,10 @@ The [anchor matchings](ORDER19-ANCHOR-MATCHINGS.md) exclude both universal-verte
 ### Six exclusions by a gap in the degree sequence
 
 The [degree argument](ORDER19-DEGREE-GAP.md) excludes minimum degree ten at $r=18$ for $109\le e\le112$ and at $r=19$ for $111\le e\le112$. This closes the pair $(18,112)$. It also resolves $(19,112,10)$ independently of $(15,101,3)$. The key step bounds ten-vertex links by 26 edges and uses a two-vertex cut switch to exclude seven independent neighbors. The same note shows that every degree-six vertex at $(19,111,6)$ has an independent neighborhood. That profile is still open.
+
+### Comparing nine-vertex neighborhoods
+
+The [nine-neighbor proof](ORDER19-NINE-NEIGHBORS.md) excludes minimum degree nine at packing number 19 with 111 or 112 edges. It compares the vertices missed by different members of an independent set and packs twenty triangles when three vertices share a neighborhood. At 111 edges the remaining minimum degrees are six and eight. At 112 edges only eight remains. Neither exclusion uses the result at order 20.
 
 ## 3. Assembly
 
