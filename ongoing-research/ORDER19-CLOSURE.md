@@ -233,6 +233,10 @@ At $(19,112,8)$, the [four-spoke cut](ORDER19-FOUR-EXPOSED.md) forces a cut of a
 
 The [mixed cut](ORDER19-MIXED-PAIRS.md) separates the two reserved pairs by changing which four spokes are retained. In both remaining link families, Hall’s theorem forces a five-against-five split outside the closed neighborhood. The equality cases for three missing contacts contradict the edge count. This closes $(19,112,8)$ and hence the entire pair $(19,112)$. Together with the previous exclusions, the residual implication at order 19 holds whenever $e\ge112$.
 
+### The four-spoke reduction at 111 edges
+
+The [fourth missing contact](ORDER19-MIXED-111.md) links two families at $(19,111,8)$ to $(17,105,4)$. For either family, every indicated choice of pairs and spokes would give a graph of cost 35 with a unique degree-four vertex, all other degrees at least six, and each spoke internal in some optimal cut. The proof also gives a necessary packing condition for missing edges. Links supported on five vertices at 111 edges are outside this reduction. The profile count is unchanged.
+
 ## 3. Assembly
 
 The following proof obligations remain.
