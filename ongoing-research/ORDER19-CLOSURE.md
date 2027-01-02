@@ -1,6 +1,6 @@
 # What remains at order 19
 
-The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-third-spoke.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **40 edge-count and packing pairs and 188 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
+The statement to close is $b(J)\le2r$ for every simple graph $J$ of order 19 with $e(J)-r\ge86$. Here $r=\nu_3(J)$ and $b(J)$ is the minimum number of internal edges of a cut. The [current list](order19-degree-gap.txt) gives every surviving necessary profile $(19,r,e,\delta(J))$. It contains **39 edge-count and packing pairs and 182 minimum-degree profiles**. Orders through 18 supply the smaller-order induction inputs. The order-19 result is independent of any assumed result at orders 20 through 49.
 
 The [four-vertex restriction](ORDER19-FOUR-BLOCK-FREE.md) shows that any counterexample contains an induced four-vertex path, four-cycle, or claw. It uses only component-size signatures in the class excluded by this test.
 
@@ -44,15 +44,15 @@ The table lists all remaining pairs, also displaying the two packing-number-14 p
 | 15 | 101â€“104 | 4 | 29 |
 | 16 | 102â€“107 | 6 | 40 |
 | 17 | 103â€“110 | 8 | 44 |
-| 18 | 104â€“112 | 9 | 29 |
-| 19 | 105, 110–112 | 4 | 12 |
+| 18 | 104–111 | 8 | 25 |
+| 19 | 105, 110–112 | 4 | 10 |
 | 20 | 106, 107 | 2 | 4 |
 | 21 | 107 | 1 | 4 |
 | 22 | 108, 109 | 2 | 4 |
 | 23 | 109, 110 | 2 | 5 |
-| **Total** | | **40** | **188** |
+| **Total** | | **39** | **182** |
 
-The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 38 pairs have 171 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
+The earlier degree and packing arguments exclude all packing numbers outside this table. For $r\ge15$, the remaining 37 pairs have 165 profiles. The [two-edge avoidance lemma](ORDER19-EDGE-RESERVES.md) supplies restrictions on some of the surviving profiles without removing the profiles by itself.
 
 The [independent-set cut bound](ORDER19-INDEPENDENCE.md) gives an independence bound below eight for 68 of the profiles in its input list. In the surviving profile with $r=24$, it gives $\alpha(J)\le4$.
 
@@ -177,13 +177,13 @@ The [four-triangle reservation and mixed cuts](ORDER19-THREE-PAIRS.md) exclude a
 
 ### An external third spoke and a switch of pivot
 
-**Correction.** The [third-spoke argument](ORDER19-THIRD-SPOKE.md) reduces $(19,112,10)$ to $(15,101,3)$ with the other degrees at least eight. The earlier exclusion is withdrawn because the excluded degree-three profile had 102 edges. The [current list](order19-third-spoke.txt) restores $(19,112,10)$. The [degree-eight argument](ORDER19-THIRD-SPOKE.md#three-edges-in-an-eight-vertex-link) excludes all three-edge links at minimum degree eight for $(18,110)$, $(18,111)$, $(19,111)$, and $(19,112)$. Those four profiles remain open with four to thirteen link edges.
+**Correction.** The [third-spoke argument](ORDER19-THIRD-SPOKE.md) reduces $(19,112,10)$ to $(15,101,3)$ with the other degrees at least eight. The earlier exclusion is withdrawn because the excluded degree-three profile had 102 edges. The [corrected intermediate list](order19-third-spoke.txt) restores $(19,112,10)$. The [degree-eight argument](ORDER19-THIRD-SPOKE.md#three-edges-in-an-eight-vertex-link) excludes all three-edge links at minimum degree eight for $(18,110)$, $(18,111)$, $(19,111)$, and $(19,112)$. Those four profiles remain open with four to thirteen link edges.
 
 ### Excluding stars at degree eight
 
 At minimum degree eight for $(18,110)$, $(18,111)$, $(19,111)$, and $(19,112)$, [seven independent neighbors and two changes of pivot](ORDER19-STAR-LINKS.md) exclude the four remaining stars, including their isolated vertices. Every degree-eight link now has matching number **exactly two**. The proof uses joint cut switches and a packing obtained by reserving a triangle before coloring the remaining bases.
 
-The [two-pair inequality](ORDER19-STAR-LINKS.md#two-reserved-pairs) applies to every choice of two disjoint edges in such a link, with either end of each edge chosen as a center. If the centers have at most six edges to the other six neighbors $P$, every five-set $D$ outside the closed neighborhood satisfies $e(P)+e(D)\ge e(J)-r-91$. The four profiles remain open. The [inventory](order19-third-spoke.txt) contains 40 pairs and 188 minimum-degree profiles.
+The [two-pair inequality](ORDER19-STAR-LINKS.md#two-reserved-pairs) applies to every choice of two disjoint edges in such a link, with either end of each edge chosen as a center. If the centers have at most six edges to the other six neighbors $P$, every five-set $D$ outside the closed neighborhood satisfies $e(P)+e(D)\ge e(J)-r-91$. The four profiles remain open. The [intermediate inventory](order19-third-spoke.txt) contained 40 pairs and 188 minimum-degree profiles.
 
 ### Reserving before covering the link
 
@@ -203,7 +203,7 @@ At minimum degree eight the [Tutte–Berge partition](ORDER19-THREE-CLIQUE-LINK.
 
 ### Clique components and a packing that avoids the minimum vertex
 
-The [new pivot proofs](ORDER19-CLIQUE-COMPONENTS.md) exclude the degree-nine link $K_1\sqcup K_3\sqcup K_5$ at 111 and 112 edges. They exclude $2K_1\sqcup K_7$ when the nine vertices outside the closed neighborhood have independence number at most two. Consequently the descending induction from order 20 now also excludes minimum degree nine at 111 edges. This brings the number of exclusions conditional on order 20 to six. At 111 edges and minimum degree six, a maximum packing must avoid each degree-six vertex in a separate choice. The note also proves that every edge is internal in some optimum cut. All twelve direct profiles at packing number 19 remain in the inventory.
+The [new pivot proofs](ORDER19-CLIQUE-COMPONENTS.md) exclude the degree-nine link $K_1\sqcup K_3\sqcup K_5$ at 111 and 112 edges. They exclude $2K_1\sqcup K_7$ when the nine vertices outside the closed neighborhood have independence number at most two. Consequently the descending induction from order 20 now also excludes minimum degree nine at 111 edges. This brings the number of exclusions conditional on order 20 to six. At 111 edges and minimum degree six, a maximum packing must avoid each degree-six vertex in a separate choice. The note also proves that every edge is internal in some optimum cut. At that stage all twelve direct profiles at packing number 19 remained in the inventory.
 
 ### Uniform clique restrictions
 
@@ -216,6 +216,10 @@ The [eleven-clique proof at packing number 20](ORDER19-ELEVEN-CLIQUE-R20.md) ext
 The [separator argument](ORDER19-COMPLEMENT-LOWEST-PAIRS.md) forces a nine-edge matching in the complement at $(r,e,\delta)=(19,105,11)$ and $(20,106,11)$. At minimum degree ten the only exception at 105 edges has two universal vertices. At 106 edges there is also a three-singleton configuration with a degree-ten or degree-eleven separator and an explicit bound on its contacts. No numerical profile is removed.
 
 The [anchor matchings](ORDER19-ANCHOR-MATCHINGS.md) exclude both universal-vertex branches and the three-singleton separator. Consequently the degree-ten profiles at $(19,105)$ and $(20,106)$ also require nine complement pairs. The direct packing uses four or five internal triangles and two eight-edge matchings in the two-anchor branches, or three seven-edge matchings in the three-anchor branch. The nine-pair cases remain open.
+
+### Six exclusions by a gap in the degree sequence
+
+The [degree argument](ORDER19-DEGREE-GAP.md) excludes minimum degree ten at $r=18$ for $109\le e\le112$ and at $r=19$ for $111\le e\le112$. This closes the pair $(18,112)$. It also resolves $(19,112,10)$ independently of $(15,101,3)$. The key step bounds ten-vertex links by 26 edges and uses a two-vertex cut switch to exclude seven independent neighbors. The same note shows that every degree-six vertex at $(19,111,6)$ has an independent neighborhood. That profile is still open.
 
 ## 3. Assembly
 
