@@ -30,7 +30,7 @@ For the no-double replay, take an edge maximizing the sum of its endpoint degree
 
 If a pentagon has exactly two unlabelled outside vertices, they must send at least eleven edges to the labelled part in the minimum-square leave. The [eight-, nine-, and ten-contact exclusions](ORDER19-PENTAGON-CONTACTS.md#eight-cross-contacts) establish this restriction for every remainder size. Choosing a [pentagon that maximizes the number of labels](ORDER19-PENTAGON-CONTACTS.md#choosing-the-pentagon) confines every unlabelled vertex's intact neighbors to one class and bounds the number of fully labelled packed triangles. The [labelled-triangle opening argument](ORDER19-PENTAGON-CONTACTS.md#opening-fully-labelled-triangles) gives two ways to identify simultaneously openable triangles.
 
-The [two-center opening proof](ORDER19-CENTER-OPENINGS.md) shows that at every pentagon of a remaining no-double leave, the fully labelled packed triangles whose centers miss the unlabelled set have at most one center label. Two distinct center labels would give a compatible double opening and the previously excluded 62- or 63-edge layer.
+The [two-center opening proof](ORDER19-CENTER-OPENINGS.md) shows that at every pentagon of a remaining no-double leave, at most one fully labelled packed triangle has a center missing the unlabelled set. Two such triangles would give a compatible double opening and the previously excluded 62- or 63-edge layer.
 
 ## 2. Packing numbers 15 through 23
 

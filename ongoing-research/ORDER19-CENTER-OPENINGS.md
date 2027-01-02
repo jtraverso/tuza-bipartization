@@ -17,9 +17,8 @@ $i$ its center. Its outer side has witness $c_i$ in the leave.
 Call the opening the release of the two sides at the center,
 withholding the outer side.
 
-**Proposition.** Select fully labelled packed triangles with
-distinct center labels, such that their centers have no neighbors
-in $U$. Opening all the selected triangles preserves
+**Proposition.** Select fully labelled packed triangles whose
+centers have no neighbors in $U$. Opening all the selected triangles preserves
 triangle-freeness and the two-side witness rule on the untouched
 triangles. The latter rule requires that witnesses on distinct
 sides of an untouched triangle cannot be distinct.
@@ -43,7 +42,7 @@ No released edge joins two selected centers. Indeed if $p,q$ are
 selected centers with consecutive labels and $pq$ is missing from
 $H$, each center must use $pq$ as a side of its own packed
 triangle, contradicting edge-disjointness. For any subset of the
-selected triangles we can instead replace their respective
+selected triangles with distinct center labels we can instead replace their respective
 centers by their witness vertices $c_i$. The new triangles have
 distinct cycle vertices and use fresh edges of $H$ incident with
 those cycle vertices. They form a maximum packing together with
@@ -110,7 +109,8 @@ two witnesses on the cycle.
   then lies in $L_j$ and is not a selected center. To create
   $w$ as a witness in an actual maximum packing, swap the
   centers at $p$ or $q$ whose openings supplied a spoke to
-  $w$. No deleted edge can be either of the required spokes.
+  $w$. When both are needed their labels differ, so the joint
+  swap is available. No deleted edge can be either of the required spokes.
   Indeed the exchanged cycle vertices are in the outer classes,
   and within them the outer endpoints of $pq$ that are exchanged
   are centers and not cycle vertices. The old radial witness
@@ -124,9 +124,8 @@ the proposition.
 
 Take a putative counterexample with packing number 14, 100 or
 101 edges, and a minimum-square leave $H$ with no double sides
-and $b(H)\ge8$. The proposition shows that **all fully labelled
-packed triangles whose centers miss $U$ have the same center
-label**, if there are any. Indeed two with distinct labels would
+and $b(H)\ge8$. The proposition shows that **at most one fully labelled
+packed triangle has a center missing $U$**. Indeed any two would
 give a triangle-free enlargement $F$ with 62 or 63 unused edges
 and the two-side witness rule on the untouched triangles. Each
 untouched side has at most five witnesses, since only four edges
@@ -139,6 +138,4 @@ exclusions.
 The restriction holds for every pentagon in the chosen leave.
 It allows openings even when the released sides touch neighbours
 of $U$ or a selected triangle shares vertices with packed
-triangles meeting $U$. Leaves in which the eligible centers have
-just one label, or there are no such centers, still require a
-proof. This argument adds no new graph enumeration.
+triangles meeting $U$. Leaves with at most one such triangle still require a proof. This argument adds no new graph enumeration.
