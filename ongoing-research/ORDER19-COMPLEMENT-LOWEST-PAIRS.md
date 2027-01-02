@@ -17,6 +17,8 @@ then one of the following holds.
 In particular at minimum degree eleven a complement matching
 of size nine is mandatory at both pairs.
 
+The [subsequent anchor proof](ORDER19-ANCHOR-MATCHINGS.md) excludes all listed exceptions, including at minimum degree ten.
+
 ## Bounding the separator
 
 Tutte–Berge in the complement supplies a separator $Z$ of size

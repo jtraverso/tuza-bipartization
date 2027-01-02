@@ -215,6 +215,8 @@ The [eleven-clique proof at packing number 20](ORDER19-ELEVEN-CLIQUE-R20.md) ext
 
 The [separator argument](ORDER19-COMPLEMENT-LOWEST-PAIRS.md) forces a nine-edge matching in the complement at $(r,e,\delta)=(19,105,11)$ and $(20,106,11)$. At minimum degree ten the only exception at 105 edges has two universal vertices. At 106 edges there is also a three-singleton configuration with a degree-ten or degree-eleven separator and an explicit bound on its contacts. No numerical profile is removed.
 
+The [anchor matchings](ORDER19-ANCHOR-MATCHINGS.md) exclude both universal-vertex branches and the three-singleton separator. Consequently the degree-ten profiles at $(19,105)$ and $(20,106)$ also require nine complement pairs. The direct packing uses four or five internal triangles and two eight-edge matchings in the two-anchor branches, or three seven-edge matchings in the three-anchor branch. The nine-pair cases remain open.
+
 ## 3. Assembly
 
 The following proof obligations remain.
