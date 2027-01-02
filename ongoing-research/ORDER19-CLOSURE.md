@@ -32,6 +32,8 @@ If a pentagon has exactly two unlabelled outside vertices, they must send at lea
 
 The [two-center opening proof](ORDER19-CENTER-OPENINGS.md) shows that at every pentagon of a remaining no-double leave, at most one fully labelled packed triangle has a center missing the unlabelled set. Two such triangles would give a compatible double opening and the previously excluded 62- or 63-edge layer.
 
+The [comparison of center neighborhoods](ORDER19-CENTER-NEIGHBORHOODS.md) broadens the simultaneous opening to centers whose contacts in the unlabelled set are contained in those of their pentagon witnesses. Two such triangles are excluded. For a pentagon with two unlabelled vertices and $g$ cross contacts, the centers of the fully labelled packed triangles must contribute at least $\lceil(g+2\eta)/2\rceil-5$ contacts not shared with their respective pentagon witnesses, where $\eta$ indicates the edge between the unlabelled vertices.
+
 ## 2. Packing numbers 15 through 23
 
 The table lists all remaining pairs, also displaying the two packing-number-14 pairs so that the totals can be checked. For exact minimum degrees at each pair use the refined list. An interval in the table includes both endpoints.
@@ -206,6 +208,8 @@ The [new pivot proofs](ORDER19-CLIQUE-COMPONENTS.md) exclude the degree-nine lin
 ### Uniform clique restrictions
 
 The [clique reservation proof](ORDER19-CLIQUE-RESTRICTIONS.md) shows that every remaining counterexample has clique number at most eleven, and at most ten when $r\le19$. The proof uses disjoint pairs in the leave of a twelve-clique packing and a path of three pairs in the leave of an eleven-clique packing. The restrictions apply directly at order 19 and leave the numerical inventory unchanged.
+
+The [eleven-clique proof at packing number 20](ORDER19-ELEVEN-CLIQUE-R20.md) extends the clique-number bound of ten to all four profiles at 106 and 107 edges. It uses the four-cycle left by the clique packing and disjoint reservations at the outside vertices, including when the outside graph is triangle-free and has twelve edges. These structural exclusions retain all four numerical profiles.
 
 ## 3. Assembly
 

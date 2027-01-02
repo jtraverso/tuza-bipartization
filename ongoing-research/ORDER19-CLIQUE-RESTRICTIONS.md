@@ -8,6 +8,8 @@ $e-r\ge86$, so $b(J)>2r$. We use the
 **Proposition.** Every surviving profile has clique number at
 most eleven. If $r\le19$, the clique number is at most ten.
 
+The [follow-up at packing number 20](ORDER19-ELEVEN-CLIQUE-R20.md) extends the bound of ten by excluding eleven-cliques at 106 and 107 edges.
+
 The individual clique packings used below are recorded in the
 [earlier clique constructions](ORDER19-110-EDGES.md#nine-singletons-and-a-triple-off-the-separator)
 and the [eleven-clique argument](ORDER19-111-EDGES.md#eleven-clique-vertices).

@@ -23,6 +23,8 @@ triangle-freeness and the two-side witness rule on the untouched
 triangles. The latter rule requires that witnesses on distinct
 sides of an untouched triangle cannot be distinct.
 
+The [comparison with the pentagon witness](ORDER19-CENTER-NEIGHBORHOODS.md) extends this result to centers whose contacts in the unlabelled set are contained in the corresponding witness contacts.
+
 ## The degree constraint at a center
 
 Write $pab$ for a selected triangle, with center $p\in L_i$.
