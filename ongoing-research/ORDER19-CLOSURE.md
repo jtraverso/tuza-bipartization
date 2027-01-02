@@ -30,6 +30,8 @@ For the no-double replay, take an edge maximizing the sum of its endpoint degree
 
 If a pentagon has exactly two unlabelled outside vertices, they must send at least eleven edges to the labelled part in the minimum-square leave. The [eight-, nine-, and ten-contact exclusions](ORDER19-PENTAGON-CONTACTS.md#eight-cross-contacts) establish this restriction for every remainder size. Choosing a [pentagon that maximizes the number of labels](ORDER19-PENTAGON-CONTACTS.md#choosing-the-pentagon) confines every unlabelled vertex's intact neighbors to one class and bounds the number of fully labelled packed triangles. The [labelled-triangle opening argument](ORDER19-PENTAGON-CONTACTS.md#opening-fully-labelled-triangles) gives two ways to identify simultaneously openable triangles.
 
+The [two-center opening proof](ORDER19-CENTER-OPENINGS.md) shows that at every pentagon of a remaining no-double leave, the fully labelled packed triangles whose centers miss the unlabelled set have at most one center label. Two distinct center labels would give a compatible double opening and the previously excluded 62- or 63-edge layer.
+
 ## 2. Packing numbers 15 through 23
 
 The table lists all remaining pairs, also displaying the two packing-number-14 pairs so that the totals can be checked. For exact minimum degrees at each pair use the refined list. An interval in the table includes both endpoints.
@@ -200,6 +202,10 @@ At minimum degree eight the [Tutte–Berge partition](ORDER19-THREE-CLIQUE-LINK.
 ### Clique components and a packing that avoids the minimum vertex
 
 The [new pivot proofs](ORDER19-CLIQUE-COMPONENTS.md) exclude the degree-nine link $K_1\sqcup K_3\sqcup K_5$ at 111 and 112 edges. They exclude $2K_1\sqcup K_7$ when the nine vertices outside the closed neighborhood have independence number at most two. Consequently the descending induction from order 20 now also excludes minimum degree nine at 111 edges. This brings the number of exclusions conditional on order 20 to six. At 111 edges and minimum degree six, a maximum packing must avoid each degree-six vertex in a separate choice. The note also proves that every edge is internal in some optimum cut. All twelve direct profiles at packing number 19 remain in the inventory.
+
+### Uniform clique restrictions
+
+The [clique reservation proof](ORDER19-CLIQUE-RESTRICTIONS.md) shows that every remaining counterexample has clique number at most eleven, and at most ten when $r\le19$. The proof uses disjoint pairs in the leave of a twelve-clique packing and a path of three pairs in the leave of an eleven-clique packing. The restrictions apply directly at order 19 and leave the numerical inventory unchanged.
 
 ## 3. Assembly
 
